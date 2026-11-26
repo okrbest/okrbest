@@ -173,6 +173,7 @@
 | mmctl config history·rollback | [a70cbc03](https://github.com/mattermost/mattermost/commit/a70cbc03f62c929412f8ae7abbf7350eabac2db9) (#39238) | 코드·API·테스트는 전부 받았다. `server/i18n/en.json`은 충돌 문맥(제외한 f1b9aa05의 Content Flagging→Data Spillage 개명 키)을 버리고, upstream이 새로 더한 키 5개만 upstream의 앞 키 뒤에 끼워 넣었다. 새 app 함수 3개가 appErrorReturn 검사를 깨는 것은 upstream도 같았고 dc47b881(#40126)이 고친다 |
 | 메시지 입력창 서식 undo | [e3f3c5b4](https://github.com/mattermost/mattermost/commit/e3f3c5b4ebc0a4e72d24b7c253c68a54fcd8d6a4) (#40136) | `utils/exec_commands.ts`의 `replaceTextboxValue`와 예약 게시물 편집·전달 모달 코멘트(포크도 textarea `Textbox`) 적용, 테스트, Playwright 스펙은 받았다. 메인 입력창 `advanced_text_editor.tsx`의 `applyMarkdown` 변경(wysiwyg·textarea 분기 포함)과 그 import를 버렸다. 포크 메인 입력창은 Lexical(spec 032)이라 서식이 `applyLexicalFormatting`으로 들어가고 Lexical history가 undo를 맡는다. Playwright 스펙은 메인 입력창 대상이라 포크에서 돌지 않는다 |
 | Let's Encrypt 발급을 Site URL 호스트로 제한 | [5760cb6c](https://github.com/mattermost/mattermost/commit/5760cb6c141abfa7e590df6e4be495886145320b) (#40139) | 코드·새 테스트·문구는 받았다. `server_test.go` 충돌 문맥에 섞인 `TestBuiltinAccessControlPropertyGroupVersion`(제외한 property v3 계보)을 버렸다. 도움말 두 메시지는 upstream 새 문구 전체로 받아, 포크 f0c6b474ea 재추출 때 빠졌던 `\n \n` 줄바꿈도 upstream과 같아졌다 |
+| Site health 자동 검사 끄기 | [24c2194e](https://github.com/mattermost/mattermost/commit/24c2194ef700111fc463a6e9a3647e6a298d02f2) (#40365) | 서버·문서·테스트·en.json은 그대로 받았다. compass-ui `Switch`를 `role="switch"` 네이티브 체크박스로 바꿨고, e2e 헬퍼 `ui/components/switch.ts`를 제외한 2400aa0a에서 파일째 들였다 — 아래 참조 |
 
 ---
 
@@ -6558,3 +6559,33 @@ Site URL 단계(`site_url.tsx`·`site_url_status.tsx`·`site_url.scss`·테스�
 | `runButton` | compass-ui `size='small'`·`loading`·`leadingIcon` | shared `size='sm'`·`type='button'`·자식 `RefreshIcon` 유지. upstream의 `WithTooltip`(`title={runNotAllowedMessage}`, `disabled={canManage}`)과 `disabled={running \|\| !canManage}`는 그대로 옮겼다 | 같다 |
 
 **검증(2026-11-26).** 서버 `go build ./...`, `api4 -run 'TestHealth|TestGetJob|TestJob'`, `jobs`, `app -run 'Job|Health'` 통과. jest `admin_console/health_dashboard`·`admin_definition`·`admin_sidebar` 21 스위트 200건 통과, 변경 파일 eslint 오류 0.
+
+---
+
+## Site health 자동 검사 끄기 — compass-ui Switch를 네이티브 switch 체크박스로 바꿨다
+
+**upstream**: [`24c2194e`](https://github.com/mattermost/mattermost/commit/24c2194ef700111fc463a6e9a3647e6a298d02f2)
+([MM-72279] Add a "Run checks automatically" setting, #40365). 2026-12-01 sync에서 adapt.
+
+**받은 것.** 서버 `SiteHealthSettings.EnableAutomaticChecks`(기본 `true`, scheduler만 막는다), 권한 태그, api4·app·jobs·mmctl
+테스트, 보고서 testdata, `docs/main` 2파일, 웹앱 툴바 스위치·꺼짐 배너·저장 실패 배너, jest 약 210줄, Playwright 스펙,
+`en.json` 키 7개 추가와 `admin.health_dashboard.empty.body` 원문 변경.
+
+**바꾼 것.**
+
+| 위치 | upstream | okrbest |
+|---|---|---|
+| `automatic_checks.tsx` | `@mattermost/compass-ui/components/switch`의 `Switch size='small'` | `<label>` 안의 `<input type="checkbox" role="switch">` + 장식용 track `span`. `data-testid`·`checked`·`disabled`·`aria-describedby`·`onChange`는 upstream과 같다 |
+| `health_dashboard.scss` | — | `&__switch`·`&__switchInput`·`&__switchTrack` 추가(28×16 small 크기, `--button-bg` 켜짐 색) |
+| `health_dashboard.tsx` 충돌 | 신규 `automaticChecksSwitch` 블록 | 우리 `runButton` 위 `// okrbest:` 주석과 신규 블록을 둘 다 남겼다(문맥 충돌) |
+| `e2e .../ui/components/switch.ts` | 2400aa0a(#39372, 제외)가 만든 파일 | 파일째 들였다(47줄, 변경 없음). 새 page object가 import한다. 우리 체크박스도 label이 클릭을 받는 같은 구조라 그대로 동작한다 |
+
+포크 `Toggle`(`aria-pressed` 버튼)을 쓰지 않은 이유: upstream jest와 Playwright 스펙이 `getByRole('switch')`·`toBeChecked()`·
+접근성 설명으로 검증한다. 네이티브 switch를 쓰면 테스트를 하나도 고치지 않아 이후 이 파일의 upstream 커밋과 덜 충돌한다.
+
+**재검토 조건.** compass-ui를 수용하면 `automatic_checks.tsx`를 upstream 것으로 되돌리고 SCSS 세 블록을 지운다.
+2400aa0a를 들일 때 `switch.ts`는 이미 같은 내용이다.
+
+**검증(2026-12-02).** 서버 `go build ./...`, `model -run Config`, `jobs`·`jobs/health_check`·`platform/shared/healthcheck/...`,
+`api4 -run TestSiteHealthAutomaticChecksPermissions|TestGetConfig$|TestUpdateConfig$|TestPatchConfig`, `app -run TestHealthCheck`,
+`platform -run SupportPacket`, mmctl `TestMmctlUnitSuite/TestHealth` 통과. jest `admin_console/health_dashboard` 5 스위트 118/118 통과.
