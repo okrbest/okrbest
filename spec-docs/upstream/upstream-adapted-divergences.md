@@ -174,6 +174,7 @@
 | 메시지 입력창 서식 undo | [e3f3c5b4](https://github.com/mattermost/mattermost/commit/e3f3c5b4ebc0a4e72d24b7c253c68a54fcd8d6a4) (#40136) | `utils/exec_commands.ts`의 `replaceTextboxValue`와 예약 게시물 편집·전달 모달 코멘트(포크도 textarea `Textbox`) 적용, 테스트, Playwright 스펙은 받았다. 메인 입력창 `advanced_text_editor.tsx`의 `applyMarkdown` 변경(wysiwyg·textarea 분기 포함)과 그 import를 버렸다. 포크 메인 입력창은 Lexical(spec 032)이라 서식이 `applyLexicalFormatting`으로 들어가고 Lexical history가 undo를 맡는다. Playwright 스펙은 메인 입력창 대상이라 포크에서 돌지 않는다 |
 | Let's Encrypt 발급을 Site URL 호스트로 제한 | [5760cb6c](https://github.com/mattermost/mattermost/commit/5760cb6c141abfa7e590df6e4be495886145320b) (#40139) | 코드·새 테스트·문구는 받았다. `server_test.go` 충돌 문맥에 섞인 `TestBuiltinAccessControlPropertyGroupVersion`(제외한 property v3 계보)을 버렸다. 도움말 두 메시지는 upstream 새 문구 전체로 받아, 포크 f0c6b474ea 재추출 때 빠졌던 `\n \n` 줄바꿈도 upstream과 같아졌다 |
 | Site health 자동 검사 끄기 | [24c2194e](https://github.com/mattermost/mattermost/commit/24c2194ef700111fc463a6e9a3647e6a298d02f2) (#40365) | 서버·문서·테스트·en.json은 그대로 받았다. compass-ui `Switch`를 `role="switch"` 네이티브 체크박스로 바꿨고, e2e 헬퍼 `ui/components/switch.ts`를 제외한 2400aa0a에서 파일째 들였다 — 아래 참조 |
+| 번역 실행 자동화 (translation run) | [fa151da3](https://github.com/mattermost/mattermost/commit/fa151da3c64c912da505decef87a07a2be6ee3b9) (#40379) | 스크립트·CI `check-changes` 잡·`.claude` 에이전트·스킬은 그대로 받았다. 제거한 실험 로캘 용어집 7개 수정을 버리고 README의 okrbest 문단을 지켰다. `baseline.json`은 upstream 커밋을 가리켜 포크 translation run 전에 재설정이 필요하다 — 아래 참조 |
 
 ---
 
@@ -6589,3 +6590,38 @@ Site URL 단계(`site_url.tsx`·`site_url_status.tsx`·`site_url.scss`·테스�
 **검증(2026-12-02).** 서버 `go build ./...`, `model -run Config`, `jobs`·`jobs/health_check`·`platform/shared/healthcheck/...`,
 `api4 -run TestSiteHealthAutomaticChecksPermissions|TestGetConfig$|TestUpdateConfig$|TestPatchConfig`, `app -run TestHealthCheck`,
 `platform -run SupportPacket`, mmctl `TestMmctlUnitSuite/TestHealth` 통과. jest `admin_console/health_dashboard` 5 스위트 118/118 통과.
+
+---
+
+## 번역 실행 자동화 — 제거한 로캘 용어집을 버리고, baseline은 upstream 값을 그대로 뒀다
+
+**upstream**: [`fa151da3`](https://github.com/mattermost/mattermost/commit/fa151da3c64c912da505decef87a07a2be6ee3b9)
+(MM-72296: Automate translation runs for the monorepo's catalogs, #40379). 2026-12-02 adapt.
+
+**받은 것.** `i18n/scripts/` 파이프라인(plan·validate·finalize·check_changes 등)과 테스트, `i18n/baseline.json`,
+`i18n/AGENTS.md`·`README.md`·`eslint.config.mjs`, `server/i18n/AGENTS.md`·`webapp/channels/src/i18n/AGENTS.md`,
+`.claude/agents/i18n-*.md` 3개와 `.claude/skills/translate-i18n/`, `i18n-ci-template.yml`의 `check-changes` 잡,
+`server/Makefile` `i18n-verify-all`, `check_icu.mjs`의 `exitCode` 전환, 남은 로캘 21개 용어집의 새 용어.
+
+**버린 것·바꾼 것.**
+
+| 위치 | upstream | okrbest |
+|---|---|---|
+| `i18n/glossary/{cs,da,fi,hr,lt,nb-NO,pt}.json` | 새 용어 12줄씩 추가 | 버렸다. 실험 로캘을 제거해 파일이 없다(modify/delete) |
+| `i18n/glossary/README.md` | 파이프라인 설명 문장 교체 | 새 문장을 받고 그 뒤의 `**okrbest:**` 리브랜드 문단을 지켰다 |
+
+**새 CI 잡 실측.** `check-changes`는 PR이 더하거나 바꾼 번역을 `lib/rules.mjs` 규칙(포크 `ko.json` 용어집 포함)으로
+검사하고, 새 `en.json` 키에 description을 요구한다. 시험 worktree에서 과거 포크 자체 i18n 커밋 5개
+(3d3dcda244·14d1483e0c·be581e3aa0·df61a5c5c0·e91ab7fb1b)를 PR로 보고 돌려 전부 0 error·0 warning이었다.
+포크 en.json 키 332개는 description이 없지만, 검사는 PR이 새로 더한 키만 본다. **앞으로 포크가 새 en.json 키를
+만들면 description을 함께 쓴다.**
+
+**남은 일 — 포크에서 translation run을 쓰려면.** `i18n/baseline.json`의 기준 커밋 `0d4385d1`(upstream #39113)은
+포크 master의 조상이 아니다(우리는 cherry-pick으로 받는다). 일반 PR 검사는 baseline을 움직일 때만 읽어 영향이 없다.
+`plan_translations.mjs`로 ko를 돌리기 전에 baseline을 포크 커밋으로 다시 잡아야 하고, 제거한 로캘 7개
+(cs·da·fi·hr·lt·nb-NO·pt) 항목도 정리해야 한다. upstream이 baseline을 옮기는 커밋(translation run 결과)은 이 파일에서
+계속 충돌하므로, 그때마다 포크 값 유지 여부를 판단한다.
+
+**검증(2026-12-02).** `node --test 'i18n/scripts/**/*.test.mjs'` 89/89, `check_glossary` 통과(132 terms, 21 locales),
+`i18n` eslint 통과, `check_changes --upstream origin/master` 0 error, jest `scripts/check_icu.test.js` 64/64.
+`check_icu.mjs src/i18n` 178 error는 master와 같은 수다(기준선).
