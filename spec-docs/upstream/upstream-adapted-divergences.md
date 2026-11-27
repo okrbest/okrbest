@@ -175,6 +175,7 @@
 | Let's Encrypt 발급을 Site URL 호스트로 제한 | [5760cb6c](https://github.com/mattermost/mattermost/commit/5760cb6c141abfa7e590df6e4be495886145320b) (#40139) | 코드·새 테스트·문구는 받았다. `server_test.go` 충돌 문맥에 섞인 `TestBuiltinAccessControlPropertyGroupVersion`(제외한 property v3 계보)을 버렸다. 도움말 두 메시지는 upstream 새 문구 전체로 받아, 포크 f0c6b474ea 재추출 때 빠졌던 `\n \n` 줄바꿈도 upstream과 같아졌다 |
 | Site health 자동 검사 끄기 | [24c2194e](https://github.com/mattermost/mattermost/commit/24c2194ef700111fc463a6e9a3647e6a298d02f2) (#40365) | 서버·문서·테스트·en.json은 그대로 받았다. compass-ui `Switch`를 `role="switch"` 네이티브 체크박스로 바꿨고, e2e 헬퍼 `ui/components/switch.ts`를 제외한 2400aa0a에서 파일째 들였다 — 아래 참조 |
 | 번역 실행 자동화 (translation run) | [fa151da3](https://github.com/mattermost/mattermost/commit/fa151da3c64c912da505decef87a07a2be6ee3b9) (#40379) | 스크립트·CI `check-changes` 잡·`.claude` 에이전트·스킬은 그대로 받았다. 제거한 실험 로캘 용어집 7개 수정을 버리고 README의 okrbest 문단을 지켰다. `baseline.json`은 upstream 커밋을 가리켜 포크 translation run 전에 재설정이 필요하다 — 아래 참조 |
+| `cmp.Or` 0값 기본값 치환 | [85de0da4](https://github.com/mattermost/mattermost/commit/85de0da47aa0f635ecd9132bb7ec1337a81425e7) (#40295) | 자동 병합된 87파일은 upstream 그대로다. 제외 계보 파일 6개(entities/card·property_permissions·scheduled_recap)와 충돌 6파일 중 우리에게 없는 패턴 5곳을 버리고, 남은 2곳(`app/user.go` AuthService·mmctl `import.go` maxPostSize)만 우리 판에 치환했다 — 아래 참조 |
 
 ---
 
@@ -6625,3 +6626,30 @@ Site URL 단계(`site_url.tsx`·`site_url_status.tsx`·`site_url.scss`·테스�
 **검증(2026-12-02).** `node --test 'i18n/scripts/**/*.test.mjs'` 89/89, `check_glossary` 통과(132 terms, 21 locales),
 `i18n` eslint 통과, `check_changes --upstream origin/master` 0 error, jest `scripts/check_icu.test.js` 64/64.
 `check_icu.mjs src/i18n` 178 error는 master와 같은 수다(기준선).
+
+---
+
+## `cmp.Or` 0값 기본값 치환 — 제외 계보의 치환 지점을 버렸다
+
+**upstream**: [`85de0da4`](https://github.com/mattermost/mattermost/commit/85de0da47aa0f635ecd9132bb7ec1337a81425e7)
+(Adopt cmp.Or for zero-value fallbacks, #40295). 99파일 +257/-576, 동작 불변. 2026-12-02 adapt.
+
+**받은 것.** 자동 병합된 87파일의 치환. 파일별 numstat이 upstream과 같다.
+
+**버린 것.**
+
+| 위치 | upstream 치환 | 버린 이유 |
+|---|---|---|
+| `app/entities/card_cache.go`·`detect.go`, `app/entities_card.go`, `entities_page_bench_test.go` | 각 1~2곳 | 우리 트리에 없다(entities/card 계보, Integrated Boards 쪽) |
+| `model/property_permissions.go` | 1곳 | 없다(property v2 계보) |
+| `model/scheduled_recap.go` | 1곳 | 없다(Scheduled Recaps 25f3a75c 계보) |
+| `app/properties/migrations.go` slug `"_copy"` | 1곳 | 충돌. 우리 판에 그 코드가 없다(property v2 복제 기능) |
+| `app/user.go` 스레드 `PageSize` → `defaultThreadsPageSize` | 1곳 | 충돌. 우리 판에 그 코드가 없다 |
+| `sqlstore/property_value_store.go` `CreateAt` | 1곳 | 충돌. 우리 판에 그 코드가 없다(property v2 upsert) |
+| `testlib/store.go` property 그룹 `Version` | 1곳 | 충돌. 우리 판에 그 코드가 없다 |
+| `model/property_group.go` `pg.Version` | 1곳 | 충돌. 우리 판에 그 코드가 없다 |
+
+**우리 판에 직접 치환한 것.** 충돌 파일은 우리 판을 두고, 같은 패턴이 있는 곳만 바꿨다.
+`app/user.go` `CreateOAuthUser`의 `user.AuthService` 기본값, `cmd/mmctl/commands/import.go`의 `maxPostSize` 기본값.
+
+제외 계보를 받을 때 위 치환 지점도 `cmp.Or` 형태로 받는다.
