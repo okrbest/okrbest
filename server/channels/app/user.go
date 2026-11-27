@@ -5,6 +5,7 @@ package app
 
 import (
 	"bytes"
+	"cmp"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -474,9 +475,7 @@ func (a *App) CreateOAuthUser(rctx request.CTX, service string, userData io.Read
 	if getErr != nil {
 		return nil, false, model.NewAppError("CreateOAuthUser", "api.user.create_oauth_user.create.app_error", map[string]any{"Service": service}, "", http.StatusInternalServerError).Wrap(getErr)
 	}
-	if user.AuthService == "" {
-		user.AuthService = service
-	}
+	user.AuthService = cmp.Or(user.AuthService, service)
 
 	found := true
 	count := 0
