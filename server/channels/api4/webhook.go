@@ -70,9 +70,9 @@ func createIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		if appErr := c.App.ValidateIncomingWebhookUser(c.AppContext, *c.AppContext.Session(), hookUser, channel); appErr != nil {
+		if err := c.App.ValidateIncomingWebhookUser(c.AppContext, *c.AppContext.Session(), hookUser, channel); err != nil {
 			c.LogAudit("fail - invalid webhook user")
-			c.Err = appErr
+			c.SetError(err)
 			return
 		}
 
@@ -176,9 +176,9 @@ func updateIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 
 	// Moving the hook must not attribute its owner's posts to a channel they cannot access.
 	if updatedHook.ChannelId != oldHook.ChannelId {
-		if appErr := c.App.ValidateIncomingWebhookUserChannelAccess(c.AppContext, oldHook.UserId, channel); appErr != nil {
+		if err := c.App.ValidateIncomingWebhookUserChannelAccess(c.AppContext, oldHook.UserId, channel); err != nil {
 			c.LogAudit("fail - invalid webhook user")
-			c.Err = appErr
+			c.SetError(err)
 			return
 		}
 	}
@@ -454,9 +454,9 @@ func updateOutgoingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 			c.Err = appErr
 			return
 		}
-		if appErr := c.App.ValidateOutgoingWebhookUser(c.AppContext, *c.AppContext.Session(), hookUser, updatedHook.TeamId, channel); appErr != nil {
+		if err := c.App.ValidateOutgoingWebhookUser(c.AppContext, *c.AppContext.Session(), hookUser, updatedHook.TeamId, channel); err != nil {
 			c.LogAudit("fail - invalid webhook user")
-			c.Err = appErr
+			c.SetError(err)
 			return
 		}
 	}
@@ -517,9 +517,9 @@ func createOutgoingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 			}
 		}
 
-		if appErr := c.App.ValidateOutgoingWebhookUser(c.AppContext, *c.AppContext.Session(), hookUser, hook.TeamId, channel); appErr != nil {
+		if err := c.App.ValidateOutgoingWebhookUser(c.AppContext, *c.AppContext.Session(), hookUser, hook.TeamId, channel); err != nil {
 			c.LogAudit("fail - invalid webhook user")
-			c.Err = appErr
+			c.SetError(err)
 			return
 		}
 	}
