@@ -176,6 +176,7 @@
 | Site health 자동 검사 끄기 | [24c2194e](https://github.com/mattermost/mattermost/commit/24c2194ef700111fc463a6e9a3647e6a298d02f2) (#40365) | 서버·문서·테스트·en.json은 그대로 받았다. compass-ui `Switch`를 `role="switch"` 네이티브 체크박스로 바꿨고, e2e 헬퍼 `ui/components/switch.ts`를 제외한 2400aa0a에서 파일째 들였다 — 아래 참조 |
 | 번역 실행 자동화 (translation run) | [fa151da3](https://github.com/mattermost/mattermost/commit/fa151da3c64c912da505decef87a07a2be6ee3b9) (#40379) | 스크립트·CI `check-changes` 잡·`.claude` 에이전트·스킬은 그대로 받았다. 제거한 실험 로캘 용어집 7개 수정을 버리고 README의 okrbest 문단을 지켰다. `baseline.json`은 upstream 커밋을 가리켜 포크 translation run 전에 재설정이 필요하다 — 아래 참조 |
 | `cmp.Or` 0값 기본값 치환 | [85de0da4](https://github.com/mattermost/mattermost/commit/85de0da47aa0f635ecd9132bb7ec1337a81425e7) (#40295) | 자동 병합된 87파일은 upstream 그대로다. 제외 계보 파일 6개(entities/card·property_permissions·scheduled_recap)와 충돌 6파일 중 우리에게 없는 패턴 5곳을 버리고, 남은 2곳(`app/user.go` AuthService·mmctl `import.go` maxPostSize)만 우리 판에 치환했다 — 아래 참조 |
+| 서버 업그레이더 제거 | [ddd55f3c](https://github.com/mattermost/mattermost/commit/ddd55f3cd00bb2c50f26c54107330e8efbc0801d) (#40447) | 서버·API·OpenAPI·docs 삭제는 그대로 받았다. 라이선스 화면 충돌 7파일은 우리 판을 두고 업그레이드 경로만 지웠다(compass-ui `Button` 대신 shared `Button`·`buttonClassNames`, 포크 i18n 키 유지). 테스트 1개를 더했다 — 아래 참조 |
 
 ---
 
@@ -6653,3 +6654,35 @@ Site URL 단계(`site_url.tsx`·`site_url_status.tsx`·`site_url.scss`·테스�
 `app/user.go` `CreateOAuthUser`의 `user.AuthService` 기본값, `cmd/mmctl/commands/import.go`의 `maxPostSize` 기본값.
 
 제외 계보를 받을 때 위 치환 지점도 `cmp.Or` 형태로 받는다.
+
+---
+
+## 서버 업그레이더 제거 — 우리 판에서 업그레이드 경로만 지웠다
+
+**upstream**: [`ddd55f3c`](https://github.com/mattermost/mattermost/commit/ddd55f3cd00bb2c50f26c54107330e8efbc0801d)
+(MM-71845: Remove server upgrader, #40447). 22파일 +94/-1761. 2026-12-02 adapt.
+
+**왜 받았나.** Team Edition의 "Upgrade to Enterprise Edition"은 Mattermost가 서명한 EE 바이너리를 내려받아 실행 중인
+서버 바이너리를 바꾼다. 포크에서는 이 버튼 하나로 OKR.BEST 서버가 Mattermost EE로 교체된다. upstream의 제거가 우리에게 이득이다.
+
+**그대로 받은 것.** `platform/services/upgrader/` 패키지 삭제, api4 `/upgrade_to_enterprise`·`/status`·`/allowed` 삭제,
+`server.go` 업그레이드 재시작 처리, 감사 이벤트, OpenAPI `system.yaml`, `docs/main` 2파일, `admin_actions`·Client4 메서드,
+`Unique` 상수 2개, server `en.json` 10키 삭제.
+
+**충돌 해소.**
+
+| 파일 | upstream | okrbest |
+|---|---|---|
+| `server.go` import | `sync/atomic` 유지 | `syscall`·`sync/atomic` 둘 다 쓰는 곳이 없어 지웠다 |
+| `team_edition_right_panel.tsx` | compass-ui `Button asChild` + ExternalLink | upstream 구조로 줄이고 링크는 `buttonClassNames({emphasis: 'primary'})`. 장점 목록은 포크 i18n 키(`admin.license.upgradeAdvantage.*`) 유지 |
+| `trial_banner.tsx` | compass-ui `Button` | upstream 결과 파일에서 import만 shared `Button`으로 바꿨다. 남은 enterprise 분기 문구는 원래 upstream과 같다(OKR.BEST 문구는 지운 업그레이드 분기에만 있었다) |
+| `license_settings.tsx` | `useIntl`·`JSX` import 제거 | 같다 |
+| `license_settings.test.tsx` | 업그레이드 테스트 삭제, panel-card·banner 테스트 2개 | upstream 테스트 2개 + 포크 `defaultIntl` 유지 + Team Edition이 "Learn more" 링크만 보이는지 확인하는 테스트 1개 추가 |
+| `team_edition.scss` | `button, p a` | 우리 `button, a.btn` 유지 |
+| `constants.tsx` `UNSUPPORTED_UPGRADE_LINK` | 앵커를 `#upgrade-manually`로 | 도메인은 `docs.okrbest.com` 유지, 앵커만 바꿨다 |
+| webapp `en.json` | 업그레이드 키 삭제 | 업그레이드 키 7개를 지우고, 포크 코드가 쓰는 `admin.licenseSettings.teamEdition.*` 5키는 남겼다 |
+
+**i18n.** en에서 빠진 server 10키·webapp 14키가 ko.json에 남아 orphaned가 된다. 같은 세션의 정리 커밋에서 지운다.
+
+**검증(2026-12-02).** server `go build`·vet, `model` 전체, api4 `TestSystem*`, app 서버 테스트 통과. jest `license_settings` 7 스위트 50/50,
+eslint 0 error, `check-types`는 master 기준선(7건)과 같다.
