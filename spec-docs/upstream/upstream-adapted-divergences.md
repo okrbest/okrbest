@@ -177,6 +177,7 @@
 | 번역 실행 자동화 (translation run) | [fa151da3](https://github.com/mattermost/mattermost/commit/fa151da3c64c912da505decef87a07a2be6ee3b9) (#40379) | 스크립트·CI `check-changes` 잡·`.claude` 에이전트·스킬은 그대로 받았다. 제거한 실험 로캘 용어집 7개 수정을 버리고 README의 okrbest 문단을 지켰다. `baseline.json`은 upstream 커밋을 가리켜 포크 translation run 전에 재설정이 필요하다 — 아래 참조 |
 | `cmp.Or` 0값 기본값 치환 | [85de0da4](https://github.com/mattermost/mattermost/commit/85de0da47aa0f635ecd9132bb7ec1337a81425e7) (#40295) | 자동 병합된 87파일은 upstream 그대로다. 제외 계보 파일 6개(entities/card·property_permissions·scheduled_recap)와 충돌 6파일 중 우리에게 없는 패턴 5곳을 버리고, 남은 2곳(`app/user.go` AuthService·mmctl `import.go` maxPostSize)만 우리 판에 치환했다 — 아래 참조 |
 | 서버 업그레이더 제거 | [ddd55f3c](https://github.com/mattermost/mattermost/commit/ddd55f3cd00bb2c50f26c54107330e8efbc0801d) (#40447) | 서버·API·OpenAPI·docs 삭제는 그대로 받았다. 라이선스 화면 충돌 7파일은 우리 판을 두고 업그레이드 경로만 지웠다(compass-ui `Button` 대신 shared `Button`·`buttonClassNames`, 포크 i18n 키 유지). 테스트 1개를 더했다 — 아래 참조 |
+| 이미지 로드 때 스크롤 튐 수정 | [f745e9cb](https://github.com/mattermost/mattermost/commit/f745e9cbed8831ee5d80f0c7746b3d6b066de7ec) (#40230) | 변경은 전부 받았다. 포크 퍼머링크 중앙 고정 모드(c7f5fb9c91)를 지키려고 PostList 위치 유지에 `!focusedPostId` 가드를 남기고, 새 `_applyResizesFromDataChange` 호출을 중앙 모드에서 건너뛴다. 그 경우의 테스트 1개를 더했다 |
 
 ---
 
