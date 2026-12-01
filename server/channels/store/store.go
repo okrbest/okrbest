@@ -865,6 +865,8 @@ type JobStore interface {
 	GetNewestJobByStatusesAndType(statuses []string, jobType string) (*model.Job, error)
 	GetCountByStatusAndType(status string, jobType string) (int64, error)
 	GetByTypeAndData(rctx request.CTX, jobType string, data map[string]string, useMaster bool, statuses ...string) ([]*model.Job, error)
+	// GetTypeSummaries returns one row per job type in the Jobs table. The run counts include only runs created at or after since.
+	GetTypeSummaries(rctx request.CTX, since int64) ([]*JobTypeSummary, error)
 	Delete(id string) (string, error)
 	Cleanup(expiryTime int64, batchSize int) error
 }
@@ -1475,6 +1477,12 @@ type NotificationHistoryStore interface {
 	DeleteOlderThan(timestamp int64) (int64, error)
 	// DeleteForUser는 사용자의 모든 알림을 삭제합니다.
 	DeleteForUser(userId string) error
+}
+
+// JobTypeSummary describes the runs of one job type. LastRunError is the newest run's raw error.
+type JobTypeSummary struct {
+	Type string
+	model.SupportPacketJobTypeSummary
 }
 
 // ChannelJoinRequestStore persists user requests to join discoverable private
