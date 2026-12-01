@@ -179,6 +179,7 @@
 | 서버 업그레이더 제거 | [ddd55f3c](https://github.com/mattermost/mattermost/commit/ddd55f3cd00bb2c50f26c54107330e8efbc0801d) (#40447) | 서버·API·OpenAPI·docs 삭제는 그대로 받았다. 라이선스 화면 충돌 7파일은 우리 판을 두고 업그레이드 경로만 지웠다(compass-ui `Button` 대신 shared `Button`·`buttonClassNames`, 포크 i18n 키 유지). 테스트 1개를 더했다 — 아래 참조 |
 | 이미지 로드 때 스크롤 튐 수정 | [f745e9cb](https://github.com/mattermost/mattermost/commit/f745e9cbed8831ee5d80f0c7746b3d6b066de7ec) (#40230) | 변경은 전부 받았다. 포크 퍼머링크 중앙 고정 모드(c7f5fb9c91)를 지키려고 PostList 위치 유지에 `!focusedPostId` 가드를 남기고, 새 `_applyResizesFromDataChange` 호출을 중앙 모드에서 건너뛴다. 그 경우의 테스트 1개를 더했다 |
 | 채널 대량 색인의 멤버 조회 묶음 | [7dfe3f5d](https://github.com/mattermost/mattermost/commit/7dfe3f5d221c6c19fbc8cc3034ca599d0e25d865) (#40448) | 코드는 그대로 받았다. retrylayer·timerlayer·mocks 충돌은 `make store-layers`·`make store-mocks`(go1.27.3)로 재생성했고(upstream과 같은 +42·+32·+60), storetest 충돌 문맥에 섞인 채널 속성 계보 테스트 5개(`…MissingPropertyValue`·`GetChannelAdminsInfoByChannelIds`)와 그 주석을 버리고 새 테스트 2개만 넣었다(numstat 119/0으로 upstream과 같다) |
+| Site Health 간격·대비·문구 | [e7d32f9d](https://github.com/mattermost/mattermost/commit/e7d32f9da03c98eb5b0fce57eb40bc6fa96b2103) (#40433) | 문구·스타일·서버 보고서·docs·테스트는 받았다. compass-ui 두 곳을 바꿨다 — Mute 버튼은 네이티브 `<button>` 유지(upstream이 지운 `&__muteButton` inline-flex 규칙을 되살리고 `--button-fg` 규칙은 뺐다), Export 트리거 스피너는 compass `Spinner` 대신 font-awesome `fa-spinner`(`&__exportSpinner`)로 같은 `aria-busy`·`aria-label` 동작을 냈다. scss 충돌은 우리 switch 블록을 지키고 `&__exportLabel`만 지웠다 |
 
 ---
 
