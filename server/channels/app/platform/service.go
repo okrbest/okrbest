@@ -159,6 +159,11 @@ type PlatformService struct {
 
 	// skipGlobalLogger suppresses this service's claim on the process-wide logging globals.
 	skipGlobalLogger bool
+
+	// prePublishHook runs on every event Publish sends, before the cluster copy is
+	// serialized. Set by the app layer, which platform can't call into directly.
+	// okrbest: taken alone from a0850b9b (channel access policy, not merged) as a test seam.
+	prePublishHook func(message *model.WebSocketEvent)
 }
 
 // SetInstallTypeOverride sets the install type override for support packet diagnostics.
@@ -684,6 +689,13 @@ func (ps *PlatformService) GetSharedChannelService() SharedChannelServiceIFace {
 
 func (ps *PlatformService) SetPluginsEnvironment(runner HookRunner) {
 	ps.pluginEnv = runner
+}
+
+// SetPrePublishHook sets the function Publish runs on each event before delivering
+// it. It runs only on the originating node: the event it leaves behind is what the
+// cluster receives, so other nodes don't run it again.
+func (ps *PlatformService) SetPrePublishHook(fn func(message *model.WebSocketEvent)) {
+	ps.prePublishHook = fn
 }
 
 // GetPluginStatuses meant to be used by cluster implementation
