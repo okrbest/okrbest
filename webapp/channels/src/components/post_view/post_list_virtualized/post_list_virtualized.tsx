@@ -283,9 +283,7 @@ export default class PostList extends React.PureComponent<Props, State> {
             const postlistScrollHeight = this.postListRef.current.scrollHeight;
             const postsAddedAtTop = presentPostsCount !== prevPostsCount && (this.props.postListIds || [])[0] === (prevProps.postListIds || [])[0];
             const channelHeaderAdded = this.props.atOldestPost !== prevProps.atOldestPost;
-
-            // okrbest: the permalink view keeps the focused post centered itself (c7f5fb9c91), so it skips this correction.
-            if ((postsAddedAtTop || channelHeaderAdded) && !this.props.focusedPostId) {
+            if (postsAddedAtTop || channelHeaderAdded) {
                 const scrollValue = snapshot.previousScrollTop + (postlistScrollHeight - snapshot.previousScrollHeight);
                 if (scrollValue !== 0 && (scrollValue - snapshot.previousScrollTop) !== 0) {
                     //true as third param so chrome can use animationFrame when correcting scroll
