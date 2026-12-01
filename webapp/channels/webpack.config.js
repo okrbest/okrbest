@@ -54,7 +54,11 @@ var config = {
         filename: '[name].[contenthash].js',
         chunkFilename: '[name].[contenthash].js',
         assetModuleFilename: 'files/[contenthash][ext]',
-        clean: true,
+
+        // The server copies each plugin's webapp bundle into the plugins directory of the output path when the plugin
+        // is activated. In dev, that usually happens before the watcher's first build finishes, so keep that directory
+        // or every plugin bundle will 404 until the plugins are reactivated.
+        clean: DEV ? {keep: /^plugins(\/|$)/} : true,
     },
     module: {
         rules: [
