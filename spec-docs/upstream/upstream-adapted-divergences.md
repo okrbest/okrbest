@@ -5706,6 +5706,7 @@ AWS 리전 `us-east-1`은 포크 워크플로와 같아 그대로 뒀다. `docs-
 | `docs-gap.yml`·`docs-review.yml`·`docs-writer-merged-pr.yml` | `secrets.ANTHROPIC_API_KEY`(이미 있음), `vars.DOCS_AI_GAP_MODEL`·`DOCS_AI_REVIEW_MODEL`·`DOCS_AI_ROUTER_MODEL`·`DOCS_AI_WRITER_MODEL`(기본값 `claude-sonnet-4-6`은 구형, 현재 모델 ID로 설정), `vars.DOCS_AI_MAX_REVISIONS`(선택) |
 | `docs-writer-merged-pr.yml` | `vars.DOCS_AI_APP_CLIENT_ID`, `secrets.DOCS_AI_APP_PRIVATE_KEY`(okrbest 조직 GitHub App), `vars.DOCS_AI_BOT_LOGIN`·`DOCS_AI_GIT_USERNAME`·`DOCS_AI_GIT_EMAIL`(선택) |
 | `docs-editor-review-label.yml` | 값 없음. 저장소에 `2: Editor Review` 라벨이 있어야 한다 |
+| `docs-needed-reminder.yml` | 값 없음(GITHUB_TOKEN만 쓴다). 저장소 가드는 `okrbest/okrbest`로 바꿨다(bbbc593c, #40009, 2026-12-01 반영) |
 
 **트리거를 끈 워크플로.** 커밋 "ci(docs): 문서 워크플로 자동 트리거를 인프라 확보 전까지 끈다".
 `on:` 블록의 `push`·`pull_request`를 주석으로 남기고 `workflow_dispatch`만 둔다.
@@ -5719,6 +5720,7 @@ AWS 리전 `us-east-1`은 포크 워크플로와 같아 그대로 뒀다. `docs-
 | `docs-preview.yml`·`docs-preview-cleanup.yml` | `pull_request` | 미리보기 버킷·자격 확보 |
 | `docs-gap.yml` | `pull_request` | 모델 변수 설정 |
 | `docs-writer-merged-pr.yml` | `pull_request` | GitHub App·모델 변수 확보 |
+| `docs-needed-reminder.yml` | `schedule`(매월 8·12일) | `docs-gap.yml`과 함께. 라벨을 붙이는 쪽이 꺼져 있으면 대상이 없다 |
 
 원래 수동·호출 전용인 `docs-review.yml`·`docs-preview-fork.yml`·`docs-preview-template.yml`은 그대로다.
 
