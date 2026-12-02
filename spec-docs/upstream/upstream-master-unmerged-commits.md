@@ -3,18 +3,14 @@
 `HEAD`에 반영되지 않은 `upstream-master`(mattermost/mattermost) 커밋 목록 (오래된 순).
 `/speckit-sync` 스킬이 이 목록을 갱신·소비한다. 반영 완료된 커밋은 목록에서 제거된다.
 
-- 갱신일: 2026-12-02 11:34
+- 갱신일: 2026-12-02 12:07
 - 기준: `git log HEAD..upstream-master` − 처리 완료(cherry-pick/adapt 커밋 본문의 upstream 참조, 하단 부록의 제외·spec 전환)
-- 남은 커밋: 44개
+- 남은 커밋: 40개
 
-**마지막 반영 커밋:** `bb899772` | [MM-72323: Restrict testing commands to system admins (#40409)](https://github.com/mattermost/mattermost/commit/bb899772282ba447d6c96b6c49045ca0f7ffba21) | 2026-11-27
+**마지막 반영 커밋:** `cec85ac2` | [Migrate empty states to Compass EmptyState (#39043)](https://github.com/mattermost/mattermost/commit/cec85ac22a7ede018abbb19dc36404fc8109fbae) | 2026-11-29
 
 | 커밋 해시 | 커밋 제목 | 커밋 일자 |
 |---|---|---|
-| 29f385a1 | [fix(e2e): match the channel members "Add" buttons exactly (#40456)](https://github.com/mattermost/mattermost/commit/29f385a13fd718a71562aac802b0e9cfe0d91b3b) | 2026-11-29 |
-| 31a1eed1 | [fix(e2e): wait for the permissions migration before saving System Console channel configuration (#40457)](https://github.com/mattermost/mattermost/commit/31a1eed1965c2bff6057d50a073e1204ebaad97e) | 2026-11-29 |
-| 2f558e95 | [fix(e2e): repair pre_auth_webapp_plugins.spec.ts on master (#40458)](https://github.com/mattermost/mattermost/commit/2f558e956e29fdcd070e09f2201e718ce11197bf) | 2026-11-30 |
-| cec85ac2 | [Migrate empty states to Compass EmptyState (#39043)](https://github.com/mattermost/mattermost/commit/cec85ac22a7ede018abbb19dc36404fc8109fbae) | 2026-11-29 |
 | 33f33a0e | [Skip flaky TestScheduledPostUploadFileAttachmentABACEnforcement (#40440)](https://github.com/mattermost/mattermost/commit/33f33a0e3d1c9a7f6e2c47120fd19a17d35280f2) | 2026-11-30 |
 | 23f4edc1 | [\[MM-72146\] Stop defaulting SMTP to localhost:10025 (#40285)](https://github.com/mattermost/mattermost/commit/23f4edc1663de28838459140da3c1864560cd1a4) | 2026-11-30 |
 | 772eadc2 | [Return the unexamined rest of the last page from FetchUntil (#40253)](https://github.com/mattermost/mattermost/commit/772eadc221001ce48c803ac180a26a4fad248891) | 2026-11-30 |
@@ -762,6 +758,12 @@
 | ad3f6ca9 | [Boards: empty state, Browse Boards, and no attribute chips on board cards (#40261)](https://github.com/mattermost/mattermost/commit/ad3f6ca91b29e95df5a5805541e818a6f073c6f2) | 제외한 product rail 계보(1bd58a17 #39383 → 68b173ab → 7b5e61f3 → 8381b545 → c7008236) 위의 Boards 화면이라 토대가 없다 — /:team/boards 빈 화면(boards_empty_state/ 신규 4파일), Browse Channels kind='board' 모드(플러그인이 보드로 등록한 채널만 나열, Integrated Boards·MBE 채널 종류 등록 계보 전제), 보드 카드의 post attribute 칩 숨김(제외한 post attributes/property v2 계보의 UI). 25파일 +762/-266, HEAD 부재 7경로(product_rail/·selectors/views/product_rail.ts 포함), 나머지 충돌도 그 계보 문맥. searchable_channel_list·browse_channels의 kind 파라미터는 board 모드 전용이라 떼어 받아도 동작 변화가 없다. 우리 Boards는 자체 플러그인(okrbest-plugin-boards)이고 레일은 specs/017-slack-nav-rail로 재설계해 core가 보드 목록·빈 화면을 그리는 구조가 없다. |
 
 | 6fbcfe61 | [Cloud Agent: refresh environment and add an opt-in Mattermost + core plugins super environment (#40426)](https://github.com/mattermost/mattermost/commit/6fbcfe616e3ec39c7d4bc1f7d2248a045343a48a) | 제외한 .cursor Cloud Agent 계보(11b55b77 #36559 → 1ffa4d89 → b4fcb472)의 후속이라 대상이 없다 — Mattermost 사내 개발 도구(Cursor Cloud Agent 실행 환경)의 공통 스크립트 분리(cloud-agent-lib.sh)와 서버+핵심 플러그인 super environment(super-env.sh) 추가. 9파일 +872/-296 중 수정 대상 .cursor/ 5파일이 우리 트리에 없고(modify/delete), .gitignore 2줄은 새 스크립트의 추적 예외라 계보 없이 의미가 없다. 우리 제품·개발 흐름과 무관하고 자체 .cursor 레이아웃·AGENTS.md와 충돌한다는 11b55b77 사유가 그대로 적용된다. |
+
+| 31a1eed1 | [fix(e2e): wait for the permissions migration before saving System Console channel configuration (#40457)](https://github.com/mattermost/mattermost/commit/31a1eed1965c2bff6057d50a073e1204ebaad97e) | [Playwright 격차 해소 때 재검토] 시스템 콘솔 채널 설정 Save 전에 pw.ensurePhase2MigrationCompleted()를 부르는 e2e flake 수정(스펙 3파일 각 +3줄)인데 반영할 토대가 없다 — 스펙 2개(channel_attributes/channel_attribute_required_console·system_console)는 제외한 채널 속성 계보(e86491ad #37881 → 4ce99ddd → 035e5461, property v2 위) 산물이라 우리 트리에 없고(modify/delete), 자동 병합되는 abac/policies/channel_integration.spec.ts는 우리 Playwright lib에 없는 헬퍼 ensurePhase2MigrationCompleted(제외한 5dec0b82 #39091 Playwright 인프라 개편이 만든 것, grep 0건)를 불러 tsc가 깨진다. 헬퍼만 이식하는 adapt는 제외 계보 일부를 들이게 되고 이득은 포크에서 돌지 않는 스펙 하나의 flake 방지뿐이다. 5dec0b82·b052f346 계보를 받을 때 함께 받는다. |
+
+| 2f558e95 | [fix(e2e): repair pre_auth_webapp_plugins.spec.ts on master (#40458)](https://github.com/mattermost/mattermost/commit/2f558e956e29fdcd070e09f2201e718ce11197bf) | 제외한 롤링 업그레이드 하네스(fe9a36e8 #38367 → 0f35dda9·57ebd8f5·b1d2e89e) 전용 e2e 수정이라 우리에게 고칠 문제가 없다 — 업그레이드 레인에서 #39433 마이그레이션이 RestrictUnauthenticatedWebappPlugins를 끄므로 pre_auth_webapp_plugins.spec.ts가 고정 true 대신 설치 당시 값(upgrade_env.ts 신규 헬퍼 installedRestrictUnauthenticatedWebappPlugins)을 기대하게 한다. upgrade_env.ts는 fe9a36e8이 만든 파일이라 우리 트리에 없다(modify/delete). 우리 e2e는 늘 새 설치로 돌아 현재 스펙의 toBe(true)·setRestriction(true)가 맞고, upstream 헬퍼도 업그레이드 환경 변수가 없으면 true를 돌려줘 결과가 같다. |
+
+| cec85ac2 | [Migrate empty states to Compass EmptyState (#39043)](https://github.com/mattermost/mattermost/commit/cec85ac22a7ede018abbb19dc36404fc8109fbae) | compass-ui 이관 커밋이라 70658e18(#38153) compass-ui 제외 결정과 같은 사유로 제외 — 빈 화면(NoResultsIndicator·Drafts·Scheduled·Threads·backstage·Recaps 등)을 @mattermost/compass-ui의 EmptyState(import 16곳)와 compass-ui 일러스트(search·threads-empty·groups·ai-copilot-intro 등)로 바꾼다. 75파일 +901/-1443. compass-ui는 npm·원본 저장소 어디에도 라이선스가 없어 재배포할 수 없고, upstream의 Compass 이관 영역을 우리는 spec 014로 Slack식 자체 개편했다. 대체 shim(components/compass_shim)에는 IconButton·Icon만 있어 import 경로만 바꾸는 adapt도 불가. HEAD 부재 6경로는 Global Attributes·Recaps 등 제외 계보 산물. 최종 diff에 package.json 변경은 없다. compass-ui에 라이선스가 붙고 수용을 정하면 재검토. |
 
 ## spec 전환 커밋
 
