@@ -378,6 +378,7 @@ sync 세션 중에는 반영 커밋마다 커밋이 만들어집니다(워크플
 | 에이전트마다 SPECKIT 블록 내용이 다름 | agent-context 확장이 `/speckit-specify`·`/speckit-plan` 뒤 세 파일을 갱신합니다(`.specify/extensions/agent-context/agent-context-config.yml`의 `context_files`). 수동 갱신은 `/speckit-agent-context-update` |
 | `speckit-implement` 스킬을 고쳤는데 사라짐 | 생성된 스킬을 직접 고쳤다. `.specify/okrbest-preset/`을 고치고 `bash .specify/scripts/bash/reinstall-okrbest-preset.sh`로 다시 설치합니다 |
 | 디자인 스킬(`frontend-design`·`web-design-guidelines`)이 안 보임 | 각자 설치하는 스킬입니다. [9-2](#9-2-어디에-설치되어-있고-누가-설치하나)의 명령으로 설치하고 새 세션을 엽니다. 없이 진행했다면 동등한 검토로 대체한 사실을 기록합니다 |
+| 저장소의 `ui-ux-pro-max`를 갱신했는데 내 환경의 검색 결과가 팀원과 다름 | 개인 홈의 사본이 예전 판으로 남아 먼저 읽힌 것. `bash .specify/scripts/bash/check-design-skills.sh`가 안내하는 `uipro update --global` 명령으로 맞춥니다 |
 | 에이전트가 `~/.claude/skills/ui-ux-pro-max/…`의 검색 스크립트를 실행함 | 개인 홈에 같은 이름의 사본이 있어 그쪽이 읽힌 것. "저장소 경로의 search.py로 실행해줘"라고 지시합니다. 정리 방법은 [9-2](#9-2-어디에-설치되어-있고-누가-설치하나) |
 | 스킬이 없는데 에이전트가 설치 안내 없이 UI 작업을 진행함 | "디자인 스킬 설치 상태부터 확인해줘"라고 지시합니다. 에이전트 파일의 "UI 작업" 규칙이 UI 작업 시작 시점의 확인을 요구합니다 |
 | 에이전트가 단순 UI 버그에서 색·글꼴을 새로 정하거나 화면 전체를 다시 설계함 | 범위를 벗어난 것. "기존 토큰을 유지하고 이 버그만 고쳐줘"라고 지시합니다. 요청별 적용 범위는 [9-3](#9-3-요청에-맞춰-고른다) |
@@ -443,12 +444,24 @@ npx skills add vercel-labs/agent-skills --skill web-design-guidelines -g -a clau
 - `-y`는 확인 질문을 건너뜁니다. 범위와 에이전트를 직접 고르려면 `-g -a … -y`를
   빼고 실행합니다.
 
-**설치하지 않았다면 에이전트가 안내합니다.** UI 작업을 시작할 때 에이전트는 자신의
-스킬 목록에서 두 스킬을 확인합니다. 없으면 작업을 이어가기 전에 빠진 스킬과 위
-명령을 알리고 설치할지 묻습니다. 저장소에 커밋된 `ui-ux-pro-max`도 함께 확인해,
-스킬이나 `python3`이 없으면 알립니다(`CLAUDE.md`·`AGENTS.md`·`.cursor/rules/`의 "UI 작업"
-규칙). 동의하면 에이전트가 대신 실행할 수 있고, 설치한 스킬은 새 세션부터 읽힙니다.
-설치하지 않기로 하면 에이전트는 동등한 검토로 대체하고 그 사실을 결과에 적습니다.
+**빠지거나 어긋난 것은 에이전트가 안내합니다.** UI 작업을 시작할 때 에이전트는
+아래 검사를 실행하고 자신의 스킬 목록도 확인합니다(`CLAUDE.md`·`AGENTS.md`·
+`.cursor/rules/`의 "UI 작업" 규칙). 직접 실행해도 됩니다.
+
+```bash
+bash .specify/scripts/bash/check-design-skills.sh
+```
+
+| 검사 | 어긋났을 때 안내하는 것 |
+|---|---|
+| 저장소에 커밋된 `ui-ux-pro-max`가 세 surface에 있나 | 체크아웃 상태 확인 |
+| 각자 설치하는 두 스킬이 개인 홈에 있나 | 위의 `npx skills add` 명령 |
+| 개인 홈에도 설치한 uipro 스킬 사본이 저장소 판과 같은가 | `uipro update --ai <에이전트> --global` |
+
+안내가 나오면 에이전트는 작업을 이어가기 전에 해당 항목과 명령을 알리고 실행할지
+묻습니다. 동의하면 대신 실행할 수 있고, 설치·갱신한 스킬은 새 세션부터 읽힙니다.
+하지 않기로 하면 그대로 진행하되 그 사실을 결과에 적습니다. 이 검사는 알려진 경로만
+보고 아무것도 고치지 않습니다. 종료 코드는 조치할 것이 없으면 0, 안내가 있으면 1입니다.
 
 설치 후 새 세션에서 실제로 읽히는지 확인합니다. 한 에이전트에 설치한 스킬을 다른
 에이전트도 읽는다고 가정하지 않습니다.
@@ -469,15 +482,21 @@ web-design-guidelines의 발견 여부와 실제 경로를 알려 줘.
     "UI 작업" 규칙이 이를 요구합니다.
   - `uipro init --global`은 동반 스킬(`design`·`brand`·`ui-styling` 등)까지 7개를
     설치하므로 7개 모두 개인 사본이 읽힙니다.
-  - 개인 사본을 유지한다면 저장소 판이 바뀔 때 `uipro update --global`로 함께
-    맞춥니다. 다른 프로젝트에서 쓰지 않는다면 `uipro uninstall --ai claude --global`로
-    지우는 편이 단순합니다(7개만 지우고 다른 개인 스킬은 남깁니다).
+  - 개인 사본을 유지한다면 저장소 판이 바뀔 때 함께 맞춥니다. 위 검사가 판이
+    다른 사본을 찾아 `npm install -g ui-ux-pro-max-cli@latest && uipro update --ai
+    claude --global`을 안내합니다. 맞춘 뒤에도 다르면 저장소 사본이 뒤처진 것이므로
+    관리자에게 알립니다.
+  - 다른 프로젝트에서 쓰지 않는다면 `uipro uninstall --ai claude --global`로 지우는
+    편이 단순합니다(7개만 지우고 다른 개인 스킬은 남깁니다).
 - `ui-ux-pro-max`의 갱신은 관리자가 합니다. `uipro update --ai claude`,
-  `--ai cursor`, `--ai codex`를 모두 실행해 세 사본을 같은 판으로 맞춥니다.
+  `--ai cursor`, `--ai codex`를 모두 실행해 세 사본을 같은 판으로 맞춥니다. 갱신
+  PR에는 "개인 홈에 사본이 있는 팀원은 `check-design-skills.sh`를 다시 실행한다"는
+  안내를 적습니다.
 - `web-design-guidelines`는 동봉된 `references/command.md`를 읽습니다. 리뷰마다
   네트워크에서 규칙을 받지 않습니다.
-- `check-workflow-wiring.sh`는 이 세 스킬의 설치·실행을 검사하지 않습니다. 배선
-  검사 통과와 위의 로드 확인을 구분해서 기록합니다.
+- `check-workflow-wiring.sh`는 이 세 스킬의 설치·실행을 검사하지 않습니다. 개인
+  환경은 `check-design-skills.sh`가 봅니다. 두 검사의 통과와 위의 로드 확인을
+  구분해서 기록합니다.
 
 ### 9-3. 요청에 맞춰 고른다
 
