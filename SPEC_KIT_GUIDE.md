@@ -78,6 +78,10 @@ SessionStart 훅이 걸리고, Codex는 새 세션에서 스킬 목록을 다시
 
 **확인:** 새 세션에서 `brainstorming`, `test-driven-development` 스킬이 보이면 준비 끝.
 
+화면을 만들거나 고치는 작업을 한다면 디자인 스킬 두 개(`frontend-design`,
+`web-design-guidelines`)를 추가로 설치합니다. 선택 사항이며 절차는
+[9-2](#9-2-어디에-설치되어-있고-누가-설치하나)에 있습니다.
+
 ---
 
 ## 3. 기능 개발 흐름 (따라하기)
@@ -93,6 +97,9 @@ SessionStart 훅이 걸리고, Codex는 새 세션에서 스킬 목록을 다시
 
 - **단순·명확** (설정 변경, 버그픽스, 요구사항이 뻔한 기능) → 0단계 건너뛰고 바로 `1. specify`
 - **복잡·막연** (요구사항·설계를 먼저 정리해야 하는 기능) → `0. brainstorming`부터
+
+화면을 만들거나 고치는 작업이라면 [9절](#9-ui-작업에-디자인-스킬을-결합한다)을 함께 봅니다.
+분기와 단계 순서는 그대로이고, 단계마다 읽을 디자인 스킬이 더해집니다.
 
 ### 0. (복잡할 때만) 아이디어 다듬기 — brainstorming
 
@@ -327,7 +334,9 @@ sync 세션 중에는 반영 커밋마다 커밋이 만들어집니다(워크플
 | `.specify/` | constitution·템플릿·스크립트 | 커밋 |
 | `.specify/okrbest-preset/` | 구현 배선(`speckit-implement` Outline)과 tasks 템플릿 커스터마이즈의 **원본**. 고친 뒤 `bash .specify/scripts/bash/reinstall-okrbest-preset.sh`로 다시 설치한다 | 커밋 |
 | `.claude/skills/speckit-*` · `.agents/skills/speckit-*` · `.cursor/skills/speckit-*` | spec-kit이 생성한 스킬. **직접 고치지 않는다** — 업그레이드 때 덮어써진다. 커스터마이즈는 preset 원본에서 | 커밋 |
+| `.claude/skills/ui-ux-pro-max` · `.agents/skills/ui-ux-pro-max` · `.cursor/skills/ui-ux-pro-max` | `uipro`가 생성한 디자인 검색 스킬(9절). **직접 고치지 않는다** — 갱신은 `uipro update`로 세 곳을 함께 한다 | 커밋 |
 | `CLAUDE.md` / `AGENTS.md` / `.cursor/rules/*.mdc` | 에이전트 컨텍스트 | 커밋 |
+| `specs/<NNN-기능>/ui-design.md` | 화면 설계가 길 때 두는 참고 자료(9-5). 실행 상태는 `tasks.md`에만 둔다 | 커밋 |
 | `spec-docs/` | 가이드·계획서·upstream sync 장부(`upstream/`·`guides/`·`feat-plan/`) | 커밋 |
 | `docs/superpowers/` | brainstorming 설계 문서(`specs/…-design.md`). 스킬은 커밋하라고 하지만 이 저장소에서는 `/speckit-specify` 입력용 임시 문서다 | .gitignore |
 | `.superpowers/` | brainstorming 시각 도구 화면·작업 공간 | .gitignore |
@@ -368,6 +377,9 @@ sync 세션 중에는 반영 커밋마다 커밋이 만들어집니다(워크플
 | 테스트를 썼는데 아무것도 못 잡음 | 구현 후에 써서 첫 실행부터 통과한 것. 되돌려 실패를 확인하거나 `미검증`으로 표시 |
 | 에이전트마다 SPECKIT 블록 내용이 다름 | agent-context 확장이 `/speckit-specify`·`/speckit-plan` 뒤 세 파일을 갱신합니다(`.specify/extensions/agent-context/agent-context-config.yml`의 `context_files`). 수동 갱신은 `/speckit-agent-context-update` |
 | `speckit-implement` 스킬을 고쳤는데 사라짐 | 생성된 스킬을 직접 고쳤다. `.specify/okrbest-preset/`을 고치고 `bash .specify/scripts/bash/reinstall-okrbest-preset.sh`로 다시 설치합니다 |
+| 디자인 스킬(`frontend-design`·`web-design-guidelines`)이 안 보임 | 각자 설치하는 스킬입니다. [9-2](#9-2-어디에-설치되어-있고-누가-설치하나)의 명령으로 설치하고 새 세션을 엽니다. 없이 진행했다면 동등한 검토로 대체한 사실을 기록합니다 |
+| 에이전트가 단순 UI 버그에서 색·글꼴을 새로 정하거나 화면 전체를 다시 설계함 | 범위를 벗어난 것. "기존 토큰을 유지하고 이 버그만 고쳐줘"라고 지시합니다. 요청별 적용 범위는 [9-3](#9-3-요청에-맞춰-고른다) |
+| `web-design-guidelines` 검토가 깨끗한데 화면이 깨짐 | 코드 리뷰는 실행 검증이 아닙니다. 브라우저에서 화면·키보드 동작을 따로 확인합니다 ([9-7](#9-7-코드-검토와-실행-검증은-다르다)) |
 | Spec Kit 버전 확인 | `specify version` |
 | Spec Kit 업그레이드 | 관리자가 수행. 먼저 `specify integration status`(읽기 전용)로 수정된 관리 파일을 봅니다. ⚠️ `integration upgrade --force`·`integration install`·`init --force`는 구현 배선과 tasks 템플릿을 덮어씁니다. constitution과 `specs/`는 보존됩니다(1.4.5 기준). 절차: [WORKFLOW_PORTING_GUIDE.md 8절](WORKFLOW_PORTING_GUIDE.md) |
 | Superpowers 업데이트 뒤 동작이 달라짐 | 새 세션/`/clear` 후 설치본의 `RELEASE-NOTES.md`를 읽고 배선 검사를 돌립니다. 절차: [WORKFLOW_PORTING_GUIDE.md 8절](WORKFLOW_PORTING_GUIDE.md) |
@@ -379,3 +391,195 @@ sync 세션 중에는 반영 커밋마다 커밋이 만들어집니다(워크플
   버전을 대조하고 씁니다.
 - 처음부터 설치·다른 프로젝트 적용: [WORKFLOW_PORTING_GUIDE.md](WORKFLOW_PORTING_GUIDE.md)
 
+---
+
+## 9. UI 작업에 디자인 스킬을 결합한다
+
+화면을 만들거나 고칠 때는 `ui-ux-pro-max`로 필요한 UX 규칙을 찾고,
+`frontend-design`으로 화면의 시각적 방향을 정합니다. 구현 뒤에는
+`web-design-guidelines`로 코드를 검토하고 실제 브라우저에서 확인합니다.
+
+이 절은 UI 작업에만 적용하는 운영 가이드입니다. 요청 분류, 단계 순서, 증거
+규칙(3·4절)은 그대로입니다. 디자인 스킬을 불렀다고 구현을 바로 시작하지 않습니다.
+원본은 [spec-workflow 13 UI 디자인 스킬 결합](https://github.com/okrbest/spec-workflow/blob/main/docs/13-ui-design-workflow.md)이고,
+여기에는 이 저장소의 경로와 설치 방식에 맞춘 내용을 적었습니다.
+
+> ⚠️ **세 스킬은 호출해야 읽힙니다.** 설치되어 있다는 사실만으로는 적용되지 않습니다.
+> 이미 정한 디자인을 과제마다 다시 만들지도 않습니다 — 필요할 때만 읽습니다.
+
+### 9-1. 세 스킬은 무엇을 맡나
+
+| 스킬 | 주 역할 | 언제 부르나 | 반복을 줄이는 기준 |
+|---|---|---|---|
+| [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 제품·플랫폼에 맞는 UX 규칙, 색상·글꼴·차트·스택 지침을 검색한다 | 새 디자인 방향을 검토하거나 특정 상호작용의 근거가 필요할 때 | 기존 토큰이 있으면 재사용한다. 국소 문제는 해당 도메인만 검색한다 |
+| [frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) | 실제 콘텐츠를 바탕으로 정보 위계·글꼴·색상·레이아웃을 구체화한다 | 새 화면이나 시각적 재설계의 방향을 정할 때 | 확정한 토큰·레이아웃을 구현 입력으로 넘긴다. 단순 버그에서 스타일을 다시 정하지 않는다 |
+| [web-design-guidelines](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md) | UI 코드의 접근성·입력·포커스·반응형 문제를 검토한다 | 한 사용자 흐름의 구현이 끝났거나 UI 리뷰를 요청받았을 때 | 변경 파일과 관련 공통 컴포넌트를 지정한다. 수정 뒤 영향받는 항목만 다시 본다 |
+
+스킬의 검색 결과와 미적 권고는 설계 재료입니다. 사용자 요구와 constitution을
+덮어쓰는 새 요구사항이 아닙니다.
+
+### 9-2. 어디에 설치되어 있고 누가 설치하나
+
+| 스킬 | 설치 범위 | 기준 판 (2026-12-02 확인) | 경로 |
+|---|---|---|---|
+| `ui-ux-pro-max` | 저장소에 커밋 (clone하면 있음) | `ui-ux-pro-max-cli` 2.15.0 | `.claude/skills/` · `.agents/skills/` · `.cursor/skills/` |
+| `frontend-design` | 각자 1회 설치 | `anthropics/skills` (폴더 해시 `d79e2a5`) | 설치할 때 고른 범위 |
+| `web-design-guidelines` | 각자 1회 설치 | `vercel-labs/agent-skills` 1.1.0 (규칙 스냅샷 `434b7f9`) | 설치할 때 고른 범위 |
+
+각자 설치하는 두 스킬은 터미널에서 다음 명령으로 설치합니다. 설치 범위와 대상
+에이전트는 CLI에서 고릅니다([Skills CLI](https://github.com/vercel-labs/skills)).
+
+```bash
+npx skills add anthropics/skills --skill frontend-design
+npx skills add vercel-labs/agent-skills --skill web-design-guidelines
+```
+
+설치 후 새 세션에서 실제로 읽히는지 확인합니다. 한 에이전트에 설치한 스킬을 다른
+에이전트도 읽는다고 가정하지 않습니다.
+
+```text
+파일을 수정하거나 스크립트를 실행하지 말고 frontend-design, ui-ux-pro-max,
+web-design-guidelines의 발견 여부와 실제 경로를 알려 줘.
+발견한 SKILL.md를 읽고 각 스킬의 역할을 한 줄씩 설명해 줘.
+이름이 겹치는 사본이 있으면 원본과 현재 선택한 경로를 알려 줘.
+```
+
+- `ui-ux-pro-max`를 전역에도 설치했다면 같은 이름의 사본이 둘이 됩니다. 이 저장소
+  작업의 기준은 저장소에 커밋된 판입니다. 위 확인으로 어느 경로가 읽혔는지 보고,
+  판이 다르면 저장소 사본의 검색 스크립트를 경로로 지정해 실행합니다(9-6).
+- `ui-ux-pro-max`의 갱신은 관리자가 합니다. `uipro update --ai claude`,
+  `--ai cursor`, `--ai codex`를 모두 실행해 세 사본을 같은 판으로 맞춥니다.
+- `web-design-guidelines`는 동봉된 `references/command.md`를 읽습니다. 리뷰마다
+  네트워크에서 규칙을 받지 않습니다.
+- `check-workflow-wiring.sh`는 이 세 스킬의 설치·실행을 검사하지 않습니다. 배선
+  검사 통과와 위의 로드 확인을 구분해서 기록합니다.
+
+### 9-3. 요청에 맞춰 고른다
+
+| 요청 | 적용 순서 | 하지 않는 일 |
+|---|---|---|
+| 제품의 새 시각적 방향·전면 개편 | 기존 자산 확인 → `ui-ux-pro-max` 설계 후보 → `frontend-design` 구체화 → spec-kit → 구현·검토 | 근거 없는 기본 테마 적용 |
+| 기존 제품의 새 화면 | 기존 토큰·컴포넌트 확인 → 필요한 UX 검색 → `frontend-design`으로 미정인 화면 구성 결정 → 구현·검토 | 제품 전체 디자인 시스템 재생성 |
+| 특정 입력·포커스·줄바꿈 버그 | 기대 동작·원인 확인 → 필요한 UX·스택 검색 → 회귀 테스트와 수정 → 관련 규칙 검토 | 새 색상·글꼴 선정, 화면 전체 재설계 |
+| UI 검토만 요청 | `web-design-guidelines` → 필요하면 UX 근거 검색·브라우저 확인 → 발견 사항 보고 | 요청하지 않은 수정 |
+| UI와 무관한 서버·문서 작업 | 기존 흐름 | 세 스킬 로드 |
+
+새 상호작용이나 수용 기준을 정해야 하면 3절의 전체 흐름으로 갑니다. 기존 기준을
+복원하는 국소 버그는 브랜치를 만든 뒤 `systematic-debugging`·TDD로 처리합니다.
+
+### 9-4. 단계마다 무엇을 남기나
+
+| 단계 | UI 작업 | 다음 단계에 남길 결과 |
+|---|---|---|
+| brainstorming | 사용자·주요 과업·실제 콘텐츠·기존 디자인을 확인한다. 필요한 UX 근거를 찾고 시각적 대안을 좁힌다 | 대상 화면, 상태·흐름, 채택한 방향과 이유, 미정 사항 |
+| specify / clarify | 사용자가 할 수 있어야 할 행동과 화면 상태를 정의한다 | `spec.md`의 사용자 시나리오·FR·측정 가능한 SC. CSS 값과 라이브러리 선정은 plan으로 넘긴다 |
+| plan | `frontend-design`으로 시각적 결정을 구체화한다. `ui-ux-pro-max`는 빠진 UX·스택 지침만 보완한다 | `plan.md`의 토큰·컴포넌트 재사용, 레이아웃·반응형·포커스·상태 설계와 근거 경로 |
+| tasks / analyze | 구현·동작 테스트·UI 리뷰·브라우저 검증 과제를 나누고 선후 관계를 확인한다 | `tasks.md`의 과제 ID, 대상 파일, 검증 방법과 FR/SC 연결 |
+| implement | 승인된 설계와 기존 토큰으로 구현한다. 동작 변경에는 TDD를 적용한다 | 구현 코드, 테스트 실패·통과 출력, 설계에서 벗어난 사항 |
+| 리뷰·완료 전 검증 | `web-design-guidelines`로 변경 코드를 검토한다. 브라우저에서 화면과 상호작용을 확인한다 | 발견 사항·조치·재검사 기록, 실제 실행 결과와 SC 실측값 |
+| converge | 미충족 요구와 검증 누락을 확인한다 | 남은 일은 기존 `tasks.md`에 덧붙인다 |
+
+- brainstorming에서 방향을 정했다면 plan에서 같은 대안을 다시 만들지 않습니다.
+- `frontend-design`의 내부 계획·구현 절차는 현재 spec-kit 단계 안에서 수행합니다.
+  `writing-plans`를 부르거나 두 번째 `tasks.md`를 만들지 않습니다.
+- brainstorming → `/speckit-specify` 전환의 사용자 선택 단계(3절 0단계)는 UI
+  작업에서도 유지합니다.
+
+### 9-5. 설계 정본은 하나로 둔다
+
+새 값을 정하기 전에 이 저장소의 기존 자산을 먼저 읽고 `plan.md`에서 참조합니다.
+
+| 자산 | 경로 |
+|---|---|
+| 길이 토큰(간격·아이콘·버튼 타깃·행 높이)과 선택 절차 | `webapp/channels/src/sass/okrbest/_tokens.scss`, [specs/019-slack-layout-tokens/usage-guide.md](specs/019-slack-layout-tokens/usage-guide.md) |
+| 색·글꼴 체계 | [specs/014-slack-design-benchmark/](specs/014-slack-design-benchmark/), `webapp/channels/src/sass/base/_css_variables.scss`, `_typography.scss` |
+| okrbest 재정의 | `webapp/channels/src/sass/okrbest/_overrides.scss` |
+| 공통 컴포넌트 | `webapp/platform/components/`, `webapp/platform/shared/src/components/` |
+| 브랜드·문구 규칙 | [spec-docs/rebrand.md](spec-docs/rebrand.md) (constitution 원칙 IV), `en.json`·`ko.json` 동기화 (원칙 V) |
+
+- 업무용 화면에서는 정보 밀도와 반복 작업의 효율을 우선합니다. 기존 글꼴이나
+  구성을 단지 흔하다는 이유로 교체하지 않습니다. 랜딩 페이지의 장식·동작을
+  채널·관리자 화면에 그대로 적용하지 않습니다.
+- 한국어 글꼴 지원, 긴 번역문, 숫자·날짜 표시는 실제 콘텐츠로 확인합니다.
+- 세부 설계가 길면 `specs/<NNN-기능>/ui-design.md`에 두고 `plan.md`에서
+  연결합니다. 이 파일은 설계 참고 자료이며 실행 상태는 `tasks.md`에만 둡니다.
+  적을 내용: 대상 사용자·과업·화면, 재사용할 토큰·컴포넌트와 새로 정할 부분,
+  정보 위계·레이아웃·반응형 전환, 화면에 필요한 상태(loading·empty·error·disabled
+  등), 키보드 이동·포커스·레이블, 검증할 시나리오와 FR/SC.
+- 같은 토큰 값을 `ui-design.md`에 다시 복사하지 않습니다. 정본 경로를 가리킵니다.
+- `ui-ux-pro-max --persist`는 기본으로 실행하지 않습니다. 저장소에
+  `design-system/` 디렉터리를 만들기 때문에, 검색 출력을 검토하고 팀이 합의한
+  뒤에만 저장합니다.
+- 규칙이 충돌하면 제품 요구·플랫폼·접근성 목표를 확인해 결정합니다. 미적 권고로
+  기능이나 접근성 기준을 낮추지 않습니다.
+
+### 9-6. 검색은 한 번에 한 목적만 넣는다
+
+새 방향이 필요하면 `--design-system`, 국소 문제면 `--domain`, 구현 방식이 필요하면
+`--stack react`를 고릅니다. 준비물은 Python 3뿐이고 스크립트는 네트워크를 쓰지
+않습니다. Codex·Cursor에서는 경로의 `.claude`를 `.agents`·`.cursor`로 바꿉니다.
+
+```bash
+UI_SKILL=.claude/skills/ui-ux-pro-max/scripts/search.py
+
+# 입력 오류 안내처럼 특정 상호작용의 근거가 필요할 때
+python3 "$UI_SKILL" "error summary validation" --domain ux
+
+# React 구현 지침이 추가로 필요할 때
+python3 "$UI_SKILL" "form error focus" --stack react
+
+# 제품 전체의 새 방향이 필요할 때만 실행한다
+python3 "$UI_SKILL" "team messaging workspace" --design-system
+```
+
+검색 결과가 실제 문제와 관련 있는지 확인합니다. 빗나가면 질의를 좁혀 한 번 더
+검색하고, 그래도 맞지 않으면 "확인한 근거 없음"으로 적어 일반 지침과 구분합니다.
+관련 없는 검색 결과를 설계 문서에 넣지 않습니다. 다른 세션이나 실행자에게는 대상
+과제, 설계 정본 경로, 관련 파일, 적용할 규칙과 검증 방법만 넘깁니다.
+
+### 9-7. 코드 검토와 실행 검증은 다르다
+
+`web-design-guidelines`는 코드 리뷰입니다. 결과가 깨끗해도 브라우저의 화면·키보드
+동작이나 접근성 목표를 충족했다는 뜻은 아닙니다. 4절의 증거 규칙이 그대로 걸립니다.
+
+1. 구현 전 기준선과 비교해 기존 문제와 새 문제를 구분합니다. `file:line`, 재현
+   조건, 적용 규칙을 남깁니다.
+2. 기능·접근성을 막는 문제를 해결합니다. 제품에 맞지 않는 권고는 이유를 적어
+   구분합니다. 규칙을 무조건 코드로 옮기지 않습니다.
+3. 접촉 패키지 게이트(`npm run check`·`npm run check-types`·`npm run test`)를
+   돌리고 기준선 대비 실패 목록 diff를 봅니다.
+4. 브라우저에서 실제 콘텐츠로 확인합니다. 긴 한국어·URL, 빈 데이터, 로딩·오류
+   상태, 키보드 이동·포커스 복귀, 지원 테마와 화면 크기를 해당 범위에서 점검합니다.
+   새 섹션을 넣었다면 부모 컨테이너의 레이아웃이 깨지지 않았는지도 봅니다.
+5. 스크린샷에는 화면·상태·viewport·테마를 표시합니다. 자동 접근성 검사, 수동
+   키보드 확인, 스크린리더 확인은 각각 실행 여부와 결과를 적습니다.
+6. 실행하지 못한 브라우저·보조 기술 검사는 `미실행`으로 적습니다. 통과로 적지
+   않습니다.
+
+스크린샷만으로 입력·포커스 동작을 검증할 수 없고, 정적 리뷰만으로 접근성 준수를
+선언할 수 없습니다. 리뷰 범위는 변경 파일에서 시작하되 공통 토큰·컴포넌트를
+바꿨다면 대표 사용 화면까지 넓힙니다.
+
+### 9-8. 이렇게 요청한다
+
+```text
+# plan 단계
+/speckit-plan 기존 디자인 토큰과 컴포넌트를 먼저 확인해 줘.
+ui-ux-pro-max로 빠진 UX 근거만 검색하고, frontend-design으로 이번 화면의
+정보 위계와 레이아웃을 구체화해 plan.md에 연결해 줘. 아직 구현하지 마.
+
+# 구현 뒤 리뷰
+web-design-guidelines로 이번 과제에서 변경한 UI 파일과 관련 공통 컴포넌트를
+검토해 줘. file:line 발견 사항과 기존 문제·새 문제를 구분해 줘. 코드는 수정하지 마.
+브라우저 검증이 필요한 항목은 따로 적어 줘.
+```
+
+Codex는 `$speckit-plan`, `$ui-ux-pro-max`처럼 `$`를 붙입니다. Cursor는 채팅에서
+스킬 이름을 언급합니다.
+
+### 9-9. 도입 상태
+
+2026-12-02에 이 절을 도입했습니다. 현재는 **설치 확인만 마친 상태**입니다.
+대표 UI 과제 하나에서 스킬 로드 → 설계 참조 → 코드 리뷰 → 브라우저 확인 → 검증
+기록까지 실주행한 뒤 이 문장을 고칩니다. 스킬을 갱신하면 `SKILL.md`·참조 파일·검색
+옵션의 diff를 확인하고, 이 절의 기준 판과 명령이 실제와 맞는지 다시 봅니다.

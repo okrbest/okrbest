@@ -60,6 +60,24 @@ Upstream(mattermost/mattermost) 커밋 선별 반영은 `$speckit-sync`를 사�
 - 설계 문서는 `docs/superpowers/specs/`에 쓰되 커밋하지 않는다(.gitignore).
   `$speckit-specify`를 부를 때 그 파일 경로를 입력으로 넘긴다.
 
+## UI 작업
+
+화면을 만들거나 고치는 작업에는 디자인 스킬 세 개를 함께 쓴다. 역할·설치·단계별
+연결은 [SPEC_KIT_GUIDE.md 9절](SPEC_KIT_GUIDE.md#9-ui-작업에-디자인-스킬을-결합한다)에 있다.
+
+- UI 변경도 위의 복잡도 분기와 spec-kit·superpowers 흐름을 따른다. 디자인 스킬을
+  불렀다고 구현을 바로 시작하지 않는다.
+- 기존 토큰·컴포넌트를 먼저 읽는다(`webapp/channels/src/sass/okrbest/_tokens.scss`,
+  `specs/019-slack-layout-tokens/usage-guide.md`). 새 UX 근거가 필요하면
+  `ui-ux-pro-max`의 관련 검색만 실행한다.
+- 새 화면·시각적 재설계에는 `frontend-design`을 읽고 현재 단계에서 설계를 정리한다.
+  확정한 설계는 plan.md에서 연결하고, 구현·완료 상태는 tasks.md에서만 관리한다.
+- 구현한 사용자 흐름은 `web-design-guidelines`로 변경 파일과 관련 공통 컴포넌트를
+  검토한다. 브라우저 확인과 동작 테스트 결과를 별도로 기록한다.
+- **세 스킬은 호출해야 읽힌다.** 사용한 스킬·설계 경로·검토 범위·실행 결과·미검증
+  항목을 남긴다. 없는 스킬은 동등한 검토를 수행하고 대체한 사실을 밝힌다. 확인하지
+  않은 항목은 통과로 표시하지 않는다.
+
 ## 명세 문서 언어와 문체 (Spec artifact language)
 
 이 저장소의 spec-kit 산출물(`specs/<NNN-feature>/`의 `spec.md`, `plan.md`,
