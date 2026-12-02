@@ -3,15 +3,58 @@
 `HEAD`에 반영되지 않은 `upstream-master`(mattermost/mattermost) 커밋 목록 (오래된 순).
 `/speckit-sync` 스킬이 이 목록을 갱신·소비한다. 반영 완료된 커밋은 목록에서 제거된다.
 
-- 갱신일: 2026-11-26 17:18
+- 갱신일: 2026-12-02 11:34
 - 기준: `git log HEAD..upstream-master` − 처리 완료(cherry-pick/adapt 커밋 본문의 upstream 참조, 하단 부록의 제외·spec 전환)
-- 남은 커밋: 1개
+- 남은 커밋: 44개
 
-**마지막 반영 커밋:** `46b6a214` | [drip: go idioms: errors.AsType in app/group (syncables and members) (#40359)](https://github.com/mattermost/mattermost/commit/46b6a2146c52940dba2d46fe4cfe8383283471ed) | 2026-11-25
+**마지막 반영 커밋:** `bb899772` | [MM-72323: Restrict testing commands to system admins (#40409)](https://github.com/mattermost/mattermost/commit/bb899772282ba447d6c96b6c49045ca0f7ffba21) | 2026-11-27
 
 | 커밋 해시 | 커밋 제목 | 커밋 일자 |
 |---|---|---|
-| 1ecd5915 | [MM-69375: Run recurring leader tasks under a cluster mutex (#39743)](https://github.com/mattermost/mattermost/commit/1ecd5915463622e47d41d3a493539851261c6eef) | 2026-11-26 |
+| 29f385a1 | [fix(e2e): match the channel members "Add" buttons exactly (#40456)](https://github.com/mattermost/mattermost/commit/29f385a13fd718a71562aac802b0e9cfe0d91b3b) | 2026-11-29 |
+| 31a1eed1 | [fix(e2e): wait for the permissions migration before saving System Console channel configuration (#40457)](https://github.com/mattermost/mattermost/commit/31a1eed1965c2bff6057d50a073e1204ebaad97e) | 2026-11-29 |
+| 2f558e95 | [fix(e2e): repair pre_auth_webapp_plugins.spec.ts on master (#40458)](https://github.com/mattermost/mattermost/commit/2f558e956e29fdcd070e09f2201e718ce11197bf) | 2026-11-30 |
+| cec85ac2 | [Migrate empty states to Compass EmptyState (#39043)](https://github.com/mattermost/mattermost/commit/cec85ac22a7ede018abbb19dc36404fc8109fbae) | 2026-11-29 |
+| 33f33a0e | [Skip flaky TestScheduledPostUploadFileAttachmentABACEnforcement (#40440)](https://github.com/mattermost/mattermost/commit/33f33a0e3d1c9a7f6e2c47120fd19a17d35280f2) | 2026-11-30 |
+| 23f4edc1 | [\[MM-72146\] Stop defaulting SMTP to localhost:10025 (#40285)](https://github.com/mattermost/mattermost/commit/23f4edc1663de28838459140da3c1864560cd1a4) | 2026-11-30 |
+| 772eadc2 | [Return the unexamined rest of the last page from FetchUntil (#40253)](https://github.com/mattermost/mattermost/commit/772eadc221001ce48c803ac180a26a4fad248891) | 2026-11-30 |
+| 87710f64 | [drip: go 1.27: promoted struct literal fields in production code (MM-70633) (#40466)](https://github.com/mattermost/mattermost/commit/87710f648c7342bf5b23a58ea7869d704244437b) | 2026-11-30 |
+| 3f5857bb | [MM-71875 Bump mattermost LDAP dependency (#40438)](https://github.com/mattermost/mattermost/commit/3f5857bbb3314dfde990e8ae98a641aae1fd0b72) | 2026-11-30 |
+| 33daccbb | [Limit the UserAttributeView joins to the access_control group (#40341)](https://github.com/mattermost/mattermost/commit/33daccbb0b76c2c9d54ca34cbaf81f5f9a9f01c9) | 2026-11-30 |
+| 0622ef3e | [Skip flaky TestUpdateUserEmail/Only_the_last_token_works_if_verification_is_required (#40424)](https://github.com/mattermost/mattermost/commit/0622ef3e4fe397fc3e3ce0f49be89c7f44fe3973) | 2026-11-30 |
+| 2a881b51 | [Warn when a permission policy relies only on unverified attributes (#40348)](https://github.com/mattermost/mattermost/commit/2a881b512e0550dcb5509cdb7001daada28982c0) | 2026-11-30 |
+| fc61e9fd | [MM-70664: Add duplicate action for global attribute templates (#39898)](https://github.com/mattermost/mattermost/commit/fc61e9fdde31a6541436ca05aced9f1d006e5e53) | 2026-11-30 |
+| ddd55f3c | [MM-71845: Remove server upgrader (#40447)](https://github.com/mattermost/mattermost/commit/ddd55f3cd00bb2c50f26c54107330e8efbc0801d) | 2026-11-30 |
+| f745e9cb | [\[MM-69399\] Fix scroll pop when older posts with images load (#40230)](https://github.com/mattermost/mattermost/commit/f745e9cbed8831ee5d80f0c7746b3d6b066de7ec) | 2026-11-30 |
+| d048f4d7 | [MM-72281: Send invite reminders once, from the invite token, and make the invite limit configurable (#40381)](https://github.com/mattermost/mattermost/commit/d048f4d7372c0318a71855a167523c86f67242d7) | 2026-11-30 |
+| 7dfe3f5d | [MM-71849: Batch member lookups when bulk indexing channels (#40448)](https://github.com/mattermost/mattermost/commit/7dfe3f5d221c6c19fbc8cc3034ca599d0e25d865) | 2026-11-30 |
+| a956d5da | [Pass isReminder=false in TestInviteNewUsersToTeamGracefullySMTPNotConfigured (#40489)](https://github.com/mattermost/mattermost/commit/a956d5dacd8c4b5ae929adb5792e721726267308) | 2026-11-30 |
+| 5280e1f8 | [\[MM-72326\] Read macOS page-count sysctls as 4 or 8 bytes (#40406)](https://github.com/mattermost/mattermost/commit/5280e1f82cab25c10253ba4d63e8c503b8e73237) | 2026-12-01 |
+| 02f14745 | [Expect the channel attributes DM in the admin's locale, whatever its catalog holds (#40422)](https://github.com/mattermost/mattermost/commit/02f14745260f42f37bf3b83a9bc303e05bf1640d) | 2026-12-01 |
+| e7d32f9d | [\[MM-72360\] Fix spacing, contrast and wording on the Site Health page (#40433)](https://github.com/mattermost/mattermost/commit/e7d32f9da03c98eb5b0fce57eb40bc6fa96b2103) | 2026-12-01 |
+| 05f58b6b | [MM-70664: Document duplicate action for global attribute templates (#40483)](https://github.com/mattermost/mattermost/commit/05f58b6bf6ee734884ea63797a67968475630424) | 2026-12-01 |
+| e3c5891c | [\[MM-72327\] Resolve health findings of nodes that left the deployment instead of marking them unknown (#40412)](https://github.com/mattermost/mattermost/commit/e3c5891c2f84e7a0890ca548f8b7de1d782ab7af) | 2026-12-01 |
+| 529f276f | [drip: go 1.27: promoted struct literal fields in scheduled post tests (MM-70633) (#40506)](https://github.com/mattermost/mattermost/commit/529f276f57b0d4fcfa289d1ed5c5aaca1d0320ee) | 2026-12-01 |
+| 3a6deaff | [MM-71506: Update scoped import handling of existing accounts (#40138)](https://github.com/mattermost/mattermost/commit/3a6deaff7d10bb9b68f5c1645d5549eb10bccab5) | 2026-12-01 |
+| faa4a0c3 | [\[MM-72280\] Document restart requirement for EnableInsecureOutgoingConnections (#40389)](https://github.com/mattermost/mattermost/commit/faa4a0c329a8cba31273db26319f02b6a43d1cf0) | 2026-12-01 |
+| b4b90c06 | [Move recurring CodeRabbit Learnings into a vet check, AGENTS.md and .coderabbit.yaml (#40352)](https://github.com/mattermost/mattermost/commit/b4b90c06bd328e95f9f9d9c75b86724004dca3b3) | 2026-12-01 |
+| 530bf16e | [drip: AppError -> error: license expiration emails (#40454)](https://github.com/mattermost/mattermost/commit/530bf16e71b7f09a1ab8fb58831e668d6f55d586) | 2026-12-01 |
+| 04031621 | [Monthly maintenance (2026-12): Update server dependencies (#40508)](https://github.com/mattermost/mattermost/commit/04031621965d2caf854170294aa330cfc95fee12) | 2026-12-01 |
+| f74857ed | [Add registerSidebarChannelChildrenComponent plugin API (#40121)](https://github.com/mattermost/mattermost/commit/f74857ed40deaadf1eb0861551dd4e3c7063ed28) | 2026-12-01 |
+| c2ea13c4 | [Use ON CONFLICT DO NOTHING in PluginStore.CompareAndSet insert path (#40510)](https://github.com/mattermost/mattermost/commit/c2ea13c4b6e6c9fdc2f8211d8e3f47be4d91cb68) | 2026-12-01 |
+| 1a6017d3 | [Monthly maintenance (2026-12): Update webapp dependencies (#40512)](https://github.com/mattermost/mattermost/commit/1a6017d320a01fa9560e22ddef487dae9ff973ac) | 2026-12-01 |
+| 53f46227 | [\[MM-72090\] Add a per-type summary of all background jobs to the Support Packet (#40186)](https://github.com/mattermost/mattermost/commit/53f46227a8e8dd079315695e405301dd5c65987b) | 2026-12-01 |
+| 0b72e69e | [Use in-product utm_medium for all in-product links (#40482)](https://github.com/mattermost/mattermost/commit/0b72e69e74e9be41f3bb77a1f03a76689415ed13) | 2026-12-01 |
+| fa9b50e9 | [Publish the post reaction list to plugins as WebappUtils.components.PostReactions (#40443)](https://github.com/mattermost/mattermost/commit/fa9b50e933544a59d0a7746ce834f7941681e4aa) | 2026-12-01 |
+| 4a9266c1 | [docs: enable Verify Signature in the Keycloak SAML guide (#40413)](https://github.com/mattermost/mattermost/commit/4a9266c1dcf6a3d35f1720a4d77d445753bc6afb) | 2026-12-01 |
+| 258ce25e | [Sign SAML responses in the dev Keycloak realm (#40431)](https://github.com/mattermost/mattermost/commit/258ce25ebd3339fbc64636f9c46a0988763d806c) | 2026-12-01 |
+| 6cd07bc3 | [MM-70616 Make URL search case-insensitive for Elasticsearch/OpenSearch (#40534)](https://github.com/mattermost/mattermost/commit/6cd07bc3e3788dc71fd8b4601f58c7735159ec45) | 2026-12-01 |
+| 1b110a8b | [Keep the permalink target centered while rows above it finish measuring (#39094)](https://github.com/mattermost/mattermost/commit/1b110a8badbb0e6cee400f65cfcebcae83ef37ac) | 2026-12-02 |
+| 59008a4c | [Fix mmctl auth list panic when credentials keys differ from names (#40513)](https://github.com/mattermost/mattermost/commit/59008a4c28304614a103f471b46f12e75b826e93) | 2026-12-02 |
+| f7602113 | [\[MM-72225\] Entities: richer cards, close restores underlay, CVSS badge layout (#40289)](https://github.com/mattermost/mattermost/commit/f7602113e0b4a858e5673b0d72d7ac45969d8f09) | 2026-12-01 |
+| 98b06751 | [\[MM-71674\] Property value bounds: field definition (#39793)](https://github.com/mattermost/mattermost/commit/98b0675104612b012fa628a13f49463563b37d14) | 2026-12-01 |
+| 4343eb27 | [Add GetPublicChannelsByIdsForTeamForUser plugin API (#40291)](https://github.com/mattermost/mattermost/commit/4343eb271cf8fc1fa906bbad0e0da26a7f9041f3) | 2026-12-01 |
+| c04b4bbf | [MM-71536: update burn-on-read reveal event metadata (#39617)](https://github.com/mattermost/mattermost/commit/c04b4bbfdd4ed731355dbfcb2f1b62ab386340c7) | 2026-12-01 |
 
 ## 제외된 커밋
 
@@ -709,6 +752,16 @@
 | d4e0c0cc | [ci(e2e): skip redundant lane summary refresh after triage and pass ANTHROPIC_API_KEY to rolling upgrades (#40310)](https://github.com/mattermost/mattermost/commit/d4e0c0cce0420ed2b7fb6833ca33176795a2cd25) | 제외한 b1d2e89e(#40106)의 직접 후속인 Mattermost 사내 E2E 레인 자동화 조정(triage 뒤 lane summary 재갱신 생략, rolling-upgrade 워크플로에 secrets.ANTHROPIC_API_KEY 전달). 대상 6파일 중 e2e-tests-lane-result.yml·e2e-tests-playwright-rolling-upgrades(-template).yml·test_e2e_status_workflows.py 4개가 포크에 없어 merge-tree modify/delete 4건, 남은 e2e-tests-playwright.yml 1줄도 lane 게시 연결이다. 같은 계보 09c24a0f·5c1fe9b4·d81e78ca·fe9a36e8 제외. 보호 경로 4개 접촉. |
 
 | 3d76b973 | [Point coding agents at the ABAC rules (#39540)](https://github.com/mattermost/mattermost/commit/3d76b9733121ec8bef3cfbfe989d9534e8c53934) | 루트 AGENTS.md에 '접근 제어 코드 위치와 비공개 ../enterprise/abac/rules/ 규칙을 보라'는 13줄 섹션 추가. 포크 AGENTS.md는 spec-kit·superpowers 워크플로용 자체 관리 파일이라(constitution v1.5.x·spec 029~034 커밋) merge-tree CONFLICT이고, 가리키는 비공개 mattermost/enterprise 저장소가 없으며 포크 빌드에선 ABAC 판정 엔진도 동작하지 않는다. 선례 5ddd76ec(AGENTS.CLOUD.md) 제외. 커밋 중간의 .claude/rules/abac 생성본은 최종 diff에서 빠졌다. |
+
+| 122aa7e8 | [MM-72255 Keep the post_attributes property group and its data (#40380)](https://github.com/mattermost/mattermost/commit/122aa7e85d5dc18f7d0bd3ac6f8a01a5398e6ea0) | [게시물 속성 계보와 함께 재검토] 제외한 c63a7a96(#40288, post attributes를 access_control 그룹으로 이동)을 부분 되돌리는 커밋이다. 000244가 post_attributes 그룹 데이터를 지우지 않게 바꾸고, 그룹 등록·model 상수(PostAttributesPropertyGroupName·MaxFieldsPerTarget 등)·post 필드 값 쓰기 기본값 member를 되살린다. 우리는 c63a7a96을 받지 않아 처음부터 그 이전 상태다 — 마이그레이션 마지막이 000235이고 000244 없음, model/post_attributes.go·app/post_property_values.go와 테스트 4개 부재. merge-tree CONFLICT 9건·HEAD 부재 5경로 전부 그 계보 산물. 게시물 속성 계보(36af1ee5 → bb72eeb7 → 2a515687 → ccc5ac4d → c63a7a96)를 받을 때 c63a7a96과 묶어 이 커밋 이후 형태(000244는 access_control post 필드 권한만 조정, post_attributes 그룹 유지, 기본값 member)로 받는다. |
+
+| c7008236 | [Hide the product rail badge on the focused product (#40344)](https://github.com/mattermost/mattermost/commit/c7008236e2a02f7f46a76b60ffa1bb683477def4) | 제외한 product rail 계보(1bd58a17 #39383 experimental product rail·68b173ab·7b5e61f3·8381b545)의 후속이라 토대가 없다 — components/product_rail/ 두 파일 모두 우리 트리에 없음(modify/delete 충돌 2건). 우리는 같은 영역을 specs/017-slack-nav-rail(후속 028·031)로 재설계했고, 자체 레일 버튼(team_sidebar/components/rail_product_button.tsx)에는 제품 배지·멘션 표시가 아예 없어 '현재 제품의 배지 숨김'을 옮길 대상도 없다. 재검토 조건: 자체 레일에 제품 배지를 넣을 때 이 동작(현재 보고 있는 제품은 배지·안 읽음 점·굵은 라벨 숨김)을 참고한다. |
+
+| c1642188 | [Bumping prepackaged boards version to v10.2.0 (#40397)](https://github.com/mattermost/mattermost/commit/c16421883536042efea7e05a65ebb03c0ef8f3e7) | 공식 Boards 번들 버전 올림(server/Makefile PLUGIN_PACKAGES mattermost-plugin-boards v10.1.0 → v10.2.0, FIPS판 포함 +2/-2)이라 2070c4da(v10.1.0, #39420)·1bfa2e51 제외 선례와 같은 사유로 제외 — 우리 Boards(okrbest/okrbest-plugin-boards)는 공식판과 플러그인 ID(focalboard)가 같아 번들되면 재시작 때 로컬 설치를 덮어쓴다. spec 034(unbundle forked plugins)와 45dbe838f1(서버 배포물에서 포크 플러그인 3종의 공식판을 뺀다)로 Makefile에서 boards 줄 자체를 지웠고, merge-tree CONFLICT도 그 삭제 때문이다. |
+
+| ad3f6ca9 | [Boards: empty state, Browse Boards, and no attribute chips on board cards (#40261)](https://github.com/mattermost/mattermost/commit/ad3f6ca91b29e95df5a5805541e818a6f073c6f2) | 제외한 product rail 계보(1bd58a17 #39383 → 68b173ab → 7b5e61f3 → 8381b545 → c7008236) 위의 Boards 화면이라 토대가 없다 — /:team/boards 빈 화면(boards_empty_state/ 신규 4파일), Browse Channels kind='board' 모드(플러그인이 보드로 등록한 채널만 나열, Integrated Boards·MBE 채널 종류 등록 계보 전제), 보드 카드의 post attribute 칩 숨김(제외한 post attributes/property v2 계보의 UI). 25파일 +762/-266, HEAD 부재 7경로(product_rail/·selectors/views/product_rail.ts 포함), 나머지 충돌도 그 계보 문맥. searchable_channel_list·browse_channels의 kind 파라미터는 board 모드 전용이라 떼어 받아도 동작 변화가 없다. 우리 Boards는 자체 플러그인(okrbest-plugin-boards)이고 레일은 specs/017-slack-nav-rail로 재설계해 core가 보드 목록·빈 화면을 그리는 구조가 없다. |
+
+| 6fbcfe61 | [Cloud Agent: refresh environment and add an opt-in Mattermost + core plugins super environment (#40426)](https://github.com/mattermost/mattermost/commit/6fbcfe616e3ec39c7d4bc1f7d2248a045343a48a) | 제외한 .cursor Cloud Agent 계보(11b55b77 #36559 → 1ffa4d89 → b4fcb472)의 후속이라 대상이 없다 — Mattermost 사내 개발 도구(Cursor Cloud Agent 실행 환경)의 공통 스크립트 분리(cloud-agent-lib.sh)와 서버+핵심 플러그인 super environment(super-env.sh) 추가. 9파일 +872/-296 중 수정 대상 .cursor/ 5파일이 우리 트리에 없고(modify/delete), .gitignore 2줄은 새 스크립트의 추적 예외라 계보 없이 의미가 없다. 우리 제품·개발 흐름과 무관하고 자체 .cursor 레이아웃·AGENTS.md와 충돌한다는 11b55b77 사유가 그대로 적용된다. |
 
 ## spec 전환 커밋
 
