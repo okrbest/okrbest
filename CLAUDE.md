@@ -74,8 +74,25 @@ Upstream(mattermost/mattermost) 커밋 선별 반영은 `/speckit-sync`를 사�
 - 구현한 사용자 흐름은 `web-design-guidelines`로 변경 파일과 관련 공통 컴포넌트를
   검토한다. 브라우저 확인과 동작 테스트 결과를 별도로 기록한다.
 - **세 스킬은 호출해야 읽힌다.** 사용한 스킬·설계 경로·검토 범위·실행 결과·미검증
-  항목을 남긴다. 없는 스킬은 동등한 검토를 수행하고 대체한 사실을 밝힌다. 확인하지
-  않은 항목은 통과로 표시하지 않는다.
+  항목을 남긴다. 확인하지 않은 항목은 통과로 표시하지 않는다.
+
+**UI 작업을 시작할 때 스킬 설치를 먼저 확인한다.** `frontend-design`과
+`web-design-guidelines`는 팀원이 각자 설치하는 스킬이라 없을 수 있다.
+
+- 자신의 스킬 목록에 둘 중 하나라도 없으면, 작업을 이어가기 전에 빠진 스킬 이름과
+  아래 설치 명령을 사용자에게 알리고 설치할지 묻는다. 한 세션에 한 번만 묻는다.
+
+  ```bash
+  npx skills add anthropics/skills --skill frontend-design -g -a claude-code codex cursor -y
+  npx skills add vercel-labs/agent-skills --skill web-design-guidelines -g -a claude-code codex cursor -y
+  ```
+
+- 사용자가 동의하면 명령을 대신 실행해도 된다. 개인 홈 디렉터리에 설치되므로 동의
+  없이 실행하지 않는다. 설치한 스킬은 새 세션부터 읽힌다 — 새 세션을 열도록 안내한다.
+- 사용자가 설치하지 않기로 하면 동등한 검토를 직접 수행하고, 스킬 없이 대체했다는
+  사실을 결과에 적는다.
+- `ui-ux-pro-max`는 저장소에 커밋되어 있어 설치가 필요 없다. 검색 스크립트 실행에
+  `python3`이 필요하므로, 없으면 그 사실을 알린다.
 
 ## 명세 문서 언어와 문체 (Spec artifact language)
 
