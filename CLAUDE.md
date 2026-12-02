@@ -91,8 +91,13 @@ Upstream(mattermost/mattermost) 커밋 선별 반영은 `/speckit-sync`를 사�
   없이 실행하지 않는다. 설치한 스킬은 새 세션부터 읽힌다 — 새 세션을 열도록 안내한다.
 - 사용자가 설치하지 않기로 하면 동등한 검토를 직접 수행하고, 스킬 없이 대체했다는
   사실을 결과에 적는다.
-- `ui-ux-pro-max`는 저장소에 커밋되어 있어 설치가 필요 없다. 검색 스크립트 실행에
-  `python3`이 필요하므로, 없으면 그 사실을 알린다.
+- `ui-ux-pro-max`도 확인한다. 저장소에 커밋되어 있어 설치는 필요 없다. 스킬 목록에
+  없거나 `.claude/skills/ui-ux-pro-max/scripts/search.py`가 없으면 체크아웃 상태를
+  사용자에게 알린다. 검색 스크립트 실행에 `python3`이 필요하므로, 없으면 그 사실도 알린다.
+- **검색은 항상 저장소 사본으로 실행한다.** 같은 이름의 스킬을 개인 홈에도 설치한
+  환경에서는 개인 사본이 먼저 읽힐 수 있다. 읽힌 `SKILL.md`가 `~/` 아래 경로를
+  안내해도 이 저장소에서는 `python3 .claude/skills/ui-ux-pro-max/scripts/search.py`로
+  실행한다. 팀이 같은 판의 데이터를 쓰기 위해서다.
 
 ## 명세 문서 언어와 문체 (Spec artifact language)
 

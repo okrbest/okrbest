@@ -378,6 +378,7 @@ sync 세션 중에는 반영 커밋마다 커밋이 만들어집니다(워크플
 | 에이전트마다 SPECKIT 블록 내용이 다름 | agent-context 확장이 `/speckit-specify`·`/speckit-plan` 뒤 세 파일을 갱신합니다(`.specify/extensions/agent-context/agent-context-config.yml`의 `context_files`). 수동 갱신은 `/speckit-agent-context-update` |
 | `speckit-implement` 스킬을 고쳤는데 사라짐 | 생성된 스킬을 직접 고쳤다. `.specify/okrbest-preset/`을 고치고 `bash .specify/scripts/bash/reinstall-okrbest-preset.sh`로 다시 설치합니다 |
 | 디자인 스킬(`frontend-design`·`web-design-guidelines`)이 안 보임 | 각자 설치하는 스킬입니다. [9-2](#9-2-어디에-설치되어-있고-누가-설치하나)의 명령으로 설치하고 새 세션을 엽니다. 없이 진행했다면 동등한 검토로 대체한 사실을 기록합니다 |
+| 에이전트가 `~/.claude/skills/ui-ux-pro-max/…`의 검색 스크립트를 실행함 | 개인 홈에 같은 이름의 사본이 있어 그쪽이 읽힌 것. "저장소 경로의 search.py로 실행해줘"라고 지시합니다. 정리 방법은 [9-2](#9-2-어디에-설치되어-있고-누가-설치하나) |
 | 스킬이 없는데 에이전트가 설치 안내 없이 UI 작업을 진행함 | "디자인 스킬 설치 상태부터 확인해줘"라고 지시합니다. 에이전트 파일의 "UI 작업" 규칙이 UI 작업 시작 시점의 확인을 요구합니다 |
 | 에이전트가 단순 UI 버그에서 색·글꼴을 새로 정하거나 화면 전체를 다시 설계함 | 범위를 벗어난 것. "기존 토큰을 유지하고 이 버그만 고쳐줘"라고 지시합니다. 요청별 적용 범위는 [9-3](#9-3-요청에-맞춰-고른다) |
 | `web-design-guidelines` 검토가 깨끗한데 화면이 깨짐 | 코드 리뷰는 실행 검증이 아닙니다. 브라우저에서 화면·키보드 동작을 따로 확인합니다 ([9-7](#9-7-코드-검토와-실행-검증은-다르다)) |
@@ -444,7 +445,8 @@ npx skills add vercel-labs/agent-skills --skill web-design-guidelines -g -a clau
 
 **설치하지 않았다면 에이전트가 안내합니다.** UI 작업을 시작할 때 에이전트는 자신의
 스킬 목록에서 두 스킬을 확인합니다. 없으면 작업을 이어가기 전에 빠진 스킬과 위
-명령을 알리고 설치할지 묻습니다(`CLAUDE.md`·`AGENTS.md`·`.cursor/rules/`의 "UI 작업"
+명령을 알리고 설치할지 묻습니다. 저장소에 커밋된 `ui-ux-pro-max`도 함께 확인해,
+스킬이나 `python3`이 없으면 알립니다(`CLAUDE.md`·`AGENTS.md`·`.cursor/rules/`의 "UI 작업"
 규칙). 동의하면 에이전트가 대신 실행할 수 있고, 설치한 스킬은 새 세션부터 읽힙니다.
 설치하지 않기로 하면 에이전트는 동등한 검토로 대체하고 그 사실을 결과에 적습니다.
 
@@ -458,9 +460,18 @@ web-design-guidelines의 발견 여부와 실제 경로를 알려 줘.
 이름이 겹치는 사본이 있으면 원본과 현재 선택한 경로를 알려 줘.
 ```
 
-- `ui-ux-pro-max`를 전역에도 설치했다면 같은 이름의 사본이 둘이 됩니다. 이 저장소
-  작업의 기준은 저장소에 커밋된 판입니다. 위 확인으로 어느 경로가 읽혔는지 보고,
-  판이 다르면 저장소 사본의 검색 스크립트를 경로로 지정해 실행합니다(9-6).
+- `ui-ux-pro-max`를 개인 홈에도 설치했다면(`uipro init --global`) 같은 이름의
+  사본이 둘이 됩니다. Claude Code는 이름이 같으면 개인 사본을 프로젝트 사본보다
+  먼저 읽습니다([문서](https://code.claude.com/docs/en/skills), 2026-12-02 실측과
+  일치). 개인 사본의 `SKILL.md`는 `~/.claude/skills/…` 경로의 검색 스크립트를
+  안내하므로, 그대로 두면 팀과 다른 판의 데이터를 쓸 수 있습니다.
+  - 이 저장소에서는 검색을 **항상 저장소 경로로** 실행합니다(9-6). 에이전트 파일의
+    "UI 작업" 규칙이 이를 요구합니다.
+  - `uipro init --global`은 동반 스킬(`design`·`brand`·`ui-styling` 등)까지 7개를
+    설치하므로 7개 모두 개인 사본이 읽힙니다.
+  - 개인 사본을 유지한다면 저장소 판이 바뀔 때 `uipro update --global`로 함께
+    맞춥니다. 다른 프로젝트에서 쓰지 않는다면 `uipro uninstall --ai claude --global`로
+    지우는 편이 단순합니다(7개만 지우고 다른 개인 스킬은 남깁니다).
 - `ui-ux-pro-max`의 갱신은 관리자가 합니다. `uipro update --ai claude`,
   `--ai cursor`, `--ai codex`를 모두 실행해 세 사본을 같은 판으로 맞춥니다.
 - `web-design-guidelines`는 동봉된 `references/command.md`를 읽습니다. 리뷰마다
@@ -532,6 +543,7 @@ web-design-guidelines의 발견 여부와 실제 경로를 알려 줘.
 새 방향이 필요하면 `--design-system`, 국소 문제면 `--domain`, 구현 방식이 필요하면
 `--stack react`를 고릅니다. 준비물은 Python 3뿐이고 스크립트는 네트워크를 쓰지
 않습니다. Codex·Cursor에서는 경로의 `.claude`를 `.agents`·`.cursor`로 바꿉니다.
+읽힌 `SKILL.md`가 `~/` 아래 경로를 안내하더라도 아래처럼 저장소 경로로 실행합니다.
 
 ```bash
 UI_SKILL=.claude/skills/ui-ux-pro-max/scripts/search.py
