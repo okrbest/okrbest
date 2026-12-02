@@ -433,7 +433,8 @@ class NoteCleanupTest(unittest.TestCase):
         fence = checker._release_note_fence(generated)
         self.assertEqual(fence.group(2), "\n" + note + "\n")
         self.assertGreater(fence.start(), template.rindex("-->"))
-        self.assertIn("Example:\n```release-note\nAdded new API endpoints", generated)
+        # okrbest: our template is Korean, so its example label and text differ from upstream's.
+        self.assertIn("예시:\n```release-note\n새 API 엔드포인트", generated)
         # Cleanup gives NONE back, not the blank fence the template had.
         self.assertTrue(checker.inject_note(generated, "").rstrip().endswith("```release-note\nNONE\n```"))
 
