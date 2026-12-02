@@ -378,6 +378,7 @@ sync 세션 중에는 반영 커밋마다 커밋이 만들어집니다(워크플
 | 에이전트마다 SPECKIT 블록 내용이 다름 | agent-context 확장이 `/speckit-specify`·`/speckit-plan` 뒤 세 파일을 갱신합니다(`.specify/extensions/agent-context/agent-context-config.yml`의 `context_files`). 수동 갱신은 `/speckit-agent-context-update` |
 | `speckit-implement` 스킬을 고쳤는데 사라짐 | 생성된 스킬을 직접 고쳤다. `.specify/okrbest-preset/`을 고치고 `bash .specify/scripts/bash/reinstall-okrbest-preset.sh`로 다시 설치합니다 |
 | 디자인 스킬(`frontend-design`·`web-design-guidelines`)이 안 보임 | 각자 설치하는 스킬입니다. [9-2](#9-2-어디에-설치되어-있고-누가-설치하나)의 명령으로 설치하고 새 세션을 엽니다. 없이 진행했다면 동등한 검토로 대체한 사실을 기록합니다 |
+| 스킬이 없는데 에이전트가 설치 안내 없이 UI 작업을 진행함 | "디자인 스킬 설치 상태부터 확인해줘"라고 지시합니다. 에이전트 파일의 "UI 작업" 규칙이 UI 작업 시작 시점의 확인을 요구합니다 |
 | 에이전트가 단순 UI 버그에서 색·글꼴을 새로 정하거나 화면 전체를 다시 설계함 | 범위를 벗어난 것. "기존 토큰을 유지하고 이 버그만 고쳐줘"라고 지시합니다. 요청별 적용 범위는 [9-3](#9-3-요청에-맞춰-고른다) |
 | `web-design-guidelines` 검토가 깨끗한데 화면이 깨짐 | 코드 리뷰는 실행 검증이 아닙니다. 브라우저에서 화면·키보드 동작을 따로 확인합니다 ([9-7](#9-7-코드-검토와-실행-검증은-다르다)) |
 | Spec Kit 버전 확인 | `specify version` |
@@ -426,13 +427,26 @@ sync 세션 중에는 반영 커밋마다 커밋이 만들어집니다(워크플
 | `frontend-design` | 각자 1회 설치 | `anthropics/skills` (폴더 해시 `d79e2a5`) | 설치할 때 고른 범위 |
 | `web-design-guidelines` | 각자 1회 설치 | `vercel-labs/agent-skills` 1.1.0 (규칙 스냅샷 `434b7f9`) | 설치할 때 고른 범위 |
 
-각자 설치하는 두 스킬은 터미널에서 다음 명령으로 설치합니다. 설치 범위와 대상
-에이전트는 CLI에서 고릅니다([Skills CLI](https://github.com/vercel-labs/skills)).
+각자 설치하는 두 스킬은 터미널에서 다음 명령으로 설치합니다
+([Skills CLI](https://github.com/vercel-labs/skills) 1.9.1에서 확인).
 
 ```bash
-npx skills add anthropics/skills --skill frontend-design
-npx skills add vercel-labs/agent-skills --skill web-design-guidelines
+npx skills add anthropics/skills --skill frontend-design -g -a claude-code codex cursor -y
+npx skills add vercel-labs/agent-skills --skill web-design-guidelines -g -a claude-code codex cursor -y
 ```
+
+- `-g`는 개인 홈 디렉터리에 설치합니다. 저장소에는 파일이 생기지 않습니다.
+- `-a claude-code codex cursor`는 세 에이전트에 한 번에 설치합니다. 원본은
+  `~/.agents/skills/`에 놓이고(Codex·Cursor가 읽는 위치), Claude Code용으로
+  `~/.claude/skills/`에 심볼릭 링크가 생깁니다.
+- `-y`는 확인 질문을 건너뜁니다. 범위와 에이전트를 직접 고르려면 `-g -a … -y`를
+  빼고 실행합니다.
+
+**설치하지 않았다면 에이전트가 안내합니다.** UI 작업을 시작할 때 에이전트는 자신의
+스킬 목록에서 두 스킬을 확인합니다. 없으면 작업을 이어가기 전에 빠진 스킬과 위
+명령을 알리고 설치할지 묻습니다(`CLAUDE.md`·`AGENTS.md`·`.cursor/rules/`의 "UI 작업"
+규칙). 동의하면 에이전트가 대신 실행할 수 있고, 설치한 스킬은 새 세션부터 읽힙니다.
+설치하지 않기로 하면 에이전트는 동등한 검토로 대체하고 그 사실을 결과에 적습니다.
 
 설치 후 새 세션에서 실제로 읽히는지 확인합니다. 한 에이전트에 설치한 스킬을 다른
 에이전트도 읽는다고 가정하지 않습니다.
