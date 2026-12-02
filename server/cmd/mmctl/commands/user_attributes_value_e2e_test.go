@@ -54,11 +54,9 @@ func (s *MmctlE2ETestSuite) TestCPAValueList() {
 
 		// Create a text field
 		textField := &model.CPAField{
-			PropertyField: model.PropertyField{
-				Name:       "Department",
-				Type:       model.PropertyFieldTypeText,
-				TargetType: "user",
-			},
+			Name:       "Department",
+			Type:       model.PropertyFieldTypeText,
+			TargetType: "user",
 			Attrs: model.CPAAttrs{
 				Managed: "",
 			},
@@ -112,11 +110,9 @@ func (s *MmctlE2ETestSuite) TestCPAValueSet() {
 
 		// Create a text field
 		textField := &model.CPAField{
-			PropertyField: model.PropertyField{
-				Name:       "Department",
-				Type:       model.PropertyFieldTypeText,
-				TargetType: "user",
-			},
+			Name:       "Department",
+			Type:       model.PropertyFieldTypeText,
+			TargetType: "user",
 			Attrs: model.CPAAttrs{
 				Managed: "",
 			},
@@ -151,11 +147,9 @@ func (s *MmctlE2ETestSuite) TestCPAValueSet() {
 
 		// Create a select field with options
 		selectField := &model.CPAField{
-			PropertyField: model.PropertyField{
-				Name:       "Level",
-				Type:       model.PropertyFieldTypeSelect,
-				TargetType: "user",
-			},
+			Name:       "Level",
+			Type:       model.PropertyFieldTypeSelect,
+			TargetType: "user",
 			Attrs: model.CPAAttrs{
 				Managed: "",
 				Options: []*model.CustomProfileAttributesSelectOption{
@@ -204,11 +198,9 @@ func (s *MmctlE2ETestSuite) TestCPAValueSet() {
 
 		// Create a multiselect field with options
 		multiselectField := &model.CPAField{
-			PropertyField: model.PropertyField{
-				Name:       "Skills",
-				Type:       model.PropertyFieldTypeMultiselect,
-				TargetType: "user",
-			},
+			Name:       "Skills",
+			Type:       model.PropertyFieldTypeMultiselect,
+			TargetType: "user",
 			Attrs: model.CPAAttrs{
 				Managed: "",
 				Options: []*model.CustomProfileAttributesSelectOption{
@@ -273,11 +265,9 @@ func (s *MmctlE2ETestSuite) TestCPAValueSet() {
 
 		// Create a multiselect field with options
 		multiselectField := &model.CPAField{
-			PropertyField: model.PropertyField{
-				Name:       "Programming Languages",
-				Type:       model.PropertyFieldTypeMultiselect,
-				TargetType: "user",
-			},
+			Name:       "Programming Languages",
+			Type:       model.PropertyFieldTypeMultiselect,
+			TargetType: "user",
 			Attrs: model.CPAAttrs{
 				Managed: "",
 				Options: []*model.CustomProfileAttributesSelectOption{
@@ -339,11 +329,9 @@ func (s *MmctlE2ETestSuite) TestCPAValueSet() {
 
 		// Create a user field
 		userField := &model.CPAField{
-			PropertyField: model.PropertyField{
-				Name:       "Manager",
-				Type:       model.PropertyFieldTypeUser,
-				TargetType: "user",
-			},
+			Name:       "Manager",
+			Type:       model.PropertyFieldTypeUser,
+			TargetType: "user",
 			Attrs: model.CPAAttrs{
 				Managed: "",
 			},
