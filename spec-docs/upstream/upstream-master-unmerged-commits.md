@@ -3,28 +3,14 @@
 `HEAD`에 반영되지 않은 `upstream-master`(mattermost/mattermost) 커밋 목록 (오래된 순).
 `/speckit-sync` 스킬이 이 목록을 갱신·소비한다. 반영 완료된 커밋은 목록에서 제거된다.
 
-- 갱신일: 2026-12-02 12:07
+- 갱신일: 2026-12-02 16:17
 - 기준: `git log HEAD..upstream-master` − 처리 완료(cherry-pick/adapt 커밋 본문의 upstream 참조, 하단 부록의 제외·spec 전환)
-- 남은 커밋: 40개
+- 남은 커밋: 26개
 
-**마지막 반영 커밋:** `cec85ac2` | [Migrate empty states to Compass EmptyState (#39043)](https://github.com/mattermost/mattermost/commit/cec85ac22a7ede018abbb19dc36404fc8109fbae) | 2026-11-29
+**마지막 반영 커밋:** `a956d5da` | [Pass isReminder=false in TestInviteNewUsersToTeamGracefullySMTPNotConfigured (#40489)](https://github.com/mattermost/mattermost/commit/a956d5dacd8c4b5ae929adb5792e721726267308) | 2026-11-30
 
 | 커밋 해시 | 커밋 제목 | 커밋 일자 |
 |---|---|---|
-| 33f33a0e | [Skip flaky TestScheduledPostUploadFileAttachmentABACEnforcement (#40440)](https://github.com/mattermost/mattermost/commit/33f33a0e3d1c9a7f6e2c47120fd19a17d35280f2) | 2026-11-30 |
-| 23f4edc1 | [\[MM-72146\] Stop defaulting SMTP to localhost:10025 (#40285)](https://github.com/mattermost/mattermost/commit/23f4edc1663de28838459140da3c1864560cd1a4) | 2026-11-30 |
-| 772eadc2 | [Return the unexamined rest of the last page from FetchUntil (#40253)](https://github.com/mattermost/mattermost/commit/772eadc221001ce48c803ac180a26a4fad248891) | 2026-11-30 |
-| 87710f64 | [drip: go 1.27: promoted struct literal fields in production code (MM-70633) (#40466)](https://github.com/mattermost/mattermost/commit/87710f648c7342bf5b23a58ea7869d704244437b) | 2026-11-30 |
-| 3f5857bb | [MM-71875 Bump mattermost LDAP dependency (#40438)](https://github.com/mattermost/mattermost/commit/3f5857bbb3314dfde990e8ae98a641aae1fd0b72) | 2026-11-30 |
-| 33daccbb | [Limit the UserAttributeView joins to the access_control group (#40341)](https://github.com/mattermost/mattermost/commit/33daccbb0b76c2c9d54ca34cbaf81f5f9a9f01c9) | 2026-11-30 |
-| 0622ef3e | [Skip flaky TestUpdateUserEmail/Only_the_last_token_works_if_verification_is_required (#40424)](https://github.com/mattermost/mattermost/commit/0622ef3e4fe397fc3e3ce0f49be89c7f44fe3973) | 2026-11-30 |
-| 2a881b51 | [Warn when a permission policy relies only on unverified attributes (#40348)](https://github.com/mattermost/mattermost/commit/2a881b512e0550dcb5509cdb7001daada28982c0) | 2026-11-30 |
-| fc61e9fd | [MM-70664: Add duplicate action for global attribute templates (#39898)](https://github.com/mattermost/mattermost/commit/fc61e9fdde31a6541436ca05aced9f1d006e5e53) | 2026-11-30 |
-| ddd55f3c | [MM-71845: Remove server upgrader (#40447)](https://github.com/mattermost/mattermost/commit/ddd55f3cd00bb2c50f26c54107330e8efbc0801d) | 2026-11-30 |
-| f745e9cb | [\[MM-69399\] Fix scroll pop when older posts with images load (#40230)](https://github.com/mattermost/mattermost/commit/f745e9cbed8831ee5d80f0c7746b3d6b066de7ec) | 2026-11-30 |
-| d048f4d7 | [MM-72281: Send invite reminders once, from the invite token, and make the invite limit configurable (#40381)](https://github.com/mattermost/mattermost/commit/d048f4d7372c0318a71855a167523c86f67242d7) | 2026-11-30 |
-| 7dfe3f5d | [MM-71849: Batch member lookups when bulk indexing channels (#40448)](https://github.com/mattermost/mattermost/commit/7dfe3f5d221c6c19fbc8cc3034ca599d0e25d865) | 2026-11-30 |
-| a956d5da | [Pass isReminder=false in TestInviteNewUsersToTeamGracefullySMTPNotConfigured (#40489)](https://github.com/mattermost/mattermost/commit/a956d5dacd8c4b5ae929adb5792e721726267308) | 2026-11-30 |
 | 5280e1f8 | [\[MM-72326\] Read macOS page-count sysctls as 4 or 8 bytes (#40406)](https://github.com/mattermost/mattermost/commit/5280e1f82cab25c10253ba4d63e8c503b8e73237) | 2026-12-01 |
 | 02f14745 | [Expect the channel attributes DM in the admin's locale, whatever its catalog holds (#40422)](https://github.com/mattermost/mattermost/commit/02f14745260f42f37bf3b83a9bc303e05bf1640d) | 2026-12-01 |
 | e7d32f9d | [\[MM-72360\] Fix spacing, contrast and wording on the Site Health page (#40433)](https://github.com/mattermost/mattermost/commit/e7d32f9da03c98eb5b0fce57eb40bc6fa96b2103) | 2026-12-01 |
@@ -764,6 +750,14 @@
 | 2f558e95 | [fix(e2e): repair pre_auth_webapp_plugins.spec.ts on master (#40458)](https://github.com/mattermost/mattermost/commit/2f558e956e29fdcd070e09f2201e718ce11197bf) | 제외한 롤링 업그레이드 하네스(fe9a36e8 #38367 → 0f35dda9·57ebd8f5·b1d2e89e) 전용 e2e 수정이라 우리에게 고칠 문제가 없다 — 업그레이드 레인에서 #39433 마이그레이션이 RestrictUnauthenticatedWebappPlugins를 끄므로 pre_auth_webapp_plugins.spec.ts가 고정 true 대신 설치 당시 값(upgrade_env.ts 신규 헬퍼 installedRestrictUnauthenticatedWebappPlugins)을 기대하게 한다. upgrade_env.ts는 fe9a36e8이 만든 파일이라 우리 트리에 없다(modify/delete). 우리 e2e는 늘 새 설치로 돌아 현재 스펙의 toBe(true)·setRestriction(true)가 맞고, upstream 헬퍼도 업그레이드 환경 변수가 없으면 true를 돌려줘 결과가 같다. |
 
 | cec85ac2 | [Migrate empty states to Compass EmptyState (#39043)](https://github.com/mattermost/mattermost/commit/cec85ac22a7ede018abbb19dc36404fc8109fbae) | compass-ui 이관 커밋이라 70658e18(#38153) compass-ui 제외 결정과 같은 사유로 제외 — 빈 화면(NoResultsIndicator·Drafts·Scheduled·Threads·backstage·Recaps 등)을 @mattermost/compass-ui의 EmptyState(import 16곳)와 compass-ui 일러스트(search·threads-empty·groups·ai-copilot-intro 등)로 바꾼다. 75파일 +901/-1443. compass-ui는 npm·원본 저장소 어디에도 라이선스가 없어 재배포할 수 없고, upstream의 Compass 이관 영역을 우리는 spec 014로 Slack식 자체 개편했다. 대체 shim(components/compass_shim)에는 IconButton·Icon만 있어 import 경로만 바꾸는 adapt도 불가. HEAD 부재 6경로는 Global Attributes·Recaps 등 제외 계보 산물. 최종 diff에 package.json 변경은 없다. compass-ui에 라이선스가 붙고 수용을 정하면 재검토. |
+
+| 772eadc2 | [Return the unexamined rest of the last page from FetchUntil (#40253)](https://github.com/mattermost/mattermost/commit/772eadc221001ce48c803ac180a26a4fad248891) | 제외한 a0850b9b(#39570 Feature access channel policy, 비공개 모듈 의존) 계보의 유틸 확장이라 대상이 없다 — putils.FetchUntil이 마지막 원본 페이지에서 검사하지 않은 나머지(rest)도 돌려주게 반환값을 3개에서 4개로 늘리고 호출부 4곳(api4 getChannelMembersForUser, app fillChannelPage·fillFlaggedPostPage·threadsForUserPage)을 _로 맞춘다. FetchUntil 함수·호출부·fetch_until_test.go가 모두 a0850b9b가 만든 것이라 우리 트리에 없다(grep 0건, merge-tree CONFLICT 5파일 원인). 같은 계보 후속 33feb7bd·6109a66e와 같은 판단. 재검토 조건 — a0850b9b를 되살릴 때 함께 받는다. |
+
+| 33daccbb | [Limit the UserAttributeView joins to the access_control group (#40341)](https://github.com/mattermost/mattermost/commit/33daccbb0b76c2c9d54ca34cbaf81f5f9a9f01c9) | [ABAC 엔진 도입 때 재검토] 제외한 property v2 계보(9f1fe90b)의 UserAttributeView·access_control 그룹을 대상으로 한 ABAC 쿼리 수정이라 그대로 받을 토대가 없다 — sqlstore SearchUsers·GetChannelMembersToRemove·GetTeamMembersToRemove의 뷰 조인을 access_control 그룹 행으로 제한(다른 그룹에 사용자 값이 있으면 행이 둘이 돼 추가 경로에 중복 나열·제거 경로에 오제거). 우리는 옛 단일 뷰 AttributeView(000137)와 CPA(custom_profile_attributes) 그룹을 쓰고, 세 메서드의 호출자는 storetest뿐이며 실제 호출자인 비공개 enterprise ABAC 엔진(ch.AccessControl)은 포크 빌드에서 nil이라 경로가 실행되지 않는다(app 호출 0건, merge-tree CONFLICT). 주의: 우리 AttributeView도 GroupID·TargetID·TargetType별 한 행이라 같은 결함이 있다 — ABAC 엔진을 들일 때 세 조인에 AttributeView.GroupID = CPA 그룹 조건을 넣는 포크판 수정과 storetest를 함께 한다. |
+
+| 2a881b51 | [Warn when a permission policy relies only on unverified attributes (#40348)](https://github.com/mattermost/mattermost/commit/2a881b512e0550dcb5509cdb7001daada28982c0) | [자체 ABAC 엔진 구현 시 재검토] 코드는 제외, docs/main 1파일(+2)만 Upstream-docs로 받았다. 권한 정책 규칙이 사용자가 바꿀 수 있는 속성(클라이언트 보고 session attribute·사용자 관리 속성)만으로 통과될 수 있으면 편집 화면에 경고하는 UI(cel_lexer.ts +116로 CEL \|\| 분기 파싱, permission_policy_details·rule_editor_card)다. cel_lexer.ts·test, rule_editor_card.tsx, permission_policy_details.load.test.tsx 4파일은 제외한 d99a529b(#39330 Bot accounts scope, 비공개 엔진 의존 기록)가 만든 것이라 우리 트리에 없고, 경고 대상인 session attributes는 제외한 Session Attributes 계보(684ddb32·57fe965a)다. 권한 정책 화면(ba1cec51)은 받았지만 포크 빌드에서 ch.AccessControl이 nil이라 정책이 동작하지 않아 경고가 지켜 줄 것이 없다. d99a529b·Session Attributes를 받을 때 함께 받는다. |
+
+| fc61e9fd | [MM-70664: Add duplicate action for global attribute templates (#39898)](https://github.com/mattermost/mattermost/commit/fc61e9fdde31a6541436ca05aced9f1d006e5e53) | 제외한 Global Attributes(Attribute Management) 계보(38b66d22 #37580 → 4ec0fe9c … , 제외한 property 시스템 v2 위)의 후속 기능이라 토대가 없다 — 템플릿 속성 Duplicate(원본 타입·옵션·적용 대상을 채운 ?from= 생성 화면, 저장 전 미생성). 10파일 +679/-14 중 en.json을 뺀 9파일(webapp global_attributes/ 5개, Playwright POM·스펙·헬퍼 3개)이 우리 트리에 없고, en.json 키만 받으면 쓰이지 않는 문자열이 된다. 우리 사용자 속성 관리는 옛 CPA 시스템 콘솔 화면이다. 문서 커밋 05f58b6b(#40483)는 따로 판단한다. |
 
 ## spec 전환 커밋
 
