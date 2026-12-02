@@ -3,40 +3,24 @@
 `HEAD`에 반영되지 않은 `upstream-master`(mattermost/mattermost) 커밋 목록 (오래된 순).
 `/speckit-sync` 스킬이 이 목록을 갱신·소비한다. 반영 완료된 커밋은 목록에서 제거된다.
 
-- 갱신일: 2026-12-02 16:17
+- 갱신일: 2026-12-03 00:25
 - 기준: `git log HEAD..upstream-master` − 처리 완료(cherry-pick/adapt 커밋 본문의 upstream 참조, 하단 부록의 제외·spec 전환)
-- 남은 커밋: 26개
+- 남은 커밋: 10개
 
-**마지막 반영 커밋:** `a956d5da` | [Pass isReminder=false in TestInviteNewUsersToTeamGracefullySMTPNotConfigured (#40489)](https://github.com/mattermost/mattermost/commit/a956d5dacd8c4b5ae929adb5792e721726267308) | 2026-11-30
+**마지막 반영 커밋:** `c04b4bbf` | [MM-71536: update burn-on-read reveal event metadata (#39617)](https://github.com/mattermost/mattermost/commit/c04b4bbfdd4ed731355dbfcb2f1b62ab386340c7) | 2026-12-01
 
 | 커밋 해시 | 커밋 제목 | 커밋 일자 |
 |---|---|---|
-| 5280e1f8 | [\[MM-72326\] Read macOS page-count sysctls as 4 or 8 bytes (#40406)](https://github.com/mattermost/mattermost/commit/5280e1f82cab25c10253ba4d63e8c503b8e73237) | 2026-12-01 |
-| 02f14745 | [Expect the channel attributes DM in the admin's locale, whatever its catalog holds (#40422)](https://github.com/mattermost/mattermost/commit/02f14745260f42f37bf3b83a9bc303e05bf1640d) | 2026-12-01 |
-| e7d32f9d | [\[MM-72360\] Fix spacing, contrast and wording on the Site Health page (#40433)](https://github.com/mattermost/mattermost/commit/e7d32f9da03c98eb5b0fce57eb40bc6fa96b2103) | 2026-12-01 |
-| 05f58b6b | [MM-70664: Document duplicate action for global attribute templates (#40483)](https://github.com/mattermost/mattermost/commit/05f58b6bf6ee734884ea63797a67968475630424) | 2026-12-01 |
-| e3c5891c | [\[MM-72327\] Resolve health findings of nodes that left the deployment instead of marking them unknown (#40412)](https://github.com/mattermost/mattermost/commit/e3c5891c2f84e7a0890ca548f8b7de1d782ab7af) | 2026-12-01 |
-| 529f276f | [drip: go 1.27: promoted struct literal fields in scheduled post tests (MM-70633) (#40506)](https://github.com/mattermost/mattermost/commit/529f276f57b0d4fcfa289d1ed5c5aaca1d0320ee) | 2026-12-01 |
-| 3a6deaff | [MM-71506: Update scoped import handling of existing accounts (#40138)](https://github.com/mattermost/mattermost/commit/3a6deaff7d10bb9b68f5c1645d5549eb10bccab5) | 2026-12-01 |
-| faa4a0c3 | [\[MM-72280\] Document restart requirement for EnableInsecureOutgoingConnections (#40389)](https://github.com/mattermost/mattermost/commit/faa4a0c329a8cba31273db26319f02b6a43d1cf0) | 2026-12-01 |
-| b4b90c06 | [Move recurring CodeRabbit Learnings into a vet check, AGENTS.md and .coderabbit.yaml (#40352)](https://github.com/mattermost/mattermost/commit/b4b90c06bd328e95f9f9d9c75b86724004dca3b3) | 2026-12-01 |
-| 530bf16e | [drip: AppError -> error: license expiration emails (#40454)](https://github.com/mattermost/mattermost/commit/530bf16e71b7f09a1ab8fb58831e668d6f55d586) | 2026-12-01 |
-| 04031621 | [Monthly maintenance (2026-12): Update server dependencies (#40508)](https://github.com/mattermost/mattermost/commit/04031621965d2caf854170294aa330cfc95fee12) | 2026-12-01 |
-| f74857ed | [Add registerSidebarChannelChildrenComponent plugin API (#40121)](https://github.com/mattermost/mattermost/commit/f74857ed40deaadf1eb0861551dd4e3c7063ed28) | 2026-12-01 |
-| c2ea13c4 | [Use ON CONFLICT DO NOTHING in PluginStore.CompareAndSet insert path (#40510)](https://github.com/mattermost/mattermost/commit/c2ea13c4b6e6c9fdc2f8211d8e3f47be4d91cb68) | 2026-12-01 |
-| 1a6017d3 | [Monthly maintenance (2026-12): Update webapp dependencies (#40512)](https://github.com/mattermost/mattermost/commit/1a6017d320a01fa9560e22ddef487dae9ff973ac) | 2026-12-01 |
-| 53f46227 | [\[MM-72090\] Add a per-type summary of all background jobs to the Support Packet (#40186)](https://github.com/mattermost/mattermost/commit/53f46227a8e8dd079315695e405301dd5c65987b) | 2026-12-01 |
-| 0b72e69e | [Use in-product utm_medium for all in-product links (#40482)](https://github.com/mattermost/mattermost/commit/0b72e69e74e9be41f3bb77a1f03a76689415ed13) | 2026-12-01 |
-| fa9b50e9 | [Publish the post reaction list to plugins as WebappUtils.components.PostReactions (#40443)](https://github.com/mattermost/mattermost/commit/fa9b50e933544a59d0a7746ce834f7941681e4aa) | 2026-12-01 |
-| 4a9266c1 | [docs: enable Verify Signature in the Keycloak SAML guide (#40413)](https://github.com/mattermost/mattermost/commit/4a9266c1dcf6a3d35f1720a4d77d445753bc6afb) | 2026-12-01 |
-| 258ce25e | [Sign SAML responses in the dev Keycloak realm (#40431)](https://github.com/mattermost/mattermost/commit/258ce25ebd3339fbc64636f9c46a0988763d806c) | 2026-12-01 |
-| 6cd07bc3 | [MM-70616 Make URL search case-insensitive for Elasticsearch/OpenSearch (#40534)](https://github.com/mattermost/mattermost/commit/6cd07bc3e3788dc71fd8b4601f58c7735159ec45) | 2026-12-01 |
-| 1b110a8b | [Keep the permalink target centered while rows above it finish measuring (#39094)](https://github.com/mattermost/mattermost/commit/1b110a8badbb0e6cee400f65cfcebcae83ef37ac) | 2026-12-02 |
-| 59008a4c | [Fix mmctl auth list panic when credentials keys differ from names (#40513)](https://github.com/mattermost/mattermost/commit/59008a4c28304614a103f471b46f12e75b826e93) | 2026-12-02 |
-| f7602113 | [\[MM-72225\] Entities: richer cards, close restores underlay, CVSS badge layout (#40289)](https://github.com/mattermost/mattermost/commit/f7602113e0b4a858e5673b0d72d7ac45969d8f09) | 2026-12-01 |
-| 98b06751 | [\[MM-71674\] Property value bounds: field definition (#39793)](https://github.com/mattermost/mattermost/commit/98b0675104612b012fa628a13f49463563b37d14) | 2026-12-01 |
-| 4343eb27 | [Add GetPublicChannelsByIdsForTeamForUser plugin API (#40291)](https://github.com/mattermost/mattermost/commit/4343eb271cf8fc1fa906bbad0e0da26a7f9041f3) | 2026-12-01 |
-| c04b4bbf | [MM-71536: update burn-on-read reveal event metadata (#39617)](https://github.com/mattermost/mattermost/commit/c04b4bbfdd4ed731355dbfcb2f1b62ab386340c7) | 2026-12-01 |
+| 20b88019 | [\[MM-71991\] Use the job permission table for job_updated WebSocket events (#40462)](https://github.com/mattermost/mattermost/commit/20b88019b5667943d59d3ef9d13de13cf9638224) | 2026-12-02 |
+| 08ffd38e | [server, docker: run Mattermost server image on public Chainguard bases (#38765)](https://github.com/mattermost/mattermost/commit/08ffd38e1183c4784abd9e6e965047e5a325da8a) | 2026-12-02 |
+| 32f0945b | [MM-71692 - Ask for missing required channel attributes when converting a group message, making a channel private or unarchiving (#40252)](https://github.com/mattermost/mattermost/commit/32f0945b95cf8a39164e7f7f2bfde3993a5042be) | 2026-12-02 |
+| e5318abe | [ci, server: pass readPermission to NewJobServer in resend_invitation_email test (#40547)](https://github.com/mattermost/mattermost/commit/e5318abe5b4a89b760bbf4dfda4b2b8f1cd7fc63) | 2026-12-02 |
+| 23ed78b4 | [Prepackage mattermost-plugin-agents v2.13.0 (#40520)](https://github.com/mattermost/mattermost/commit/23ed78b46ff3b3f99ebe27c672878400d3a6bc67) | 2026-12-02 |
+| 6ef31b4b | [\[MM-71632\] Evaluate server-derived session attributes from the current request (#39853)](https://github.com/mattermost/mattermost/commit/6ef31b4bbb7d7d35fe368cd4066e1f5815bb1635) | 2026-12-02 |
+| bff0ab41 | [drip: AppError -> error: bulk export teams, channels and reactions (#40542)](https://github.com/mattermost/mattermost/commit/bff0ab4116e92967806e681143be437579f7119d) | 2026-12-02 |
+| 8803b885 | [Release test servers once their test's cleanup shuts them down (#40537)](https://github.com/mattermost/mattermost/commit/8803b885d76a6e2b339d69bd0dd5b4defa958fe9) | 2026-12-02 |
+| ae9aaf91 | [\[MM-72025\] Collect TLS, SAML and LDAP certificate expiry in the Support Packet (#40137)](https://github.com/mattermost/mattermost/commit/ae9aaf911a6614cc2f9c22b01d254f188a37e81b) | 2026-12-02 |
+| e7558b8e | [Use promoted fields in mmctl test struct literals (#40546)](https://github.com/mattermost/mattermost/commit/e7558b8ee9fcf7558b9f5433f96372de5aaed937) | 2026-12-02 |
 
 ## 제외된 커밋
 
@@ -759,6 +743,14 @@
 
 | fc61e9fd | [MM-70664: Add duplicate action for global attribute templates (#39898)](https://github.com/mattermost/mattermost/commit/fc61e9fdde31a6541436ca05aced9f1d006e5e53) | 제외한 Global Attributes(Attribute Management) 계보(38b66d22 #37580 → 4ec0fe9c … , 제외한 property 시스템 v2 위)의 후속 기능이라 토대가 없다 — 템플릿 속성 Duplicate(원본 타입·옵션·적용 대상을 채운 ?from= 생성 화면, 저장 전 미생성). 10파일 +679/-14 중 en.json을 뺀 9파일(webapp global_attributes/ 5개, Playwright POM·스펙·헬퍼 3개)이 우리 트리에 없고, en.json 키만 받으면 쓰이지 않는 문자열이 된다. 우리 사용자 속성 관리는 옛 CPA 시스템 콘솔 화면이다. 문서 커밋 05f58b6b(#40483)는 따로 판단한다. |
 
+| 02f14745 | [Expect the channel attributes DM in the admin's locale, whatever its catalog holds (#40422)](https://github.com/mattermost/mattermost/commit/02f14745260f42f37bf3b83a9bc303e05bf1640d) | 제외한 채널 속성 계보(e86491ad #37881 foundation → 4ce99ddd → 035e5461, property v2 위)의 테스트 수정이라 대상이 없다 — 채널 속성 필수값 누락 알림 DM 테스트가 로캘이 실제로 렌더링한 문구를 기대하게 바꾼다(테스트 1파일 +6/-2). app/channel_attribute_missing_notify_test.go가 우리 트리에 없다(modify/delete). 채널 속성 계보를 받을 때 함께 받는다. |
+
+| f74857ed | [Add registerSidebarChannelChildrenComponent plugin API (#40121)](https://github.com/mattermost/mattermost/commit/f74857ed40deaadf1eb0861551dd4e3c7063ed28) | [MBE 플러그인 확장점 계보와 함께 재검토] 사이드바 채널 항목 아래에 플러그인 컴포넌트를 그리는 새 INTERNAL API registerSidebarChannelChildrenComponent(15파일 +697)인데 토대 인프라가 없다 — utils/channel_matchers.ts는 제외한 621cfdf4(#39463, 공식 Integrated Boards용 채널 보드 표시)가, utils/plugin_error_log·selectors/channel_view_plugin·channel_intro는 제외한 MBE 8a~8h 계보(263b3c11 등)가 만든 것이라 우리 트리에 없고, registry.test.ts 충돌 문맥도 그 계보의 registerChannelTypeOption 테스트다. upstream 공식 Boards v2·Agents용 확장점이고 우리 플러그인(todo·google-calendar·focalboard 기반 boards)은 쓰지 않는다. 사이드바 채널 항목은 spec 014·017로 자체 개편한 영역이기도 하다. |
+
+| fa9b50e9 | [Publish the post reaction list to plugins as WebappUtils.components.PostReactions (#40443)](https://github.com/mattermost/mattermost/commit/fa9b50e933544a59d0a7746ce834f7941681e4aa) | [MBE·Boards 플러그인 확장점 계보와 함께 재검토] 게시물 리액션 목록을 WebappUtils.components.PostReactions로 플러그인에 공개하는 커밋(7파일 +360)인데, 공개 컴포넌트 레지스트리 plugins/published_components.ts와 platform/shared/src/types/global/components.ts가 제외한 e93c0987(#39457 Plugin API additions for Boards, 제외한 263b3c11·4255e314 계보 위)의 산물이라 우리 트리에 없다(modify/delete 3건). 우리 플러그인은 WebappUtils.components를 쓰지 않는다. f74857ed(registerSidebarChannelChildrenComponent)와 같은 계보. |
+
+| 98b06751 | [\[MM-71674\] Property value bounds: field definition (#39793)](https://github.com/mattermost/mattermost/commit/98b0675104612b012fa628a13f49463563b37d14) | [property v2/v3 계보와 함께 재검토] 제외한 property 시스템 v2/v3 계보(48f2fd08·9f1fe90b, v3 그룹 버전) 위의 신규 기능이라 토대가 없다 — property 필드에 값 범위(bounds)와 가변성(write_once·set_on_create)을 정의하고 v3 그룹에만 허용한다. 28파일 +1770/-32, DB 마이그레이션 000245(PropertyFields 컬럼 추가) 포함. HEAD 부재 12경로 이상(api4/properties.go·app/property_field_v3.go·properties/bounds.go·model/property_field_bounds.go 등). 우리 마이그레이션은 000235까지이고 upstream 236~244도 제외 계보라 번호도 그대로 들일 수 없다. |
+
 ## spec 전환 커밋
 
 | 커밋 해시 | 커밋 제목 | spec |
@@ -803,6 +795,12 @@
 | 917da7e2 | [Entities: mark tokens at read time without rewriting posts or storing spans (#39668)](https://github.com/mattermost/mattermost/commit/917da7e2711694e73c08332da8d8c63de30fd50e) | entities-framework (가칭, 착수 보류 — FeatureFlags.Entities 기본 off·사용 플러그인 없음, 26파일 충돌) |
 
 | 6876fc44 | [\[MM-68574\] Skip Shared Channels remote users during bulk import (#40220)](https://github.com/mattermost/mattermost/commit/6876fc440c9d26d6dafd5fcf30c37b5490e9fffc) | 단일 팀·채널 인스턴스 간 이전 (가칭) — 41c482b4의 후속. Shared Channels 서버 export의 원격 사용자(name:remote)를 bulk import가 잘못된 username으로 거부해 job 전체가 실패하던 문제를 고친다: imports.IsRemoteUsername으로 원격 사용자 줄과 대상에 없는 원격 사용자를 참조하는 게시물·답글·반응·플래그·ack·스레드 팔로어·DM/GM을 건너뛰고, team member limit preflight에서 원격 사용자를 세지 않는다. 원격 사용자 건너뛰기 분기가 41c482b4·4527f4c1·470f9d77의 scoped import 코드(report.Remap, deactivateMissingUsers, checkTeamMemberLimits·preCreateSSOUsers)에 얽혀 있어 단독 반영 불가(merge-tree CONFLICT import.go·import_functions.go·import_test.go). spec 구현 시 함께 반영. docs/ 부분(bulk-loading-data.mdx)은 Upstream-docs로 선반영. |
+
+| 3a6deaff | [MM-71506: Update scoped import handling of existing accounts (#40138)](https://github.com/mattermost/mattermost/commit/3a6deaff7d10bb9b68f5c1645d5549eb10bccab5) | 단일 팀·채널 인스턴스 간 이전 (가칭) — 41c482b4의 후속. scoped import 재시도가 자기가 만든 계정을 충돌로 보지 않도록 실행 ID 해시 marker를 남기고(완료 시 제거, 제거 실패 시 잡 실패·재시도는 정리 전용), 비활성 계정을 생성 시점에 비활성화하며 보고서 항목을 늘린다. 20파일 +1962/-90, 신규 8파일(imports/import_report.go·properties/import_marker.go 등). marker는 property V2 bulk_import 그룹(제외한 9f1fe90b 계보)에 저장하므로 spec 구현 때 CPA 구조에 맞춰 재설계한다. |
+
+| 1a6017d3 | [Monthly maintenance (2026-12): Update webapp dependencies (#40512)](https://github.com/mattermost/mattermost/commit/1a6017d320a01fa9560e22ddef487dae9ff973ac) | webapp-deps-2026-12 (가칭) — spec 033(033-webapp-deps-ts7, 2026-10·11분)과 같은 방식으로 구현한다: TipTap·@mattermost/compass-ui 버전은 옮기지 않고, package.json 버전만 옮긴 뒤 npm install로 package-lock.json을 재생성(lock-only 2회), check-types·jest·lint 기준선 비교와 빌드로 검증. 이번 분은 메이저 업이 많다 — memoize-one 7·@redux-devtools/extension 4·serialize-error 13(ESM 전용, jest transform), emoji-regex 11, stylelint 17(deprecation 규칙 2개 끔), @stylistic/eslint-plugin 6·eslint-plugin-formatjs 8(indent 자동 수정 8파일), rollup 4(ESM 설정), chart.js 4. 31파일, 충돌 9개(package.json 3개·lock·jest.config·apps.ts·system_analytics.test·Cypress 1개, global_attributes use_graph_row_dnd는 제외 계보라 부재). |
+
+| f7602113 | [\[MM-72225\] Entities: richer cards, close restores underlay, CVSS badge layout (#40289)](https://github.com/mattermost/mattermost/commit/f7602113e0b4a858e5673b0d72d7ac45969d8f09) | entities-framework (가칭, 착수 보류 — FeatureFlags.Entities 기본 off·사용 플러그인 없음) — 917da7e2의 후속. 엔티티 카드 표현 확장(mm_fields 필드 블록), 카드 닫을 때 아래 화면 복원, CVSS 배지 레이아웃. 42파일 +2679/-199, HEAD 부재 16경로(entities/registry.go·model/entity_card·entity_badge·post_entity·mm_fields, webapp block_renderer/fields_block·entity_mention, 플러그인 개발자 문서 entities.md). |
 
 ## Mattermost 비공개 사설 모듈 커밋
 
