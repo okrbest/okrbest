@@ -4370,46 +4370,6 @@
     "translation": "언마샬링에 실패했습니다."
   },
   {
-    "id": "api.upgrade_to_enterprise.already-done.app_error",
-    "translation": "이미 OKR.BEST Enterprise Edition으로 업그레이드하셨습니다. 업그레이드를 완료하려면 서버를 재시작해주세요."
-  },
-  {
-    "id": "api.upgrade_to_enterprise.already-enterprise.app_error",
-    "translation": "이미 OKR.BEST Enterprise Edition을 실행 중이므로 업그레이드할 수 없습니다."
-  },
-  {
-    "id": "api.upgrade_to_enterprise.app_error",
-    "translation": "OKR.BEST Enterprise Edition 업그레이드가 이미 실행 중입니다."
-  },
-  {
-    "id": "api.upgrade_to_enterprise.generic_error.app_error",
-    "translation": "OKR.BEST Enterprise Edition 업그레이드에 실패했습니다."
-  },
-  {
-    "id": "api.upgrade_to_enterprise.invalid-permission.app_error",
-    "translation": "OKR.BEST Enterprise Edition 업그레이드에 실패했습니다. OKR.BEST 시스템 사용자 {{.MattermostUsername}}는 필요한 이진 파일에 대한 쓰기 권한이 없습니다. 시스템 관리자는 다음 명령을 실행하여 파일 권한을 업데이트할 수 있습니다:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\n파일 권한을 변경한 후, OKR.BEST를 다시 업그레이드하세요. 업그레이드를 완료하고 서버를 재시작한 후, 원래의 이진 파일 권한을 복원하세요:\n\n```\nchmod -w \"{{.Path}}\"\n```"
-  },
-  {
-    "id": "api.upgrade_to_enterprise.invalid-user-and-permission.app_error",
-    "translation": "OKR.BEST Enterprise Edition 업그레이드에 실패했습니다. OKR.BEST 시스템 사용자 {{.MattermostUsername}}는 필요한 이진 파일에 대한 쓰기 권한이 없습니다. 시스템 관리자는 다음 명령을 실행하여 파일 권한을 업데이트할 수 있습니다:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\n파일 권한을 변경한 후, OKR.BEST를 다시 업그레이드하세요. 업그레이드를 완료하고 서버를 재시작한 후, 원래의 이진 파일 권한을 복원하세요:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
-  },
-  {
-    "id": "api.upgrade_to_enterprise.invalid-user.app_error",
-    "translation": "OKR.BEST Enterprise Edition 업그레이드에 실패했습니다. OKR.BEST 시스템 사용자 {{.MattermostUsername}}가 필요한 이진 파일에 대한 쓰기 권한이 없습니다. 시스템 관리자는 OKR.BEST가 설치된 서버에서 다음 명령을 실행하여 파일 권한을 업데이트할 수 있습니다:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\n파일 권한을 변경한 후 OKR.BEST를 다시 업그레이드하세요. 업그레이드를 완료하고 서버를 재시작한 후, 원래의 이진 파일 권한을 복원하는 것을 잊지 마세요:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
-  },
-  {
-    "id": "api.upgrade_to_enterprise.system_not_supported.app_error",
-    "translation": "OKR.BEST Enterprise Edition으로 업그레이드하지 못했습니다. 이 기능은 x86-64 아키텍처의 Linux 시스템에서만 작동합니다."
-  },
-  {
-    "id": "api.upgrade_to_enterprise_status.app_error",
-    "translation": "OKR.BEST Enterprise Edition으로 업그레이드하지 못했습니다."
-  },
-  {
-    "id": "api.upgrade_to_enterprise_status.signature.app_error",
-    "translation": "OKR.BEST Enterprise Edition으로 업그레이드하지 못했습니다. 다운로드한 이진 파일의 디지털 서명을 확인할 수 없습니다."
-  },
-  {
     "id": "api.templates.user_access_token_rotated_body.info",
     "translation": "{{ .SiteURL }} 계정의 개인 액세스 토큰이 재생성되었습니다. 이전 토큰 시크릿은 더 이상 유효하지 않습니다."
   },
