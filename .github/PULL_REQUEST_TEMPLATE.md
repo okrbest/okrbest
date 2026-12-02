@@ -51,3 +51,14 @@ UI 변경사항을 쉽게 비교하기 위해 아래 템플릿과 같은 표를 
 릴리스 노트가 필요하지 않은 경우 NONE을 작성하세요. 과거 시제를 사용하세요. 줄바꿈은 제거됩니다.
 
 예시:
+```release-note
+새 API 엔드포인트 POST /api/v4/foo와 GET /api/v4/foo/:foo_id를 추가했다.
+```
+
+```release-note
+NONE
+```
+-->
+```release-note
+
+```
