@@ -5837,7 +5837,7 @@
   },
   "admin.health_dashboard.run.not_allowed": {
     "defaultMessage": "Only system admins can run checks.",
-    "description": ""
+    "description": "Tooltip on the disabled Re-run checks button in the summary header of the System Console Site health page. It shows only to a delegated admin who can view the page but lacks the system-wide manage permission, so the page is read-only for them. 'checks' are the site health checks that the button runs right away, the same checks the hourly automatic run performs. They are not checks a user writes or edits. 'Run' is a verb. 'system admins' means users with Mattermost's System Admin role, and the term should be translated the way the catalog already renders System Admin. No placeholders."
   },
   "admin.health_dashboard.run.reload_error": {
     "defaultMessage": "The health check results could not be loaded. Reload the page to see them.",
