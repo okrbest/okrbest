@@ -6695,3 +6695,56 @@ Site URL 단계(`site_url.tsx`·`site_url_status.tsx`·`site_url.scss`·테스�
 
 **검증(2026-12-02).** server `go build`·vet, `model` 전체, api4 `TestSystem*`, app 서버 테스트 통과. jest `license_settings` 7 스위트 50/50,
 eslint 0 error, `check-types`는 master 기준선(7건)과 같다.
+
+## job_updated 이벤트 권한을 job 권한 표로 — 없는 테스트 파일 3개를 버리고, 새 테스트의 훅 호출 한 줄을 뺐다
+
+**upstream**: [`20b88019`](https://github.com/mattermost/mattermost/commit/20b88019b5667943d59d3ef9d13de13cf9638224)
+([MM-71991] Use the job permission table for job_updated WebSocket events, #40462) — 12파일 +107/-82, 2026-12-03 sync 반영(사용자 결정 adapt)
+
+`JobServer.publishJobStatus`의 자체 권한 `switch`를 없애고, `NewJobServer`가 받는 조회 함수(`readPermission`)로 app의
+`jobPermissions` 표를 쓰게 한 변경은 upstream 그대로 받았다. `access_control_team_sync` 읽기 권한을 `manage_team_access_rules`로
+바꾼 것도 같다. 그 결과 `switch`에 없던 내부 job(`post_persistent_notifications`·`delete_expired_posts` 등)의 이벤트에도 표의
+읽기 권한이 붙는다. upstream 의도대로다.
+
+`NewJobServer` 호출을 고치지 않은 `resend_invitation_email/worker_test.go`는 upstream도 후속 `e5318abe`(#40547)로 고쳤다.
+같은 세션에서 cherry-pick했다.
+
+**버린 것.**
+
+| 위치 | upstream | 포크 | 되살릴 조건 |
+|---|---|---|---|
+| `server/channels/jobs/export_process/worker_test.go` | `NewJobServer` 호출에 `nil` 인자 추가(+1) | 파일이 없다. spec으로 넘긴 41c482b4(단일 팀·채널 인스턴스 간 이전) 계보가 만든 테스트다 | 41c482b4 spec을 구현할 때 6인자 호출로 쓴다 |
+| `server/channels/jobs/import_process/worker_test.go` | 같다 | 같다(41c482b4·4527f4c1 계보) | 같다 |
+| `server/channels/jobs/scheduled_recap/scheduler_test.go` | 같다 | 디렉터리째 없다. 보류성 제외한 25f3a75c(Scheduled Recaps) 계보다 | Scheduled Recap 계보를 들일 때 같다 |
+| `server/channels/app/job_test.go` `TestJobUpdatedEventsRequireJobReadPermission` | 테스트 pre-publish 훅 첫 줄에서 `th.App.attachChannelReadAccessHook(message)` 호출 | 그 줄을 뺐다. upstream은 이 함수를 서버 기본 pre-publish 훅으로 등록해 두므로 테스트가 훅을 갈아 끼우면서 원래 훅도 부른다. 이 함수와 기본 훅 등록은 제외한 a0850b9b(#39570 Feature access channel policy, 비공개 모듈 의존)에만 있어 포크 서버에는 기본 훅이 없다. 빼도 테스트의 의미는 같다 | a0850b9b 계보를 들일 때 그 줄을 되살린다 |
+
+**검증(2026-12-03).** 서버 `go build ./...` 통과. `go test ./channels/jobs/ ./channels/jobs/health_check/ ./channels/jobs/extract_content/`,
+app `-run 'TestGetJob|Permission.*Job|TeamSync|AccessControlSync|TestJob|JobByType|JobsByTypes'` 통과. 새 테스트는 모든 job 타입
+서브테스트가 PASS였다. `e5318abe` 반영 뒤 `resend_invitation_email` 패키지 테스트도 통과했다.
+
+## bulk export 팀·채널·리액션의 error 반환 전환 — 팀·채널 이름 필터 분기를 버렸다
+
+**upstream**: [`bff0ab41`](https://github.com/mattermost/mattermost/commit/bff0ab4116e92967806e681143be437579f7119d)
+(drip: AppError -> error: bulk export teams, channels and reactions, #40542) — 3파일 +26/-31, 2026-12-03 sync 반영(사용자 결정 adapt)
+
+`exportAllTeams`·`exportAllChannels`·`buildPostReplies`·`BuildPostReactions` 4개 함수를 `error` 반환으로 바꾸고, 호출부
+(`BulkExport`·`exportAllPosts`·`exportAllDirectPosts`)에서 `model.AsAppError(err)`로 감싸는 변경은 모두 받았다.
+`apperror_baseline.txt` 4줄 삭제와 `export_test.go` 수정(`require.Nil` → `require.NoError`)도 그대로다.
+
+충돌은 `export.go`에서 났다. upstream의 두 함수는 41c482b4 계보에서 팀·채널 이름 필터 인자를 받는다. 3-way 결과를 받지 않고
+포크 `export.go`(`--ours`)에서 출발해 upstream이 바꾼 줄만 옮겼다. 포크 `exportAllPosts`는 필터별 클로저
+(`exportPostsForFilter`)로 나뉘기 전 구조라, 같은 두 지점(`buildPostReplies`·`BuildPostReactions` 호출)을 그 자리에서 고쳤다.
+
+**버린 것.**
+
+| 위치 | upstream | 포크 | 되살릴 조건 |
+|---|---|---|---|
+| `export.go` `exportAllTeams` | 시그니처에 `teamNameFilters []string`, 필터가 있으면 `GetByName`으로 팀을 골라 내보내는 분기. 그 분기 안의 `exportWriteLine` 실패도 `return nil, err`로 바꿈 | 인자와 분기가 없다. spec으로 넘긴 41c482b4(단일 팀·채널 인스턴스 간 이전) 계보 코드다 | 41c482b4 spec을 구현할 때 `error` 반환 판으로 들인다 |
+| `export.go` `exportAllChannels` | 시그니처에 `channelNameFilters []string`(필터 처리 본문 포함) | 인자가 없다. 같은 계보다 | 같다 |
+| `export.go` `BulkExport` | `exportAllTeams(…, teamNames)`·`exportAllChannels(…, channelNames)`에 필터 전달, 결과 변수 `exportedTeamNames` | 필터 없이 호출하고 결과 변수는 `teamNames` 그대로 | 같다 |
+| `export.go` `exportAllPosts` | 수정 지점이 필터별 클로저 `exportPostsForFilter` 안에 있다 | 클로저가 없는 단일 루프에서 같은 두 줄을 고쳤다 | 같다 |
+
+upstream 결과물과 비교하면 반환 타입 관련 차이는 없다. 남은 차이는 위 필터 코드뿐이다.
+
+**검증(2026-12-03).** `go build ./channels/app/`, `go vet ./channels/app/`, appErrorReturn 기준선 vet 검사(`mattermost-govet -appErrorReturn`,
+exit 0) 통과. app `-run 'Export|BuildPostReplies|ReactionsOfPost'` 통과.
