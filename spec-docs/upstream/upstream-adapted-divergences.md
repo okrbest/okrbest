@@ -6797,3 +6797,24 @@ NOTICE.txt 항목, 콘솔 토글, `docs/main` 2파일 설명, 테스트 픽스�
 **검증(2026-12-03).** `go build ./...`, `go vet`(docextractor·app·model), `docextractor` 패키지 전체, `model -run Config`,
 `platform -run SupportPacket`(sanitized_config 픽스처 포함), app 추출 테스트 통과. webapp `i18n-check-empty` exit 0(orphaned 없음),
 `admin_definition.tsx` eslint 0 error. admin_definition jest는 /mnt/d에서 500초 안에 끝나지 않아 세션 마감 게이트(/tmp worktree)로 넘겼다.
+
+## Shared Channel 동기화 게스트 역할 유지 — mock을 다시 생성해 제외 계보 메서드를 들이지 않았다
+
+**upstream**: [`cb70a33b`](https://github.com/mattermost/mattermost/commit/cb70a33b4137d1beeb9133d839d64643465bebbc)
+(MM-72235 Preserve guest role for shared channel synced users, #40346) — 12파일 +539/-12, 2026-12-03 sync 반영(사용자 결정 adapt)
+
+동기화 사용자의 `system_guest` 유지, 게스트 여부 변경 시 승격·강등, `syncAllUsers`의 역할 정리, 게스트 계정 비활성 서버의
+비활성 저장, `SyncMsg.GuestRolesSynced` 플래그는 upstream 그대로 받았다. 11파일은 자동 병합됐다.
+
+충돌은 생성 파일 `platform/services/sharedchannel/mock_AppIface_test.go` 한 곳이었다. 3-way 결과를 받지 않고
+`GOTOOLCHAIN=go1.27.3 make sharedchannel-mocks`(mockery v2.53.8)로 포크 `AppIface`에서 다시 만들었다. 결과는 upstream과 같은
++72줄(메서드 3개)이고 `mock_ServerIface_test.go`는 바뀌지 않았다.
+
+**버린 것.**
+
+| 위치 | upstream | 포크 | 되살릴 조건 |
+|---|---|---|---|
+| `mock_AppIface_test.go` `SetupBroadcastHookForChannelReadAccess` | 충돌 hunk 문맥에 함께 있던 mock 메서드(이 커밋이 추가한 것이 아니다) | 없다. `AppIface`에 이 메서드가 없다. 제외한 a0850b9b(#39570 Feature access channel policy, 비공개 모듈 의존) 계보다 | a0850b9b 계보를 들일 때 `make sharedchannel-mocks`로 함께 생긴다 |
+
+**검증(2026-12-03).** `go build ./...`, `go vet`(sharedchannel·app·model) 통과. `sharedchannel` 패키지 전체, `model -run 'SyncMsg|SharedChannel'`,
+app `-run 'SharedChannel|GlobalUserSync|SelfReferential'` 통과.
