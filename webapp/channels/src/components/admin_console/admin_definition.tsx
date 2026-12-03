@@ -1709,6 +1709,7 @@ const AdminDefinition: AdminDefinitionType = {
                             type: 'button',
                             action: testSmtp,
                             key: 'TestSmtpConnection',
+                            skipSaveNeeded: true,
                             label: defineMessage({id: 'admin.environment.smtp.connectionSmtpTest', defaultMessage: 'Test Connection'}),
                             loading: defineMessage({id: 'admin.environment.smtp.testing', defaultMessage: 'Testing...'}),
                             error_message: defineMessage({id: 'admin.environment.smtp.smtpFail', defaultMessage: 'Connection unsuccessful: {error}'}),
