@@ -505,8 +505,6 @@ type PostCountOptions struct {
 	ExcludeDeleted     bool
 	ExcludeSystemPosts bool
 	UsersPostsOnly     bool
-	// AllowFromCache looks up cache only when ExcludeDeleted and UsersPostsOnly are true and rest are falsy.
-	AllowFromCache bool
 
 	// retrieves posts in the inclusive range: [SinceUpdateAt + LastPostId, UntilUpdateAt]
 	SincePostID   string
