@@ -6768,3 +6768,32 @@ exit 0) 통과. app `-run 'Export|BuildPostReplies|ReactionsOfPost'` 통과.
 
 **검증(2026-12-03).** `go vet`(app·api4·platform·jobs) 통과. `channels/jobs`·`channels/app/platform` 패키지 전체,
 app `-run 'TestGetJob|TestJob|Export|TestCreatePost$|TestUpdateChannel'`, api4 `-run 'TestGetJob|TestCreatePost$|TestGetUser$'` 통과.
+
+## 압축 파일 본문 검색 제거 — 없는 로캘 7개를 버리고, 포크 테스트 헬퍼를 옮겼다
+
+**upstream**: [`59809da3`](https://github.com/mattermost/mattermost/commit/59809da398a9e613c49efd4d609934f8d98ec881)
+(Remove archive content search, #40444) — 49파일 +38/-660, 2026-12-03 sync 반영(사용자 결정 adapt)
+
+`FileSettings.ArchiveRecursion`과 ZIP 안 문서 본문 추출(`docextractor/archive.go`), `github.com/mholt/archives`와 간접 의존성 13개,
+NOTICE.txt 항목, 콘솔 토글, `docs/main` 2파일 설명, 테스트 픽스처 `server/tests/Fake_Team_Import.{rar,tar.gz,zip}` 삭제를 받았다.
+기존 설정 파일의 `ArchiveRecursion` 키는 무시된다.
+
+**충돌 해소.**
+
+| 파일 | upstream | okrbest |
+|---|---|---|
+| `admin_definition.tsx` | `FileSettings.ArchiveRecursion` 토글 블록 삭제 | 포크 블록(`defaultMessage` 끝 공백만 다름)을 통째로 지웠다 |
+| webapp `en.json`·`it.json`·`ko.json` | `admin.image.archiveRecursion{Title,Description}` 삭제 | 포크 문구째 키를 지웠다(it는 1키만 있었다). ko는 우리 번역이라 문맥이 달랐다 |
+| `server/go.sum` | 의존성 줄 삭제 | `enterprise/external_imports.go`를 치우고 `GOTOOLCHAIN=go1.27.3 go mod tidy`로 다시 만들었다. 포크 `go.mod`에서 archives 계열만 쓰던 `github.com/hashicorp/golang-lru/v2 // indirect`도 함께 빠졌다(upstream은 다른 코드가 직접 써서 남는다) |
+| `docextractor/archive.go`·`archive_test.go` | 삭제 | 삭제(포크 쪽 수정은 반영한 upstream 커밋의 문맥 차이뿐) |
+
+**버린 것·옮긴 것.**
+
+| 위치 | upstream | 포크 | 되살릴 조건 |
+|---|---|---|---|
+| webapp `i18n/{cs,da,fi,hr,lt,nb-NO,pt}.json` | 같은 키 2개 삭제 | 파일이 없다. 포크가 지운 로캘이다 | 로캘을 되살릴 때 해당 없음(키가 이미 없다) |
+| `docextractor/docextractor_test.go` `contextErrorExtractor` | 정의가 지운 `archive_test.go`에 있었다(upstream은 이 헬퍼를 쓰는 combine 테스트가 없다) | 포크에 남은 `TestCombineExtractorStopsOnContextError`가 쓰므로 `docextractor_test.go`로 옮겼다 | upstream이 combine 컨텍스트 처리 테스트를 들이면 그쪽 정의로 맞춘다 |
+
+**검증(2026-12-03).** `go build ./...`, `go vet`(docextractor·app·model), `docextractor` 패키지 전체, `model -run Config`,
+`platform -run SupportPacket`(sanitized_config 픽스처 포함), app 추출 테스트 통과. webapp `i18n-check-empty` exit 0(orphaned 없음),
+`admin_definition.tsx` eslint 0 error. admin_definition jest는 /mnt/d에서 500초 안에 끝나지 않아 세션 마감 게이트(/tmp worktree)로 넘겼다.
