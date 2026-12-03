@@ -6818,3 +6818,62 @@ NOTICE.txt 항목, 콘솔 토글, `docs/main` 2파일 설명, 테스트 픽스�
 
 **검증(2026-12-03).** `go build ./...`, `go vet`(sharedchannel·app·model) 통과. `sharedchannel` 패키지 전체, `model -run 'SyncMsg|SharedChannel'`,
 app `-run 'SharedChannel|GlobalUserSync|SelfReferential'` 통과.
+
+## 10월 이후 문구 일괄 번역 — 선례 조건으로 키 단위 반영, ko 리브랜드, baseline은 포크 값 유지
+
+**upstream**: [`c1bc93ad`](https://github.com/mattermost/mattermost/commit/c1bc93ad9b619cafdecd3edf43e3c56cfc36b4de)
+(Translate the strings added and changed since October, #40382) — 88파일 +82023/-13138, 2026-12-03 sync 반영(사용자 결정 adapt)
+
+upstream translation run(`fa151da3` 파이프라인)의 첫 결과물이다. 위 "새·수정 문구 일괄 번역"(`5c246f54`) 절의 조건으로 받았다.
+카탈로그 41개(server 21·webapp 21, en 제외)를 3-way로 풀지 않고 포크 파일에서 출발해 키 단위로 반영했다.
+
+- **추가**: upstream 새 키 중 우리 en에 있고, 우리 로캘에 없고, en 원문이 같은 것.
+- **수정**: 우리 값 = upstream 옛 값이고 en 원문이 같은 것.
+- **삭제**: upstream이 지운 키 중 우리 en에 없는 것.
+
+**반영 수.**
+
+| 범위 | 추가 | 수정 | 삭제 | 버림 |
+|---|---|---|---|---|
+| server 로캘 20개(ko 제외) | 각 435 | 각 12~52 | 각 36 | 우리 en에 없는 키 81(제외 계보), en 원문 다름 0~13 |
+| webapp 로캘 20개(ko 제외) | 각 203 | 각 28~154 | 각 197~218 | 우리 en에 없는 키 513, en 원문 다름 11~22 |
+| server ko | 174 | 8 | 1 | 우리 값 유지 4 |
+| webapp ko | 124 | 22 | 0 | 우리 값 유지 6, en 원문 다름 13 |
+
+en.json은 description 변경 중 우리 키에 해당하는 2건만 받았다(webapp `admin.health_dashboard.run.not_allowed`,
+server `app.import.validate_reaction_import_data.emoji_name_invalid.error`). 용어집 21개 로캘·`en.json`의 새 용어는 자동 병합 그대로다.
+
+**ko 처리.**
+
+| 처리 | 키 |
+|---|---|
+| 수정 받음(우리 = 옛 값) | server 8: 팀당 최대 채널·사용자 0(무제한), Site health 라이선스 문구(Professional 이상), 로그 경로 오류, `health.reason.rule_panicked`, `push_test_proxy.remediation`, `site_url_http.message`·`.title`("SiteURL" → "사이트 URL"). webapp 22: Site health 용어 통일("평가" → "점검", "발생 중" → "미해결", "알 수 없음" → "실행할 수 없음"), 로그 버튼·형식 라벨, STARTTLS·SMTP 설명, 팀 최대값 예시, `search_bar.search_files` |
+| 우리 값 유지(우리 ≠ 옛 값) | server `web.error.unsupported_browser.min_browser_version.{firefox,edge,chrome}`, `health.rule.site_url_http.remediation`(우리 값이 이미 OKR.BEST). webapp `admin.service.useLetsEncryptDescription`·`.disabled`, `admin.team.maxChannelsDescription`·`maxUsersDescription`, `admin.webserverModeHelpText`, `search_bar.search_messages` |
+| 신규 키 리브랜드(Mattermost → OKR.BEST, 14) | server `health.rule.filestore_disk_full.remediation`·`filestore_disk_low.remediation`·`node_container_memory_pressure.remediation`·`node_cpu_throttled.message`·`node_host_memory_low.message`·`.remediation`·`node_not_responding.remediation`·`oauth_probe_failed.message`·`open_signup_unverified.message.restricted`·`push_proxy_unreachable.remediation`·`tls_verify_outgoing_off.remediation`. webapp `onboarding_wizard.site_url.description`·`.hint_loopback`·`.test_unsuccessful` |
+| 신규 키 Mattermost 유지(5) | server `app.admin.get_latest_version.disabled.app_error`(Mattermost GitHub 릴리스 조회), `health.rule.cluster_not_enabled.message`·`cluster_not_enabled_at_scale.message`(Mattermost 참조 아키텍처 문서), `health.rule.push_test_proxy.message.hosted`(Mattermost사 푸시 서비스). webapp `admin.notices.enableSecurityFixAlertDescription`(Mattermost 보안 공지·릴리스 조회) |
+
+수정 건 `health.rule.push_test_proxy.remediation`의 "자체 호스팅 Mattermost Push Proxy"는 소프트웨어 이름이라 그대로 뒀다.
+
+**버린 것.**
+
+| 위치 | upstream | okrbest | 되살릴 조건 |
+|---|---|---|---|
+| `server/i18n`·`webapp/channels/src/i18n`·`i18n/glossary`의 `{cs,da,fi,hr,lt,nb-NO,pt}.json` 21파일 | 번역·용어 추가 | 버렸다. 포크가 지운 로캘이다(modify/delete) | 해당 없음 |
+| `i18n/baseline.json` | 모든 로캘 기준 커밋을 `0d4385d1` → `236fb5cd`로 이동 | 포크 값(`0d4385d1`) 유지 | 포크에서 translation run을 돌릴 때 포크 커밋으로 다시 잡는다 |
+
+`baseline.json`을 옮기면 `check_changes.mjs`가 이 PR을 translation run으로 판정해 174 error가 났다. 코드 변경이 섞임 75,
+`archiveRecursion` 키 41, baseline 이동 기준 불일치 등이다. 포크 값으로 두니 0 error였다. 12-02 `fa151da3` 절의 "그때마다 판단"에 따른 결정이다.
+
+**알려진 경고.** `check_changes` soft 경고는 334건이다. 대부분 upstream 번역에 남은 영어 단어 경고다(gossip·localhost 등).
+ko의 "leaves out \"Mattermost\"" 14건은 위 리브랜드 키다. en 용어집의 `doNotTranslate`가 ko 용어집의 `OKR.BEST` 대상어를
+보지 않아서 나며, 포크 리브랜드 기준으로는 예상된 경고다. server `nl.json`의 중복 id 3개는 반영 전 HEAD에도 있다
+(`84e17bc134` Weblate). 이번에 손대지 않았다.
+
+**검증(2026-12-03).** 반영 로그(ADD/MOD/REM) 밖의 키 변경 0건(41파일 전수 비교, 리브랜드 외 값은 upstream 새 값과 일치).
+`check_glossary` 143 terms·21 locales 통과, `node --test 'i18n/scripts/**/*.test.mjs'` 89/89, webapp `i18n-check-empty` exit 0,
+`check_icu` 오류 12117 → 7933(새 오류 줄 0), server `make i18n-check` 통과, `public/shared/i18n`·app `TestHealth*` 통과,
+`check_changes --upstream origin/master` 0 error.
+
+**ko 후속 후보.** 우리 값을 지킨 키 중 en이 뜻을 바꾼 것이 있다. 팀 최대 채널·사용자 설명에 "0이면 무제한"이 없고,
+Let's Encrypt 설명이 "여러 도메인 작동"으로 남았으며(en은 사이트 URL 호스트만), 브라우저 최소 버전이 옛 숫자다.
+별도 i18n 작업에서 다시 번역한다.
