@@ -147,14 +147,14 @@ func (a *App) BulkExport(rctx request.CTX, writer io.Writer, outPath string, job
 	}
 
 	rctx.Logger().Info("Bulk export: exporting teams")
-	teamNames, appErr := a.exportAllTeams(rctx, job, writer)
-	if appErr != nil {
-		return appErr
+	teamNames, err := a.exportAllTeams(rctx, job, writer)
+	if err != nil {
+		return model.AsAppError(err)
 	}
 
 	rctx.Logger().Info("Bulk export: exporting channels")
-	if appErr = a.exportAllChannels(rctx, job, writer, teamNames, opts.IncludeArchivedChannels); appErr != nil {
-		return appErr
+	if err = a.exportAllChannels(rctx, job, writer, teamNames, opts.IncludeArchivedChannels); err != nil {
+		return model.AsAppError(err)
 	}
 
 	rctx.Logger().Info("Bulk export: exporting users")
@@ -399,7 +399,7 @@ func (a *App) exportSchemes(rctx request.CTX, job *model.Job, writer io.Writer, 
 	}
 }
 
-func (a *App) exportAllTeams(rctx request.CTX, job *model.Job, writer io.Writer) (map[string]bool, *model.AppError) {
+func (a *App) exportAllTeams(rctx request.CTX, job *model.Job, writer io.Writer) (map[string]bool, error) {
 	afterId := strings.Repeat("0", 26)
 	teamNames := make(map[string]bool)
 	cnt := 0
@@ -426,7 +426,7 @@ func (a *App) exportAllTeams(rctx request.CTX, job *model.Job, writer io.Writer)
 
 			teamLine := importLineFromTeam(team)
 			if err := a.exportWriteLine(writer, teamLine); err != nil {
-				return nil, model.AsAppError(err)
+				return nil, err
 			}
 		}
 	}
@@ -434,7 +434,7 @@ func (a *App) exportAllTeams(rctx request.CTX, job *model.Job, writer io.Writer)
 	return teamNames, nil
 }
 
-func (a *App) exportAllChannels(rctx request.CTX, job *model.Job, writer io.Writer, teamNames map[string]bool, withArchived bool) *model.AppError {
+func (a *App) exportAllChannels(rctx request.CTX, job *model.Job, writer io.Writer, teamNames map[string]bool, withArchived bool) error {
 	afterId := strings.Repeat("0", 26)
 	cnt := 0
 	for {
@@ -463,7 +463,7 @@ func (a *App) exportAllChannels(rctx request.CTX, job *model.Job, writer io.Writ
 
 			channelLine := importLineFromChannel(channel)
 			if err := a.exportWriteLine(writer, channelLine); err != nil {
-				return model.AsAppError(err)
+				return err
 			}
 		}
 	}
@@ -752,7 +752,7 @@ func (a *App) exportAllPosts(rctx request.CTX, job *model.Job, writer io.Writer,
 
 			replies, replyAttachments, err := a.buildPostReplies(rctx, post.Id, withAttachments)
 			if err != nil {
-				return nil, err
+				return nil, model.AsAppError(err)
 			}
 
 			followers, followersErr := a.buildThreadFollowers(rctx, post.Id)
@@ -773,7 +773,7 @@ func (a *App) exportAllPosts(rctx request.CTX, job *model.Job, writer io.Writer,
 			if post.HasReactions {
 				postLine.Post.Reactions, err = a.BuildPostReactions(rctx, post.Id)
 				if err != nil {
-					return nil, err
+					return nil, model.AsAppError(err)
 				}
 			}
 
@@ -796,7 +796,7 @@ func (a *App) exportAllPosts(rctx request.CTX, job *model.Job, writer io.Writer,
 	}
 }
 
-func (a *App) buildPostReplies(rctx request.CTX, postID string, withAttachments bool) ([]imports.ReplyImportData, []imports.AttachmentImportData, *model.AppError) {
+func (a *App) buildPostReplies(rctx request.CTX, postID string, withAttachments bool) ([]imports.ReplyImportData, []imports.AttachmentImportData, error) {
 	var replies []imports.ReplyImportData
 	var attachments []imports.AttachmentImportData
 
@@ -808,16 +808,16 @@ func (a *App) buildPostReplies(rctx request.CTX, postID string, withAttachments 
 	for _, reply := range replyPosts {
 		replyImportObject := importReplyFromPost(reply)
 		if reply.HasReactions {
-			var appErr *model.AppError
-			replyImportObject.Reactions, appErr = a.BuildPostReactions(rctx, reply.Id)
-			if appErr != nil {
-				return nil, nil, appErr
+			var err error
+			replyImportObject.Reactions, err = a.BuildPostReactions(rctx, reply.Id)
+			if err != nil {
+				return nil, nil, err
 			}
 		}
 		if len(reply.FileIds) > 0 {
 			postAttachments, err := a.buildPostAttachments(reply.Id)
 			if err != nil {
-				return nil, nil, model.AsAppError(err)
+				return nil, nil, err
 			}
 			replyImportObject.Attachments = &postAttachments
 			if withAttachments && len(postAttachments) > 0 {
@@ -846,7 +846,7 @@ func (a *App) buildThreadFollowers(_ request.CTX, postID string) ([]imports.Thre
 	return followers, nil
 }
 
-func (a *App) BuildPostReactions(rctx request.CTX, postID string) (*[]ReactionImportData, *model.AppError) {
+func (a *App) BuildPostReactions(rctx request.CTX, postID string) (*[]ReactionImportData, error) {
 	var reactionsOfPost []imports.ReactionImportData
 
 	reactions, nErr := a.Srv().Store().Reaction().GetForPost(postID, true)
@@ -1223,7 +1223,6 @@ func (a *App) exportAllDirectPosts(rctx request.CTX, job *model.Job, writer io.W
 
 			// Handle attachments.
 			var postAttachments []imports.AttachmentImportData
-			var err *model.AppError
 			if len(post.FileIds) > 0 {
 				var attachmentsErr error
 				postAttachments, attachmentsErr = a.buildPostAttachments(post.Id)
@@ -1239,7 +1238,7 @@ func (a *App) exportAllDirectPosts(rctx request.CTX, job *model.Job, writer io.W
 			// Do the Replies.
 			replies, replyAttachments, err := a.buildPostReplies(rctx, post.Id, withAttachments)
 			if err != nil {
-				return nil, err
+				return nil, model.AsAppError(err)
 			}
 
 			if withAttachments && len(replyAttachments) > 0 {
