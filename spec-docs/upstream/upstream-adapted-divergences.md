@@ -6748,3 +6748,23 @@ upstream 결과물과 비교하면 반환 타입 관련 차이는 없다. 남은
 
 **검증(2026-12-03).** `go build ./channels/app/`, `go vet ./channels/app/`, appErrorReturn 기준선 vet 검사(`mattermost-govet -appErrorReturn`,
 exit 0) 통과. app `-run 'Export|BuildPostReplies|ReactionsOfPost'` 통과.
+
+## 테스트 서버 cleanup 뒤 메모리 해제 — app 헬퍼에서 untagged property 검사 두 줄을 버렸다
+
+**upstream**: [`8803b885`](https://github.com/mattermost/mattermost/commit/8803b885d76a6e2b339d69bd0dd5b4defa958fe9)
+(Release test servers once their test's cleanup shuts them down, #40537) — 4파일 +78/-52, 2026-12-03 sync 반영(사용자 결정 adapt)
+
+`api4/apitestlib.go`·`app/helper_test.go`·`app/platform/helper_test.go`·`jobs/helper_test.go`의 cleanup 본문을 `tearDown`으로 뽑고
+끝에서 `*th = TestHelper{}`로 헬퍼를 비우는 변경은 받았다. 병렬 테스트의 cleanup 클로저가 종료한 서버를 패키지 실행 끝까지
+붙잡지 않게 한다. 세 파일은 자동 병합됐고, 충돌은 `app/helper_test.go` 한 곳이었다. 포크 파일(`--ours`)에서 출발해 같은
+`tearDown`을 손으로 옮겼다.
+
+**버린 것.**
+
+| 위치 | upstream | 포크 | 되살릴 조건 |
+|---|---|---|---|
+| `server/channels/app/helper_test.go` `setupTestHelper` | `tb.Cleanup` 앞의 `th.observeUntaggedPropertyCalls()` | 없다. 메서드 자체가 포크에 없다(grep 0건). property 시스템 v2 계보의 "출처 태그 없는 property 호출" 감시 장치다 | property v2 계보를 들일 때 함께 들인다 |
+| `server/channels/app/helper_test.go` `tearDown` | `th.ShutdownApp()` 다음의 `th.checkNoUntaggedPropertyCaller(tb)` | 없다. 같은 이유다 | 같다 |
+
+**검증(2026-12-03).** `go vet`(app·api4·platform·jobs) 통과. `channels/jobs`·`channels/app/platform` 패키지 전체,
+app `-run 'TestGetJob|TestJob|Export|TestCreatePost$|TestUpdateChannel'`, api4 `-run 'TestGetJob|TestCreatePost$|TestGetUser$'` 통과.
