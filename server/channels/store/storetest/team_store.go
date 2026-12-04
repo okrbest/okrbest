@@ -442,11 +442,9 @@ func testTeamStoreSearchAll(t *testing.T, rctx request.CTX, ss store.Store) {
 	require.NoError(t, err)
 
 	_, err = ss.RetentionPolicy().Save(&model.RetentionPolicyWithTeamAndChannelIDs{
-		RetentionPolicy: model.RetentionPolicy{
-			DisplayName:      "Policy 1",
-			PostDurationDays: new(int64(20)),
-		},
-		TeamIDs: []string{q.Id},
+		DisplayName:      "Policy 1",
+		PostDurationDays: new(int64(20)),
+		TeamIDs:          []string{q.Id},
 	})
 	require.NoError(t, err)
 
@@ -897,11 +895,9 @@ func testTeamStoreGetAllPage(t *testing.T, rctx request.CTX, ss store.Store) {
 	require.NoError(t, err)
 
 	policy, err := ss.RetentionPolicy().Save(&model.RetentionPolicyWithTeamAndChannelIDs{
-		RetentionPolicy: model.RetentionPolicy{
-			DisplayName:      "Policy 1",
-			PostDurationDays: new(int64(30)),
-		},
-		TeamIDs: []string{o.Id},
+		DisplayName:      "Policy 1",
+		PostDurationDays: new(int64(30)),
+		TeamIDs:          []string{o.Id},
 	})
 	require.NoError(t, err)
 
