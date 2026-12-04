@@ -52,7 +52,7 @@ async function flagPostFlow(
 async function openPostDotMenu(post: any, channelsPage: any): Promise<void> {
     await post.hover();
     await post.postMenu.toBeVisible();
-    await post.postMenu.dotMenuButton.click();
+    await post.postMenu.openDotMenu();
     await channelsPage.postDotMenu.toBeVisible();
 }
 
