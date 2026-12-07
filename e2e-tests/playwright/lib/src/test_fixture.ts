@@ -20,6 +20,8 @@ import {getBlobFromAsset, getFileFromAsset} from './file';
 import {
     configureAIBridgeMock,
     createKeycloakUser,
+    createLdapGroup,
+    createLdapGroup,
     createLdapUser,
     createMockAIAgent,
     createNewUserProfile,
@@ -48,6 +50,7 @@ import {
     initSetup,
     isOutsideRemoteUserHour,
     ldapServerConfig,
+    linkLdapGroupToChannel,
     ensureOpenldap,
     makeClient,
     mergeWithOnPremServerConfig,
@@ -152,10 +155,12 @@ export class PlaywrightExtended {
 
     // ./server/openldap, ./server/keycloak, ./server/elasticsearch, ./server/opensearch, ./server/minio
     readonly generateLdapUser;
+    readonly createLdapGroup;
     readonly createLdapUser;
     readonly updateLdapUser;
     readonly deleteLdapUser;
     readonly ldapServerConfig;
+    readonly linkLdapGroupToChannel;
     readonly ensureOpenldap;
     readonly createKeycloakUser;
     readonly deleteKeycloakUser;
@@ -274,10 +279,12 @@ export class PlaywrightExtended {
 
         // ./server/openldap, ./server/keycloak, ./server/elasticsearch, ./server/opensearch, ./server/minio
         this.generateLdapUser = generateLdapUser;
+        this.createLdapGroup = createLdapGroup;
         this.createLdapUser = createLdapUser;
         this.updateLdapUser = updateLdapUser;
         this.deleteLdapUser = deleteLdapUser;
         this.ldapServerConfig = ldapServerConfig;
+        this.linkLdapGroupToChannel = linkLdapGroupToChannel;
         this.ensureOpenldap = ensureOpenldap;
         this.createKeycloakUser = createKeycloakUser;
         this.deleteKeycloakUser = deleteKeycloakUser;
