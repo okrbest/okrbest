@@ -62,7 +62,7 @@ export default class AppCommandProvider extends Provider {
             return false;
         }
 
-        this.appCommandParser.getSuggestions(pretext).then((suggestions) => {
+        this.debounceServerRequest(() => this.appCommandParser.getSuggestions(pretext).then((suggestions) => {
             const element: React.ElementType[] = [];
             const matches = suggestions.map((suggestion) => {
                 switch (suggestion.type) {
@@ -98,7 +98,7 @@ export default class AppCommandProvider extends Provider {
                     components: element,
                 }],
             });
-        });
+        }));
         return true;
     }
 

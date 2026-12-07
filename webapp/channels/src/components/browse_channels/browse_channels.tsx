@@ -30,7 +30,6 @@ import './browse_channels.scss';
 
 const CHANNELS_CHUNK_SIZE = 50;
 const CHANNELS_PER_PAGE = 50;
-const SEARCH_TIMEOUT_MILLISECONDS = 100;
 export enum Filter {
     All = 'All',
     Public = 'Public',
@@ -338,7 +337,7 @@ export default class BrowseChannels extends React.PureComponent<Props, State> {
                     this.setState({searchedChannels: [], searching: false});
                 }
             },
-            SEARCH_TIMEOUT_MILLISECONDS,
+            Constants.SEARCH_TIMEOUT_MILLISECONDS,
         );
 
         this.searchTimeoutId = searchTimeoutId;

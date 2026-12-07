@@ -65,7 +65,7 @@ export default class GenericChannelProvider extends Provider {
         const normalizedPretext = pretext.toLowerCase();
         this.startNewRequest(normalizedPretext);
 
-        this.autocompleteChannels(
+        this.debounceServerRequest(() => this.autocompleteChannels(
             normalizedPretext,
             (channels: Channel[]) => {
                 if (this.shouldCancelDispatch(normalizedPretext)) {
@@ -79,7 +79,7 @@ export default class GenericChannelProvider extends Provider {
                     component: GenericChannelSuggestion,
                 });
             },
-        );
+        ));
 
         return true;
     }
