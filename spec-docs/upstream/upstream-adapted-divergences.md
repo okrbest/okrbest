@@ -6877,3 +6877,45 @@ ko의 "leaves out \"Mattermost\"" 14건은 위 리브랜드 키다. en 용어집
 **ko 후속 후보.** 우리 값을 지킨 키 중 en이 뜻을 바꾼 것이 있다. 팀 최대 채널·사용자 설명에 "0이면 무제한"이 없고,
 Let's Encrypt 설명이 "여러 도메인 작동"으로 남았으며(en은 사이트 URL 호스트만), 브라우저 최소 버전이 옛 숫자다.
 별도 i18n 작업에서 다시 번역한다.
+
+## 그룹 syncable 권한 강화 — 소스는 다 받고, 제외한 TileButton 테스트 블록과 북마크 prop을 버렸다
+
+**upstream**: [`57c9785e`](https://github.com/mattermost/mattermost/commit/57c9785ecd10682caee53f5073c33eb0bcb9466a)
+(MM-71576: Update group syncable handling, #39632) — 14파일 +1542/-64, 2026-12-08 sync 반영(사용자 결정 adapt)
+
+소스 13파일은 upstream 그대로 받았다. 그룹을 팀에 연결·해제할 때 `invite_user` 대신 `manage_team`을 요구하고, 채널 연결 때
+팀 syncable이 없거나 지워졌으면 그 팀의 `manage_team`을 요구한다. 시스템 콘솔 그룹 쓰기 권한이 없는 사람은
+`manage_channel_roles`도 있어야 한다. 팀 syncable을 지울 때 그 팀 채널의 syncable만 지운다. webapp 그룹 메뉴·"Add groups"·
+"Add other groups to this team"도 같은 권한으로 막는다.
+
+**버린 것.**
+
+| 위치 | upstream | 포크 | 되살릴 조건 |
+|---|---|---|---|
+| `webapp/channels/src/components/post_view/channel_intro_message/add_members_button.test.tsx` | "Add people button (more than limit)" describe 블록의 group-constrained 테스트에 `manage_channel_roles` 상태를 주고, 권한 없는 경우 테스트를 추가 | 블록이 없다. 제외한 cd3a263d(#39030 Compass TileButton 이관)가 만든 블록이다. 포크 파일을 유지하고 같은 검증 2건(권한 있으면 "Add groups" 표시, 없으면 미표시)을 `ToggleModalButton`·텍스트 조회로 새로 썼다 | compass-ui 계보(70658e18)를 들일 때 upstream 블록으로 바꾼다 |
+| `webapp/channels/src/components/channel_header_menu/channel_header_menu_items/channel_header_public_private_menu.test.tsx`(신규) | `defaultProps`에 `isChannelBookmarksEnabled: false` | 그 줄을 뺐다. 포크가 `b1914c9d66`(Slack식 채널 헤더 재구성)에서 이 메뉴의 prop을 없앴다. 남기면 DOM 속성 경고로 테스트가 실패한다 | 포크 헤더가 북마크 prop을 되살리면 함께 되살린다 |
+
+**검증(2026-12-08).** 새 add_members_button 테스트 2건은 변경 전 소스에서 실패하고 변경 후 통과했다. webapp jest
+`channel_intro_message`·`channel_header_menu` 22스위트 77건 통과. 서버 `go build ./...`, api4 `-run Group`, sqlstore
+`TestGroupStore`, app `-run Group`(`0b70e677` 반영 뒤) 통과.
+
+## MS Calendar 번들 2.1.0 — 포크가 뺀 이웃 줄을 지키고 mscalendar 줄만 올렸다
+
+**upstream**: [`d5f4c8e6`](https://github.com/mattermost/mattermost/commit/d5f4c8e6478151e9f1be22df34b5d5b838c6f5d8)
+(Bumping MS Calendar release to 2.1.0, #40551) — 1파일 +1/-1, 2026-12-08 sync 반영(사용자 결정 adapt)
+
+`server/Makefile`의 `PLUGIN_PACKAGES`에서 `mattermost-plugin-mscalendar`를 v2.0.0 → v2.1.0으로 올렸다. 충돌은 문맥 때문이다.
+upstream 문맥에는 playbooks·agents·boards 줄이 있는데 포크는 spec 034(`45dbe838f1`)에서 이 셋을 뺐다.
+
+번들 플러그인 버전 올림은 라이선스를 확인하고 받는다(Legal Hold 2ba31db3·MS Teams Meetings b20499b5·Dataminr 47725455 제외 기준).
+`mattermost/mattermost-plugin-mscalendar`는 공개 저장소이고, v2.0.0·v2.1.0 태그의 `LICENSE.txt` 원문이 모두 Apache License 2.0이다.
+`min_server_version`은 두 태그 모두 12.0.0이다. 포크 플러그인과 ID가 겹치지 않는다(spec 034 대상은 playbooks·boards·agents·Google Calendar).
+
+**버린 것.**
+
+| 위치 | upstream | 포크 | 되살릴 조건 |
+|---|---|---|---|
+| `server/Makefile` `PLUGIN_PACKAGES` 문맥 | playbooks-v2.12.1·agents-v2.13.0·boards-v10.2.0 줄이 mscalendar 위에 있다 | 세 줄이 없다(spec 034, 포크 플러그인과 ID가 같아 공식판이 포크를 덮어쓴다) | 해당 없음. spec 034 결정을 유지한다 |
+
+**검증(2026-12-08).** `make -pn`의 `PLUGIN_PACKAGES`에 `mattermost-plugin-mscalendar-v2.1.0`이 들어가고 세 플러그인은 없다.
+`https://plugins.releases.mattermost.com/release/mattermost-plugin-mscalendar-v2.1.0.tar.gz`와 `.sig` 모두 HTTP 200이다.
