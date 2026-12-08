@@ -3,15 +3,70 @@
 `HEAD`에 반영되지 않은 `upstream-master`(mattermost/mattermost) 커밋 목록 (오래된 순).
 `/speckit-sync` 스킬이 이 목록을 갱신·소비한다. 반영 완료된 커밋은 목록에서 제거된다.
 
-- 갱신일: 2026-12-03 16:16
+- 갱신일: 2026-12-08 12:11
 - 기준: `git log HEAD..upstream-master` − 처리 완료(cherry-pick/adapt 커밋 본문의 upstream 참조, 하단 부록의 제외·spec 전환)
-- 남은 커밋: 1개
+- 남은 커밋: 56개
 
-**마지막 반영 커밋:** `759ac76a` | [Fix wide tables in dialog header (#40484)](https://github.com/mattermost/mattermost/commit/759ac76aed9784cd0c737c2392c1006cb4fb3d7b) | 2026-12-02
+**마지막 반영 커밋:** `1c84daba` | [\[MM-70602\] Correct content-extraction docs to match server behaviour (#40593)](https://github.com/mattermost/mattermost/commit/1c84daba570df739a9ae0b55f9a3b918090bac4a) | 2026-12-03
 
 | 커밋 해시 | 커밋 제목 | 커밋 일자 |
 |---|---|---|
-| 69931fdb | [Monthly maintenance (2026-12): Upgrade sass to 1.108.2 (#40525)](https://github.com/mattermost/mattermost/commit/69931fdb8954ae9ab1a77e5ce86807ad16b08a56) | 2026-12-03 |
+| efcd3743 | [\[MM-72376\] Unify webapp copy-to-clipboard code and fix token copy button contrast in dark themes (#40467)](https://github.com/mattermost/mattermost/commit/efcd3743698ae7e810a5b8060e8fd1805c0b121d) | 2026-12-04 |
+| c740c122 | [Promote rich text editor to GA: remove feature flag, move setting to display, admin default (#40578)](https://github.com/mattermost/mattermost/commit/c740c122498a56b43fdcc84464f1b496c97ecc00) | 2026-12-04 |
+| b583e39b | [\[MM-56586\] Exclude deactivated users and former team members from recently active users (#40641)](https://github.com/mattermost/mattermost/commit/b583e39bf9b4d8d7f11d63b80d524b63daf3c4da) | 2026-12-04 |
+| 398a962e | [\[MM-72653\] Add a Site Health rule for servers running Mattermost as root (#40630)](https://github.com/mattermost/mattermost/commit/398a962e18dbfeb6aba4533aef154e6e8e3a6988) | 2026-12-04 |
+| 00280ab1 | [\[MM-72306\] Support Packet: collect OS release, kernel release and container detection on Linux and macOS (#40390)](https://github.com/mattermost/mattermost/commit/00280ab19c615bd6450d654dd029785aa4f3b405) | 2026-12-04 |
+| 8c775eb1 | [Fix missing gap between adjacent Compass buttons (#40621)](https://github.com/mattermost/mattermost/commit/8c775eb1a26660dc67d26cc15c1daec6675b2580) | 2026-12-04 |
+| 1e76e038 | [\[MM-53482\] Remove leftover "Enable Preview Features" server code (#40644)](https://github.com/mattermost/mattermost/commit/1e76e038f46ed8dafc38817da4d1dceb09cc2e82) | 2026-12-04 |
+| fbe4bdc2 | [fix(e2e): keep the post attribute text chip capped when a plugin re-injects Compass CSS (#40570)](https://github.com/mattermost/mattermost/commit/fbe4bdc26d8884b8828ebe3c1dc0a65babe3eafa) | 2026-12-04 |
+| fef9bd8d | [MM-71005: Make property option errors and attribute admin strings translatable (#40584)](https://github.com/mattermost/mattermost/commit/fef9bd8d3aa772dfff41be58e21ab1c2caefb1c4) | 2026-12-04 |
+| f6eee873 | [fix(e2e): repair post_attributes_roles.spec.ts on master (#40633)](https://github.com/mattermost/mattermost/commit/f6eee87367cc3250251bcc09a0366f769d75b73a) | 2026-12-04 |
+| ea139778 | [Add audit logging for session attribute changes (#40529)](https://github.com/mattermost/mattermost/commit/ea139778ddbe5c3b16529828050a8e69e61a5475) | 2026-12-04 |
+| a910510f | [fix(e2e): open the post dot menu with Enter so a resting pointer can't open Remind (#40631)](https://github.com/mattermost/mattermost/commit/a910510fa9a4ca37d13644911d3ef6c36323074b) | 2026-12-04 |
+| 9cba46b6 | [Add opt-in agentMode and host-owned onStop to composer and ThreadViewer (#40530)](https://github.com/mattermost/mattermost/commit/9cba46b6ce824ff07d46508cb883df009871fc37) | 2026-12-04 |
+| f6355112 | [Bumping prepackaged jira version to v5.1.1 (#40652)](https://github.com/mattermost/mattermost/commit/f63551128cc9fd1392292fc91b3ad639729e4f9f) | 2026-12-04 |
+| 90f7a0a6 | [MM-72235: Add app-level test for shared channel guest role sync (#40651)](https://github.com/mattermost/mattermost/commit/90f7a0a6d10ce7368414c028bce883a417ce63a5) | 2026-12-04 |
+| 8df38c54 | [MM-72295: Apply RestrictLinkPreviews to attachment, block and Open Graph images (#40569)](https://github.com/mattermost/mattermost/commit/8df38c545e4d2630bbf5a0910d979db1820d4fb5) | 2026-12-04 |
+| da6f83e3 | [Use compass-ui SectionNotice for alert boxes in token flows and elsewhere (#40622)](https://github.com/mattermost/mattermost/commit/da6f83e3d924e107269756e8cb5951dc43262f82) | 2026-12-04 |
+| 3db999a5 | [drip: go 1.27: promoted struct literal fields in store tests (MM-70633) (#40639)](https://github.com/mattermost/mattermost/commit/3db999a588ed689d5ad35deff2b669f61742d5ee) | 2026-12-04 |
+| c5122a5f | [MM-71793: Write shared channel test tool server logs to per-server directories (#39902)](https://github.com/mattermost/mattermost/commit/c5122a5f3bcb67f875c0d04fe81b666a1d019c33) | 2026-12-04 |
+| 4afdd490 | [Fix RenderHTML panic on a whitespace-only fenced code info string (#39313)](https://github.com/mattermost/mattermost/commit/4afdd490948bd1e3edd23195d7962a7353dd0287) | 2026-12-04 |
+| 0fd6090b | [Migrate composer menus to Compass PopoverMenu and MenuItem (#40585)](https://github.com/mattermost/mattermost/commit/0fd6090b9c140984dbe06d1dd40b3c6bb23748cf) | 2026-12-04 |
+| 14ded6b2 | [Render the composer emoji picker in a Compass popover (#40614)](https://github.com/mattermost/mattermost/commit/14ded6b28cf9a800fc72f37ab95295ae954a2095) | 2026-12-04 |
+| c75860f6 | [Resolve request locale outside the translations lock (#40661)](https://github.com/mattermost/mattermost/commit/c75860f69d05de4feb4ae305afdb579192ffa2f3) | 2026-12-04 |
+| 708ee29c | [Expose Browse Channels type filter options as radio menu items (#40625)](https://github.com/mattermost/mattermost/commit/708ee29ce31e4d5fb9537107756d9afce218dbd2) | 2026-12-04 |
+| bd8154dc | [Remove legacy Integrated Boards code from core (#40297)](https://github.com/mattermost/mattermost/commit/bd8154dc8ee8f564f2b03eceeb72090c544ed44d) | 2026-12-04 |
+| a289e805 | [MM-72666: Use lib/pq v1.12.3 with upstream's fix for stuck connections (#40657)](https://github.com/mattermost/mattermost/commit/a289e805ebf21240f1c82e205c0682af6855c0e7) | 2026-12-04 |
+| 7195034e | [\[MM-71848\] Skip delete operations when the bulk indexing job rebuilds empty indexes (#40449)](https://github.com/mattermost/mattermost/commit/7195034e19748eddd86fc267df04e33df75363a0) | 2026-12-04 |
+| a3c9fb48 | [\[MM-71371\] Fix Korean and Japanese search false positives with CJK analyzers (#40674)](https://github.com/mattermost/mattermost/commit/a3c9fb48870bc680a9be30b21c9dc61b67d2d066) | 2026-12-04 |
+| d8f0cfaf | [Upgrade nock to 15 and replace node-fetch with native fetch in tests (#40612)](https://github.com/mattermost/mattermost/commit/d8f0cfaf62abd19cede646122019a100cdaf4523) | 2026-12-04 |
+| 10bd4645 | [MM-72158: Add SamlResponseXMLLimits feature flag (#40675)](https://github.com/mattermost/mattermost/commit/10bd46456aa58c05f226ab1887cc868337c7c7d2) | 2026-12-04 |
+| e60904ce | [Update @mattermost/compass-ui to 0.1.0-alpha.37 (#40656)](https://github.com/mattermost/mattermost/commit/e60904ce810458221a4ce7c59d2ab40cb3f23beb) | 2026-12-04 |
+| e32a1de3 | [Migrate StatusIcon to Compass StatusBadge (#39036)](https://github.com/mattermost/mattermost/commit/e32a1de36a2ce74bce8c03c4ded0f1a7e258fe9f) | 2026-12-04 |
+| b48c8d34 | [\[MM-71989\] Verify file store TLS and migration plans in db migrate/downgrade (#40450)](https://github.com/mattermost/mattermost/commit/b48c8d34dbc73a31fed1d64d11e96716cad2120f) | 2026-12-04 |
+| d088f5a5 | [\[MM-72652\] Health check: report why HA is enabled but not running (#40628)](https://github.com/mattermost/mattermost/commit/d088f5a5dec78aa38cb268a3d314132d5c087167) | 2026-12-05 |
+| 48fe1c2b | [\[MM-72650\] Add health check rule for CJK analyzers enabled without a CJK analysis plugin (#40626)](https://github.com/mattermost/mattermost/commit/48fe1c2bee642050fc1ef7aae20ce3336c30cd94) | 2026-12-05 |
+| 38ef2a80 | [docs: state which S3-compatible services are tested (#40635)](https://github.com/mattermost/mattermost/commit/38ef2a80a96b3d2dfd23f0f91dcecd65c28e55a7) | 2026-12-05 |
+| 5ce5eb3a | [\[MM-67700\] Fix saving channel bookmarks whose auto-filled title is over 64 characters (#40636)](https://github.com/mattermost/mattermost/commit/5ce5eb3a5224ac1fc42f2608db7e5f5fb4903ba4) | 2026-12-05 |
+| 76bbbec2 | [\[MM-72717\] Render code spans and clickable URLs in Site Health finding text (#40684)](https://github.com/mattermost/mattermost/commit/76bbbec20f3c7b448a4bc9f8d5327c02a32b3287) | 2026-12-06 |
+| 54d229fb | [\[MM-72537\] Build health node snapshots and pick the leader in one function for live checks and packets (#40573)](https://github.com/mattermost/mattermost/commit/54d229fba8c6f4d4688bc9102ad3f8b5aeb15740) | 2026-12-06 |
+| aa33c01e | [\[MM-72154\] Let reviewers verify downloaded data spillage reports have not been tampered with (#40237)](https://github.com/mattermost/mattermost/commit/aa33c01e1f87cd546b1fb48196b672c7b7f44c88) | 2026-12-07 |
+| d7e67e84 | [docs: update deprecated and broken contribution guideline links in CONTRIBUTING.md (#40219)](https://github.com/mattermost/mattermost/commit/d7e67e84748096bc20c5d47dd0e1ea70aea286fe) | 2026-12-07 |
+| c87f3e0f | [Keep root.html quotes in webpack build; widen subpath E2E triggers (#40694)](https://github.com/mattermost/mattermost/commit/c87f3e0f0fca0100ed3b72157559ed98fa30a6b9) | 2026-12-07 |
+| a99f2d50 | [\[MM-60565\] Reduce autocomplete requests sent while typing (#40643)](https://github.com/mattermost/mattermost/commit/a99f2d503bffb257c23ed677e2fd9fb084514dda) | 2026-12-07 |
+| c2f2f897 | [Update request URL length handling (#40672)](https://github.com/mattermost/mattermost/commit/c2f2f897f112b1f49f6cf33246a8e687333ae97c) | 2026-12-07 |
+| bcccd355 | [\[MM-72540\] Add foundational models for consolidated access evaluation (#40611)](https://github.com/mattermost/mattermost/commit/bcccd355a5e1fffc18257d390526604800156111) | 2026-12-07 |
+| 6b04ca5b | [MM-71577: adjust channel update handling (#39631)](https://github.com/mattermost/mattermost/commit/6b04ca5bcc737a14499f8d960b3f43ef8de5298c) | 2026-12-07 |
+| 0694f66c | [Add HasPermissionToChannelAction to server plugin API (#40618)](https://github.com/mattermost/mattermost/commit/0694f66c1f80ede1ea70e8355a8bd8a013557f34) | 2026-12-07 |
+| b9e4bca7 | [Fix races and leaks when PDF preview changes file or zooms (#40623)](https://github.com/mattermost/mattermost/commit/b9e4bca75fb454ecb0bd37563b068a3316593f18) | 2026-12-07 |
+| 49657576 | [Improve input handling for plugin post updates and pluginapi flow dialogs (#40664)](https://github.com/mattermost/mattermost/commit/49657576160ec69a5658dc4b55f2f6dd69b65485) | 2026-12-07 |
+| b675b9c2 | [Translations (2026-12-07): weekly run for master (#40695)](https://github.com/mattermost/mattermost/commit/b675b9c2ec3e0ccf1ade04b7e1f1fa67cb3b8d6a) | 2026-12-07 |
+| 05fc3bdb | [\[MM-70901\] Wrap long attribute unique name on definition screen (#40733)](https://github.com/mattermost/mattermost/commit/05fc3bdb5a5a4ae46c72135a0538ade0d6d65a6b) | 2026-12-07 |
+| 7c0b15ba | [\[MM-71718\] Property value bounds: stored-value checks (#39856)](https://github.com/mattermost/mattermost/commit/7c0b15ba78e4b002b12f9226847b8f1dcb31a6a5) | 2026-12-07 |
+| 86f041a9 | [MM-71830 Add preview element to interactive dialogs (#39960)](https://github.com/mattermost/mattermost/commit/86f041a9e359bab149b5c0f4614f6b7a19103e37) | 2026-12-07 |
+| e06d62fb | [Fix flaky TestGetSupportPacketStats (#40734)](https://github.com/mattermost/mattermost/commit/e06d62fb8f80c98e7a3d362f1fd1df30a7bfec08) | 2026-12-07 |
+| f1b6c1d1 | [fix(e2e): wait for the listing's own search response in Global Attributes helpers (#40660)](https://github.com/mattermost/mattermost/commit/f1b6c1d194b8058616d3b76cbe1e31aba9df641a) | 2026-12-08 |
+| f7a670b3 | [MM-72366: Unskip TestScheduledPostUploadFileAttachmentABACEnforcement (#40494)](https://github.com/mattermost/mattermost/commit/f7a670b3aca2670c7d27b4b7de5badf0b7f39f54) | 2026-12-08 |
 
 ## 제외된 커밋
 
@@ -754,6 +809,16 @@
 
 | d657996b | [MM-71693 - Pass channel attribute values from mmctl (#40340)](https://github.com/mattermost/mattermost/commit/d657996b92709844b80487a30262a8f554f73795) | 제외한 32f0945b(MM-71692 필수 채널 속성 요구, #40252)와 같은 커밋 묶음의 mmctl·local API 확장이라 토대가 없다 — 채널 속성 계보(e86491ad → … → bea18569 → 6338ffdc)·property v2 미도입. 27파일 +4519/-42: mmctl channel attributes list/fields/set 신규, channel create/unarchive/modify --private에 속성 값 플래그, local API ChannelCreateRequest·properties_local.go, mmctl client 메서드 7개·mocks, docs/main 2파일·mmctl rst 4개. MISSING PATHS 11개(api4/properties.go modify/delete·properties_local.go·mmctl channel_attributes*.go 등). 공용 파일(channel_local.go·app/channel.go·mmctl channel.go·client.go) hunk는 전부 속성 배선. 유일한 비속성 hunk인 mmctl printer.go statLine(이미 복수형인 엔티티에 s 중복 방지)은 새 명령 'channel attributes list'에서만 드러나 떼어 받을 실익이 없다. 채널 속성 도입 결정 시 계보와 함께 재검토. |
 
+| 290188c9 | [\[MM-72363\] Post attributes composer: chips, menus above the chip, one chip per attribute (#40474)](https://github.com/mattermost/mattermost/commit/290188c98ad831ca75ae8f142757389093e5b8d4) | [게시물 속성 계보와 함께 재검토] 제외한 게시물 속성(post attributes) 계보(뿌리 36af1ee5 #37829, bb72eeb7 #38134, 69d345c9 #38735, 2a515687 #39796, 2bc54cc8 #40218 — property 시스템 v2 48f2fd08 위)의 작성기 칩 UI 후속이다. 칩 내부 제거 버튼·위로 열리는 옵션 메뉴·속성당 칩 하나·접근성 라벨·e2e 보강인데, 수정 대상 components/post_attributes/·user_multiselector/·utils/property_options.ts·e2e post_attributes/ 스펙이 포크에 없다. 포크에 있는 advanced_text_editor.test.tsx 변경과 en.json post_attributes.* 키 3개도 이 기능 전용이다 |
+
+| 76507043 | [MM-71694 - Refuse required channel attributes nobody can fill and deleting options channels use (#40282)](https://github.com/mattermost/mattermost/commit/765070436535851461333c842b7c11ed76d2e5c1) | 제외한 채널 속성 계보(e86491ad foundation → 4ce99ddd assignment → 75a26632 display·banner → 035e5461 polish)와 Global Attributes(Attribute Management) 계보(38b66d22 → 4ec0fe9c → … → 388f9b07), 그 토대인 property 시스템 v2(48f2fd08) 위의 후속이라 얹을 토대가 없다. 채널 생성자가 채울 수 없는 필수 속성 거부·채널이 쓰는 옵션 삭제 거부·새 채널 관리자 DM·GM 전환/비공개 전환/보관 해제 때 필수 값 입력인데, 66파일 중 50개(api4/properties.go·property_options.go·app/properties/access_control_attribute_validation.go·system_attributes·classification_markings·properties.yaml·e2e 전부)가 포크에 없다. 포크에 있는 16파일(property_value_store와 retry/timer layer·mock, client4, audit_events, en.json 등)은 이 기능 전용 메서드·상수 추가뿐이라 단독으로 받으면 호출처 없는 코드가 된다 |
+
+| 7aa771f7 | [drip: go 1.27: promoted struct literal fields in app/properties tests (MM-70633) (#40580)](https://github.com/mattermost/mattermost/commit/7aa771f7872d927ef49bfce67c863c05e5c39bde) | Go 1.27 임베디드 필드 리터럴 정리(model.Grant{Identity: model.Identity{…}} → model.Grant{Type, ID, …})인데 model.Grant·model.Identity가 포크에 없다. 두 타입은 제외한 MM-70033 property field 권한 연작(4311c47a → bcd69221 → a44c92ad → 7709b2f9, property 시스템 v2·v3 계보 위)에서 온다. 5파일 중 3개(access_control_permissions_test.go·legacy_echo_test.go·options_omitted_test.go)가 포크에 없고, 남은 access_control_field_test.go·access_control_value_test.go에도 고칠 Grant 리터럴이 없다. 같은 drip 시리즈 bc397924·6cf84482·1fc32d8b는 대상 코드가 있어 반영했다 |
+
+| 077e8445 | [\[MM-72246\] Require Enterprise Advanced licence for Post Attributes (#40330)](https://github.com/mattermost/mattermost/commit/077e8445188e8195f0e1eacacde7bbd4e84e5401) | [게시물 속성 계보와 함께 재검토] 제외한 게시물 속성(post attributes) 계보(뿌리 36af1ee5 #37829, bb72eeb7 #38134, 2a515687 #39796, 290188c9 #40474 — property 시스템 v2 48f2fd08 위)의 라이선스 요건 상향(Enterprise → Enterprise Advanced)이다. 27파일 중 19개(api4/properties.go·property_options.go·post_property_values_*_test.go·global_attribute_listing.go·use_allowed_resource_types.ts·e2e post_attributes/ 등)가 포크에 없고, 포크에 있는 app/post.go·api4/post_utils.go에는 FeatureFlags.PostAttributes 분기가, selectors/entities/general.ts에는 isPostAttributesEnabled가, server en.json에는 api.property.post_attributes.license.app_error 키가 없어 바꿀 대상이 없다 |
+
+| 9f35ccb2 | [fix(e2e): repair convert_to_private_required_attribute.spec.ts on master (#40571)](https://github.com/mattermost/mattermost/commit/9f35ccb2c0b0e39d47a9a020d6cdb3be7c503da8) | 제외한 채널 속성 계보(e86491ad → 4ce99ddd → 75a26632, 필수 채널 속성 76507043 #40282 등 — property 시스템 v2 위)의 e2e 수정이다. 대상 convert_to_private_required_attribute.spec.ts(비공개 전환 시 필수 채널 속성 입력)가 포크에 없다 |
+
 ## spec 전환 커밋
 
 | 커밋 해시 | 커밋 제목 | spec |
@@ -804,6 +869,10 @@
 | 1a6017d3 | [Monthly maintenance (2026-12): Update webapp dependencies (#40512)](https://github.com/mattermost/mattermost/commit/1a6017d320a01fa9560e22ddef487dae9ff973ac) | webapp-deps-2026-12 (가칭) — spec 033(033-webapp-deps-ts7, 2026-10·11분)과 같은 방식으로 구현한다: TipTap·@mattermost/compass-ui 버전은 옮기지 않고, package.json 버전만 옮긴 뒤 npm install로 package-lock.json을 재생성(lock-only 2회), check-types·jest·lint 기준선 비교와 빌드로 검증. 이번 분은 메이저 업이 많다 — memoize-one 7·@redux-devtools/extension 4·serialize-error 13(ESM 전용, jest transform), emoji-regex 11, stylelint 17(deprecation 규칙 2개 끔), @stylistic/eslint-plugin 6·eslint-plugin-formatjs 8(indent 자동 수정 8파일), rollup 4(ESM 설정), chart.js 4. 31파일, 충돌 9개(package.json 3개·lock·jest.config·apps.ts·system_analytics.test·Cypress 1개, global_attributes use_graph_row_dnd는 제외 계보라 부재). |
 
 | f7602113 | [\[MM-72225\] Entities: richer cards, close restores underlay, CVSS badge layout (#40289)](https://github.com/mattermost/mattermost/commit/f7602113e0b4a858e5673b0d72d7ac45969d8f09) | entities-framework (가칭, 착수 보류 — FeatureFlags.Entities 기본 off·사용 플러그인 없음) — 917da7e2의 후속. 엔티티 카드 표현 확장(mm_fields 필드 블록), 카드 닫을 때 아래 화면 복원, CVSS 배지 레이아웃. 42파일 +2679/-199, HEAD 부재 16경로(entities/registry.go·model/entity_card·entity_badge·post_entity·mm_fields, webapp block_renderer/fields_block·entity_mention, 플러그인 개발자 문서 entities.md). |
+
+| 69931fdb | [Monthly maintenance (2026-12): Upgrade sass to 1.108.2 (#40525)](https://github.com/mattermost/mattermost/commit/69931fdb8954ae9ab1a77e5ce86807ad16b08a56) | webapp-deps-2026-12 (가칭) — 1a6017d3과 한 작업으로 묶는다. 1a6017d3의 sass 1.80.5→1.91.0 범프에 의존한다. sass 1.108.2 범프와 SCSS 32파일의 선언 순서 변경(mixed-decls, Sass 1.92+)을 함께 받는다. 충돌 SCSS 5개(user_sync_modal·system_role_permissions·alert_banner·_structure·_backstage)는 포크 값을 지키고 순서만 옮긴다. 포크 자체 SCSS(sass/okrbest/ 등)의 mixed-decls 패턴도 점검한다 |
+
+| f8fa9df9 | [Redesign the message composer: move controls into a + menu (#40133)](https://github.com/mattermost/mattermost/commit/f8fa9df9543dded3789e50e2f9f0047a4eadf8dc) | composer-plus-menu (가칭) — 작성창 왼쪽 + 메뉴(첨부·이모지·속성·서식 토글)·tour tip·Agents 대화용 agent mode를 포크 Lexical 작성창(0fa2713b TipTap 제외, 2026-09-17 결정) 위에 설계해 들인다. 63파일 +3526/-1947, 충돌 25개(advanced_text_editor·use_editor_emoji_picker·use_rewrite·use_burn_on_read·ai_actions_menu·rewrite_menu·file_upload·menu·post_priority_picker·en.json, toggle_formatting_bar.tsx modify/delete). 게시물 속성(post_attributes_button·field_picker)·TipTap(wysiwyg_editor.scss) 부분은 제외 계보라 받지 않는다. spec 014(Slack식 디자인) 작성창 방향, 인용 버튼(14d1483e) 등 포크 자체 기능과의 공존, 포크 Agents 플러그인의 agent mode 필요 여부를 함께 정한다. UI 작업이라 디자인 스킬 3종 흐름을 따른다 |
 
 ## Mattermost 비공개 사설 모듈 커밋
 
