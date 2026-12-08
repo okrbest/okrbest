@@ -6919,3 +6919,27 @@ upstream 문맥에는 playbooks·agents·boards 줄이 있는데 포크는 spec 
 
 **검증(2026-12-08).** `make -pn`의 `PLUGIN_PACKAGES`에 `mattermost-plugin-mscalendar-v2.1.0`이 들어가고 세 플러그인은 없다.
 `https://plugins.releases.mattermost.com/release/mattermost-plugin-mscalendar-v2.1.0.tar.gz`와 `.sig` 모두 HTTP 200이다.
+
+## 번역 불가 영어 원문 수정 — 문구·복수형은 받고, product switcher 에디션 배지를 버렸다
+
+**upstream**: [`20c5bcfe`](https://github.com/mattermost/mattermost/commit/20c5bcfe6890779188560fd0a0f6de993c00ac44)
+(MM-71005: Fix English source strings that cannot be translated correctly, #40601) — 10파일 +61/-27, 2026-12-08 sync 반영(사용자 결정 adapt)
+
+server 토큰 만료 DM 두 개를 복수형 키(`app.notify_expiring_access_tokens.bot_dm_days`·`dm_days`, one/other)로 바꾸고
+`T(id, bucket, …)`로 고르는 변경, Global Relay 포트 오류 문구, Plugin Management의 하드코딩 `'Plugin disabled by feature flag'`를
+`admin.plugin.disabled_by_feature_flag` 키로 감싼 변경, 부재 경고 "is out of office." 소문자화(테스트·Cypress 기대값 포함)는
+upstream 그대로 받았다.
+
+**버린 것.**
+
+| 위치 | upstream | 포크 | 되살릴 조건 |
+|---|---|---|---|
+| `webapp/channels/src/components/global_header/left_controls/switch_product_menu/switch_product_edition_menuitem.tsx`·`.test.tsx` | 에디션 배지 "Team Edition"·"Entry Edition" 하드코딩을 i18n 키로 | 파일이 없다. 포크가 spec 017(`f95ba5a8d7`, Slack식 레일·팀 드롭다운)에서 product switcher를 없앴다. 이 파일을 만든 913291dd(#38561)도 같은 사유로 제외했다 | 해당 없음. spec 017 결정을 유지한다 |
+| `webapp/channels/src/components/global_header/left_controls/left_controls.scss` | 배지 스타일 1줄 | 파일이 없다. 같은 이유다 | 같다 |
+| `webapp/channels/src/i18n/en.json` | `globalHeader.productSwitcherMenu.editionMenuitem.entryEditionBadge`·`teamEditionBadge` 추가 | 넣지 않았다. 포크 en.json에는 `globalHeader.productSwitcherMenu.*` 블록 전체가 없다(충돌은 포크 쪽으로 풀었다) | 같다 |
+
+**ko 후속.** server ko.json의 옛 id `bot_dm`·`dm` 번역은 고아 키가 됐고 새 `*_days`는 미번역(영어 표시)이다.
+webapp ko.json에는 `admin.plugin.disabled_by_feature_flag`가 없다. 별도 i18n 작업에서 옮긴다.
+
+**검증(2026-12-08).** 서버 `go build ./...`, app `-run 'AccessToken|Expir'`, `make i18n-check` 통과. webapp `i18n-extract:check`
+exit 0(en.json이 코드와 일치), `i18n-check-empty` exit 0, jest `plugin_management`·`out_of_office_warning` 2스위트 30건 통과.
