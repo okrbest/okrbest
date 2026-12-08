@@ -3,25 +3,14 @@
 `HEAD`에 반영되지 않은 `upstream-master`(mattermost/mattermost) 커밋 목록 (오래된 순).
 `/speckit-sync` 스킬이 이 목록을 갱신·소비한다. 반영 완료된 커밋은 목록에서 제거된다.
 
-- 갱신일: 2026-12-08 12:11
+- 갱신일: 2026-12-08 13:33
 - 기준: `git log HEAD..upstream-master` − 처리 완료(cherry-pick/adapt 커밋 본문의 upstream 참조, 하단 부록의 제외·spec 전환)
-- 남은 커밋: 56개
+- 남은 커밋: 46개
 
-**마지막 반영 커밋:** `1c84daba` | [\[MM-70602\] Correct content-extraction docs to match server behaviour (#40593)](https://github.com/mattermost/mattermost/commit/1c84daba570df739a9ae0b55f9a3b918090bac4a) | 2026-12-03
+**마지막 반영 커밋:** `ea139778` | [Add audit logging for session attribute changes (#40529)](https://github.com/mattermost/mattermost/commit/ea139778ddbe5c3b16529828050a8e69e61a5475) | 2026-12-04
 
 | 커밋 해시 | 커밋 제목 | 커밋 일자 |
 |---|---|---|
-| efcd3743 | [\[MM-72376\] Unify webapp copy-to-clipboard code and fix token copy button contrast in dark themes (#40467)](https://github.com/mattermost/mattermost/commit/efcd3743698ae7e810a5b8060e8fd1805c0b121d) | 2026-12-04 |
-| c740c122 | [Promote rich text editor to GA: remove feature flag, move setting to display, admin default (#40578)](https://github.com/mattermost/mattermost/commit/c740c122498a56b43fdcc84464f1b496c97ecc00) | 2026-12-04 |
-| b583e39b | [\[MM-56586\] Exclude deactivated users and former team members from recently active users (#40641)](https://github.com/mattermost/mattermost/commit/b583e39bf9b4d8d7f11d63b80d524b63daf3c4da) | 2026-12-04 |
-| 398a962e | [\[MM-72653\] Add a Site Health rule for servers running Mattermost as root (#40630)](https://github.com/mattermost/mattermost/commit/398a962e18dbfeb6aba4533aef154e6e8e3a6988) | 2026-12-04 |
-| 00280ab1 | [\[MM-72306\] Support Packet: collect OS release, kernel release and container detection on Linux and macOS (#40390)](https://github.com/mattermost/mattermost/commit/00280ab19c615bd6450d654dd029785aa4f3b405) | 2026-12-04 |
-| 8c775eb1 | [Fix missing gap between adjacent Compass buttons (#40621)](https://github.com/mattermost/mattermost/commit/8c775eb1a26660dc67d26cc15c1daec6675b2580) | 2026-12-04 |
-| 1e76e038 | [\[MM-53482\] Remove leftover "Enable Preview Features" server code (#40644)](https://github.com/mattermost/mattermost/commit/1e76e038f46ed8dafc38817da4d1dceb09cc2e82) | 2026-12-04 |
-| fbe4bdc2 | [fix(e2e): keep the post attribute text chip capped when a plugin re-injects Compass CSS (#40570)](https://github.com/mattermost/mattermost/commit/fbe4bdc26d8884b8828ebe3c1dc0a65babe3eafa) | 2026-12-04 |
-| fef9bd8d | [MM-71005: Make property option errors and attribute admin strings translatable (#40584)](https://github.com/mattermost/mattermost/commit/fef9bd8d3aa772dfff41be58e21ab1c2caefb1c4) | 2026-12-04 |
-| f6eee873 | [fix(e2e): repair post_attributes_roles.spec.ts on master (#40633)](https://github.com/mattermost/mattermost/commit/f6eee87367cc3250251bcc09a0366f769d75b73a) | 2026-12-04 |
-| ea139778 | [Add audit logging for session attribute changes (#40529)](https://github.com/mattermost/mattermost/commit/ea139778ddbe5c3b16529828050a8e69e61a5475) | 2026-12-04 |
 | a910510f | [fix(e2e): open the post dot menu with Enter so a resting pointer can't open Remind (#40631)](https://github.com/mattermost/mattermost/commit/a910510fa9a4ca37d13644911d3ef6c36323074b) | 2026-12-04 |
 | 9cba46b6 | [Add opt-in agentMode and host-owned onStop to composer and ThreadViewer (#40530)](https://github.com/mattermost/mattermost/commit/9cba46b6ce824ff07d46508cb883df009871fc37) | 2026-12-04 |
 | f6355112 | [Bumping prepackaged jira version to v5.1.1 (#40652)](https://github.com/mattermost/mattermost/commit/f63551128cc9fd1392292fc91b3ad639729e4f9f) | 2026-12-04 |
@@ -67,6 +56,7 @@
 | e06d62fb | [Fix flaky TestGetSupportPacketStats (#40734)](https://github.com/mattermost/mattermost/commit/e06d62fb8f80c98e7a3d362f1fd1df30a7bfec08) | 2026-12-07 |
 | f1b6c1d1 | [fix(e2e): wait for the listing's own search response in Global Attributes helpers (#40660)](https://github.com/mattermost/mattermost/commit/f1b6c1d194b8058616d3b76cbe1e31aba9df641a) | 2026-12-08 |
 | f7a670b3 | [MM-72366: Unskip TestScheduledPostUploadFileAttachmentABACEnforcement (#40494)](https://github.com/mattermost/mattermost/commit/f7a670b3aca2670c7d27b4b7de5badf0b7f39f54) | 2026-12-08 |
+| a12f2be5 | [\[MM-71735\] Property value bounds: license and audit (#39858)](https://github.com/mattermost/mattermost/commit/a12f2be53b47439051270357b21cde5afe73f07b) | 2026-12-07 |
 
 ## 제외된 커밋
 
@@ -818,6 +808,18 @@
 | 077e8445 | [\[MM-72246\] Require Enterprise Advanced licence for Post Attributes (#40330)](https://github.com/mattermost/mattermost/commit/077e8445188e8195f0e1eacacde7bbd4e84e5401) | [게시물 속성 계보와 함께 재검토] 제외한 게시물 속성(post attributes) 계보(뿌리 36af1ee5 #37829, bb72eeb7 #38134, 2a515687 #39796, 290188c9 #40474 — property 시스템 v2 48f2fd08 위)의 라이선스 요건 상향(Enterprise → Enterprise Advanced)이다. 27파일 중 19개(api4/properties.go·property_options.go·post_property_values_*_test.go·global_attribute_listing.go·use_allowed_resource_types.ts·e2e post_attributes/ 등)가 포크에 없고, 포크에 있는 app/post.go·api4/post_utils.go에는 FeatureFlags.PostAttributes 분기가, selectors/entities/general.ts에는 isPostAttributesEnabled가, server en.json에는 api.property.post_attributes.license.app_error 키가 없어 바꿀 대상이 없다 |
 
 | 9f35ccb2 | [fix(e2e): repair convert_to_private_required_attribute.spec.ts on master (#40571)](https://github.com/mattermost/mattermost/commit/9f35ccb2c0b0e39d47a9a020d6cdb3be7c503da8) | 제외한 채널 속성 계보(e86491ad → 4ce99ddd → 75a26632, 필수 채널 속성 76507043 #40282 등 — property 시스템 v2 위)의 e2e 수정이다. 대상 convert_to_private_required_attribute.spec.ts(비공개 전환 시 필수 채널 속성 입력)가 포크에 없다 |
+
+| c740c122 | [Promote rich text editor to GA: remove feature flag, move setting to display, admin default (#40578)](https://github.com/mattermost/mattermost/commit/c740c122498a56b43fdcc84464f1b496c97ecc00) | 제외한 TipTap WYSIWYG 작성기 계보(뿌리 0fa2713b MM-67755 #36143 — 2026-09-17 사용자 결정으로 포크는 자체 Lexical 에디터, 후속 b56f4332·46102626·ab32bb0b·4b32c6f0·2ad57b53·03d4daeb 제외)의 GA 승격이다. FeatureFlags.WysiwygEditor 삭제, ServiceSettings.DefaultMessageEditor(markdown\|rich_text)와 가입·import 시 display_settings/wysiwyg_editor preference, 설정 섹션 Advanced→Display 이동, tour tip인데 wysiwyg_editor_section·wysiwyg_editor_tour_tip·e2e wysiwyg_editor/ 스펙이 포크에 없고, 포크 Lexical 작성창은 이 preference를 읽지 않아 서버 설정만 받으면 죽은 설정이 된다. 포크 feature_flags.go의 WysiwygEditor는 참조처 없는 잔재다 |
+
+| 8c775eb1 | [Fix missing gap between adjacent Compass buttons (#40621)](https://github.com/mattermost/mattermost/commit/8c775eb1a26660dc67d26cc15c1daec6675b2580) | 제외한 compass-ui 버튼 이관 e190c0f1(#38903)의 후속 보정 — Compass Button에 .btn 클래스가 없어 사라진 인접 버튼 간격을 flex gap 8px로 되살린다. 포크는 @mattermost/shared Button(.btn)을 유지해 _buttons.scss의 '.btn + .btn { margin-left: 8px }'가 그대로 적용되므로 증상이 없고, 받으면 gap과 margin이 겹쳐 OAuth 승인·봇/토큰 저장·그룹 모달 등에서 간격이 16px로 벌어진다. _save-button.scss의 .setting-list-item__buttons도 e190c0f1이 만든 규칙이라 merge-tree CONFLICT. compass-ui 이관을 수용할 때 함께 받는다. |
+
+| fbe4bdc2 | [fix(e2e): keep the post attribute text chip capped when a plugin re-injects Compass CSS (#40570)](https://github.com/mattermost/mattermost/commit/fbe4bdc26d8884b8828ebe3c1dc0a65babe3eafa) | 제외한 게시물 속성(post attributes) 계보(69d345c9 #38735 렌더링·편집, 뿌리 36af1ee5·bb72eeb7, property v2 48f2fd08)의 e2e 보정 — 대상 components/post_attributes/post_attribute_chip.scss가 포크에 없어 merge-tree CONFLICT(modify/delete). 원인인 Agents 플러그인의 Compass CSS 재주입도 spec 034로 번들하지 않는다. 게시물 속성 계보를 수용할 때 함께 받는다. |
+
+| fef9bd8d | [MM-71005: Make property option errors and attribute admin strings translatable (#40584)](https://github.com/mattermost/mattermost/commit/fef9bd8d3aa772dfff41be58e21ab1c2caefb1c4) | MM-71005 묶음 중 제외한 graph(계층형) 속성 계보(9ef79330 #37851 서버 field_options.go·property_sync.go, 85372e3a webapp hierarchical_value_menu)와 Global Attributes 계보(global_attributes/*) 문자열 정리 — 대상 16경로가 포크에 없어 merge-tree CONFLICT. 포크에 있는 property_field.go에는 optionsChangeRefused 호출이 없고 user_properties_type_menu.tsx에 'Graph' 항목도 없으며, 서버 신규 키 app.property_field.options.* 30개와 webapp admin.global_attributes.*·property_fields.hierarchical_value_menu.* 키는 포크에서 쓰이지 않는다. 포크 기능 영역 몫은 37264fdf/20c5bcfe로 이미 반영. graph 속성·Global Attributes 계보를 수용할 때 함께 받는다. |
+
+| f6eee873 | [fix(e2e): repair post_attributes_roles.spec.ts on master (#40633)](https://github.com/mattermost/mattermost/commit/f6eee87367cc3250251bcc09a0366f769d75b73a) | 제외한 게시물 속성(post attributes) 계보(69d345c9 #38735, 뿌리 36af1ee5·bb72eeb7)의 e2e 수리 — 대상 e2e-tests/playwright/specs/functional/channels/post_attributes/ 3파일이 포크에 없어 merge-tree CONFLICT(modify/delete). fbe4bdc2와 같은 계보. 게시물 속성 계보를 수용할 때 함께 받는다. |
+
+| ea139778 | [Add audit logging for session attribute changes (#40529)](https://github.com/mattermost/mattermost/commit/ea139778ddbe5c3b16529828050a8e69e61a5475) | 제외한 Session Attributes MVF 계보(684ddb32 #36934 → … → 6ef31b4b #39853)의 후속 — 감사 레코드 sessionAttributesChange를 refreshSessionAttributes() 루프에 얹는데, 그 함수와 세션 속성 캐시·TTL 구조가 포크에 없다(포크 app/session_attributes.go는 bf53cd3345 MM-68649 판, merge-tree CONFLICT). 기록 대상인 캐시된 클라이언트 보고 속성·tls_device_id도 없고 FeatureFlags.SessionAttributes 기본 false(18a91d90 제외). docs/main embedded-json-audit-log-schema.mdx 절(+60)도 사용자 결정으로 받지 않았다. Session Attributes를 들일 때 함께 받는다. |
 
 ## spec 전환 커밋
 
