@@ -6943,3 +6943,28 @@ webapp ko.json에는 `admin.plugin.disabled_by_feature_flag`가 없다. 별도 i
 
 **검증(2026-12-08).** 서버 `go build ./...`, app `-run 'AccessToken|Expir'`, `make i18n-check` 통과. webapp `i18n-extract:check`
 exit 0(en.json이 코드와 일치), `i18n-check-empty` exit 0, jest `plugin_management`·`out_of_office_warning` 2스위트 30건 통과.
+
+## 복사 버튼 통합 — compass-ui 대신 shim을 쓰고, shim에 x-small·destructive를 더했다
+
+**upstream**: [`efcd3743`](https://github.com/mattermost/mattermost/commit/efcd3743698ae7e810a5b8060e8fd1805c0b121d)
+([MM-72376] Unify webapp copy-to-clipboard code and fix token copy button contrast in dark themes, #40467) — 35파일 +597/-302,
+2026-12-08 sync 반영(사용자 결정 adapt)
+
+`copyToClipboard` resolve/reject, `useCopyText` 단일 hook, `useClipboardCopy`·`CopyText` 삭제와 호출부 이전, `CopyButton`의
+성공 후 "Copied"·실패 시 "Copy failed"(`copy.failed.message`), 호출부의 reject `catch`, `.alert-warning` 밝은 글자색,
+봇 토큰 상자 경고 배경·스크린리더 안내는 upstream 그대로 받았다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 되돌릴 조건 |
+|---|---|---|---|
+| `webapp/channels/src/components/copy_button.tsx` import | `@mattermost/compass-ui/components/icon`·`icon-button` | `components/compass_shim/icon`·`icon_button`. 본문은 upstream과 같다 | compass-ui 수용 시 import를 되돌린다 |
+| `webapp/channels/src/components/compass_shim/icon_button.tsx`·`compass_shim.scss` | (compass-ui `IconButton`의 `size='x-small'`·`destructive`) | shim에 `size: 'x-small'`(24px 버튼, 16px 아이콘)과 `destructive`(`--error-text` 색, `--compass-shim-icon-button--destructive` 클래스, DOM 속성으로 넘기지 않음)를 더했다. 테스트 3건 추가(`icon_button.test.tsx`) | 같다. shim 디렉터리째 지운다 |
+| `webapp/channels/src/sass/routes/_backstage.scss` `.bot-list__item` | 배경·hover를 `&:not(.alert)` 안으로 옮기고 값은 `rgba(var(--center-channel-color-rgb), 0.04/0.08)` | 구조(`&:not(.alert)`)만 받고 값은 포크의 `functions.alpha-color(variables.$black, 0.02/0.06)`를 지켰다. 포크 `_backstage.scss`는 upstream의 테마 변수 전환을 받지 않은 상태다 | backstage 테마 변수 전환을 들일 때 upstream 값으로 맞춘다 |
+| `webapp/channels/src/utils/utils.test.tsx` import | `copyToClipboard, getFileType, getSuggestionBoxAlgn, makeIsEligibleForClick` | 포크의 `localizeMessage`·`applyTheme` 테스트(spec 028 등)를 유지하고 `copyToClipboard`를 더했다 | 해당 없음 |
+
+**버린 것.** 없다. 포크에 없던 새 파일(`useCopyText.test.ts`·`copy_button.test.tsx`)도 그대로 들였다.
+
+**검증(2026-12-08).** shim 테스트를 먼저 추가해 `destructive`가 DOM으로 새는 실패를 확인한 뒤 구현했다(10/10).
+`tsc --noEmit` 오류 7건으로 기준선과 같다(새 오류 0). 변경 모듈 jest 24스위트 371건, 변경 파일 eslint(`--quiet`)·stylelint,
+`i18n-extract:check` 통과.
