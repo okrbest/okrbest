@@ -8,7 +8,7 @@ import {Preferences} from 'mattermost-redux/constants';
 import * as i18nSelectors from 'selectors/i18n';
 
 import {FileTypes} from './constants';
-import {applyTheme, getFileType, getSuggestionBoxAlgn, localizeMessage, makeIsEligibleForClick} from './utils';
+import {applyTheme, copyToClipboard, getFileType, getSuggestionBoxAlgn, localizeMessage, makeIsEligibleForClick} from './utils';
 
 describe('Utils.localizeMessage', () => {
     jest.spyOn(i18nSelectors, 'getCurrentLocale').mockReturnValue('en');
@@ -452,5 +452,61 @@ describe('Utils.makeIsEligibleForClick', () => {
         expect(isEligibleForClick(event)).toBe(false);
 
         document.body.removeChild(post);
+    });
+});
+
+describe('Utils.copyToClipboard', () => {
+    const execCommand = document.execCommand;
+
+    function setClipboard(value: unknown) {
+        Object.defineProperty(navigator, 'clipboard', {configurable: true, value});
+    }
+
+    afterEach(() => {
+        setClipboard(undefined);
+        document.execCommand = execCommand;
+    });
+
+    test('resolves once the Clipboard API has written the text', async () => {
+        const writeText = jest.fn().mockResolvedValue(undefined);
+        setClipboard({writeText});
+
+        await expect(copyToClipboard('text')).resolves.toBeUndefined();
+        expect(writeText).toHaveBeenCalledWith('text');
+    });
+
+    test('rejects when the Clipboard API refuses the write', async () => {
+        setClipboard({writeText: jest.fn().mockRejectedValue(new Error('denied'))});
+
+        await expect(copyToClipboard('text')).rejects.toThrow('denied');
+    });
+
+    test('falls back to copying from a temporary text area without the Clipboard API', async () => {
+        let copiedValue;
+        document.execCommand = jest.fn(() => {
+            copiedValue = document.querySelector('textarea')?.value;
+            return true;
+        });
+
+        await expect(copyToClipboard('text')).resolves.toBeUndefined();
+        expect(document.execCommand).toHaveBeenCalledWith('copy');
+        expect(copiedValue).toBe('text');
+        expect(document.querySelector('textarea')).toBeNull();
+    });
+
+    test('rejects when the fallback copy does not succeed', async () => {
+        document.execCommand = jest.fn().mockReturnValue(false);
+
+        await expect(copyToClipboard('text')).rejects.toThrow();
+        expect(document.querySelector('textarea')).toBeNull();
+    });
+
+    test('rejects when the fallback copy throws', async () => {
+        document.execCommand = jest.fn(() => {
+            throw new Error('not allowed');
+        });
+
+        await expect(copyToClipboard('text')).rejects.toThrow('not allowed');
+        expect(document.querySelector('textarea')).toBeNull();
     });
 });

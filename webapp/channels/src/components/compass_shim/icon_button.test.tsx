@@ -49,6 +49,44 @@ describe('compass_shim/IconButton', () => {
         );
     });
 
+    test('should apply the x-small size that copy buttons use', () => {
+        render(
+            <IconButton
+                icon={<Icon glyph={<CloseIcon/>}/>}
+                aria-label='Copy'
+                size='x-small'
+            />,
+        );
+
+        expect(screen.getByRole('button', {name: 'Copy'})).toHaveClass('compass-shim-icon-button--size-x-small');
+    });
+
+    test('should mark a destructive button with a class and keep the prop off the DOM', () => {
+        render(
+            <IconButton
+                icon={<Icon glyph={<CloseIcon/>}/>}
+                aria-label='Copy failed'
+                destructive={true}
+            />,
+        );
+
+        const button = screen.getByRole('button', {name: 'Copy failed'});
+        expect(button).toHaveClass('compass-shim-icon-button--destructive');
+        expect(button).not.toHaveAttribute('destructive');
+    });
+
+    test('should not mark a button destructive by default', () => {
+        render(
+            <IconButton
+                icon={<Icon glyph={<CloseIcon/>}/>}
+                aria-label='Copy'
+                destructive={false}
+            />,
+        );
+
+        expect(screen.getByRole('button', {name: 'Copy'})).not.toHaveClass('compass-shim-icon-button--destructive');
+    });
+
     test('should pass aria attributes, id and click handlers to the button', async () => {
         const onClick = jest.fn();
         render(
