@@ -59,6 +59,12 @@
         --compass-shim-icon-button-size: 28px;
     }
 
+    // x-small: 24px, the copy buttons next to tokens, IDs and URLs
+    &--size-x-small {
+        --compass-shim-icon-button-size: 24px;
+        --compass-shim-icon-size: 16px;
+    }
+
     // medium + compact: 36px, the file preview header and footer
     &--size-medium {
         --compass-shim-icon-button-size: 40px;
@@ -67,6 +73,13 @@
 
     &--size-medium#{&}--padding-compact {
         --compass-shim-icon-button-size: 36px;
+    }
+
+    &--destructive {
+        --compass-shim-icon-button-fg: var(--error-text);
+        --compass-shim-icon-button-hover-bg: rgba(var(--error-text-color-rgb), 0.08);
+        --compass-shim-icon-button-active-bg: rgba(var(--error-text-color-rgb), 0.16);
+        --compass-shim-icon-button-active-fg: var(--error-text);
     }
 
     &--style-inverted {

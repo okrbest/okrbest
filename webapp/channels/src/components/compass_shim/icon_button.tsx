@@ -12,11 +12,14 @@ import './compass_shim.scss';
  */
 export type IconButtonProps = {
     icon: React.ReactNode;
-    size?: 'small' | 'medium';
+    size?: 'x-small' | 'small' | 'medium';
     padding?: 'default' | 'compact';
 
     // 'inverted' is for surfaces that stay dark, colored from --sidebar-text like Compass
     style?: 'default' | 'inverted';
+
+    // Colors the button with the error color, like a copy that failed
+    destructive?: boolean;
 
     // Renders the only child (such as a link) as the button, with the icon inside it
     asChild?: boolean;
@@ -29,6 +32,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
     padding = 'default',
     style = 'default',
     asChild = false,
+    destructive = false,
     className,
     children,
     type = 'button',
@@ -39,6 +43,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
         `compass-shim-icon-button--size-${size}`,
         `compass-shim-icon-button--padding-${padding}`,
         `compass-shim-icon-button--style-${style}`,
+        {'compass-shim-icon-button--destructive': destructive},
         className,
     );
 

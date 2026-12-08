@@ -437,15 +437,18 @@
 
 .bot-list__item {
     padding: 8px 12px;
-    background: functions.alpha-color(variables.$black, 0.02);
     font-size: 13px;
 
     &:first-child {
         border: none;
     }
 
-    &:hover {
-        background: functions.alpha-color(variables.$black, 0.06);
+    &:not(.alert) {
+        background: functions.alpha-color(variables.$black, 0.02);
+
+        &:hover {
+            background: functions.alpha-color(variables.$black, 0.06);
+        }
     }
 
     &.alert {
