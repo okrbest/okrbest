@@ -50,6 +50,7 @@
     "health.rule.cluster_not_enabled_at_scale.message": "upstream-service",
     "health.rule.push_test_proxy.message": "upstream-service",
     "health.rule.push_test_proxy.message.hosted": "upstream-service",
+    "health.rule.db_mysql_unsupported.message": "upstream-service",
     "health.rule.push_test_proxy.remediation": "upstream-service",
     "mattermost.bulletin.subject": "upstream-service",
     "model.config.is_valid.atmos_camo_image_proxy_removed.app_error": "upstream-service"
