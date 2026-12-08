@@ -31,9 +31,14 @@ export function makeRepo() {
         git('-c', 'user.name=t', '-c', 'user.email=t@example.com', 'commit', '-q', '-m', message);
         return git('rev-parse', 'HEAD');
     };
-    const run = (script, ...args) => spawnSync(process.execPath, [path.join(scripts, script), ...args], {cwd: root, encoding: 'utf8'});
+
+    // okrbest: unset, the scripts count every branch as a translation run, so
+    // the tests ask for upstream's rule, which goes by the branch name.
+    // eslint-disable-next-line no-process-env
+    const runWith = (env, script, ...args) => spawnSync(process.execPath, [path.join(scripts, script), ...args], {cwd: root, encoding: 'utf8', env: {...process.env, I18N_TRANSLATION_RUN: 'branch', ...env}});
+    const run = (script, ...args) => runWith({}, script, ...args);
     git('init', '-q', '-b', 'master');
-    return {root, git, write, read, commit, run};
+    return {root, git, write, read, commit, run, runWith};
 }
 
 // Commit A is translated; B records A as every locale's baseline; C is
