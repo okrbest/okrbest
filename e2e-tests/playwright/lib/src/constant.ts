@@ -7,8 +7,6 @@ export const playbooksPluginId = 'playbooks';
 
 // License SKU short names — mirrored from webapp/channels/src/utils/constants.tsx LicenseSkus
 export const LicenseSkus = {
-    E10: 'E10',
-    E20: 'E20',
     Starter: 'starter',
     Professional: 'professional',
     Enterprise: 'enterprise',
