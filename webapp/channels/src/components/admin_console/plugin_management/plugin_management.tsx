@@ -478,7 +478,12 @@ const PluginItem = ({
     }
 
     if (pluginStatus.id === appsPluginID && !appsFeatureFlagEnabled) {
-        activateButton = (<>{'Plugin disabled by feature flag'}</>);
+        activateButton = (
+            <FormattedMessage
+                id='admin.plugin.disabled_by_feature_flag'
+                defaultMessage='Plugin disabled by feature flag'
+            />
+        );
         removeButton = null;
     }
 
