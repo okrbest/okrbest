@@ -32,6 +32,7 @@ type Props = {
     page?: number;
     pageSize?: number;
     total?: number;
+    hideFooter?: boolean;
 };
 
 const getPaging = (remainingProps: Props, childCount: number, hasFilter: boolean) => {
@@ -174,35 +175,37 @@ const BackstageList = (remainingProps: Props) => {
             <div className='backstage-list'>
                 {childrenToDisplay}
             </div>
-            <div className='backstage-footer'>
-                <div className='backstage-footer__cell'>
-                    <FormattedMessage
-                        id='backstage_list.paginatorCount'
-                        defaultMessage='{startCount, number} - {endCount, number} of {total, number}'
-                        values={{
-                            startCount,
-                            endCount,
-                            total,
-                        }}
-                    />
-                    <button
-                        type='button'
-                        className={'btn btn-quaternary btn-icon btn-sm ml-2 prev ' + (isFirstPage ? 'disabled' : '')}
-                        onClick={previousPageFn}
-                        aria-label={formatMessage({id: 'backstage_list.previousButton.ariaLabel', defaultMessage: 'Previous'})}
-                    >
-                        <PreviousIcon/>
-                    </button>
-                    <button
-                        type='button'
-                        className={'btn btn-quaternary btn-icon btn-sm next ' + (isLastPage ? 'disabled' : '')}
-                        onClick={nextPageFn}
-                        aria-label={formatMessage({id: 'backstage_list.nextButton.ariaLabel', defaultMessage: 'Next'})}
-                    >
-                        <NextIcon/>
-                    </button>
+            {!remainingProps.hideFooter && (
+                <div className='backstage-footer'>
+                    <div className='backstage-footer__cell'>
+                        <FormattedMessage
+                            id='backstage_list.paginatorCount'
+                            defaultMessage='{startCount, number} - {endCount, number} of {total, number}'
+                            values={{
+                                startCount,
+                                endCount,
+                                total,
+                            }}
+                        />
+                        <button
+                            type='button'
+                            className={'btn btn-quaternary btn-icon btn-sm ml-2 prev ' + (isFirstPage ? 'disabled' : '')}
+                            onClick={previousPageFn}
+                            aria-label={formatMessage({id: 'backstage_list.previousButton.ariaLabel', defaultMessage: 'Previous'})}
+                        >
+                            <PreviousIcon/>
+                        </button>
+                        <button
+                            type='button'
+                            className={'btn btn-quaternary btn-icon btn-sm next ' + (isLastPage ? 'disabled' : '')}
+                            onClick={nextPageFn}
+                            aria-label={formatMessage({id: 'backstage_list.nextButton.ariaLabel', defaultMessage: 'Next'})}
+                        >
+                            <NextIcon/>
+                        </button>
+                    </div>
                 </div>
-            </div>
+            )}
         </div>
     );
 };

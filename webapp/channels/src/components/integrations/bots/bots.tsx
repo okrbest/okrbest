@@ -222,10 +222,12 @@ export default class Bots extends React.PureComponent<Props, State> {
         });
         return (
             <>
-                <div className='bot-disabled'>
+                <div className='bot-list__heading'>
                     <FormattedMessage
-                        id='bots.disabled'
-                        defaultMessage='Disabled'
+                        id='bots.manage.disabled_count'
+                        defaultMessage='Disabled ({count, number})'
+                        description='Section heading above the disabled bots in the Bot Accounts list; {count} is the number of disabled bots shown, after any search.'
+                        values={{count: props.disabledBots.length}}
                     />
                 </div>
                 <div className='bot-list__disabled'>
@@ -241,8 +243,40 @@ export default class Bots extends React.PureComponent<Props, State> {
         });
         return (
             <div>
+                {botsToDisplay.length > 0 && (
+                    <div className='bot-list__heading'>
+                        <FormattedMessage
+                            id='bots.manage.enabled_count'
+                            defaultMessage='Enabled ({count, number})'
+                            description='Section heading above the enabled bots in the Bot Accounts list; {count} is the number of enabled bots shown, after any search.'
+                            values={{count: botsToDisplay.length}}
+                        />
+                    </div>
+                )}
                 {botsToDisplay}
             </div>
+        );
+    }
+
+    renderSummary(total: number, matching: number, filter?: string): JSX.Element {
+        if (filter) {
+            return (
+                <FormattedMessage
+                    id='bots.manage.count_filtered'
+                    defaultMessage='{matching, number} of {total, plural, one {# bot account} other {# bot accounts}}'
+                    description='Summary line above the Bot Accounts list while a search is applied; {matching} is the number of bots that match the search and {total} is the number of all bot accounts.'
+                    values={{matching, total}}
+                />
+            );
+        }
+
+        return (
+            <FormattedMessage
+                id='bots.manage.count'
+                defaultMessage='{total, plural, one {# bot account} other {# bot accounts}}'
+                description='Summary line above the Bot Accounts list with no search applied; {total} is the number of all bot accounts.'
+                values={{total}}
+            />
         );
     }
 
@@ -268,8 +302,12 @@ export default class Bots extends React.PureComponent<Props, State> {
         const match = (bot: BotType) => matchesFilter(bot, filter, this.props.owners[bot.user_id]);
         const enabledBots = bots.filter((bot) => bot.delete_at === 0).filter(match).map(this.botToJSX);
         const disabledBots = bots.filter((bot) => bot.delete_at > 0).filter(match).map(this.botToJSX);
+        const matching = enabledBots.length + disabledBots.length;
         const sections = [(
             <div key='sections'>
+                <div className='bot-list__summary'>
+                    {this.renderSummary(bots.length, matching, filter)}
+                </div>
                 <this.EnabledSection
                     enabledBots={enabledBots}
                 />
@@ -280,7 +318,7 @@ export default class Bots extends React.PureComponent<Props, State> {
             </div>
         )];
 
-        return [sections, enabledBots.length > 0 || disabledBots.length > 0];
+        return [sections, matching > 0];
     };
 
     public render(): JSX.Element {
@@ -346,6 +384,7 @@ export default class Bots extends React.PureComponent<Props, State> {
                 searchPlaceholder={Utils.localizeMessage({id: 'bots.manage.search', defaultMessage: 'Search Bot Accounts'})}
                 loading={this.state.loading}
                 error={this.renderLoadError()}
+                hideFooter={true}
             >
                 {this.bots}
             </BackstageList>
