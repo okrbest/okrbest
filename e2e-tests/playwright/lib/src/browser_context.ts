@@ -34,6 +34,7 @@ export class TestBrowser {
         const page = await context.newPage();
 
         const channelsPage = new pages.ChannelsPage(page);
+        const customEmojiPage = new pages.CustomEmojiPage(page);
         const systemConsolePage = new pages.SystemConsolePage(page);
         const scheduledPostsPage = new pages.ScheduledPostsPage(page);
         const draftsPage = new pages.DraftsPage(page);
@@ -47,6 +48,7 @@ export class TestBrowser {
             context,
             page,
             channelsPage,
+            customEmojiPage,
             systemConsolePage,
             scheduledPostsPage,
             draftsPage,
