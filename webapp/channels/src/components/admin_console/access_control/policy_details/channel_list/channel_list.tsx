@@ -4,8 +4,7 @@
 import debounce from 'lodash/debounce';
 import isEqual from 'lodash/isEqual';
 import React from 'react';
-import {FormattedMessage, injectIntl} from 'react-intl';
-import type {WrappedComponentProps} from 'react-intl';
+import {FormattedMessage} from 'react-intl';
 
 import {WithTooltip} from '@mattermost/shared/components/tooltip';
 import type {ChannelSearchOpts, ChannelWithTeamData} from '@mattermost/types/channels';
@@ -19,6 +18,8 @@ import TeamFilterDropdown from 'components/admin_console/filter/team_filter_drop
 
 import {getChannelIconComponent} from 'utils/channel_utils';
 import {Constants} from 'utils/constants';
+import {injectIntl} from 'utils/inject_intl';
+import type {WrappedComponentProps} from 'utils/inject_intl';
 
 import './channel_list.scss';
 

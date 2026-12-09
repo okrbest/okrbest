@@ -4,7 +4,7 @@
 import React from 'react';
 import type {ChangeEvent} from 'react';
 import {Modal} from 'react-bootstrap';
-import {FormattedMessage, injectIntl} from 'react-intl';
+import {FormattedMessage} from 'react-intl';
 import type {IntlShape} from 'react-intl';
 
 import {Button} from '@mattermost/shared/components/button';
@@ -13,6 +13,7 @@ import type {Channel} from '@mattermost/types/channels';
 import type {ActionResult} from 'mattermost-redux/types/actions';
 
 import Constants from 'utils/constants';
+import {injectIntl} from 'utils/inject_intl';
 import * as Keyboard from 'utils/keyboard';
 import * as Utils from 'utils/utils';
 

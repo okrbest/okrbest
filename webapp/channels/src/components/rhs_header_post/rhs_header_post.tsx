@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import React from 'react';
-import {FormattedMessage, injectIntl, type WrappedComponentProps} from 'react-intl';
+import {FormattedMessage} from 'react-intl';
 
 import {WithTooltip} from '@mattermost/shared/components/tooltip';
 import type {Channel} from '@mattermost/types/channels';
@@ -17,6 +17,8 @@ import FollowButton from 'components/threading/common/follow_button';
 
 import {getHistory} from 'utils/browser_history';
 import {RHSStates} from 'utils/constants';
+import {injectIntl} from 'utils/inject_intl';
+import type {WrappedComponentProps} from 'utils/inject_intl';
 import {popoutThread} from 'utils/popouts/popout_windows';
 
 import type {RhsState} from 'types/store/rhs';

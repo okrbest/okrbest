@@ -3,7 +3,7 @@
 
 import React from 'react';
 import {Modal} from 'react-bootstrap';
-import {FormattedMessage, type IntlShape, defineMessage, injectIntl} from 'react-intl';
+import {FormattedMessage, type IntlShape, defineMessage} from 'react-intl';
 
 import type {GroupCreateWithUserIds} from '@mattermost/types/groups';
 import type {UserProfile} from '@mattermost/types/users';
@@ -14,6 +14,7 @@ import AddUserToGroupMultiSelect from 'components/add_user_to_group_multiselect'
 import Input from 'components/widgets/inputs/input/input';
 
 import Constants, {ItemStatus} from 'utils/constants';
+import {injectIntl} from 'utils/inject_intl';
 
 import type {ModalData} from 'types/actions';
 

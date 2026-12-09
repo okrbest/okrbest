@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import React from 'react';
-import {defineMessages, injectIntl, FormattedMessage} from 'react-intl';
+import {defineMessages, FormattedMessage} from 'react-intl';
 import type {IntlShape} from 'react-intl';
 
 import {CheckIcon, ChevronDownIcon} from '@mattermost/compass-icons/components';
@@ -10,6 +10,7 @@ import {CheckIcon, ChevronDownIcon} from '@mattermost/compass-icons/components';
 import * as Menu from 'components/menu';
 
 import Constants from 'utils/constants';
+import {injectIntl} from 'utils/inject_intl';
 import * as Keyboard from 'utils/keyboard';
 
 const messages = defineMessages({
