@@ -3,8 +3,7 @@
 
 import React, {type JSX} from 'react';
 import {Modal} from 'react-bootstrap';
-import type {WrappedComponentProps} from 'react-intl';
-import {FormattedMessage, injectIntl} from 'react-intl';
+import {FormattedMessage} from 'react-intl';
 
 import {Button} from '@mattermost/shared/components/button';
 import {isMobile} from '@mattermost/shared/utils/user_agent';
@@ -16,6 +15,8 @@ import type {TextboxElement} from 'components/textbox';
 import type TextboxClass from 'components/textbox/textbox';
 
 import Constants from 'utils/constants';
+import {injectIntl} from 'utils/inject_intl';
+import type {WrappedComponentProps} from 'utils/inject_intl';
 import {isKeyPressed} from 'utils/keyboard';
 import {insertLineBreakFromKeyEvent, isUnhandledLineBreakKeyCombo} from 'utils/utils';
 

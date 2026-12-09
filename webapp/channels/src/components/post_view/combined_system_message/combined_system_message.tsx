@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import React, {type JSX} from 'react';
-import {defineMessages, injectIntl} from 'react-intl';
+import {defineMessages} from 'react-intl';
 import type {IntlShape, MessageDescriptor} from 'react-intl';
 
 import type {UserProfile} from '@mattermost/types/users';
@@ -12,6 +12,8 @@ import type {MessageData} from 'mattermost-redux/utils/post_list';
 import {secureGetFromRecord} from 'mattermost-redux/utils/post_utils';
 
 import Markdown from 'components/markdown';
+
+import {injectIntl} from 'utils/inject_intl';
 
 import LastUsers from './last_users';
 

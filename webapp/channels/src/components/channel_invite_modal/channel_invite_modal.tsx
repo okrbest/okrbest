@@ -5,8 +5,7 @@ import './channel_invite_modal.scss';
 
 import isEqual from 'lodash/isEqual';
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
-import type {IntlShape} from 'react-intl';
-import {injectIntl, FormattedMessage, defineMessage} from 'react-intl';
+import {FormattedMessage, defineMessage, useIntl} from 'react-intl';
 import {useSelector} from 'react-redux';
 
 import {GenericModal} from '@mattermost/components';
@@ -56,7 +55,6 @@ export type Props = {
     profilesInCurrentChannel: UserProfile[];
     profilesNotInCurrentTeam: UserProfile[];
     profilesFromRecentDMs: UserProfile[];
-    intl: IntlShape;
     membersInTeam?: RelationOneToOne<UserProfile, TeamMembership>;
     userStatuses: RelationOneToOne<UserProfile, string>;
     onExited: () => void;
@@ -95,6 +93,7 @@ const isUser = (option: UserProfileValue | GroupValue): option is UserProfileVal
 };
 
 const ChannelInviteModalComponent = (props: Props) => {
+    const intl = useIntl();
     const [selectedUsers, setSelectedUsers] = useState<UserProfileValue[]>([]);
     const [usersNotInTeam, setUsersNotInTeam] = useState<UserProfileValue[]>([]);
     const [guestsNotInTeam, setGuestsNotInTeam] = useState<UserProfileValue[]>([]);
@@ -621,11 +620,11 @@ const ChannelInviteModalComponent = (props: Props) => {
                                 {isRecommended && (
                                     <AlertTag
                                         className='channel-invite__recommended-tag'
-                                        text={props.intl.formatMessage({
+                                        text={intl.formatMessage({
                                             id: 'channel_invite.recommended_tag',
                                             defaultMessage: 'Recommended',
                                         })}
-                                        tooltipTitle={props.intl.formatMessage({
+                                        tooltipTitle={intl.formatMessage({
                                             id: 'channel_invite.recommended_tag.tooltip',
                                             defaultMessage: 'Matches the suggested membership for this channel',
                                         })}
@@ -642,7 +641,7 @@ const ChannelInviteModalComponent = (props: Props) => {
                     <div className='more-modal__actions'>
                         <button
                             className='more-modal__actions--round'
-                            aria-label={props.intl.formatMessage({id: 'accessibility.add_user_to_invite', defaultMessage: 'Add user to invite'})}
+                            aria-label={intl.formatMessage({id: 'accessibility.add_user_to_invite', defaultMessage: 'Add user to invite'})}
                         >
                             <i
                                 className='icon icon-plus'
@@ -664,7 +663,7 @@ const ChannelInviteModalComponent = (props: Props) => {
                 selectedItemRef={selectedItemRef}
             />
         );
-    }, [props.profilesInCurrentChannel, props.teammateNameDisplaySetting, props.userStatuses, props.intl, isPolicyRecommendedPublic, recommendedUserIds]);
+    }, [props.profilesInCurrentChannel, props.teammateNameDisplaySetting, props.userStatuses, intl, isPolicyRecommendedPublic, recommendedUserIds]);
 
     // Initial data loading - only run when channel changes or component mounts
     useEffect(() => {
@@ -811,7 +810,7 @@ const ChannelInviteModalComponent = (props: Props) => {
             key='addUsersToChannelKey'
             options={groupAndUserOptions}
             optionRenderer={renderOption}
-            intl={props.intl}
+            intl={intl}
             selectedItemRef={selectedItemRef}
             values={selectedUsers}
             ariaLabelRenderer={renderAriaLabel}
@@ -957,4 +956,4 @@ const InviteModalLink = ({
     );
 };
 
-export default injectIntl(ChannelInviteModalComponent);
+export default ChannelInviteModalComponent;

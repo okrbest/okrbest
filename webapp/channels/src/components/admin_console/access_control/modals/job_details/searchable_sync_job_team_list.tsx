@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import React, {useState, useRef, useEffect, type JSX} from 'react';
-import {FormattedMessage, defineMessages, injectIntl, type WrappedComponentProps} from 'react-intl';
+import {FormattedMessage, defineMessages, useIntl} from 'react-intl';
 
 import {Button} from '@mattermost/shared/components/button';
 import type {Team} from '@mattermost/types/teams';
@@ -20,7 +20,7 @@ export type TeamSyncResults = {
     [teamId: string]: TeamMembersSyncResults;
 };
 
-interface Props extends WrappedComponentProps {
+interface Props {
     teams: Team[];
     teamsPerPage: number;
     nextPage: (page: number) => void;
@@ -33,6 +33,7 @@ interface Props extends WrappedComponentProps {
 }
 
 const SearchableSyncJobTeamList = (props: Props) => {
+    const intl = useIntl();
     const [page, setPage] = useState(0);
     const [nextDisabled, setNextDisabled] = useState(false);
     const [teamSearchValue, setTeamSearchValue] = useState('');
@@ -89,7 +90,7 @@ const SearchableSyncJobTeamList = (props: Props) => {
                 {teamSyncData.MassRemovalWarning && (
                     <span
                         className='mass-removal-warning'
-                        title={props.intl.formatMessage({
+                        title={intl.formatMessage({
                             id: 'admin.jobTable.syncResults.teams.massRemovalWarning',
                             defaultMessage: 'More than 50% of members were removed from this team.',
                         })}
@@ -171,7 +172,7 @@ const SearchableSyncJobTeamList = (props: Props) => {
         listContent = (
             <div
                 className='no-channel-message channel-switcher__suggestion-box'
-                aria-label={teamSearchValue.length > 0 ? props.intl.formatMessage(messages.noMore, {text: teamSearchValue}) : props.intl.formatMessage({id: 'widgets.teams_input.empty', defaultMessage: 'No teams found'})}
+                aria-label={teamSearchValue.length > 0 ? intl.formatMessage(messages.noMore, {text: teamSearchValue}) : intl.formatMessage({id: 'widgets.teams_input.empty', defaultMessage: 'No teams found'})}
             >
                 <MagnifyingGlassSVG/>
                 <h3 className='primary-message'>
@@ -194,7 +195,7 @@ const SearchableSyncJobTeamList = (props: Props) => {
                     className='filter-control filter-control__next'
                     onClick={nextPage}
                     disabled={nextDisabled}
-                    aria-label={props.intl.formatMessage({id: 'more_channels.next', defaultMessage: 'Next'})}
+                    aria-label={intl.formatMessage({id: 'more_channels.next', defaultMessage: 'Next'})}
                 >
                     <FormattedMessage
                         id='more_channels.next'
@@ -211,7 +212,7 @@ const SearchableSyncJobTeamList = (props: Props) => {
                     size='sm'
                     className='filter-control filter-control__prev'
                     onClick={previousPage}
-                    aria-label={props.intl.formatMessage({id: 'more_channels.prev', defaultMessage: 'Previous'})}
+                    aria-label={intl.formatMessage({id: 'more_channels.prev', defaultMessage: 'Previous'})}
                 >
                     <FormattedMessage
                         id='more_channels.prev'
@@ -233,23 +234,23 @@ const SearchableSyncJobTeamList = (props: Props) => {
             <QuickInput
                 id='searchTeamsTextbox'
                 className='form-control filter-textbox'
-                placeholder={props.intl.formatMessage({id: 'admin.jobTable.syncResults.teams.search', defaultMessage: 'Search teams'})}
+                placeholder={intl.formatMessage({id: 'admin.jobTable.syncResults.teams.search', defaultMessage: 'Search teams'})}
                 onInput={handleChange}
                 clearable={true}
                 onClear={handleClear}
                 value={teamSearchValue}
-                aria-label={props.intl.formatMessage({id: 'admin.jobTable.syncResults.teams.search', defaultMessage: 'Search teams'})}
+                aria-label={intl.formatMessage({id: 'admin.jobTable.syncResults.teams.search', defaultMessage: 'Search teams'})}
             />
         </div>
     );
 
     let teamCountLabel;
     if (teams.length === 0) {
-        teamCountLabel = props.intl.formatMessage({id: 'more_channels.count_zero', defaultMessage: '0 Results'});
+        teamCountLabel = intl.formatMessage({id: 'more_channels.count_zero', defaultMessage: '0 Results'});
     } else if (teams.length === 1) {
-        teamCountLabel = props.intl.formatMessage({id: 'more_channels.count_one', defaultMessage: '1 Result'});
+        teamCountLabel = intl.formatMessage({id: 'more_channels.count_one', defaultMessage: '1 Result'});
     } else {
-        teamCountLabel = props.intl.formatMessage(messages.teamCount, {count: teams.length});
+        teamCountLabel = intl.formatMessage(messages.teamCount, {count: teams.length});
     }
 
     return (
@@ -292,4 +293,4 @@ const messages = defineMessages({
     },
 });
 
-export default injectIntl(SearchableSyncJobTeamList);
+export default SearchableSyncJobTeamList;

@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import React, {type JSX} from 'react';
-import {defineMessages, injectIntl} from 'react-intl';
+import {defineMessages} from 'react-intl';
 import type {IntlShape, MessageDescriptor} from 'react-intl';
 
 import {Posts} from 'mattermost-redux/constants';
@@ -10,6 +10,7 @@ import {secureGetFromRecord} from 'mattermost-redux/utils/post_utils';
 
 import Markdown from 'components/markdown';
 
+import {injectIntl} from 'utils/inject_intl';
 import type {TextFormattingOptions} from 'utils/text_formatting';
 
 const typeMessage = defineMessages({

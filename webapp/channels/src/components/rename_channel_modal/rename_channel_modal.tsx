@@ -3,7 +3,7 @@
 
 import React from 'react';
 import {Modal} from 'react-bootstrap';
-import {FormattedMessage, injectIntl} from 'react-intl';
+import {FormattedMessage} from 'react-intl';
 import type {IntlShape} from 'react-intl';
 
 import {Button} from '@mattermost/shared/components/button';
@@ -15,6 +15,7 @@ import ChannelNameFormField from 'components/channel_name_form_field/channel_nam
 
 import {getHistory} from 'utils/browser_history';
 import Constants from 'utils/constants';
+import {injectIntl} from 'utils/inject_intl';
 
 type Actions = {
     patchChannel: (channelId: string, patch: Partial<Channel>) => Promise<ActionResult>;
