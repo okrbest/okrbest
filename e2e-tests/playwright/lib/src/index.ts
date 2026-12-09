@@ -63,6 +63,7 @@ export {startStack, stopStack} from './containers';
 
 export {
     ChannelsPage,
+    CustomEmojiPage,
     LandingLoginPage,
     LoginPage,
     RecapsPage,
@@ -98,6 +99,7 @@ export {
     MainHeader,
     PostReminderMenu,
     EmojiGifPicker,
+    ForwardMessageModal,
     GenericConfirmModal,
     ScheduleMessageMenu,
     ScheduleMessageModal,
