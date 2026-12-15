@@ -3,36 +3,14 @@
 `HEAD`에 반영되지 않은 `upstream-master`(mattermost/mattermost) 커밋 목록 (오래된 순).
 `/speckit-sync` 스킬이 이 목록을 갱신·소비한다. 반영 완료된 커밋은 목록에서 제거된다.
 
-- 갱신일: 2026-12-08 13:33
+- 갱신일: 2026-12-15 13:09
 - 기준: `git log HEAD..upstream-master` − 처리 완료(cherry-pick/adapt 커밋 본문의 upstream 참조, 하단 부록의 제외·spec 전환)
-- 남은 커밋: 46개
+- 남은 커밋: 168개
 
-**마지막 반영 커밋:** `ea139778` | [Add audit logging for session attribute changes (#40529)](https://github.com/mattermost/mattermost/commit/ea139778ddbe5c3b16529828050a8e69e61a5475) | 2026-12-04
+**마지막 반영 커밋:** `b48c8d34` | [\[MM-71989\] Verify file store TLS and migration plans in db migrate/downgrade (#40450)](https://github.com/mattermost/mattermost/commit/b48c8d34dbc73a31fed1d64d11e96716cad2120f) | 2026-12-04
 
 | 커밋 해시 | 커밋 제목 | 커밋 일자 |
 |---|---|---|
-| a910510f | [fix(e2e): open the post dot menu with Enter so a resting pointer can't open Remind (#40631)](https://github.com/mattermost/mattermost/commit/a910510fa9a4ca37d13644911d3ef6c36323074b) | 2026-12-04 |
-| 9cba46b6 | [Add opt-in agentMode and host-owned onStop to composer and ThreadViewer (#40530)](https://github.com/mattermost/mattermost/commit/9cba46b6ce824ff07d46508cb883df009871fc37) | 2026-12-04 |
-| f6355112 | [Bumping prepackaged jira version to v5.1.1 (#40652)](https://github.com/mattermost/mattermost/commit/f63551128cc9fd1392292fc91b3ad639729e4f9f) | 2026-12-04 |
-| 90f7a0a6 | [MM-72235: Add app-level test for shared channel guest role sync (#40651)](https://github.com/mattermost/mattermost/commit/90f7a0a6d10ce7368414c028bce883a417ce63a5) | 2026-12-04 |
-| 8df38c54 | [MM-72295: Apply RestrictLinkPreviews to attachment, block and Open Graph images (#40569)](https://github.com/mattermost/mattermost/commit/8df38c545e4d2630bbf5a0910d979db1820d4fb5) | 2026-12-04 |
-| da6f83e3 | [Use compass-ui SectionNotice for alert boxes in token flows and elsewhere (#40622)](https://github.com/mattermost/mattermost/commit/da6f83e3d924e107269756e8cb5951dc43262f82) | 2026-12-04 |
-| 3db999a5 | [drip: go 1.27: promoted struct literal fields in store tests (MM-70633) (#40639)](https://github.com/mattermost/mattermost/commit/3db999a588ed689d5ad35deff2b669f61742d5ee) | 2026-12-04 |
-| c5122a5f | [MM-71793: Write shared channel test tool server logs to per-server directories (#39902)](https://github.com/mattermost/mattermost/commit/c5122a5f3bcb67f875c0d04fe81b666a1d019c33) | 2026-12-04 |
-| 4afdd490 | [Fix RenderHTML panic on a whitespace-only fenced code info string (#39313)](https://github.com/mattermost/mattermost/commit/4afdd490948bd1e3edd23195d7962a7353dd0287) | 2026-12-04 |
-| 0fd6090b | [Migrate composer menus to Compass PopoverMenu and MenuItem (#40585)](https://github.com/mattermost/mattermost/commit/0fd6090b9c140984dbe06d1dd40b3c6bb23748cf) | 2026-12-04 |
-| 14ded6b2 | [Render the composer emoji picker in a Compass popover (#40614)](https://github.com/mattermost/mattermost/commit/14ded6b28cf9a800fc72f37ab95295ae954a2095) | 2026-12-04 |
-| c75860f6 | [Resolve request locale outside the translations lock (#40661)](https://github.com/mattermost/mattermost/commit/c75860f69d05de4feb4ae305afdb579192ffa2f3) | 2026-12-04 |
-| 708ee29c | [Expose Browse Channels type filter options as radio menu items (#40625)](https://github.com/mattermost/mattermost/commit/708ee29ce31e4d5fb9537107756d9afce218dbd2) | 2026-12-04 |
-| bd8154dc | [Remove legacy Integrated Boards code from core (#40297)](https://github.com/mattermost/mattermost/commit/bd8154dc8ee8f564f2b03eceeb72090c544ed44d) | 2026-12-04 |
-| a289e805 | [MM-72666: Use lib/pq v1.12.3 with upstream's fix for stuck connections (#40657)](https://github.com/mattermost/mattermost/commit/a289e805ebf21240f1c82e205c0682af6855c0e7) | 2026-12-04 |
-| 7195034e | [\[MM-71848\] Skip delete operations when the bulk indexing job rebuilds empty indexes (#40449)](https://github.com/mattermost/mattermost/commit/7195034e19748eddd86fc267df04e33df75363a0) | 2026-12-04 |
-| a3c9fb48 | [\[MM-71371\] Fix Korean and Japanese search false positives with CJK analyzers (#40674)](https://github.com/mattermost/mattermost/commit/a3c9fb48870bc680a9be30b21c9dc61b67d2d066) | 2026-12-04 |
-| d8f0cfaf | [Upgrade nock to 15 and replace node-fetch with native fetch in tests (#40612)](https://github.com/mattermost/mattermost/commit/d8f0cfaf62abd19cede646122019a100cdaf4523) | 2026-12-04 |
-| 10bd4645 | [MM-72158: Add SamlResponseXMLLimits feature flag (#40675)](https://github.com/mattermost/mattermost/commit/10bd46456aa58c05f226ab1887cc868337c7c7d2) | 2026-12-04 |
-| e60904ce | [Update @mattermost/compass-ui to 0.1.0-alpha.37 (#40656)](https://github.com/mattermost/mattermost/commit/e60904ce810458221a4ce7c59d2ab40cb3f23beb) | 2026-12-04 |
-| e32a1de3 | [Migrate StatusIcon to Compass StatusBadge (#39036)](https://github.com/mattermost/mattermost/commit/e32a1de36a2ce74bce8c03c4ded0f1a7e258fe9f) | 2026-12-04 |
-| b48c8d34 | [\[MM-71989\] Verify file store TLS and migration plans in db migrate/downgrade (#40450)](https://github.com/mattermost/mattermost/commit/b48c8d34dbc73a31fed1d64d11e96716cad2120f) | 2026-12-04 |
 | d088f5a5 | [\[MM-72652\] Health check: report why HA is enabled but not running (#40628)](https://github.com/mattermost/mattermost/commit/d088f5a5dec78aa38cb268a3d314132d5c087167) | 2026-12-05 |
 | 48fe1c2b | [\[MM-72650\] Add health check rule for CJK analyzers enabled without a CJK analysis plugin (#40626)](https://github.com/mattermost/mattermost/commit/48fe1c2bee642050fc1ef7aae20ce3336c30cd94) | 2026-12-05 |
 | 38ef2a80 | [docs: state which S3-compatible services are tested (#40635)](https://github.com/mattermost/mattermost/commit/38ef2a80a96b3d2dfd23f0f91dcecd65c28e55a7) | 2026-12-05 |
@@ -57,6 +35,150 @@
 | f1b6c1d1 | [fix(e2e): wait for the listing's own search response in Global Attributes helpers (#40660)](https://github.com/mattermost/mattermost/commit/f1b6c1d194b8058616d3b76cbe1e31aba9df641a) | 2026-12-08 |
 | f7a670b3 | [MM-72366: Unskip TestScheduledPostUploadFileAttachmentABACEnforcement (#40494)](https://github.com/mattermost/mattermost/commit/f7a670b3aca2670c7d27b4b7de5badf0b7f39f54) | 2026-12-08 |
 | a12f2be5 | [\[MM-71735\] Property value bounds: license and audit (#39858)](https://github.com/mattermost/mattermost/commit/a12f2be53b47439051270357b21cde5afe73f07b) | 2026-12-07 |
+| 5b5d84aa | [\[MM-70783\] Document the ABAC channel permission actions (v12.3) (#38636)](https://github.com/mattermost/mattermost/commit/5b5d84aabb2c2dbc66223b0c3444f0427c907aca) | 2026-12-08 |
+| 65649eb1 | [Update Playbooks plugin to v2.13.0 (incl. FIPS) (#40748)](https://github.com/mattermost/mattermost/commit/65649eb16aee34442e5dfaa80b14c41bcd49677e) | 2026-12-07 |
+| 5d6aad4e | [MM-72533: Block non-English catalog changes outside translation runs (#40678)](https://github.com/mattermost/mattermost/commit/5d6aad4efc3dbc3f8ebc8c4345b127131a143ed8) | 2026-12-08 |
+| cfde554e | [\[MM-72229\] Skip clear and badge pushes when push notifications are disabled (#40632)](https://github.com/mattermost/mattermost/commit/cfde554ed9c98ba01925627b8cb787cb74339f03) | 2026-12-08 |
+| 580ae6b1 | [\[MM-72674\] Deprecate legacy E10 and E20 license SKUs (#40659)](https://github.com/mattermost/mattermost/commit/580ae6b1e1c5bc4417eca45100aebfeb3fa91adf) | 2026-12-08 |
+| db01fd09 | [\[MM-72651\] Add health rules for Intune MAM with SAML ID attributes that don't match the Entra ID object ID (#40627)](https://github.com/mattermost/mattermost/commit/db01fd09d59cd8bb5d47096f75c034643e568ed1) | 2026-12-08 |
+| 8f0a9c12 | [MM-71837: Leave attributes naming a deleted option out of the attribute views (#40294)](https://github.com/mattermost/mattermost/commit/8f0a9c124ee83f6b1cbe1a63e9f69dafaa753731) | 2026-12-08 |
+| cb481f57 | [Make the server test timeout overridable (#40764)](https://github.com/mattermost/mattermost/commit/cb481f572b6a4fa6aa46e1b9928e90711a45574a) | 2026-12-08 |
+| 07927652 | [docs: AI draft for \[MM-71780\] Allow forwarding a post to an unjoined public channel (#39906)](https://github.com/mattermost/mattermost/commit/079276526371ee0c84b685554678a506728e05ec) | 2026-12-08 |
+| 617a3a98 | [\[MM-72763\] Read re-zipped and unzipped Support Packets, and judge the database by the packet's version (#40760)](https://github.com/mattermost/mattermost/commit/617a3a9840b205563e62522f5e97a15077ec72dc) | 2026-12-08 |
+| 6cc84657 | [MM-71847 Resend failed bulk items so lost responses do not fail the indexing job (#40368)](https://github.com/mattermost/mattermost/commit/6cc8465722596dc2e05f80bf265a0f1c7d9ea63d) | 2026-12-08 |
+| f84bcfa6 | [docs: AI draft for Raise session attribute minimum TTL and grace period to 1 minute (#39839)](https://github.com/mattermost/mattermost/commit/f84bcfa615ab9bae4681d1169ff8abdda13f52f5) | 2026-12-08 |
+| 1e4efec3 | [Fix code theme reverting to GitHub after reload in Firefox (#40592)](https://github.com/mattermost/mattermost/commit/1e4efec3f7ddde43889b45a37850c5b39263d813) | 2026-12-08 |
+| 59f9cb3e | [drip: AppError -> error: plugin signature public keys (#40577)](https://github.com/mattermost/mattermost/commit/59f9cb3e19ce6b6167cea0d7befe0c501f101a01) | 2026-12-08 |
+| 5d01d59d | [drip: go idioms: errors.AsType in app/platform and sharedchannel (#40427)](https://github.com/mattermost/mattermost/commit/5d01d59dccb4a06fa1baea69c21f1e6a765f5333) | 2026-12-08 |
+| 22b4b373 | [Publish FileDropZone backed by FileUpload drag/drop and policy checks (#40531)](https://github.com/mattermost/mattermost/commit/22b4b373263f4e215f7cd7dda31ab6ff4c34f24d) | 2026-12-08 |
+| a157e6f8 | [Return 400 for duplicate user IDs when adding custom group members (#40511)](https://github.com/mattermost/mattermost/commit/a157e6f8d2b7cb34447f65d5c3c6857d8b289104) | 2026-12-09 |
+| 0bdc4796 | [Update server Go dependencies (2026-12, mid-month) (#40742)](https://github.com/mattermost/mattermost/commit/0bdc47963b2d9c715ed734351924425a867ef791) | 2026-12-08 |
+| a6f4fcf2 | [Bump Go version to v1.27.4 (#40741)](https://github.com/mattermost/mattermost/commit/a6f4fcf28351d39fcf3fcad2066e7c7d53df5015) | 2026-12-08 |
+| f6da6481 | [\[MM-66559\] Stop MaxFileSize from capping plugin uploads (#40637)](https://github.com/mattermost/mattermost/commit/f6da64819250e7f0a4f1490f2aa50b943051836d) | 2026-12-08 |
+| 5b5330e7 | [MM-72369 Fix plugin remotes never firing online event after an outage (#40792)](https://github.com/mattermost/mattermost/commit/5b5330e7e2b67aa90b4a1533308a5570756dae45) | 2026-12-08 |
+| 249a11f6 | [Migrate batch 1 Cypress channel specs to Playwright (#40686)](https://github.com/mattermost/mattermost/commit/249a11f66cfbede088f96537844e4cc971b222e8) | 2026-12-09 |
+| ea0cb96a | [Fix FileDropZone test type error after FileUpload prop removal (#40779)](https://github.com/mattermost/mattermost/commit/ea0cb96a8afeee8c2490d88b89ff93c4578deced) | 2026-12-09 |
+| 5bff7c42 | [Update latest minor version to 12.3.0 (#40805)](https://github.com/mattermost/mattermost/commit/5bff7c4213d8971b4e7911a91d445bfe058ed6c3) | 2026-12-09 |
+| db606a34 | [\[MM-72093\] Show required banner attributes on channels that previously turned the banner off (#40187)](https://github.com/mattermost/mattermost/commit/db606a34cb3c09c4e1afb9d65892f023a276cdfb) | 2026-12-09 |
+| e7f39b86 | [Remove non-existent 6000 custom emoji limit from docs (#40703)](https://github.com/mattermost/mattermost/commit/e7f39b864697029f8ca1d0a06d6ebaba15730beb) | 2026-12-09 |
+| e9632b8b | [Require observed user impact for GitHub bug reports (#40697)](https://github.com/mattermost/mattermost/commit/e9632b8bca785dcabc600534f320d5dfa96c2272) | 2026-12-09 |
+| adc5eeda | [Document how to contribute to translations (#40701)](https://github.com/mattermost/mattermost/commit/adc5eedabe158ccdf211c95c518cda654fc1a69e) | 2026-12-09 |
+| c9e47106 | [Allow Bot accounts permission policies to carry channel actions (#40750)](https://github.com/mattermost/mattermost/commit/c9e4710616d20c424db90f0f502f2f0ffbb45b59) | 2026-12-09 |
+| dd382d0d | [Pin GitHub Actions to full-length commit SHAs (#40810)](https://github.com/mattermost/mattermost/commit/dd382d0dc8913178c76178311e4c23b23b5cb128) | 2026-12-09 |
+| a767c311 | [\[MM-70904\] Show bot account counts on the Bot Accounts list (#40807)](https://github.com/mattermost/mattermost/commit/a767c3114f9de5cb73ed6ea488df665e94c7b913) | 2026-12-09 |
+| f289fa9b | [drip: go 1.27: promoted struct literal fields in api4 tests (MM-70633) (#40761)](https://github.com/mattermost/mattermost/commit/f289fa9bb8025a91a86d96de0c77f44842d111aa) | 2026-12-09 |
+| cc1ca280 | [\[MM-71847\] Add monitoring to the search bulk indexing job (#40645)](https://github.com/mattermost/mattermost/commit/cc1ca28020ea2eac8be3f1184188b50b09dee57e) | 2026-12-09 |
+| fe49ef0e | [\[GH-6299\] Fix transparency and frame trails when resizing GIF emojis (#40370)](https://github.com/mattermost/mattermost/commit/fe49ef0e61150c9a9489aab9ce71ed7ac86df2cc) | 2026-12-09 |
+| 839ade7a | [drip: AppError -> error: plugin key value store (#40793)](https://github.com/mattermost/mattermost/commit/839ade7a9203b2bd93ec802a537d8cd96d8f01e1) | 2026-12-09 |
+| c5c97d3b | [Invalidate DM and GM channel-by-name cache entries using empty team ID (#40274)](https://github.com/mattermost/mattermost/commit/c5c97d3bdbce84a7fde6741a586c54fc34da8764) | 2026-12-10 |
+| 9af77516 | [Add 12.3 release lifecycle entry (#40829)](https://github.com/mattermost/mattermost/commit/9af775168df3303898ccf473747e71e868ec2dc5) | 2026-12-09 |
+| 492f1759 | [MM-72853, MM-72752, MM-72755, MM-72361: Remove wrong translations so the next run translates them again (#40830)](https://github.com/mattermost/mattermost/commit/492f1759684d0297a79d65f37a18e7258ea4f3e2) | 2026-12-09 |
+| 7d88e357 | [MM-71005: Make import preflight errors translatable (#40600)](https://github.com/mattermost/mattermost/commit/7d88e357001305cc1466ab1b9d709bd00ebc78e5) | 2026-12-09 |
+| d4cd80ba | [Apply server timeouts to the port 80 forwarders (#40676)](https://github.com/mattermost/mattermost/commit/d4cd80ba5f4fbf6ced4364cf581eaa87912ddd25) | 2026-12-09 |
+| db2d1c3e | [Validate interactive dialog open requests before full decode (#40662)](https://github.com/mattermost/mattermost/commit/db2d1c3e81a9afae149c6682eec37a26c578c9b2) | 2026-12-09 |
+| 659f3457 | [drip: go idioms: errors.AsType in app/team (membership and role updates) (#40795)](https://github.com/mattermost/mattermost/commit/659f345784945454e0f3a05d2361ebcefe3c900e) | 2026-12-09 |
+| ca99ced2 | [\[MM-69930\] Fix scheduled posts delivered ~5 minutes late after the server clock steps back (#40598)](https://github.com/mattermost/mattermost/commit/ca99ced2323965f720df64ded3825e6e49799800) | 2026-12-09 |
+| fbc2e25a | [Replace react-intl injectIntl with a local HOC ahead of react-intl 12 (#40615)](https://github.com/mattermost/mattermost/commit/fbc2e25ab9f592a0ffebde24069277434168ac3a) | 2026-12-09 |
+| deb290ad | [fix(e2e): repair channel_bookmarks_overflow.spec.ts on master (#40817)](https://github.com/mattermost/mattermost/commit/deb290ad68d12678d53e65b50864156b3daa75c5) | 2026-12-10 |
+| cd1ad1ef | [Add 12.3 release lifecycle entry (#40823)](https://github.com/mattermost/mattermost/commit/cd1ad1ef0dfd34f509da66c35741763786d290a1) | 2026-12-10 |
+| 039ba36d | [\[MM-64602\] Skip loading undecodable images and stop the duplicate getFile in the preview modal (#40808)](https://github.com/mattermost/mattermost/commit/039ba36d8745280717736278bc046b06aca7e5e0) | 2026-12-10 |
+| 7e94b354 | [\[MM-72663\] Add account preferences for OS appearance sync (#40646)](https://github.com/mattermost/mattermost/commit/7e94b3547300d19d056201f643cc1272da27e4e0) | 2026-12-10 |
+| 49345af4 | [\[MM-72664\] Follow the device’s OS appearance when theme sync is enabled (#40647)](https://github.com/mattermost/mattermost/commit/49345af4eda7b5db59e87b38e24587f39edb381a) | 2026-12-10 |
+| 0809a261 | [\[MM-71632\] Document request-scoped session attributes (v12.3) (#40772)](https://github.com/mattermost/mattermost/commit/0809a26136a912797ecb27a08d866e251def2281) | 2026-12-10 |
+| 0c830464 | [\[MM-72735\] Document reference-style links on the Format messages page (#40813)](https://github.com/mattermost/mattermost/commit/0c830464c971e51fdd59e92f7c16eec31ff9abe1) | 2026-12-10 |
+| 216b69a5 | [\[MM-72528\] Fix S3 file store returning size -1 for uploads to Google Cloud Storage (#40634)](https://github.com/mattermost/mattermost/commit/216b69a59c470996e22529f545ce9e0e5c7916d1) | 2026-12-10 |
+| 7152f9fd | [MM-72756: Give translators the labels a UI path names, and check paths against them (#40842)](https://github.com/mattermost/mattermost/commit/7152f9fdbdeb6d0fb27f178d2c84b0b1011d3c4e) | 2026-12-10 |
+| deeee49b | [\[MM-72828\] Write Support Packet diagnostics times in local time (#40809)](https://github.com/mattermost/mattermost/commit/deeee49bb8499b9e2c9d1bc8ef1b21539003ca31) | 2026-12-10 |
+| 7ef4f9c9 | [\[MM-72665\] Configure OS appearance syncing in Display settings (#40649)](https://github.com/mattermost/mattermost/commit/7ef4f9c9899f981a70e709cf0e83d659e736cde2) | 2026-12-10 |
+| e3fee409 | [drip: go 1.27: promoted struct literal fields in server/public (MM-70633) (#40858)](https://github.com/mattermost/mattermost/commit/e3fee40990ed88c8ea700e44825c5198ebb18da0) | 2026-12-10 |
+| 4597a11a | [Add a release lifecycle generator for the version bump PR (#40854)](https://github.com/mattermost/mattermost/commit/4597a11a42561025154e517ec03c5073195da436) | 2026-12-10 |
+| ecbfc1f2 | [MM-70919: Update scheme handling on channel and board creation (#38785)](https://github.com/mattermost/mattermost/commit/ecbfc1f2c16fb70a0a8ae9dd51f41856522e613e) | 2026-12-10 |
+| cdf804f3 | [fix(e2e): repair post_attributes_composer.spec.ts on master (#40871)](https://github.com/mattermost/mattermost/commit/cdf804f3c04800b8a72c19ff6f0b102b372cccdf) | 2026-12-10 |
+| 6202bc71 | [Updated dependencies in sharedchannels-test package missed in recent go version update (#40852)](https://github.com/mattermost/mattermost/commit/6202bc71af52b6fc94faac638ca49a6475d11a24) | 2026-12-10 |
+| 7a3e58aa | [Fix custom emoji pages being skipped and reduce emoji picker load cost (#40827)](https://github.com/mattermost/mattermost/commit/7a3e58aacc0c638e50fca3c3ac15d0dd7c2939e7) | 2026-12-10 |
+| 0dece3c9 | [Limit concurrent password checks (#40864)](https://github.com/mattermost/mattermost/commit/0dece3c9a9ba4ba93ecab0814fa13059a7a4304b) | 2026-12-10 |
+| 7ecccff2 | [MM-72315: Bound websocket request frames, behind a feature flag (#40778)](https://github.com/mattermost/mattermost/commit/7ecccff2105fea8bfbf200bbb6e0333e6a678aea) | 2026-12-10 |
+| 23e6f457 | [\[MM-72661\] Improve user management validation (#40826)](https://github.com/mattermost/mattermost/commit/23e6f457a4b831ac03f5b644a482de5dd9dd9be5) | 2026-12-10 |
+| 9a8fbad3 | [MM-72753: Correct glossary terms and remove the strings that disagree (#40832)](https://github.com/mattermost/mattermost/commit/9a8fbad3f71e166e2bd899e416e2e9515e41a02d) | 2026-12-10 |
+| f8e7981a | [\[MM-65972\] Only open Search on Enter/Space or F6 region navigation (#40870)](https://github.com/mattermost/mattermost/commit/f8e7981aac5389222d9e58311621fc839c26b99b) | 2026-12-10 |
+| e9af5bc4 | [\[MM-53930\] Log new auth data when an SSO login matches an existing email (#40815)](https://github.com/mattermost/mattermost/commit/e9af5bc419f0c0848ef62a66de9c8551f18f57c7) | 2026-12-10 |
+| cd17078a | [Add read-only scoped sessions for plugins (CreateScopedSession) (#39367)](https://github.com/mattermost/mattermost/commit/cd17078a4967b7ff55f3c507cb72a83fa4c4d428) | 2026-12-10 |
+| 97eb93f8 | [Scope post, file, and channel search to a scoped session's channels (#39368)](https://github.com/mattermost/mattermost/commit/97eb93f8a38893c7b64cdcc94c64f12702ced9f3) | 2026-12-10 |
+| 281f91fb | [\[MM-72831\] Improve configuration update validation (#40831)](https://github.com/mattermost/mattermost/commit/281f91fb0da5620942f9dbfb2d7d846e39951aa2) | 2026-12-10 |
+| 61df4eb9 | [drip: AppError -> error: plugin key lookup (#40850)](https://github.com/mattermost/mattermost/commit/61df4eb9d1535e74024acbf8192d1232ec62b187) | 2026-12-10 |
+| c32242cf | [\[MM-72242\] Keep System Console plugin sidebar and Settings link in sync with plugins changed elsewhere (#40323)](https://github.com/mattermost/mattermost/commit/c32242cf294e95e81287af1eab9dd23fe4c432e4) | 2026-12-10 |
+| de9eb9e7 | [docs(compliance): match the post delivery audit warning to the server's text (#40766)](https://github.com/mattermost/mattermost/commit/de9eb9e7f9e9cc11bbbdfaa3b9a0c385ecc12bd1) | 2026-12-10 |
+| 19fc7bd0 | [Remove the retired built-in move-thread feature (#40836)](https://github.com/mattermost/mattermost/commit/19fc7bd035ef5edb3dd175dd23c3abc3da20a6d1) | 2026-12-10 |
+| 21ed4bf2 | [\[MM-72863\] Cap plugin bundles installed from a URL and stop buffering them in memory (#40853)](https://github.com/mattermost/mattermost/commit/21ed4bf2aeee1023c00564221f1c4b2efb3a658f) | 2026-12-10 |
+| 43262ca4 | [Add canReply/replyDisabledPlaceholder props to ThreadViewer (#40784)](https://github.com/mattermost/mattermost/commit/43262ca4a2e3e29a8f6eb531d014afe09b63a2ab) | 2026-12-10 |
+| f29d6a83 | [MM-72690 \[A11y\] Fix Post Actions submenu markup and remove tabindex wrappers (#40822)](https://github.com/mattermost/mattermost/commit/f29d6a838dafeac91c5888bf19c2f4be855ee8c3) | 2026-12-10 |
+| 2027a142 | [drip: go idioms: errors.AsType in app/post (#40851)](https://github.com/mattermost/mattermost/commit/2027a142c1c3f0356626e7f799d4343664801946) | 2026-12-10 |
+| 7bf40f0b | [Use require.NoError for error returned by GetPluginKey (#40914)](https://github.com/mattermost/mattermost/commit/7bf40f0bd80a452d6c4f9602adcf770591088709) | 2026-12-10 |
+| fcaa14c6 | [MM-72884: Limit Content-Type header length (#40912)](https://github.com/mattermost/mattermost/commit/fcaa14c60892922bb0aee1a7e55eac8f0f84a932) | 2026-12-10 |
+| f804a8c6 | [Improve OAuth data handling in session management (#40354)](https://github.com/mattermost/mattermost/commit/f804a8c60eb2582c5ac846088a91de9e00b23f50) | 2026-12-10 |
+| e9cd1c59 | [\[MM-72159\] Give channels/app test users their own Inbucket mailbox (#40916)](https://github.com/mattermost/mattermost/commit/e9cd1c598c887b259e8514a462c58ec8598ce5c6) | 2026-12-11 |
+| e10b4dd6 | [Add utils.Permanent to stop ProgressiveRetry on non-retryable errors (#40896)](https://github.com/mattermost/mattermost/commit/e10b4dd6c7f39b49675055828ca8835a7ed1a2b9) | 2026-12-11 |
+| a39e76aa | [\[MM-72903\] Give every server test user its own Inbucket mailbox and stop skipping email assertions (#40938)](https://github.com/mattermost/mattermost/commit/a39e76aa355bd97cd9f72ba113f507b14ad8cd81) | 2026-12-11 |
+| 9b8218c8 | [drip: go 1.27: generic AuditRecord.AddEventParameter methods (MM-70632) (#40948)](https://github.com/mattermost/mattermost/commit/9b8218c82ed1d41e014d36df86988314b79f90a9) | 2026-12-11 |
+| 1e9bb41c | [Keep the @channel, @all and @here mentions, Microsoft Intune and LaTeX in English (#40933)](https://github.com/mattermost/mattermost/commit/1e9bb41c8c6b4e3d98bcc3abb7e7a734515d6f02) | 2026-12-11 |
+| 72d16c5e | [Add channel view subpaths and keep plugin sidebar children outside the channel drag handle (#40475)](https://github.com/mattermost/mattermost/commit/72d16c5efbbd75e54e7cda31fbcf929574603708) | 2026-12-11 |
+| b88f85b6 | [Fix Find Channels search icon shifting 2px on empty results (#40931)](https://github.com/mattermost/mattermost/commit/b88f85b601204c7dba56a0e72dff8b87934f220e) | 2026-12-11 |
+| 2d1518cf | [MM-72487: Refresh a translation run by merging its target and translating only the delta (#40917)](https://github.com/mattermost/mattermost/commit/2d1518cf56278b2dadb5c8c2d5463ea661d3a081) | 2026-12-11 |
+| cd191bbd | [drip: go idioms: errors.AsType in app/post.go (create, update, delete, search, burn-on-read) (#40935)](https://github.com/mattermost/mattermost/commit/cd191bbdcbaddb3a30784291cc265acf9adde6ab) | 2026-12-11 |
+| ee5621d6 | [drip: AppError -> error: drafts (#40934)](https://github.com/mattermost/mattermost/commit/ee5621d653b72529e285387bd63d9efb10e08233) | 2026-12-11 |
+| 717d2525 | [MM-68776 Index the User attributes sync section in System Console search (#40421)](https://github.com/mattermost/mattermost/commit/717d2525f130cfecab1d9224600c5c8983a3c9c0) | 2026-12-11 |
+| a58f617f | [test: cover Client4 request plumbing, headers and token/channel routes (#40490)](https://github.com/mattermost/mattermost/commit/a58f617fa8751b52f94cec85cdb03e312e34ccbb) | 2026-12-11 |
+| 1a8ee336 | [test: cover LDAP test_connection and test_diagnostics API handlers (#40533)](https://github.com/mattermost/mattermost/commit/1a8ee3364b7ee86312f44ac430e4e2518242717e) | 2026-12-11 |
+| db8ca82c | [\[MM-71736\] Property value bounds: change_policy migration (#39878)](https://github.com/mattermost/mattermost/commit/db8ca82cae6e98ec2b0b5abdef6c4bd90416c18f) | 2026-12-11 |
+| 37c75178 | [MM-72751: Fix English defects found by the 2026-12-07 translation run (#40833)](https://github.com/mattermost/mattermost/commit/37c751786ff5a069e3b6ab7b2a4f060e87991f90) | 2026-12-11 |
+| d0035cac | [Keep typing in a menu from moving focus to the message box (#40736)](https://github.com/mattermost/mattermost/commit/d0035cacfa59d480eeeec96ec1978d75851f35b8) | 2026-12-11 |
+| 781617f6 | [MM-71324: add SAML VerifyAudience setting (#40538)](https://github.com/mattermost/mattermost/commit/781617f648b187ebedc2780c5d7e30e2bc355bc5) | 2026-12-11 |
+| 84d226a1 | [\[MM-71324\] Default SAML VerifyAudience by install type (#40909)](https://github.com/mattermost/mattermost/commit/84d226a1313f898fc0d7da18f3db02186585e57c) | 2026-12-11 |
+| 0d6182ce | [MM-70666: Count stored values before deleting an attribute (#40789)](https://github.com/mattermost/mattermost/commit/0d6182ceb0a294695b71fe6854a98549b72ede6e) | 2026-12-11 |
+| 54d2fce1 | [Fix flaky TestSearchAllTeamsPaged (#40977)](https://github.com/mattermost/mattermost/commit/54d2fce1783c1bf6b93db402fa34f4dc64999773) | 2026-12-11 |
+| b713c8a5 | [MM-72756: Remove translations whose UI paths don't match the product's labels (#40843)](https://github.com/mattermost/mattermost/commit/b713c8a5e05bfad03c9420b640b63296a88dc1e9) | 2026-12-11 |
+| 0334f2ef | [fix(e2e): wait for the select attribute menu to finish scaling in before measuring in user_settings.spec.ts (#40794)](https://github.com/mattermost/mattermost/commit/0334f2ef94996ccea551f615aed2cb0d93e98d50) | 2026-12-12 |
+| 42fbe1c2 | [fix(e2e): wait for the webapp to receive seeded posts before opening toast channels (#40819)](https://github.com/mattermost/mattermost/commit/42fbe1c27d1b0068dc01a9aca2e81a9dc2be9cbf) | 2026-12-12 |
+| 7b6bb7e5 | [fix(e2e): repair message_with_gif.spec.ts on master (#40861)](https://github.com/mattermost/mattermost/commit/7b6bb7e507208ee44e20e39c6834bde7b50ff8bd) | 2026-12-12 |
+| cf0cd27b | [fix(e2e): restore ImageProxySettings.Enable in the per-test config reset (#40868)](https://github.com/mattermost/mattermost/commit/cf0cd27b063247a6b8a0a60932f3bb0b49e401ed) | 2026-12-12 |
+| 2307f2f5 | [fix(e2e): repair image_aspect_ratio.spec.ts on master (#40873)](https://github.com/mattermost/mattermost/commit/2307f2f52061e575ff96a52cdc5d95b43cfb3a7a) | 2026-12-12 |
+| 6f1a8204 | [fix(e2e): repair long_post_attachments.spec.ts on master (#40970)](https://github.com/mattermost/mattermost/commit/6f1a820419ad1f4988bf7d3d41ca5bb79ac2b7aa) | 2026-12-12 |
+| c3461452 | [fix(e2e): restore EnablePostUsernameOverride in the per-test config reset (#40888)](https://github.com/mattermost/mattermost/commit/c3461452f080f08429f95ffe4347d9c518747f4b) | 2026-12-12 |
+| 890b1b8d | [Bump pr-test-analysis workflow to pick up toolkit fixes (#40965)](https://github.com/mattermost/mattermost/commit/890b1b8dff02e293705c3da8ea35a1edf2ae619d) | 2026-12-12 |
+| 9d2fde0b | [fix(webapp): remove stale channel bookmarks on refetch (#40499)](https://github.com/mattermost/mattermost/commit/9d2fde0b920774eee013b126f2206c1392ccd6e9) | 2026-12-12 |
+| 59311028 | [MM-72750: Check new glossary targets against the catalogs, and keep choice notes out of the PR (#40887)](https://github.com/mattermost/mattermost/commit/593110286b4ef43b984abdb584f9eac6ec891160) | 2026-12-12 |
+| 99a6ff71 | [\[MM-71738\] Property value bounds: option deletion (#39879)](https://github.com/mattermost/mattermost/commit/99a6ff71429ce84f65f06cccc739cf35aa7b0957) | 2026-12-12 |
+| f8cb1023 | [\[MM-71737\] Property value bounds: set-on-create (#40572)](https://github.com/mattermost/mattermost/commit/f8cb1023d518aef049bba14765c83f9be44a9149) | 2026-12-12 |
+| 8ea21ece | [test: cover magic link, OAuth login/signup and AS metadata web handlers (#40492)](https://github.com/mattermost/mattermost/commit/8ea21ece92b1cd47b15bd315499d270b88b291a4) | 2026-12-12 |
+| 633b5e89 | [test: cover App.GetOAuthSignupEndpoint state and invite handling (#40491)](https://github.com/mattermost/mattermost/commit/633b5e89a7bc3ba8133d173d5c6da916d793b43a) | 2026-12-12 |
+| eafd89bc | [\[MM-71739\] Property value bounds: System Console rules (#40606)](https://github.com/mattermost/mattermost/commit/eafd89bcdaf70e4f6149153555f60986adfc9d3d) | 2026-12-12 |
+| dc8079d7 | [Include rootId in Client4.DeleteDraft route (#40123)](https://github.com/mattermost/mattermost/commit/dc8079d73f0f642fffa1c03934dcc54f9700448a) | 2026-12-13 |
+| 4ef7ccfb | [drip: AppError -> error: post checks and cloud session (#40979)](https://github.com/mattermost/mattermost/commit/4ef7ccfb1431c347ee8b1393e62b07efcbe0f478) | 2026-12-13 |
+| 5902e252 | [\[MM-72648\] Property value bounds: server value from the System Console (#40624)](https://github.com/mattermost/mattermost/commit/5902e2521c19e1174280b857bcf0842222d8fe73) | 2026-12-13 |
+| fce08d7c | [\[MM-72743\] Property value bounds: list what a bounds change would break (#40706)](https://github.com/mattermost/mattermost/commit/fce08d7cbeccaa6eb5a88bbdcc7d5744da97236c) | 2026-12-14 |
+| 7835fe67 | [Add Claude desktop launch config for server and webapp (#40985)](https://github.com/mattermost/mattermost/commit/7835fe67edc557a1aca1797e6dfc8cf501ad6440) | 2026-12-14 |
+| a819a451 | [Desktop App v6.2.7 and v6.4.2 dot release docs (#40802)](https://github.com/mattermost/mattermost/commit/a819a4516dd5d025cc6a51ce5880d36782ca2f14) | 2026-12-14 |
+| f755d211 | [MM-72642: Show user autocomplete for slash command arguments in the rich text editor (#40638)](https://github.com/mattermost/mattermost/commit/f755d21197f76c8b11921ae61f7912383b92eb32) | 2026-12-14 |
+| 7cf89436 | [Drop a user's emptied entry from the hub's connection index (#39012)](https://github.com/mattermost/mattermost/commit/7cf894368fe66a8c773a5742c9681ba258baac32) | 2026-12-14 |
+| dacf7127 | [\[MM-70496\] Turn on channel permission actions by default (#40704)](https://github.com/mattermost/mattermost/commit/dacf7127ef3d03bd5b64bd595ad84e1a198edc2a) | 2026-12-14 |
+| bdc6525d | [\[MM-71620\] Keep read-denied channels in their sidebar category on category updates (#40700)](https://github.com/mattermost/mattermost/commit/bdc6525d28cdb95f9804c69243d177b1477c29c7) | 2026-12-14 |
+| 4df45445 | [Let a channel kind load its browse list when Browse opens (#40740)](https://github.com/mattermost/mattermost/commit/4df4544581e2be7d52927d107ccce61545105da6) | 2026-12-14 |
+| 4e021734 | [Translations (2026-12-14): weekly run for master (#40997)](https://github.com/mattermost/mattermost/commit/4e021734dcad15b769095b3fcb033bcf8fe99be8) | 2026-12-14 |
+| 948eec81 | [Use AuditRecord.AddEventParameter methods in api4 handlers (#41000)](https://github.com/mattermost/mattermost/commit/948eec811c43fa0acb02d190b9644afa82b92277) | 2026-12-14 |
+| 0b9b6301 | [drip: AppError -> error: user authentication criteria (#40993)](https://github.com/mattermost/mattermost/commit/0b9b630145da6ee19cbac1472f08522410f3ce0f) | 2026-12-14 |
+| ad3b1fa9 | [drip: go idioms: errors.AsType in app/import_functions (user create, bot owner, post channels) (#40994)](https://github.com/mattermost/mattermost/commit/ad3b1fa9407ace5f7ea6ba922d8fdcae320f91ad) | 2026-12-14 |
+| fc17b749 | [\[MM-72814\] Property value bounds: list the channels above a level in System Console (#40773)](https://github.com/mattermost/mattermost/commit/fc17b749717749b9bbe97141ad146341b846cc62) | 2026-12-14 |
+| 1087e261 | [Translate other projects' catalogs with the i18n pipeline (#40918)](https://github.com/mattermost/mattermost/commit/1087e261008b30121d8ad4acc407636fb5dd75da) | 2026-12-14 |
+| 08318622 | [\[MM-72968\] Stop logging email recipients when sending mail (#41003)](https://github.com/mattermost/mattermost/commit/08318622be6e83f4f11f8fe825b6a1c168c69d1d) | 2026-12-14 |
+| f05cf13f | [MM-72479 MM-72488 Apply Classification to posts and colour post attribute option chips (#40605)](https://github.com/mattermost/mattermost/commit/f05cf13f809bdb33c67b576fbd83f2cdc361458b) | 2026-12-14 |
+| e21c97bb | [test: cover post reminder, ephemeral delete, and post lookup helpers (#40607)](https://github.com/mattermost/mattermost/commit/e21c97bbeabea5b5887d6b435fae0a393d9a31b9) | 2026-12-14 |
+| f8539e92 | [Add list-hidden open/private channels (HiddenFromChannelList) for plugin-managed sub-channels (#40848)](https://github.com/mattermost/mattermost/commit/f8539e9217491bc6050e2b42687a58e6df6688f3) | 2026-12-14 |
+| d0805833 | [Distinguish an OS permission from a role permission in the glossary (#41019)](https://github.com/mattermost/mattermost/commit/d08058332d49dcac68a5d724ffb16d25446e7f8c) | 2026-12-14 |
+| 4923f701 | [Add TOML syntax highlighting (#39833)](https://github.com/mattermost/mattermost/commit/4923f701700e6ded8dddb2bacb5f9801885734ae) | 2026-12-14 |
+| 4284d16f | [Update mobile security guide with TLS 1.3 details (#40720)](https://github.com/mattermost/mattermost/commit/4284d16f0f3c3fef99c715c5620f2c81aeadaa60) | 2026-12-14 |
+| 057ebaae | [Stop the glossary matcher offering a term for ordinary uses of its words (#41020)](https://github.com/mattermost/mattermost/commit/057ebaaebdbbf2b2d63ab4674668d321b924259e) | 2026-12-14 |
+| 50e99ac7 | [MM-73019: Fail a project's first translation run that leaves no baseline (#41021)](https://github.com/mattermost/mattermost/commit/50e99ac7b29a3e718a0e8b9125fec9abafbc43a5) | 2026-12-14 |
+| 04431fc0 | [Enable CodeRabbit auto_approvals in repo config (#41025)](https://github.com/mattermost/mattermost/commit/04431fc079efb6d9e9842e458c4c933398a96455) | 2026-12-14 |
 
 ## 제외된 커밋
 
@@ -821,6 +943,16 @@
 
 | ea139778 | [Add audit logging for session attribute changes (#40529)](https://github.com/mattermost/mattermost/commit/ea139778ddbe5c3b16529828050a8e69e61a5475) | 제외한 Session Attributes MVF 계보(684ddb32 #36934 → … → 6ef31b4b #39853)의 후속 — 감사 레코드 sessionAttributesChange를 refreshSessionAttributes() 루프에 얹는데, 그 함수와 세션 속성 캐시·TTL 구조가 포크에 없다(포크 app/session_attributes.go는 bf53cd3345 MM-68649 판, merge-tree CONFLICT). 기록 대상인 캐시된 클라이언트 보고 속성·tls_device_id도 없고 FeatureFlags.SessionAttributes 기본 false(18a91d90 제외). docs/main embedded-json-audit-log-schema.mdx 절(+60)도 사용자 결정으로 받지 않았다. Session Attributes를 들일 때 함께 받는다. |
 
+| 9cba46b6 | [Add opt-in agentMode and host-owned onStop to composer and ThreadViewer (#40530)](https://github.com/mattermost/mattermost/commit/9cba46b6ce824ff07d46508cb883df009871fc37) | AI Agents 플러그인 전용 입력창 확장(agentMode·onStop·isSubmitBlocked·supportsAgentComposerStop) — 소비자인 Agents 플러그인을 spec 034로 번들하지 않는다. 플러그인 공개 에디터 API(published_editor.ts·types/global/editor.ts)는 379959ba adapt에서 Tiptap 의존으로 뺀 에디터 공개(#37514) 부분이라 포크에 없고(b9cea257도 제외), advanced_text_editor·send_button·use_submit은 Lexical·인용 버튼(14d1483e0c)으로 갈라져 merge-tree CONFLICT 5파일. 추가 분기가 제외한 게시물 속성 계보(postAttributesEnabled·composerAttributes)와 spec 전환한 composer-plus-menu(hasSeenComposerPlusTour)를 참조한다. Agents 재도입이나 플러그인 에디터 공개 API 도입 시 재검토. |
+
+| da6f83e3 | [Use compass-ui SectionNotice for alert boxes in token flows and elsewhere (#40622)](https://github.com/mattermost/mattermost/commit/da6f83e3d924e107269756e8cb5951dc43262f82) | 제외한 compass-ui 이관 계보(70658e18·e190c0f1, npm license 필드 없음으로 재배포 불가, 포크 webapp에 의존 없음) — Bootstrap alert div를 @mattermost/compass-ui SectionNotice로 바꾸는 31파일 +659/-342(compass-ui import 15곳). 포크 자체 components/section_notice는 API가 달라 치환하려면 31파일 재작성이 필요하고, classification_markings.tsx(제외한 Global Classification 계보)·_token-expiry-picker.scss가 없어 merge-tree CONFLICT 7파일. 기능·보안 변경 없음(en 키 admin.plugin.state.failed_to_start.* 분할도 이 UI 개편 소속). compass-ui를 수용할 때 함께 받는다. |
+
+| 0fd6090b | [Migrate composer menus to Compass PopoverMenu and MenuItem (#40585)](https://github.com/mattermost/mattermost/commit/0fd6090b9c140984dbe06d1dd40b3c6bb23748cf) | 제외한 compass-ui 이관 계보(70658e18·e190c0f1·da6f83e3, npm license 필드 없음으로 재배포 불가) — 공용 components/menu/(menu·menu_item·sub_menu·separator)를 compass-ui PopoverMenu·MenuItem 기반으로 다시 쓰고 예약 전송 옵션·우선순위 선택기·AI 재작성 메뉴를 옮기며 package.json compass-ui를 alpha.28→alpha.35로 올린다(24파일 +748/-179, compass-ui 참조 13곳). 포크 package.json에 compass-ui 의존이 없고, agent_composer_menu.tsx·compass_menu_motion.ts가 없으며(Agents는 spec 034로 미번들), 예약 전송 옵션은 6df9204c와 겹쳐 merge-tree CONFLICT 7파일 이상. compass-ui를 수용할 때 함께 받는다. |
+
+| e60904ce | [Update @mattermost/compass-ui to 0.1.0-alpha.37 (#40656)](https://github.com/mattermost/mattermost/commit/e60904ce810458221a4ce7c59d2ab40cb3f23beb) | 제외한 compass-ui 이관 계보(70658e18·e190c0f1·da6f83e3·0fd6090b, npm 패키지에 license 필드가 없어 재배포 불가)의 버전 범프다. @mattermost/compass-ui를 0.1.0-alpha.35→alpha.37로 올리는 4파일 +9/-9(webapp·channels·platform/components package.json, package-lock.json)인데, 포크의 세 package.json 어디에도 compass-ui 의존이 없어 올릴 줄이 없다(merge-tree content 충돌 4건 모두 그 부재 탓). 재검토 조건: compass-ui의 라이선스가 명시돼 이관 계보를 받기로 할 때. |
+
+| e32a1de3 | [Migrate StatusIcon to Compass StatusBadge (#39036)](https://github.com/mattermost/mattermost/commit/e32a1de36a2ce74bce8c03c4ded0f1a7e258fe9f) | 제외한 compass-ui 이관 계보(70658e18·e190c0f1·da6f83e3·0fd6090b·e60904ce, npm 패키지에 license 필드가 없어 재배포 불가)의 상태 표시 이관이다. 45파일 +622/-705: 기존 SVG 상태 아이콘(status_icon.tsx·status_icon_new.tsx·widgets/icons/status_*_icon.tsx 4개)을 지우고 @mattermost/compass-ui/components/status-badge의 StatusBadge로 바꾼다(import 11곳). utils/status_badge.ts로 상태값·배지 크기를 매핑하고 프로필 사진·팝오버·계정 메뉴·@멘션 자동완성·그룹 멤버 목록·SCSS(_status-icon.scss 등)를 새 배지 위치에 맞춘다. 포크에는 compass-ui 의존이 없어 받으면 지워진 아이콘의 대체 컴포넌트를 import할 수 없어 빌드가 깨진다. 섞인 SCSS 수정도 새 배지 배치용이라 떼어 받을 독립 버그 수정이 없다. 재검토 조건: compass-ui 라이선스가 명시돼 이관 계보를 받기로 할 때, 또는 상태 배지를 자체 디자인으로 다시 만들 때(spec). |
+
 ## spec 전환 커밋
 
 | 커밋 해시 | 커밋 제목 | spec |
@@ -927,3 +1059,4 @@
 | a0850b9b | [Feature access channel policy (#39570)](https://github.com/mattermost/mattermost/commit/a0850b9b03d9af7197ace06082094530a7990017) | github.com/mattermost/enterprise/access_control — 채널 접근(channel_read_access) 정책 판정 본체. 권한 게이트 AND 결합·목록/검색/websocket/푸시 필터·webapp 접근 상실 처리는 공개 코드지만 엔진(ch.AccessControl) 없이 비활성. property v2·Views 계보 선행 필요 |
 | f5de7974 | [Plugin API: EvaluateAccessControlBatch, CheckAccessControlExpressionForSearch, and ABAC-unavailable Get/Delete fallback (#39895)](https://github.com/mattermost/mattermost/commit/f5de7974950be46a8e63c95c7c4a774331cd33d2) | github.com/mattermost/enterprise/access_control — 플러그인 ABAC 일괄 판정(EvaluateAccessControlBatch)·검색용 표현식 검사(CheckAccessControlExpressionForSearch)의 판정 본체. 포크는 엔진 nil이라 Get/Delete store fallback과 GetTypesByIDs 존재 확인만 동작 |
 | ae9aaf91 | [\[MM-72025\] Collect TLS, SAML and LDAP certificate expiry in the Support Packet (#40137)](https://github.com/mattermost/mattermost/commit/ae9aaf911a6614cc2f9c22b01d254f188a37e81b) | github.com/mattermost/enterprise/saml·ldap — Support Packet의 SAML IdP·SP 인증서와 LDAP 클라이언트 인증서 수집. SamlDiagnosticInterface·LdapDiagnosticInterface.RunSupportPacketTest 구현체가 비공개 모듈에만 있어 비활성(a7ef484f와 같은 구조). TLS 인증서 항목(platform.SetTLSCertificate)만 동작 |
+| 10bd4645 | [MM-72158: Add SamlResponseXMLLimits feature flag (#40675)](https://github.com/mattermost/mattermost/commit/10bd46456aa58c05f226ab1887cc868337c7c7d2) | github.com/mattermost/enterprise/saml (비공개). 플래그 선언·기본값 true와 지원 패킷 테스트 데이터만 adapt로 반영했다(db75029397). upstream 공개 저장소 어디에도 SamlResponseXMLLimits를 읽는 코드가 없고, SAML 응답 XML의 요소·속성·암호화 assertion 수를 제한하는 로직은 비공개 SAML 모듈에만 있다. 우리 빌드는 이 모듈 없이(//go:build enterprise 미사용) 돌아 c.App.Saml()이 nil이므로 플래그는 비활성이다. 자체 SAML 구현을 만들 때 같은 제한을 이 플래그 뒤에 두면 된다. |
