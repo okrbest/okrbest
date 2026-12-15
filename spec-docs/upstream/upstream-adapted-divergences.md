@@ -7016,3 +7016,23 @@ Denim·Sapphire 테마는 `mentionBg`와 `centerChannelBg`가 모두 `#ffffff`�
 
 **검증(2026-12-15).** 변경 파일 stylelint 통과, `src/components/emoji_picker` jest 4스위트 29건 통과.
 CSS 변경이라 실패 테스트를 먼저 쓰지 않았다. 원인은 테마 값(`preferences.ts`의 Denim·Sapphire `mentionBg: '#ffffff'`)으로 확인했다.
+
+## Browse Channels 유형 필터 라디오 항목 — 테스트 import 문맥의 board 도우미를 버렸다
+
+**upstream**: [`708ee29c`](https://github.com/mattermost/mattermost/commit/708ee29ce31e4d5fb9537107756d9afce218dbd2)
+(Expose Browse Channels type filter options as radio menu items, #40625) — 3파일 +49/-2, 2026-12-15 sync 반영(사용자 결정 adapt)
+
+`searchable_channel_list.tsx`의 유형 필터 `Menu.Item` 7개에 `role='menuitemradio'`·`aria-checked`·`forceCloseOnSelect`를 붙인 변경,
+새 테스트와 `browse_channels.test.tsx` 선택자 변경은 upstream 그대로 받았다. 포크 `components/menu/menu_item.tsx`가 이미
+`role`·`forceCloseOnSelect`를 지원해 제외한 compass 메뉴 이관(`0fd6090b`)과 관계없이 동작한다.
+
+**upstream과 다른 것.** 없다.
+
+**버린 것.**
+
+| 위치 | upstream | 포크 | 되살릴 조건 |
+|---|---|---|---|
+| `searchable_channel_list.test.tsx` import | `import {boardChannelsState} from 'utils/channel_kind_test_utils'`가 `tests/react_testing_utils` import 옆에 있다(충돌 문맥) | 넣지 않았다. `waitFor` import 추가만 받았다. 그 도우미는 제외한 `621cfdf4`(#39463, 플러그인이 채널을 보드로 표시) 산물이라 포크에 없다 | `621cfdf4` 계보를 받을 때 |
+
+**검증(2026-12-15).** 구현을 빼고 새 테스트만 돌려 `menuitemradio` 'All channel types'를 찾지 못하는 실패를 확인한 뒤 구현을 넣었다.
+`searchable_channel_list.test.tsx`·`browse_channels` jest 2스위트 43건 통과, 변경 파일 eslint 오류 0.
