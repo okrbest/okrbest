@@ -7124,3 +7124,27 @@ nock 13→15 범프, node-fetch 제거, Node 내장 fetch를 넣는 `jsdom_with_
 `no match` 이벤트로 매처 불일치를 확인했다. 수정 후 redux actions 25스위트 456건 통과, nock을 쓰는 나머지 19스위트 299건 통과,
 `platform/client` 4스위트 80건 통과, `global.fetch`를 직접 바꾸는 6스위트 120건 통과. `org_role_management.test.tsx`는 실패하지만
 fetch와 무관하다. 포크 커밋 `e0db4deb19`가 `defaultMessage`를 영문으로 바꾼 뒤에도 테스트가 한국어 문구('사용자 리스트')를 찾는 기존 결함이다.
+
+## SamlResponseXMLLimits 플래그 — OpenID 플래그 문맥과 e2e 파일을 뺐다
+
+**upstream**: [`10bd4645`](https://github.com/mattermost/mattermost/commit/10bd46456aa58c05f226ab1887cc868337c7c7d2)
+(MM-72158: Add SamlResponseXMLLimits feature flag, #40675) — 3파일 +12/-1, 2026-12-15 sync 반영(사용자 결정 adapt)
+
+`model.FeatureFlags.SamlResponseXMLLimits`(기본값 `true`)와 지원 패킷 golden 데이터 한 줄을 받았다. 플래그를 읽는 SAML 응답 제한 로직은
+비공개 `github.com/mattermost/enterprise/saml`에만 있어 우리 빌드에서는 비활성이다. ledger의 비공개 사설 모듈 표에 올렸다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 되돌릴 조건 |
+|---|---|---|---|
+| `model/feature_flags.go`·`sanitized_config.json` 플래그 위치 | `OpenIdAttributeSync` 뒤에 붙는다 | `EnableBrotliCompression` 뒤에 붙였다 | `85b7d85b`(#38939)를 반영할 때 순서를 맞춘다 |
+
+**버린 것.**
+
+| 버린 것 | upstream 동작 | 버린 이유 | 다시 받을 조건 |
+|---|---|---|---|
+| `e2e-tests/playwright/lib/src/server/default_feature_flags.ts`의 `SamlResponseXMLLimits: 'true'` | Playwright 기본 플래그 목록에 추가 | 파일이 포크에 없다. 제외한 `5dec0b82`(#39091)가 만든 파일이다 | `5dec0b82` 계보를 받을 때 |
+| `OpenIdAttributeSync` 필드·기본값·golden 줄 | 충돌 문맥으로 따라온다 | 제외한 `85b7d85b`의 플래그다 | `85b7d85b`를 반영할 때 |
+
+**검증(2026-12-15).** golden JSON을 HEAD 판으로 둔 채 `TestSupportPacketMarshalGolden`이 `SamlResponseXMLLimits` 줄 차이로 실패하는 것을 확인한 뒤
+JSON을 넣어 통과시켰다. `go build ./...`·`go vet ./public/model/`·`public/model` FeatureFlag 테스트 통과.
