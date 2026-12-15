@@ -7094,3 +7094,33 @@ ES·OpenSearch `getFieldVariants()` 적용, `searchtest/cjk_plugins.go`·테스�
 **검증(2026-12-15).** `common.go`를 HEAD 판으로 되돌린 채 테스트를 돌려 `undefined: CJKFieldVariants` 빌드 실패를 확인한 뒤 구현을 넣었다.
 `go build ./...`·`go vet ./enterprise/elasticsearch/... ./channels/store/searchtest/` 통과, `common` 패키지 테스트(새 `TestCJKFieldVariants` 포함) 통과.
 ES·OpenSearch 통합 테스트는 로컬 클러스터(9200·9201)가 없어 돌리지 못했다.
+
+## nock 15·네이티브 fetch 테스트 전환 — 포크 정렬 변경 탓에 mock 누수를 막았다
+
+**upstream**: [`d8f0cfaf`](https://github.com/mattermost/mattermost/commit/d8f0cfaf62abd19cede646122019a100cdaf4523)
+(Upgrade nock to 15 and replace node-fetch with native fetch in tests, #40612) — 14파일 +211/-235, 2026-12-15 sync 반영(사용자 결정 adapt)
+
+nock 13→15 범프, node-fetch 제거, Node 내장 fetch를 넣는 `jsdom_with_fetch_environment.js`, `babel-plugin-transform-import-meta`,
+`@mswjs/interceptors` mapper, `fakeTimers.doNotFake`의 `nextTick`, suite마다 `nock.restore()`, redux 테스트의 `delayBody`→`delay`,
+`platform/client`의 같은 전환은 upstream 그대로 받았다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 되돌릴 조건 |
+|---|---|---|---|
+| `jest.config.js` `transformIgnorePatterns` | upstream 목록(`@tiptap`·`marked`·`memoize-one` 등 포함) 끝에 nock 계열 4개를 붙인다 | 포크 목록(TipTap 계열 없음) 끝에 같은 4개만 붙였다 | 해당 없음 — 포크 의존성 목록 차이 |
+| `package-lock.json` | upstream lock diff(stale `react-is` 항목 제거 포함) | 포크 lock 위에서 `npm install`로 다시 만들었다(nock 15.0.7·`@mswjs/interceptors` 0.45.15 추가, node-fetch 제거) | 해당 없음 |
+| `channel_categories.test.ts` | 정리 훅이 없다 | 최상위 `afterEach(() => nock.cleanAll())`를 더했다 | 포크가 `moveChannel(s)ToCategory`의 `MODIFIED` 정렬 규칙을 upstream으로 되돌릴 때 |
+
+`cleanAll`을 넣은 이유. 포크의 `moveChannel(s)ToCategory`는 자동 정렬(Alphabetical·Recency) 카테고리로 옮겨도 Manual로 바꾼다(`MODIFIED: Allow DirectMessages to switch to Manual sorting on drag`).
+그래서 "if the category was sorted automatically" 테스트 2개의 body 매처(`!== Manual`)가 맞지 않는다. nock 13에서는 이 요청이 실패해 낙관적 갱신이
+롤백됐고, 기대값과 같아져 우연히 통과했다. nock 15에서는 앞선 테스트가 남긴 mock이 그 요청에 응답해 롤백이 일어나지 않았다. 그 결과
+4개가 순서에 따라 실패했다. `admin`·`users`·`integrations` 테스트가 이미 쓰는 `nock.cleanAll()` 방식을 따랐다. 두 테스트가 포크 동작을 검증하지
+못하는 문제는 이 커밋 전부터 있던 것이라 손대지 않았다.
+
+**버린 것.** 없다.
+
+**검증(2026-12-15).** 수정 전 `channel_categories.test.ts` 4건 실패(전체 실행 시만, 단독 실행 통과), `nock.pendingMocks()`로 누수를,
+`no match` 이벤트로 매처 불일치를 확인했다. 수정 후 redux actions 25스위트 456건 통과, nock을 쓰는 나머지 19스위트 299건 통과,
+`platform/client` 4스위트 80건 통과, `global.fetch`를 직접 바꾸는 6스위트 120건 통과. `org_role_management.test.tsx`는 실패하지만
+fetch와 무관하다. 포크 커밋 `e0db4deb19`가 `defaultMessage`를 영문으로 바꾼 뒤에도 테스트가 한국어 문구('사용자 리스트')를 찾는 기존 결함이다.
