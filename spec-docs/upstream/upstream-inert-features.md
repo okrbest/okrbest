@@ -15,13 +15,20 @@ Mattermost 비공개 저장소(`github.com/mattermost/enterprise/*`) 의존으�
 
 | 반영 커밋 | upstream | 비활성 사유 · 활성화 조건 |
 |---|---|---|
-| `c82b456b` Board channel bookmarks with target_id and readonly bookmark API | [6ef5d58b](https://github.com/mattermost/mattermost/commit/6ef5d58b7f12950def5383e732415755859ed27b) (#36572) | 아래 참조 |
+| `c82b456b` Board channel bookmarks with target_id and readonly bookmark API | [6ef5d58b](https://github.com/mattermost/mattermost/commit/6ef5d58b7f12950def5383e732415755859ed27b) (#36572) | **2026-12-15 제거** — upstream `bd8154dc`(#40297)를 따라 코드 잔재를 지웠다. 아래 참조 |
 | `52ac8d88` MM-68952: Resolve public channel mentions for non-members under Compliance | [61643e10](https://github.com/mattermost/mattermost/commit/61643e106605134bd88695f3cba206cd641169f0) (#36815) | 아래 참조 |
 | `3adb72ee` MM-69612 ABAC 감사 로깅 옵트인 설정 | [f6c1459e](https://github.com/mattermost/mattermost/commit/f6c1459ebf597b2097d07e447eec4300121d1086) (#37322) | 발행 코드 `a6e7df955b`(de7a2dc759) 반영, 콘솔 노출 `742dbc48` 반영. 남은 비활성 사유는 비공개 ABAC 엔진 — 아래 참조 |
 
 ---
 
 ## Board 채널 북마크 (`board` 북마크 타입)
+
+**2026-12-15 갱신 — 코드에서 제거됨.** upstream이 `bd8154dc`(#40297, Remove legacy Integrated Boards code
+from core)에서 Integrated Boards와 함께 `board` 북마크 타입을 지웠다. 포크도 같은 sync에서 adapt로 잔재를 지웠다:
+`ChannelBookmarkBoard`·`IsExternallyManagedChannelBookmarkType`·board 검증, API 읽기 전용 거부 분기,
+webapp `'board'` 타입·`target_id`·아이콘·메뉴 분기, OpenAPI enum, 서버 en 키 5개. `TargetId` 필드와 스토어
+읽기·쓰기, 마이그레이션 `000190`·`000191`은 upstream처럼 남는다. 예전 서버의 `type='board'` 행이 다른 북마크를
+깨뜨리지 않는지는 upstream이 함께 추가한 store 테스트가 확인한다. 아래 기록은 이력으로 남긴다.
 
 **반영 상태.** 모델(`ChannelBookmarkBoard` 타입, `TargetId` 필드, 타입별 검증), API 읽기전용
 강제, 스토어의 `TargetId` 읽기·쓰기, 웹앱 아이콘 분기와 링크 유틸, 그리고 마이그레이션

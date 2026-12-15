@@ -7036,3 +7036,39 @@ CSS 변경이라 실패 테스트를 먼저 쓰지 않았다. 원인은 테마 �
 
 **검증(2026-12-15).** 구현을 빼고 새 테스트만 돌려 `menuitemradio` 'All channel types'를 찾지 못하는 실패를 확인한 뒤 구현을 넣었다.
 `searchable_channel_list.test.tsx`·`browse_channels` jest 2스위트 43건 통과, 변경 파일 eslint 오류 0.
+
+## 레거시 Integrated Boards 제거 — 포크에 남은 북마크 board 잔재만 지웠다
+
+**upstream**: [`bd8154dc`](https://github.com/mattermost/mattermost/commit/bd8154dc8ee8f564f2b03eceeb72090c544ed44d)
+(Remove legacy Integrated Boards code from core, #40297) — 143파일 +265/-13,278, 2026-12-15 sync 반영(사용자 결정 adapt)
+
+upstream은 Integrated Boards MVP 코어를 통째로 지웠다. 포크는 그 계보(`48f2fd08`·`323841e9` 등)를 제외해 대부분이 처음부터 없다
+(143파일 중 69파일 부재, `IntegratedBoards` 플래그·BO/BP 채널·Views·`CallerIDBoardsSystem` grep 0건). 포크에 실제로 남아 있던 것은
+`623c61b9`(upstream `6ef5d58b` #36572 adapt)로 들인 채널 북마크 `board` 유형뿐이라 그 부분만 upstream과 같게 지웠다.
+
+받은 것: `server/public/model/channel_bookmark.go`·`_test.go`, `storetest/channel_bookmark.go`, `webapp/platform/types/src/channel_bookmarks.ts`는
+upstream 결과와 바이트 단위로 같다. `api4/channel_bookmark.go`의 읽기 전용 거부 분기 삭제, webapp `utils.ts`·`utils.test.ts`·`bookmark_icon.tsx`·
+`bookmark_dot_menu.tsx`의 board 분기 삭제, OpenAPI `definitions.yaml`의 `enum: [link, file]`·`target_id` 삭제, 서버 en 키 5개
+(`api.channel.bookmark.board.readonly.app_error`, `model.channel_bookmark.is_valid.board.{file_id,image_url,link_url,target_id}.app_error`) 삭제.
+새 store 테스트 `LinkBookmarkPersistsNullTargetID`·`LegacyBoardBookmarkRowDoesNotBreakOtherBookmarks`도 받았다.
+`spec-docs/upstream/upstream-inert-features.md`의 Board 채널 북마크 항목에 제거 사실을 적었다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 되돌릴 조건 |
+|---|---|---|---|
+| `api4/channel_bookmark_test.go` 충돌 구간 | `TestBoardChannelBookmarkAPIReadonly` 삭제만 있다 | 그 테스트를 지우면서 바로 앞의 포크 테스트 `TestListChannelBookmarksForChannelAuditsNonMemberAccess`(spec 005 감사 로깅)를 지켰다 | 해당 없음 |
+| `webapp/.../channel_bookmarks/utils.ts` | board 분기 삭제 | 같은 삭제를 받았다. 파일은 `efcd3743` adapt의 copy 유틸 경로 차이로 upstream과 원래 다르다 | 해당 없음 |
+
+**버린 것.**
+
+| 위치 | upstream | 포크 | 되살릴 조건 |
+|---|---|---|---|
+| BO/BP 채널·`/api/v4/boards`·Views API·store·`PostTypeCard`·boards property group·`IntegratedBoards` 플래그·Board Attributes 콘솔·Playwright 스펙·OpenAPI `boards.yaml`·`views.yaml`·`api/Makefile`·생성 레이어(retry/timer/mocks) 등 | 삭제 | 받을 것이 없다. 제외한 Integrated Boards 계보라 포크에 처음부터 없다(merge-tree modify/delete 22건, 내용 충돌 39파일은 지울 대상 부재로 난 충돌) | 해당 없음 |
+| en.json에서 함께 지워진 그 밖의 키(서버 59개·webapp 48개) | 삭제 | 북마크 5키만 지웠다. 나머지는 포크에 없거나(Boards 계보), `admin.system_properties.details.saving_changes*`·`app.channel.save_member.app_error`처럼 포크가 다른 곳에서 쓴다 | 해당 없음 |
+| `e2e-tests/.ci/server.generate.sh`·`default_feature_flags.ts`의 IntegratedBoards 플래그 | 삭제 | 포크 해당 파일에 플래그가 없다. `e2e-tests/playwright/lib/src/server/default_config.ts:819`의 `IntegratedBoards: false`는 이 커밋이 건드리지 않아 남겼다 | upstream이 그 줄을 지울 때 |
+
+**검증(2026-12-15).** `go build ./...`·`go vet` 통과. `public/model` ChannelBookmark 테스트, `sqlstore` `TestChannelBookmarkStore`
+(새 레거시 board 행 테스트 포함) 통과, `api4` ChannelBookmark 테스트 8개 통과. `TestListChannelBookmarksForChannelAuditsNonMemberAccess`는
+실패하지만 master(`49d0e789cb`)에서도 같은 오류(`app.channel.bookmark.save.app_error`)로 실패하는 기존 결함이다.
+webapp `channel_bookmarks` jest 7스위트 47건 통과, 변경 파일 eslint 오류 0, `tsc` 오류 7건으로 기준선과 같다.
