@@ -26,6 +26,12 @@ beforeAll(() => {
     Client4.setUrl(DEFAULT_SERVER);
 });
 
+afterEach(() => {
+    // okrbest: 포크는 자동 정렬 카테고리로 옮길 때도 Manual로 바꾼다. 그래서 일부 body 매처가 맞지 않는다.
+    // 남은 mock이 다음 테스트로 새면 그 요청이 엉뚱한 응답을 받는다. 테스트마다 mock을 비운다.
+    nock.cleanAll();
+});
+
 describe('patchCategory', () => {
     const currentUserId = TestHelper.generateId();
     const teamId = TestHelper.generateId();
@@ -921,7 +927,7 @@ describe('moveChannelToCategory', () => {
 
         nock(Client4.getBaseRoute()).
             put(`/users/${currentUserId}/teams/${teamId}/channels/categories`).
-            delayBody(100).
+            delay(100).
             reply(200, [
                 {...category1, channel_ids: ['channel2']},
                 {...favoritesCategory, channel_ids: ['channel1'], sorting: CategorySorting.Manual},
@@ -963,7 +969,7 @@ describe('moveChannelToCategory', () => {
 
         nock(Client4.getBaseRoute()).
             put(`/users/${currentUserId}/teams/${teamId}/channels/categories`).
-            delayBody(100).
+            delay(100).
             reply(400);
 
         const moveRequest = store.dispatch(Actions.moveChannelToCategory(favoritesCategory.id, 'channel1', 0));
@@ -1373,7 +1379,7 @@ describe('moveChannelsToCategory', () => {
 
         nock(Client4.getBaseRoute()).
             put(`/users/${currentUserId}/teams/${teamId}/channels/categories`).
-            delayBody(100).
+            delay(100).
             reply(200, [
                 {...category1, channel_ids: ['channel2']},
                 {...favoritesCategory, channel_ids: ['channel1'], sorting: CategorySorting.Manual},
@@ -1415,7 +1421,7 @@ describe('moveChannelsToCategory', () => {
 
         nock(Client4.getBaseRoute()).
             put(`/users/${currentUserId}/teams/${teamId}/channels/categories`).
-            delayBody(100).
+            delay(100).
             reply(400);
 
         const moveRequest = store.dispatch(Actions.moveChannelsToCategory(favoritesCategory.id, ['channel1'], 0));
