@@ -740,6 +740,7 @@
         "RecurringScheduledPosts": false,
         "EnforceLogPathRoot": false,
         "HealthDashboard": false,
-        "EnableBrotliCompression": false
+        "EnableBrotliCompression": false,
+        "SamlResponseXMLLimits": false
     }
 }
