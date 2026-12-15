@@ -6993,3 +6993,26 @@ webhook secret 검증의 디코딩 깊이·입력 길이 제한을 담은 패치
 
 **검증(2026-12-15).** `make -pn`의 `PLUGIN_PACKAGES`에 `mattermost-plugin-jira-v5.1.1`이 들어가고 playbooks·agents는 없다.
 `https://plugins.releases.mattermost.com/release/mattermost-plugin-jira-v5.1.1.tar.gz`와 `.sig` 모두 HTTP 200이다.
+
+## 이모지 선택기 Compass popover — 활성 탭 아이콘 색 수정만 받고 compass-ui 감싸기를 버렸다
+
+**upstream**: [`14ded6b2`](https://github.com/mattermost/mattermost/commit/14ded6b28cf9a800fc72f37ab95295ae954a2095)
+(Render the composer emoji picker in a Compass popover, #40614) — 6파일 +256/-37, 2026-12-15 sync 반영(사용자 결정 adapt)
+
+`_emoji-picker-tabs.scss`에서 활성 Emojis 탭 아이콘의 `fill`을 `--mention-bg`에서 `--button-bg`로 바꾼 두 줄만 받았다.
+Denim·Sapphire 테마는 `mentionBg`와 `centerChannelBg`가 모두 `#ffffff`라 활성 탭 아이콘이 흰 바탕에 흰색으로 칠해져 보이지 않았다.
+포크에서도 재현되는 버그이고 compass-ui 없이 적용된다.
+
+**upstream과 다른 것.** 없다. 받은 두 줄은 upstream과 같다.
+
+**버린 것.**
+
+| 위치 | upstream | 포크 | 되살릴 조건 |
+|---|---|---|---|
+| `emoji_picker/use_emoji_picker.tsx` | 선택기를 `@mattermost/compass-ui/components/popover-menu`의 `PopoverMenu`로 감싸 테두리·그림자·확대·페이드 동작을 준다(모바일은 전체 화면 유지) | 기존 popover 그대로. 포크 webapp에 compass-ui 의존이 없다(라이선스 필드 없음, `70658e18`·`e190c0f1` 제외) | compass-ui 수용 시 |
+| `emoji_picker/components/emoji_picker_current_results.tsx` | AutoSizer가 popover의 scale 변환을 포함해 목록을 90%로 재던 문제를 layout 크기로 잰다 | 받지 않음. Compass popover의 scale 변환이 없으면 생기지 않는 문제다 | compass-ui popover 도입 시 |
+| `_emoji-picker-tabs.scss` `.emoji-picker-popover` 블록 | Compass popover 패딩 제거, 탭 간격 0, 구분선 12% | 받지 않음. 감쌀 popover가 없다 | compass-ui popover 도입 시 |
+| `emoji_picker_current_results.test.tsx`·`use_emoji_picker.test.tsx`(신규), `add_reaction_button.test.tsx` | Compass popover·layout 측정 검증 | 받지 않음. 검증 대상이 포크에 없다 | compass-ui popover 도입 시 |
+
+**검증(2026-12-15).** 변경 파일 stylelint 통과, `src/components/emoji_picker` jest 4스위트 29건 통과.
+CSS 변경이라 실패 테스트를 먼저 쓰지 않았다. 원인은 테마 값(`preferences.ts`의 Denim·Sapphire `mentionBg: '#ffffff'`)으로 확인했다.
