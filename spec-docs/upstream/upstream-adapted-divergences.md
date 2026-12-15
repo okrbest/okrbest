@@ -6968,3 +6968,28 @@ exit 0(en.json이 코드와 일치), `i18n-check-empty` exit 0, jest `plugin_man
 **검증(2026-12-08).** shim 테스트를 먼저 추가해 `destructive`가 DOM으로 새는 실패를 확인한 뒤 구현했다(10/10).
 `tsc --noEmit` 오류 7건으로 기준선과 같다(새 오류 0). 변경 모듈 jest 24스위트 371건, 변경 파일 eslint(`--quiet`)·stylelint,
 `i18n-extract:check` 통과.
+
+## 번들 Jira 5.1.1 — 포크가 뺀 이웃 줄을 지키고 jira 줄만 올렸다
+
+**upstream**: [`f6355112`](https://github.com/mattermost/mattermost/commit/f63551128cc9fd1392292fc91b3ad639729e4f9f)
+(Bumping prepackaged jira version to v5.1.1, #40652) — 1파일 +1/-1, 2026-12-15 sync 반영(사용자 결정 adapt)
+
+`server/Makefile`의 `PLUGIN_PACKAGES`에서 `mattermost-plugin-jira`를 v5.1.0 → v5.1.1로 올렸다. v5.1.1은 webhook 처리 개선(MM-71644)과
+webhook secret 검증의 디코딩 깊이·입력 길이 제한을 담은 패치 릴리스다. 충돌은 문맥 때문이다. upstream 문맥에는 playbooks·agents 줄이 있는데
+포크는 spec 034(`45dbe838f1`)에서 둘을 뺐다.
+
+라이선스는 v5.1.0과 같다. `mattermost/mattermost-plugin-jira`의 `LICENSE.txt`는 두 태그 모두 Apache License 2.0이고 원문이 같다.
+저장소에 `LICENSE.enterprise`(Mattermost Source Available License)도 있지만 readme의 License 절대로 `server/enterprise` 디렉터리에만
+적용되며, 이 파일(sha `c3dc0c6e`)과 범위도 v5.1.0과 같다. `plugin.json`의 `min_server_version`은 12.0.0이고 ID `jira`는 포크 플러그인과
+겹치지 않는다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 되돌릴 조건 |
+|---|---|---|---|
+| `server/Makefile` `PLUGIN_PACKAGES` 문맥 | jira 줄 아래에 playbooks-v2.12.1·agents-v2.13.0 줄이 있다 | 두 줄이 없다(spec 034, 포크 플러그인과 ID가 같아 공식판이 포크를 덮어쓴다) | 해당 없음. spec 034 결정을 유지한다 |
+
+**버린 것.** 없다. upstream 변경 한 줄을 그대로 받았다.
+
+**검증(2026-12-15).** `make -pn`의 `PLUGIN_PACKAGES`에 `mattermost-plugin-jira-v5.1.1`이 들어가고 playbooks·agents는 없다.
+`https://plugins.releases.mattermost.com/release/mattermost-plugin-jira-v5.1.1.tar.gz`와 `.sig` 모두 HTTP 200이다.
