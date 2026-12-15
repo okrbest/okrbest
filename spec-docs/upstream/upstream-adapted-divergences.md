@@ -7072,3 +7072,25 @@ upstream 결과와 바이트 단위로 같다. `api4/channel_bookmark.go`의 읽
 (새 레거시 board 행 테스트 포함) 통과, `api4` ChannelBookmark 테스트 8개 통과. `TestListChannelBookmarksForChannelAuditsNonMemberAccess`는
 실패하지만 master(`49d0e789cb`)에서도 같은 오류(`app.channel.bookmark.save.app_error`)로 실패하는 기존 결함이다.
 webapp `channel_bookmarks` jest 7스위트 47건 통과, 변경 파일 eslint 오류 0, `tsc` 오류 7건으로 기준선과 같다.
+
+## CJK 검색 하위 필드 선택 — ContainsCJK 사전 검사를 upstream처럼 지웠다
+
+**upstream**: [`a3c9fb48`](https://github.com/mattermost/mattermost/commit/a3c9fb48870bc680a9be30b21c9dc61b67d2d066)
+(MM-71371: Fix Korean and Japanese search false positives with CJK analyzers, #40674) — 8파일 +223/-47, 2026-12-15 sync 반영(사용자 결정 adapt)
+
+쿼리의 문자 종류로 CJK 하위 필드를 고르는 `common.CJKFieldVariants()`(한글→`.nori`, 가나·한자 전용→`.kuromoji`, 한자 전용→`.smartcn`)와
+ES·OpenSearch `getFieldVariants()` 적용, `searchtest/cjk_plugins.go`·테스트는 upstream 그대로 받았다. smartcn이 한글을 한 글자씩 쪼개
+한국어 쿼리가 글자를 포함한 아무 게시물에나 걸리던 오탐이 사라진다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 되돌릴 조건 |
+|---|---|---|---|
+| `elasticsearch.go`·`opensearch.go` `getFieldVariants()` 충돌 | 지우는 조건이 `!model.ContainsCJK(query)`다 | 포크 조건은 `!common.ContainsCJK(query)`였고 같은 방식으로 지웠다. 결과 코드는 upstream과 같다 | 해당 없음 |
+| `enterprise/elasticsearch/common/common.go` `ContainsCJK` | 함수가 `server/public/model/unicode.go`에 있다(제외한 `60fbce7d` #35260이 옮김) | 포크는 `common.ContainsCJK` 정의를 그대로 두었다. 이제 호출처는 없다 | `60fbce7d` 계보를 받을 때 정리 |
+
+**버린 것.** 없다.
+
+**검증(2026-12-15).** `common.go`를 HEAD 판으로 되돌린 채 테스트를 돌려 `undefined: CJKFieldVariants` 빌드 실패를 확인한 뒤 구현을 넣었다.
+`go build ./...`·`go vet ./enterprise/elasticsearch/... ./channels/store/searchtest/` 통과, `common` 패키지 테스트(새 `TestCJKFieldVariants` 포함) 통과.
+ES·OpenSearch 통합 테스트는 로컬 클러스터(9200·9201)가 없어 돌리지 못했다.
