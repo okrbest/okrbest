@@ -3,16 +3,14 @@
 `HEAD`에 반영되지 않은 `upstream-master`(mattermost/mattermost) 커밋 목록 (오래된 순).
 `/speckit-sync` 스킬이 이 목록을 갱신·소비한다. 반영 완료된 커밋은 목록에서 제거된다.
 
-- 갱신일: 2026-12-16 12:07
+- 갱신일: 2026-12-16 12:37
 - 기준: `git log HEAD..upstream-master` − 처리 완료(cherry-pick/adapt 커밋 본문의 upstream 참조, 하단 부록의 제외·spec 전환)
-- 남은 커밋: 185개
+- 남은 커밋: 183개
 
-**마지막 반영 커밋:** `5ce5eb3a` | [\[MM-67700\] Fix saving channel bookmarks whose auto-filled title is over 64 characters (#40636)](https://github.com/mattermost/mattermost/commit/5ce5eb3a5224ac1fc42f2608db7e5f5fb4903ba4) | 2026-12-05
+**마지막 반영 커밋:** `54d229fb` | [\[MM-72537\] Build health node snapshots and pick the leader in one function for live checks and packets (#40573)](https://github.com/mattermost/mattermost/commit/54d229fba8c6f4d4688bc9102ad3f8b5aeb15740) | 2026-12-06
 
 | 커밋 해시 | 커밋 제목 | 커밋 일자 |
 |---|---|---|
-| 76bbbec2 | [\[MM-72717\] Render code spans and clickable URLs in Site Health finding text (#40684)](https://github.com/mattermost/mattermost/commit/76bbbec20f3c7b448a4bc9f8d5327c02a32b3287) | 2026-12-06 |
-| 54d229fb | [\[MM-72537\] Build health node snapshots and pick the leader in one function for live checks and packets (#40573)](https://github.com/mattermost/mattermost/commit/54d229fba8c6f4d4688bc9102ad3f8b5aeb15740) | 2026-12-06 |
 | aa33c01e | [\[MM-72154\] Let reviewers verify downloaded data spillage reports have not been tampered with (#40237)](https://github.com/mattermost/mattermost/commit/aa33c01e1f87cd546b1fb48196b672c7b7f44c88) | 2026-12-07 |
 | d7e67e84 | [docs: update deprecated and broken contribution guideline links in CONTRIBUTING.md (#40219)](https://github.com/mattermost/mattermost/commit/d7e67e84748096bc20c5d47dd0e1ea70aea286fe) | 2026-12-07 |
 | c87f3e0f | [Keep root.html quotes in webpack build; widen subpath E2E triggers (#40694)](https://github.com/mattermost/mattermost/commit/c87f3e0f0fca0100ed3b72157559ed98fa30a6b9) | 2026-12-07 |
