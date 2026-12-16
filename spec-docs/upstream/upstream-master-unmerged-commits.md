@@ -3,18 +3,14 @@
 `HEAD`에 반영되지 않은 `upstream-master`(mattermost/mattermost) 커밋 목록 (오래된 순).
 `/speckit-sync` 스킬이 이 목록을 갱신·소비한다. 반영 완료된 커밋은 목록에서 제거된다.
 
-- 갱신일: 2026-12-15 13:09
+- 갱신일: 2026-12-16 12:07
 - 기준: `git log HEAD..upstream-master` − 처리 완료(cherry-pick/adapt 커밋 본문의 upstream 참조, 하단 부록의 제외·spec 전환)
-- 남은 커밋: 168개
+- 남은 커밋: 185개
 
-**마지막 반영 커밋:** `b48c8d34` | [\[MM-71989\] Verify file store TLS and migration plans in db migrate/downgrade (#40450)](https://github.com/mattermost/mattermost/commit/b48c8d34dbc73a31fed1d64d11e96716cad2120f) | 2026-12-04
+**마지막 반영 커밋:** `5ce5eb3a` | [\[MM-67700\] Fix saving channel bookmarks whose auto-filled title is over 64 characters (#40636)](https://github.com/mattermost/mattermost/commit/5ce5eb3a5224ac1fc42f2608db7e5f5fb4903ba4) | 2026-12-05
 
 | 커밋 해시 | 커밋 제목 | 커밋 일자 |
 |---|---|---|
-| d088f5a5 | [\[MM-72652\] Health check: report why HA is enabled but not running (#40628)](https://github.com/mattermost/mattermost/commit/d088f5a5dec78aa38cb268a3d314132d5c087167) | 2026-12-05 |
-| 48fe1c2b | [\[MM-72650\] Add health check rule for CJK analyzers enabled without a CJK analysis plugin (#40626)](https://github.com/mattermost/mattermost/commit/48fe1c2bee642050fc1ef7aae20ce3336c30cd94) | 2026-12-05 |
-| 38ef2a80 | [docs: state which S3-compatible services are tested (#40635)](https://github.com/mattermost/mattermost/commit/38ef2a80a96b3d2dfd23f0f91dcecd65c28e55a7) | 2026-12-05 |
-| 5ce5eb3a | [\[MM-67700\] Fix saving channel bookmarks whose auto-filled title is over 64 characters (#40636)](https://github.com/mattermost/mattermost/commit/5ce5eb3a5224ac1fc42f2608db7e5f5fb4903ba4) | 2026-12-05 |
 | 76bbbec2 | [\[MM-72717\] Render code spans and clickable URLs in Site Health finding text (#40684)](https://github.com/mattermost/mattermost/commit/76bbbec20f3c7b448a4bc9f8d5327c02a32b3287) | 2026-12-06 |
 | 54d229fb | [\[MM-72537\] Build health node snapshots and pick the leader in one function for live checks and packets (#40573)](https://github.com/mattermost/mattermost/commit/54d229fba8c6f4d4688bc9102ad3f8b5aeb15740) | 2026-12-06 |
 | aa33c01e | [\[MM-72154\] Let reviewers verify downloaded data spillage reports have not been tampered with (#40237)](https://github.com/mattermost/mattermost/commit/aa33c01e1f87cd546b1fb48196b672c7b7f44c88) | 2026-12-07 |
@@ -179,6 +175,27 @@
 | 057ebaae | [Stop the glossary matcher offering a term for ordinary uses of its words (#41020)](https://github.com/mattermost/mattermost/commit/057ebaaebdbbf2b2d63ab4674668d321b924259e) | 2026-12-14 |
 | 50e99ac7 | [MM-73019: Fail a project's first translation run that leaves no baseline (#41021)](https://github.com/mattermost/mattermost/commit/50e99ac7b29a3e718a0e8b9125fec9abafbc43a5) | 2026-12-14 |
 | 04431fc0 | [Enable CodeRabbit auto_approvals in repo config (#41025)](https://github.com/mattermost/mattermost/commit/04431fc079efb6d9e9842e458c4c933398a96455) | 2026-12-14 |
+| fe7585d5 | [test: cover scheduled recap API handlers in api4 (#40524)](https://github.com/mattermost/mattermost/commit/fe7585d5d717ac3285f84481095c377134eacd28) | 2026-12-14 |
+| 3732d551 | [\[MM-72734\] Leave read-denied channels out of the threads list query (#40705)](https://github.com/mattermost/mattermost/commit/3732d55183a5d922fa1bd81c5caa005ec4195f9f) | 2026-12-15 |
+| b973ebf3 | [\[MM-72914\] Unhandled NotAllowedError shows a JS error bar on Call join (#40952)](https://github.com/mattermost/mattermost/commit/b973ebf3ac0fd7e5a2b49961b849b881d2a8f403) | 2026-12-15 |
+| 84da3098 | [test: cover recaps API handlers in api4 (#40516)](https://github.com/mattermost/mattermost/commit/84da3098c90c1bb5cc692e2db90b4e9f7c728454) | 2026-12-14 |
+| 70be99d3 | [\[MM-72818\] Discard OpenSearch bulk requests the backend permanently rejects (#40943)](https://github.com/mattermost/mattermost/commit/70be99d36b88afc9c9ec7f237f230b6821ddb9cb) | 2026-12-15 |
+| 1f838331 | [\[MM-64475\] Open the newest thread with Shift+Up while the new post is still pending (#40869)](https://github.com/mattermost/mattermost/commit/1f8383312d2d3977fb5cd737e5d61486537d5bbc) | 2026-12-15 |
+| 6e33d880 | [refactor(webapp): use theme variables for shared System Console surfaces (#40987)](https://github.com/mattermost/mattermost/commit/6e33d880d45ada8c8ef234d8cec1664220bfa4e8) | 2026-12-15 |
+| ce27e4da | [Fix flaky TestCreatePost/MM-40016 (#40877)](https://github.com/mattermost/mattermost/commit/ce27e4da8945d784d206881b4c2b8a0807f8ec8b) | 2026-12-15 |
+| 08e14083 | [\[MM-72827\] Show a reload prompt instead of a blank page when part of the web app fails to load (#40812)](https://github.com/mattermost/mattermost/commit/08e140837fc499e42ee8209773f161bd69ffd246) | 2026-12-15 |
+| 6384d496 | [\[MM-72926\] Show post authors right away instead of "Someone" when a channel or thread loads (#40946)](https://github.com/mattermost/mattermost/commit/6384d4962f24f3b8ced77a320cdfc01adc9013a0) | 2026-12-15 |
+| f2bcb2c9 | [refactor(webapp): theme page-specific System Console colours (#40988)](https://github.com/mattermost/mattermost/commit/f2bcb2c90e1c79648595a6111a9d9adfd8f27127) | 2026-12-15 |
+| a57d2ba4 | [drip: go idioms: errors.AsType in app/channel (store getters) (#41032)](https://github.com/mattermost/mattermost/commit/a57d2ba402ab642b30227ec1ebf6f8757b273dbb) | 2026-12-15 |
+| 8c07d100 | [drip: AppError -> error: signup check, typing and toast (#41031)](https://github.com/mattermost/mattermost/commit/8c07d1002f2e1640a506811cf6433c11ed994df7) | 2026-12-15 |
+| 0c1b9fcb | [Bump Go version to v1.27.5 (#40874)](https://github.com/mattermost/mattermost/commit/0c1b9fcb29d846612a85779098f25e2fb9d20d28) | 2026-12-15 |
+| b203915a | [test: cover getPasswordErrorsMessage and WithConditionalTooltip (#40604)](https://github.com/mattermost/mattermost/commit/b203915a21285d18ab5253e35701199352ca9e18) | 2026-12-15 |
+| ae03f4ca | [\[MM-72815\] Property value bounds: channel pickers offer only values a save would accept (#40774)](https://github.com/mattermost/mattermost/commit/ae03f4caa4b10d9ed09cc615dde69c27c7d1d03b) | 2026-12-15 |
+| b647198f | [\[MM-72675\] Expose lookup errors from session permission helpers (#40724)](https://github.com/mattermost/mattermost/commit/b647198f223b5cce76775a2689c45b981766a4c9) | 2026-12-15 |
+| 37b1ad9e | [\[MM-72854\] Property value bounds: post attribute pickers offer only values a save would accept (#40834)](https://github.com/mattermost/mattermost/commit/37b1ad9eaf5e5cebee96507b08e052a3883da44a) | 2026-12-15 |
+| f2ae636a | [MM-73031 Hide U+FFFC when rendering post messages (#41041)](https://github.com/mattermost/mattermost/commit/f2ae636a13caaa01391429f45f4b1dddf654c91f) | 2026-12-15 |
+| a2ffaf7f | [MM-72542: Keep only product terms in the translation glossary (#41078)](https://github.com/mattermost/mattermost/commit/a2ffaf7f5fb4a8fddcdac3e88997495a8c458015) | 2026-12-15 |
+| c5b7a6ce | [Spell the Russian and Ukrainian language names with Cyrillic letters (#41076)](https://github.com/mattermost/mattermost/commit/c5b7a6cea66b8e20c77444f6889aa261ff56a31f) | 2026-12-15 |
 
 ## 제외된 커밋
 
