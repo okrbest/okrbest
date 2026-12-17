@@ -31,6 +31,14 @@ export function normalizeGfmTablesInMarkdown(markdown: string): string {
 }
 
 /**
+ * Lexical $convertToMarkdownString 은 서식 없는 텍스트의 * _ ` ~ \ 앞에 \ 를 붙여 내보낸다.
+ * 슬래시 명령은 마크다운이 아니라 입력한 글자 그대로 서버로 가야 하므로 그 이스케이프만 되돌린다.
+ */
+export function unescapeLexicalMarkdownText(markdown: string): string {
+    return markdown.replace(/\\([*_`~\\])/g, '$1');
+}
+
+/**
  * Lexical $convertToMarkdownString 은 텍스트의 _ 를 마크다운 이스케이프(\_)로 내보냄.
  * http(s) 본문·마크다운 링크 URL·각괄호 URL 안의 \_ 는 실제 주소로 쓰여야 하므로 _ 로 복원한다.
  */
