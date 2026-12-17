@@ -31,6 +31,7 @@ import {createSchedulePostFromDraft} from 'actions/post_actions';
 import {isBurnOnReadEnabled} from 'selectors/burn_on_read';
 
 import EmojiMap from 'utils/emoji_map';
+import {unescapeLexicalMarkdownText} from 'utils/markdown_normalize';
 import {containsAtChannel, groupsMentionedInText} from 'utils/post_utils';
 import * as Utils from 'utils/utils';
 
@@ -173,8 +174,11 @@ export function submitCommand(channelId: string, rootId: string, draft: PostDraf
             root_id: rootId,
         };
 
+        // 입력창(Lexical)이 서식 없는 글자에 붙인 마크다운 이스케이프를 되돌려, 훅과 서버가
+        // 입력한 글자 그대로 받게 한다. 멘션·이모지 노드는 이스케이프 없이 내보내진다.
+        let message = unescapeLexicalMarkdownText(draft.message);
+
         // 멘션 매핑을 이용해 @displayname을 @username으로 변환
-        let {message} = draft;
         message = convertDisplayNamesToUsernames(message, draft.mentionMappings);
 
         const hookResult = await dispatch(runSlashCommandWillBePostedHooks(message, args));

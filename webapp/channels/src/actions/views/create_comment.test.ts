@@ -244,6 +244,23 @@ describe('rhs view actions', () => {
             expect(lastCall(jest.mocked(executeCommand).mock.calls)[1]).toEqual(args);
         });
 
+        test('it sends the command as typed, without the editor markdown escapes', async () => {
+            // The Lexical editor exports `_ * ~ ` \` in plain text as `\_ \* \~ \` \\`.
+            const escaped = makeDraft({message: '/kudos @min\\_ji +10 \\*great\\* \\~ \\` \\\\ work', channelId, rootId});
+
+            await store.dispatch(submitCommand(channelId, rootId, escaped));
+
+            expect(lastCall(jest.mocked(executeCommand).mock.calls)[0]).toEqual('/kudos @min_ji +10 *great* ~ ` \\ work');
+        });
+
+        test('the slash command hooks get the command as typed', async () => {
+            const escaped = makeDraft({message: '/kudos @min\\_ji thanks', channelId, rootId});
+
+            await store.dispatch(submitCommand(channelId, rootId, escaped));
+
+            expect(lastCall(jest.mocked(HookActions.runSlashCommandWillBePostedHooks).mock.calls)[0]).toEqual('/kudos @min_ji thanks');
+        });
+
         test('it does not call executeComaand when hooks fail', async () => {
             jest.mocked(HookActions.runSlashCommandWillBePostedHooks).mockImplementation(() => async () => ({error: {message: 'An error occurred'}}));
 
