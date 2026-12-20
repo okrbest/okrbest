@@ -6163,6 +6163,38 @@ const AdminDefinition: AdminDefinitionType = {
                     ],
                 },
             },
+            hr_integration: {
+                url: 'integrations/hr_integration',
+                title: defineMessage({id: 'admin.sidebar.hrIntegration', defaultMessage: 'HR Integration', description: 'System Console sidebar entry under Integrations for the HR system single sign-on settings page.'}),
+                isHidden: it.not(it.userHasReadPermissionOnResource(RESOURCE_KEYS.INTEGRATIONS.CORS)),
+                schema: {
+                    id: 'HRIntegrationSettings',
+                    name: defineMessage({id: 'admin.integrations.hrIntegration', defaultMessage: 'HR Integration', description: 'Page title of the System Console > Integrations > HR Integration page.'}),
+                    settings: [
+                        {
+                            type: 'bool',
+                            key: 'HRIntegrationSettings.Enable',
+                            label: defineMessage({id: 'admin.hrIntegration.enableTitle', defaultMessage: 'Enable HR Integration:', description: 'Label for the System Console toggle that turns on single sign-on from the messenger to the HR system.'}),
+                            help_text: defineMessage({id: 'admin.hrIntegration.enableDesc', defaultMessage: 'When true, users see an HR menu that opens the HR system and signs them in automatically after they link their account once. The server-to-server secret must also be set in the OKRBEST_HR_SHARED_SECRET environment variable; without it the menu stays hidden.', description: 'Help text for the HR integration toggle. OKRBEST_HR_SHARED_SECRET is an environment variable name and must not be translated.'}),
+                            isDisabled: it.any(
+                                it.not(it.isSystemAdmin),
+                                it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.INTEGRATIONS.CORS)),
+                            ),
+                        },
+                        {
+                            type: 'text',
+                            key: 'HRIntegrationSettings.SiteURL',
+                            label: defineMessage({id: 'admin.hrIntegration.siteURLTitle', defaultMessage: 'HR Site URL:', description: 'Label for the System Console field holding the address of the HR system.'}),
+                            placeholder: defineMessage({id: 'admin.hrIntegration.siteURLExample', defaultMessage: 'E.g.: "https://hr.example.com"', description: 'Placeholder example for the HR site URL field; the URL must not be translated.'}),
+                            help_text: defineMessage({id: 'admin.hrIntegration.siteURLDesc', defaultMessage: 'The address of the HR system, as an https origin with no path. http is allowed only for localhost and 127.0.0.1. Only system admins can change it, because the server-to-server secret is sent to this address.', description: 'Help text for the HR site URL field. https, http, localhost and 127.0.0.1 are literal values and must not be translated.'}),
+                            isDisabled: it.any(
+                                it.not(it.isSystemAdmin),
+                                it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.INTEGRATIONS.CORS)),
+                            ),
+                        },
+                    ],
+                },
+            },
 
         },
     },

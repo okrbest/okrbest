@@ -20,6 +20,9 @@ func GenerateClientConfig(c *model.Config, telemetryID string, license *model.Li
 	props["BuildHashEnterprise"] = model.BuildHashEnterprise
 	props["IsFipsEnabled"] = strconv.FormatBool(fips.IsEnabled)
 
+	// 인사 연동 — 켜짐 · 주소 · 서버 비밀이 모두 있을 때만 참. 주소와 비밀은 내려보내지 않는다.
+	props["HRIntegrationEnabled"] = strconv.FormatBool(c.HRIntegrationSettings.IsReady())
+
 	props["EnableFile"] = strconv.FormatBool(*c.LogSettings.EnableFile)
 	props["FileLevel"] = *c.LogSettings.FileLevel
 

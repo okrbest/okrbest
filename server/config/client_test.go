@@ -968,3 +968,46 @@ func TestGetLimitedClientConfig(t *testing.T) {
 		})
 	}
 }
+
+// 인사 연동 — t.Setenv 를 쓰므로 병렬로 돌리지 않는다.
+func TestGetClientConfigHRIntegration(t *testing.T) {
+	const siteURL = "https://hr-secret-host.example.com"
+	const secret = "hr-shared-secret-value"
+
+	build := func(enable bool, url, envSecret string) (map[string]string, map[string]string) {
+		t.Setenv(model.HRSharedSecretEnv, envSecret)
+		cfg := &model.Config{}
+		cfg.SetDefaults()
+		*cfg.HRIntegrationSettings.Enable = enable
+		*cfg.HRIntegrationSettings.SiteURL = url
+		return GenerateClientConfig(cfg, "", nil), GenerateLimitedClientConfig(cfg, "", nil)
+	}
+
+	for _, tc := range []struct {
+		name   string
+		enable bool
+		url    string
+		secret string
+		want   string
+	}{
+		{"꺼짐", false, siteURL, secret, "false"},
+		{"주소 없음", true, "", secret, "false"},
+		{"비밀 없음", true, siteURL, "", "false"},
+		{"모두 갖춤", true, siteURL, secret, "true"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			full, limited := build(tc.enable, tc.url, tc.secret)
+			assert.Equal(t, tc.want, full["HRIntegrationEnabled"])
+
+			_, inLimited := limited["HRIntegrationEnabled"]
+			assert.False(t, inLimited, "로그인 전 설정에는 싣지 않는다")
+
+			for name, props := range map[string]map[string]string{"full": full, "limited": limited} {
+				for k, v := range props {
+					assert.NotContains(t, v, secret, "비밀이 %s 설정의 %s 에 실렸다", name, k)
+					assert.NotContains(t, v, "hr-secret-host", "인사 주소가 %s 설정의 %s 에 실렸다", name, k)
+				}
+			}
+		})
+	}
+}

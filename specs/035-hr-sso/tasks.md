@@ -31,17 +31,22 @@ description: "메신저 → 인사 자동 로그인 (okrbest 쪽) 과제 목록"
 - [X] T005 [US1] 실패 시험: `server/channels/api4/hr_integration_test.go` 에 `TestHRIntegrationConfigWritePermission`(PUT `/config` · PUT `/config/patch` 둘 다) — 시스템 콘솔 쓰기 권한(`sysconsole_write_integrations_cors`)을 가진 비관리자가 `HRIntegrationSettings.SiteURL` 을 바꿔도 바뀌지 않고, 시스템 관리자는 바꾼다
 - [X] T006 [US1] 구현: `server/public/model/config.go` 에 `HRIntegrationSettings` · `SetDefaults` · `isValid` 와 `Config` 필드 · 등록, `server/public/model/hr_integration.go`(새 파일)에 환경값 이름 · 비밀 읽기 · 준비 판정(열쇠 이름은 O4 에서), `server/i18n/{en,ko}.json` 오류 문구
 - [X] T007 [P] [US1] `webapp/platform/types/src/config.ts` 에 `HRIntegrationSettings` 타입과 `ClientConfig.HRIntegrationEnabled`
-- [ ] T008 게이트 · 리뷰 · commit(O1)
+- [X] T008 게이트 · 리뷰 · commit(O1) — `e09dcb10e1`
 
 ---
 
 ## Phase 3: O2·O3 관리 화면 + 클라이언트 설정 (US1)
 
-- [ ] T009 [US1] 실패 시험: `server/config/client_test.go` 에 `TestGetClientConfigHRIntegration` — 꺼짐 · 주소 없음 · 비밀 없음 각각 `"false"`, 모두 있으면 `"true"`, 주소와 비밀 값이 어떤 키에도 없다. 제한 설정(`GenerateLimitedClientConfig`)에는 키가 없다
-- [ ] T010 [P] [US1] 실패 시험: `webapp/channels/src/components/admin_console/admin_definition.test.tsx`(있으면 그 파일)에 「인사 연동」 화면 정의가 통합 아래 있고 `integrations/cors` 리소스 열쇠를 쓰는지
-- [ ] T011 [US1] 구현: `server/config/client.go` `GenerateClientConfig` 에 `HRIntegrationEnabled`
-- [ ] T012 [US1] 구현: `webapp/channels/src/components/admin_console/admin_definition.tsx` 에 「인사 연동」(사용 여부 bool · 인사 주소 text, `RESOURCE_KEYS.INTEGRATIONS.CORS`), `webapp/channels/src/i18n/{en,ko}.json`
-- [ ] T013 UI 검토: `check-design-skills.sh` 실행 결과와 `web-design-guidelines` 검토 범위 · 결과 기록
+- [X] T009 [US1] 실패 시험: `server/config/client_test.go` 에 `TestGetClientConfigHRIntegration` — 꺼짐 · 주소 없음 · 비밀 없음 각각 `"false"`, 모두 있으면 `"true"`, 주소와 비밀 값이 어떤 키에도 없다. 제한 설정(`GenerateLimitedClientConfig`)에는 키가 없고, 두 설정 모두에 주소 · 비밀이 없다(실패: `evidence/o3-red.txt`, 누출 변이: `o23-fix-red.txt`)
+- [X] T010 [P] [US1] 실패 시험: `webapp/channels/src/components/admin_console/admin_definition_hr_integration.test.tsx` 에 「인사 연동」 화면 정의가 통합 아래 있고 `integrations/cors` 리소스 열쇠를 쓰는지, 시스템 관리자 + CORS 쓰기일 때만 편집되는지(실패: `evidence/o2-red.txt`)
+- [X] T011 [US1] 구현: `server/config/client.go` `GenerateClientConfig` 에 `HRIntegrationEnabled`
+- [X] T012 [US1] 구현: `webapp/channels/src/components/admin_console/admin_definition.tsx` 에 「인사 연동」(사용 여부 bool · 인사 주소 text, `RESOURCE_KEYS.INTEGRATIONS.CORS`), `webapp/channels/src/i18n/{en,ko}.json`
+- [X] T013 UI 검토: `check-design-skills.sh` 결과 — `ui-ux-pro-max` OK, `frontend-design` · `web-design-guidelines` 없음.
+  오케스트레이터 결정(질문 2 ①)으로 설치하지 않고 **스킬 없이 동등 검토**했다. 범위: `admin_definition.tsx` 의 `hr_integration`
+  정의와 공통 렌더러(`schema_admin_settings.tsx` 의 bool · text 칸). 결과: 라벨 끝 쌀점 · 도움말 · 예시 자리표시가 이웃 칸(CORS ·
+  Embedding)과 같은 형식, 편집 잠금은 `ServiceSettings.SiteURL` 과 같은 조건, 접근성은 공통 컴포넌트가 처리(새 마크업 없음).
+  한국어 문구는 리뷰 지적으로 카탈로그 관례(「활성화하면」 · 「환경 변수」 · 조사 붙여 쓰기)에 맞췄다.
+  **브라우저 확인은 미검증** — 「함께 확인」(Playwright)에서 본다.
 - [ ] T014 게이트 · 리뷰 · commit(O2·O3)
 
 ---

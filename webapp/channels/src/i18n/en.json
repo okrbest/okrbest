@@ -5911,6 +5911,26 @@
     "defaultMessage": "The finding could not be unmuted, so it is still muted. Try again.",
     "description": "Error banner on the System Console Site health page when unmuting a finding failed and the finding stayed muted."
   },
+  "admin.hrIntegration.enableDesc": {
+    "defaultMessage": "When true, users see an HR menu that opens the HR system and signs them in automatically after they link their account once. The server-to-server secret must also be set in the OKRBEST_HR_SHARED_SECRET environment variable; without it the menu stays hidden.",
+    "description": "Help text for the HR integration toggle. OKRBEST_HR_SHARED_SECRET is an environment variable name and must not be translated."
+  },
+  "admin.hrIntegration.enableTitle": {
+    "defaultMessage": "Enable HR Integration:",
+    "description": "Label for the System Console toggle that turns on single sign-on from the messenger to the HR system."
+  },
+  "admin.hrIntegration.siteURLDesc": {
+    "defaultMessage": "The address of the HR system, as an https origin with no path. http is allowed only for localhost and 127.0.0.1. Only system admins can change it, because the server-to-server secret is sent to this address.",
+    "description": "Help text for the HR site URL field. https, http, localhost and 127.0.0.1 are literal values and must not be translated."
+  },
+  "admin.hrIntegration.siteURLExample": {
+    "defaultMessage": "E.g.: \"https://hr.example.com\"",
+    "description": "Placeholder example for the HR site URL field; the URL must not be translated."
+  },
+  "admin.hrIntegration.siteURLTitle": {
+    "defaultMessage": "HR Site URL:",
+    "description": "Label for the System Console field holding the address of the HR system."
+  },
   "admin.image.amazonS3BucketDescription": {
     "defaultMessage": "Name you selected for your S3 bucket in AWS.",
     "description": "Admin console help text under the Amazon S3 Bucket field on the Environment > File Storage page."
@@ -6254,6 +6274,10 @@
   "admin.integrations.gif": {
     "defaultMessage": "GIF",
     "description": "Page title of the System Console > Integrations > GIF page with settings for the GIF picker."
+  },
+  "admin.integrations.hrIntegration": {
+    "defaultMessage": "HR Integration",
+    "description": "Page title of the System Console > Integrations > HR Integration page."
   },
   "admin.integrations.integrationManagement": {
     "defaultMessage": "Integration Management",
@@ -13530,6 +13554,10 @@
   "admin.sidebar.highAvailability": {
     "defaultMessage": "High Availability",
     "description": "Navigation item in the System Console sidebar under Environment; opens the high availability clustering settings page; compact space."
+  },
+  "admin.sidebar.hrIntegration": {
+    "defaultMessage": "HR Integration",
+    "description": "System Console sidebar entry under Integrations for the HR system single sign-on settings page."
   },
   "admin.sidebar.imageProxy": {
     "defaultMessage": "Image Proxy",

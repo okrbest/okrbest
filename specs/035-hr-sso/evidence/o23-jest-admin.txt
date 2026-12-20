@@ -1,0 +1,6 @@
+
+Test Suites: 18 passed, 18 total
+Tests:       105 passed, 105 total
+Snapshots:   0 total
+Time:        11.717 s, estimated 14 s
+Ran all test suites matching src/components/admin_console/admin_definition|src/components/admin_console/admin_sidebar.

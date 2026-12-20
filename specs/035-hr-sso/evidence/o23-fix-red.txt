@@ -1,0 +1,6 @@
+--- FAIL: TestGetClientConfigHRIntegration (0.00s)
+            	Messages:   	인사 주소가 limited 설정의 HRSiteURLLeak 에 실렸다
+            	Messages:   	인사 주소가 limited 설정의 HRSiteURLLeak 에 실렸다
+            	Messages:   	인사 주소가 limited 설정의 HRSiteURLLeak 에 실렸다
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/config	1.242s

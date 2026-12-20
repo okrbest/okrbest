@@ -1,0 +1,20 @@
+        	Error:      	Not equal: 
+        	            	expected: "false"
+        	            	actual  : ""
+        	Error:      	Not equal: 
+        	            	expected: "false"
+        	            	actual  : ""
+        	Error:      	Not equal: 
+        	            	expected: "false"
+        	            	actual  : ""
+        	Error:      	Not equal: 
+        	            	expected: "true"
+        	            	actual  : ""
+--- FAIL: TestGetClientConfigHRIntegration (0.00s)
+    --- FAIL: TestGetClientConfigHRIntegration/꺼짐 (0.00s)
+    --- FAIL: TestGetClientConfigHRIntegration/주소_없음 (0.00s)
+    --- FAIL: TestGetClientConfigHRIntegration/비밀_없음 (0.00s)
+    --- FAIL: TestGetClientConfigHRIntegration/모두_갖춤 (0.00s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/config	1.277s
+FAIL

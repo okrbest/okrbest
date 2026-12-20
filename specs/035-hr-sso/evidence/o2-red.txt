@@ -1,0 +1,5 @@
+  ● AdminDefinition - 인사 연동 › 통합 아래 integrations/hr_integration 화면이 있다
+  ● AdminDefinition - 인사 연동 › CORS 읽기 권한이 없으면 숨긴다
+  ● AdminDefinition - 인사 연동 › 사용 여부(bool)와 인사 주소(text)를 보인다
+  ● AdminDefinition - 인사 연동 › 시스템 관리자이면서 CORS 쓰기 권한이 있을 때만 바꿀 수 있다
+Tests:       4 failed, 4 total
