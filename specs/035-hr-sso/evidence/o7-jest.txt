@@ -1,0 +1,180 @@
+  console.error
+    Error: Not implemented: window.getComputedStyle(elt, pseudoElt)
+        at module.exports (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+        at window.getComputedStyle (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jsdom/lib/jsdom/browser/Window.js:895:7)
+        at SimpleBarCore.getScrollbarWidth (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/simplebar-core/src/index.ts:266:11)
+        at SimpleBarCore.init (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/simplebar-core/src/index.ts:301:34)
+        at new SimpleBarCore (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/simplebar-core/src/index.ts:207:10)
+        at /Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/index.tsx:70:20
+        at Object.react_stack_bottom_frame (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+        at runWithFiberInDEV (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+        at commitHookEffectListMount (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+        at commitHookPassiveMountEffects (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+        at commitPassiveMountOnFiber (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+        at recursivelyTraversePassiveMountEffects (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+        at commitPassiveMountOnFiber (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+        at recursivelyTraversePassiveMountEffects (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+        at commitPassiveMountOnFiber (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+        at recursivelyTraversePassiveMountEffects (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+        at commitPassiveMountOnFiber (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16926:11)
+        at recursivelyTraversePassiveMountEffects (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+        at commitPassiveMountOnFiber (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+        at recursivelyTraversePassiveMountEffects (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+        at commitPassiveMountOnFiber (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+        ... collapsed 8 duplicate lines matching above 4 lines 2 times...
+        at recursivelyTraversePassiveMountEffects (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+        at commitPassiveMountOnFiber (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+        at recursivelyTraversePassiveMountEffects (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+        at commitPassiveMountOnFiber (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+        at recursivelyTraversePassiveMountEffects (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+        at commitPassiveMountOnFiber (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16926:11)
+        at recursivelyTraversePassiveMountEffects (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+        at commitPassiveMountOnFiber (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+        at recursivelyTraversePassiveMountEffects (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+        at commitPassiveMountOnFiber (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+        at recursivelyTraversePassiveMountEffects (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+        at commitPassiveMountOnFiber (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+        ... collapsed 12 duplicate lines matching above lines ...
+        at recursivelyTraversePassiveMountEffects (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+        at commitPassiveMountOnFiber (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+        at recursivelyTraversePassiveMountEffects (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+        at commitPassiveMountOnFiber (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:16941:11)
+        at flushPassiveEffects (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:20134:9)
+        at flushPendingEffects (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:20060:14)
+        at performSyncWorkOnRoot (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:20677:11)
+        at flushSyncWorkAcrossRoots_impl (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+        at flushSpawnedWork (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:20027:9)
+        at commitRoot (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:19605:58)
+        at completeRoot (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:19509:9)
+        at performWorkOnRoot (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:18182:15)
+        at performWorkOnRootViaSchedulerTask (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react-dom/cjs/react-dom-client.development.js:20665:7)
+        at flushActQueue (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react/cjs/react.development.js:664:34)
+        at process.env.NODE_ENV.exports.act (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/react/cjs/react.development.js:960:10)
+        at /Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/@testing-library/react/dist/act-compat.js:46:25
+        at renderRoot (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/@testing-library/react/dist/pure.js:198:26)
+        at render (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/@testing-library/react/dist/pure.js:300:10)
+        at renderWithContext (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/channels/src/tests/react_testing_utils.tsx:67:27)
+        at Object.<anonymous> (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/channels/src/components/team_sidebar/team_sidebar.test.tsx:55:26)
+        at Promise.finally.completed (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)
+        at new Promise (<anonymous>)
+        at callAsyncCircusFn (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)
+        at _callCircusTest (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jest-circus/build/jestAdapterInit.js:1167:40)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at _runTestInContext (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jest-circus/build/jestAdapterInit.js:1103:3)
+        at runTestWithContext (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jest-circus/build/jestAdapterInit.js:996:5)
+        at _runTestsForDescribeBlockOnce (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jest-circus/build/jestAdapterInit.js:1008:11)
+        at _runTestsForDescribeBlock (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jest-circus/build/jestAdapterInit.js:824:5)
+        at _runTestsForDescribeBlockOnce (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jest-circus/build/jestAdapterInit.js:1003:11)
+        at _runTestsForDescribeBlock (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jest-circus/build/jestAdapterInit.js:824:5)
+        at run (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jest-circus/build/jestAdapterInit.js:789:3)
+        at runAndTransformResultsToJestFormat (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jest-circus/build/jestAdapterInit.js:2300:21)
+        at jestAdapter (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jest-circus/build/runner.js:111:19)
+        at runTestInternal (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jest-runner/build/testWorker.js:247:16)
+        at runTest (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jest-runner/build/testWorker.js:315:7)
+        at Object.worker (/Users/esheltree/Base/Workspaces/okr-works/okrbest-wt/hr-sso/webapp/node_modules/jest-runner/build/testWorker.js:479:12) {
+      type: 'not implemented'
+    }
+
+      65 |     replaceGlobalStore(() => renderState.store);
+      66 |
+    > 67 |     const results = render(component, {
+         |                           ^
+      68 |         wrapper: ({children}) => {
+      69 |             // Every time this is called, these values should be updated from `renderState`
+      70 |             return <Providers {...renderState}>{children}</Providers>;
+
+      at console.<anonymous> (../node_modules/jest-mock/build/index.js:740:25)
+      at module.exports (../node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at window.getComputedStyle (../node_modules/jsdom/lib/jsdom/browser/Window.js:895:7)
+      at SimpleBarCore.getScrollbarWidth (../node_modules/simplebar-core/src/index.ts:266:11)
+      at SimpleBarCore.init (../node_modules/simplebar-core/src/index.ts:301:34)
+      at new SimpleBarCore (../node_modules/simplebar-core/src/index.ts:207:10)
+      at ../node_modules/index.tsx:70:20
+      at Object.react_stack_bottom_frame (../node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+      at runWithFiberInDEV (../node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListMount (../node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+      at commitHookPassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:16926:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:16926:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:16926:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+      at recursivelyTraversePassiveMountEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (../node_modules/react-dom/cjs/react-dom-client.development.js:16941:11)
+      at flushPassiveEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:20134:9)
+      at flushPendingEffects (../node_modules/react-dom/cjs/react-dom-client.development.js:20060:14)
+      at performSyncWorkOnRoot (../node_modules/react-dom/cjs/react-dom-client.development.js:20677:11)
+      at flushSyncWorkAcrossRoots_impl (../node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at flushSpawnedWork (../node_modules/react-dom/cjs/react-dom-client.development.js:20027:9)
+      at commitRoot (../node_modules/react-dom/cjs/react-dom-client.development.js:19605:58)
+      at completeRoot (../node_modules/react-dom/cjs/react-dom-client.development.js:19509:9)
+      at performWorkOnRoot (../node_modules/react-dom/cjs/react-dom-client.development.js:18182:15)
+      at performWorkOnRootViaSchedulerTask (../node_modules/react-dom/cjs/react-dom-client.development.js:20665:7)
+      at flushActQueue (../node_modules/react/cjs/react.development.js:664:34)
+      at process.env.NODE_ENV.exports.act (../node_modules/react/cjs/react.development.js:960:10)
+      at ../node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (../node_modules/@testing-library/react/dist/pure.js:198:26)
+      at render (../node_modules/@testing-library/react/dist/pure.js:300:10)
+      at renderWithContext (src/tests/react_testing_utils.tsx:67:27)
+      at Object.<anonymous> (src/components/team_sidebar/team_sidebar.test.tsx:55:26)
+
+Test Suites: 6 passed, 6 total
+Tests:       53 passed, 53 total
+Snapshots:   0 total
+Time:        4.437 s
+Ran all test suites matching src/actions/hr_integration.test.ts|src/components/team_sidebar|src/components/mobile_sidebar_right.
+Test Suites: 1 passed, 1 total
+Tests:       31 passed, 31 total
+Snapshots:   0 total
+Time:        0.471 s, estimated 1 s
+Ran all test suites matching src/client4.test.ts.
+
+> mattermost-webapp@12.2.0 i18n-extract:check
+> npm run i18n-extract -- --out-file .i18n-check.tmp.json && diff src/i18n/en.json .i18n-check.tmp.json && rm -f .i18n-check.tmp.json || (rm -f .i18n-check.tmp.json && echo "en.json is out of sync with code. To update: npm run i18n-extract" && exit 1)
+
+
+> mattermost-webapp@12.2.0 i18n-extract
+> formatjs extract "src/**/*.{js,jsx,ts,tsx}" "../platform/shared/src/**/*.{js,jsx,ts,tsx}" --additional-function-names localizeMessage,localizeAndFormatMessage --ignore "**/*.d.ts" --ignore "../**/*.d.ts" --ignore "**/*.test.*" --out-file src/i18n/en.json --format scripts/formatter.js --id-interpolation-pattern "[sha512:contenthash:base64:6]" --preserve-whitespace --out-file .i18n-check.tmp.json
+
+[@formatjs/cli] [WARN] [FormatJS CLI] Duplicate message id: "general_button.esc", but the `description` and/or `defaultMessage` are different.
+i18n exit=0

@@ -168,6 +168,15 @@
             text-decoration: none;
         }
 
+        // 「인사」처럼 화면을 옮기지 않고 동작만 하는 버튼(<button>)도 링크 버튼과 같게 보이도록
+        // 브라우저 기본 테두리 · 배경 · 글꼴을 지운다 (035 FR-015).
+        &:is(button) {
+            border: 0;
+            background: none;
+            cursor: pointer;
+            font: inherit;
+        }
+
         // hover/focus는 파랑이 살짝 어두워진다 (028 FR-006)
         &:hover .rail-product-button__icon,
         &:focus .rail-product-button__icon {

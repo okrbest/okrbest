@@ -71,10 +71,14 @@ description: "메신저 → 인사 자동 로그인 (okrbest 쪽) 과제 목록"
 
 ## Phase 6: O7 메뉴 (US1 · US3)
 
-- [ ] T023 [US3] 실패 시험: `webapp/platform/client/src/client4.test.ts` 에 `openHR` 이 `POST /api/v4/hr/open`, 팀 사이드바 · 좁은 화면 메뉴 시험(켜짐일 때만 보임, 누르면 빈 탭 → `opener=null` → 주소 설정, 실패 시 탭 닫기)
-- [ ] T024 [US3] 구현: `webapp/platform/client/src/client4.ts` `openHR`, 공통 열기 함수, `team_sidebar` 버튼, `mobile_sidebar_right_items` 메뉴 항목, `webapp/channels/src/i18n/{en,ko}.json`
-- [ ] T025 UI 검토(`web-design-guidelines`) 기록
-- [ ] T026 게이트 · 리뷰 · commit(O7)
+- [X] T023 [US3] 실패 시험: `webapp/platform/client/src/client4.test.ts` 에 `openHR` 이 `POST /api/v4/hr/open`, 팀 사이드바 · 좁은 화면 메뉴 시험(켜짐일 때만 보임, 누르면 빈 탭 → `opener=null` → 주소 설정, 실패 시 탭 닫기, 탭이 막히면 API 를 부르지 않고 알림). 파일: `client4.test.ts` · `actions/hr_integration.test.ts` · `team_sidebar.test.tsx` · `mobile_sidebar_right_items.test.tsx`. 실패: `evidence/o7-red.txt`
+- [X] T024 [US3] 구현: `webapp/platform/client/src/client4.ts` `openHR`, 공통 열기 함수, `team_sidebar` 버튼, `mobile_sidebar_right_items` 메뉴 항목, `webapp/channels/src/i18n/{en,ko}.json`. 공통 열기 함수는 `actions/hr_integration.ts` `openHR`, 레일 버튼은 `team_sidebar/components/rail_hr_button.tsx`(동작이라 링크가 아닌 `button`, `_team-sidebar.scss` 에 버튼 초기화)
+- [X] T025 UI 검토 — `web-design-guidelines` 스킬이 없어 **스킬 없이 동등 검토**(질문 2 ①). 범위: `rail_hr_button.tsx` · `team_sidebar.tsx` · `mobile_sidebar_right_items.tsx` · `actions/hr_integration.ts` · `_team-sidebar.scss` 의 `.rail-product-button`.
+  결과: 동작은 `button type='button'`(링크 아님), 이름은 보이는 라벨(인사/HR), 아이콘은 `aria-hidden`, 키보드는 기본 버튼 동작(Enter · Space), 포커스 · hover 는 제품 버튼과 같은 규칙, 활성 표시 없음(화면을 옮기지 않으므로).
+  좁은 화면은 공통 `Menu.ItemAction`. 오류는 기존 InfoToast(아래 가운데). 팝업이 막히면 이유를 알린다. 새 토큰 없음 — 버튼 초기화만 더했다.
+  좁은 화면 아이콘(`icon-account-multiple-outline`)은 「멤버 보기/관리」(둘 중 하나만 보인다)와 같다 — 라벨이 달라 구분되고 레일과 같은 그림이라 그대로 둔다(O7 리뷰 2차, 선택 개선).
+  한계: 「새 탭으로 열림」을 라벨에 따로 알리지 않는다(Channels 등 레일 버튼과 같은 형식 유지). **브라우저 확인은 미검증** — 「함께 확인」(Playwright)에서 넓은 · 좁은 화면을 본다.
+- [X] T026 게이트 · 리뷰 · commit(O7) — 리뷰 3회, 3차에서 새 문제 없음. 범위 밖: 오류별 문구(501 · 502 구분), 데스크톱 앱 확인, `Client4` 의 `charset` 처리
 
 ---
 

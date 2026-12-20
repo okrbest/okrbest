@@ -13,6 +13,12 @@ import type {GlobalState} from 'types/store';
 
 import TeamSidebar from './index';
 
+jest.mock('actions/hr_integration', () => ({
+    openHR: jest.fn(() => ({type: 'MOCK_OPEN_HR'})),
+}));
+
+const {openHR: mockOpenHR} = jest.requireMock('actions/hr_integration');
+
 describe('components/team_sidebar', () => {
     const currentUserId = 'current_user_id';
     const team = TestHelper.getTeamMock({id: 'team_id1', name: 'team-1', display_name: 'Team 1'});
@@ -102,6 +108,33 @@ describe('components/team_sidebar', () => {
         // 채널 화면이므로 Channels가 활성이다
         expect(links[0]).toHaveAttribute('aria-current', 'page');
         expect(links[1]).not.toHaveAttribute('aria-current');
+    });
+
+    test.each([
+        ['키 없음', {}],
+        ['"false"', {HRIntegrationEnabled: 'false'}],
+    ])('인사 연동이 꺼져 있으면(%s) 레일에 「인사」 버튼이 없다', (_name, config) => {
+        const state = getState();
+        state.entities!.general!.config = config;
+        renderWithContext(<TeamSidebar/>, state);
+
+        expect(screen.queryByRole('button', {name: 'HR'})).not.toBeInTheDocument();
+    });
+
+    test('인사 연동이 켜져 있으면 제품 버튼 뒤에 「인사」 버튼을 두고, 누르면 인사를 연다', () => {
+        const state = getState();
+        state.entities!.general!.config = {HRIntegrationEnabled: 'true'};
+
+        renderWithContext(<TeamSidebar/>, state);
+
+        const hr = screen.getByRole('button', {name: 'HR'});
+        const channels = screen.getByRole('link', {name: 'Channels'});
+        expect(channels.compareDocumentPosition(hr) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(hr).toHaveClass('rail-product-button');
+        expect(hr).not.toHaveAttribute('aria-current');
+
+        fireEvent.click(hr);
+        expect(mockOpenHR).toHaveBeenCalledTimes(1);
     });
 
     // 포크는 헤더의 product switcher를 제거했으므로(017 FR-007) 레일이 유일한 제품 전환

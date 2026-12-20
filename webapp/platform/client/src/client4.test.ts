@@ -454,6 +454,18 @@ describe('Client4', () => {
             await expect(pending).rejects.toBeDefined();
         });
     });
+
+    describe('HR integration', () => {
+        test('openHR posts to /hr/open and returns the url', async () => {
+            const client = new Client4();
+            client.setUrl('http://mattermost.example.com');
+            nock(client.getBaseRoute()).
+                post('/hr/open').
+                reply(200, {url: 'https://hr.example.com/org/login?mstate=abc'});
+
+            await expect(client.openHR()).resolves.toEqual({url: 'https://hr.example.com/org/login?mstate=abc'});
+        });
+    });
 });
 
 describe('ClientError', () => {

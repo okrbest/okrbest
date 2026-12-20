@@ -11,6 +11,7 @@ import type {Team} from '@mattermost/types/teams';
 
 import Scrollbars from 'components/common/scrollbars';
 import SidebarFooter from 'components/sidebar/sidebar_footer';
+import RailHRButton from 'components/team_sidebar/components/rail_hr_button';
 import RailProductButton from 'components/team_sidebar/components/rail_product_button';
 import RailTeamButton from 'components/team_sidebar/components/rail_team_button';
 
@@ -177,6 +178,11 @@ export class TeamSidebar extends React.PureComponent<Props> {
                 />
             )),
         ];
+
+        // 인사 연동이 갖춰졌을 때만 제품 버튼 뒤에 「인사」를 둔다(035 FR-015).
+        if (this.props.isHRIntegrationEnabled) {
+            productButtons.push(<RailHRButton key='rail-product-hr'/>);
+        }
 
         // Disable team sidebar pluggables in products until proper support can be provided.
         const isNonChannelsProduct = !currentProduct;

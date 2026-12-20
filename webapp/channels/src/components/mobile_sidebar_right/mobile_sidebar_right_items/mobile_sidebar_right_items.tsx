@@ -53,6 +53,11 @@ export class MobileSidebarRightItems extends React.PureComponent<Props> {
         }
     };
 
+    onOpenHRClick = (): void => {
+        this.props.actions.closeRhsMenu();
+        this.props.actions.openHR();
+    };
+
     onShowFlaggedPostItemClick = (e: Event): void => {
         e.preventDefault();
         this.props.actions.showFlaggedPosts();
@@ -182,6 +187,18 @@ export class MobileSidebarRightItems extends React.PureComponent<Props> {
                             />
                         }
                         text={formatMessage({id: 'sidebar_right_menu.flagged', defaultMessage: 'Saved messages'})}
+                    />
+                    <Menu.ItemAction
+                        id='openHR'
+                        show={this.props.isHRIntegrationEnabled}
+                        onClick={this.onOpenHRClick}
+                        icon={
+                            <i
+                                className='icon icon-account-multiple-outline'
+                                style={{color: 'var(--sidebar-text)'}}
+                            />
+                        }
+                        text={formatMessage({id: 'hr_integration.menu', defaultMessage: 'HR', description: 'Menu label that opens the human resources (HR) system in a new tab, with automatic sign-in.'})}
                     />
                 </Menu.Group>
                 <Menu.Group>

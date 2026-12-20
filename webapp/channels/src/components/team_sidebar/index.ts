@@ -8,6 +8,7 @@ import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
 import {getTeams} from 'mattermost-redux/actions/teams';
+import {getConfig} from 'mattermost-redux/selectors/entities/general';
 import {get} from 'mattermost-redux/selectors/entities/preferences';
 import {
     getCurrentTeamId,
@@ -36,6 +37,7 @@ function mapStateToProps(state: GlobalState) {
         locale: getCurrentLocale(state),
         userTeamsOrderPreference: get(state, Preferences.TEAMS_ORDER, '', ''),
         products,
+        isHRIntegrationEnabled: getConfig(state).HRIntegrationEnabled === 'true',
     };
 }
 

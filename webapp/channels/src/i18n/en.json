@@ -22615,6 +22615,18 @@
     "defaultMessage": "Message Types",
     "description": "Section heading in the sending messages help page listing the kinds of messages (posts and replies)."
   },
+  "hr_integration.menu": {
+    "defaultMessage": "HR",
+    "description": "Menu label that opens the human resources (HR) system in a new tab, with automatic sign-in."
+  },
+  "hr_integration.open.blocked": {
+    "defaultMessage": "Could not open a new tab. Allow pop-ups for this site and try again.",
+    "description": "Toast shown when the browser blocked the new tab that opens the HR system from the HR menu."
+  },
+  "hr_integration.open.failed": {
+    "defaultMessage": "Could not open HR. Try again later.",
+    "description": "Toast shown when the messenger could not get the address to open the HR system. HR is the human resources system menu."
+  },
   "incoming_webhooks.header": {
     "defaultMessage": "Incoming Webhooks",
     "description": "Breadcrumb link/page header for the Incoming Webhooks section of the team Integrations backstage; links back to the webhook list."

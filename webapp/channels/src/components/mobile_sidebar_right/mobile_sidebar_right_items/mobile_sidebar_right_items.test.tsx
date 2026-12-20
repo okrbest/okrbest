@@ -8,10 +8,12 @@ import * as UserAgent from '@mattermost/shared/utils/user_agent';
 import {Permissions} from 'mattermost-redux/constants';
 
 import type {MockIntl} from 'tests/helpers/intl-test-helper';
-import {renderWithContext, screen} from 'tests/react_testing_utils';
+import {fireEvent, renderWithContext, screen} from 'tests/react_testing_utils';
 
 import {MobileSidebarRightItems} from './mobile_sidebar_right_items';
 import type {Props} from './mobile_sidebar_right_items';
+
+import ConnectedMobileSidebarRightItems from './index';
 
 const isDesktopAppMock = jest.mocked(UserAgent.isDesktopApp);
 
@@ -39,7 +41,9 @@ describe('MobileSidebarRightItems', () => {
             closeRightHandSide: jest.fn(),
             closeRhsMenu: jest.fn(),
             openModal: jest.fn(),
+            openHR: jest.fn(),
         },
+        isHRIntegrationEnabled: false,
         teamIsGroupConstrained: false,
         userId: 'test-user-id',
         profilePicture: 'http://localhost/api/v4/users/test-user-id/image',
@@ -104,6 +108,41 @@ describe('MobileSidebarRightItems', () => {
         expect(screen.getByText('Saved messages')).toBeInTheDocument();
         expect(screen.getByText('Profile')).toBeInTheDocument();
         expect(screen.getByText('Settings')).toBeInTheDocument();
+    });
+
+    test('인사 연동이 꺼져 있으면 「인사」 항목이 없다', () => {
+        renderWithContext(<MobileSidebarRightItems {...defaultProps}/>, defaultState);
+        expect(screen.queryByText('HR')).not.toBeInTheDocument();
+    });
+
+    test.each([
+        ['키 없음', false, {}],
+        ['"false"', false, {HRIntegrationEnabled: 'false'}],
+        ['"true"', true, {HRIntegrationEnabled: 'true'}],
+    ])('설정이 %s 이면 연결된 메뉴에 「인사」 항목을 보인다: %s', (_name, shown, config) => {
+        const state = {...defaultState, entities: {...defaultState.entities, general: {...defaultState.entities.general, config}}};
+        renderWithContext(<ConnectedMobileSidebarRightItems/>, state);
+        if (shown) {
+            expect(screen.getByText('HR')).toBeInTheDocument();
+        } else {
+            expect(screen.queryByText('HR')).not.toBeInTheDocument();
+        }
+    });
+
+    test('인사 연동이 켜져 있으면 「인사」 항목을 누를 때 메뉴를 닫고 인사를 연다', () => {
+        const openHR = jest.fn();
+        const closeRhsMenu = jest.fn();
+        renderWithContext(
+            <MobileSidebarRightItems
+                {...defaultProps}
+                isHRIntegrationEnabled={true}
+                actions={{...defaultProps.actions, openHR, closeRhsMenu}}
+            />,
+            defaultState,
+        );
+        fireEvent.click(screen.getByText('HR'));
+        expect(closeRhsMenu).toHaveBeenCalledTimes(1);
+        expect(openHR).toHaveBeenCalledTimes(1);
     });
 
     test('should show leave team option when primary team is not set', () => {

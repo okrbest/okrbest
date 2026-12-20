@@ -1,0 +1,9 @@
+# O7 구현 전 실패
+    TypeError: client.openHR is not a function
+Tests:       1 failed, 30 skipped, 31 total
+FAIL src/components/team_sidebar/team_sidebar.test.tsx
+    Cannot find module 'actions/hr_integration' from 'src/components/team_sidebar/team_sidebar.test.tsx'
+FAIL src/actions/hr_integration.test.ts
+    Cannot find module 'actions/hr_integration' from 'src/actions/hr_integration.test.ts'
+FAIL src/components/mobile_sidebar_right/mobile_sidebar_right_items/mobile_sidebar_right_items.test.tsx
+Tests:       1 failed, 10 passed, 11 total

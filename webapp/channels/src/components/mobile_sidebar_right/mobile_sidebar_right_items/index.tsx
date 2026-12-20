@@ -18,6 +18,7 @@ import {
 import {getCurrentTimezone} from 'mattermost-redux/selectors/entities/timezone';
 import {getCurrentUser, getStatusForUserId} from 'mattermost-redux/selectors/entities/users';
 
+import {openHR} from 'actions/hr_integration';
 import {openModal} from 'actions/views/modals';
 import {showMentions, showFlaggedPosts, closeRightHandSide, closeMenu as closeRhsMenu} from 'actions/views/rhs';
 import {getRhsState} from 'selectors/rhs';
@@ -71,6 +72,7 @@ function mapStateToProps(state: GlobalState) {
         customStatus,
         isCustomStatusExpired: isCustomStatusExpired(state, customStatus),
         isCustomStatusEnabled: isCustomStatusEnabled(state),
+        isHRIntegrationEnabled: config.HRIntegrationEnabled === 'true',
         timezone: getCurrentTimezone(state),
     };
 }
@@ -83,6 +85,7 @@ function mapDispatchToProps(dispatch: Dispatch) {
             closeRightHandSide,
             closeRhsMenu,
             openModal,
+            openHR,
         }, dispatch),
     };
 }

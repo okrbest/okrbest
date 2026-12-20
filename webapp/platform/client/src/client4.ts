@@ -2744,6 +2744,20 @@ export default class Client4 {
         );
     };
 
+    // HR Integration
+
+    getHRRoute() {
+        return `${this.getBaseRoute()}/hr`;
+    }
+
+    // openHR 은 인사로 들어갈 주소를 받는다. 주소에 입장권 · state 가 실리므로 저장하거나 기록하지 않는다.
+    openHR = () => {
+        return this.doFetch<{url: string}>(
+            `${this.getHRRoute()}/open`,
+            {method: 'post'},
+        );
+    };
+
     // Notification History
 
     getNotificationHistoryRoute() {
