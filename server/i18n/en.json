@@ -3299,6 +3299,31 @@
     "description": "API error when a health dashboard endpoint is called on a server without at least a Professional license."
   },
   {
+    "id": "api.hr_integration.disabled.app_error",
+    "translation": "HR integration is not set up.",
+    "description": "Error returned when a user opens HR but the administrator has not turned on HR integration, set the HR address or set the server secret."
+  },
+  {
+    "id": "api.hr_integration.hr_unavailable.app_error",
+    "translation": "Unable to open the HR system right now. Try again later.",
+    "description": "Error shown when the HR system does not answer correctly while the messenger asks it for a sign-in ticket."
+  },
+  {
+    "id": "api.hr_integration.invalid_callback.app_error",
+    "translation": "The HR link request is incomplete. Open HR from the menu again.",
+    "description": "Error shown when the HR system sends the user back to the messenger without the expected values. 'HR' is the menu name."
+  },
+  {
+    "id": "api.hr_integration.link_failed.app_error",
+    "translation": "Unable to link your account with the HR system. Try again later.",
+    "description": "Error shown when the HR system does not confirm the link between the user's messenger account and HR."
+  },
+  {
+    "id": "api.hr_integration.session_not_allowed.app_error",
+    "translation": "HR can only be opened from a signed-in messenger session, not with an app, bot or access token.",
+    "description": "Error returned when an OAuth app, a bot or a personal access token tries to open HR or link an account; only a person's own sign-in session may."
+  },
+  {
     "id": "api.image.get.app_error",
     "translation": "Requested image url cannot be parsed.",
     "description": "API error from the image proxy when the requested image URL is malformed and cannot be parsed."

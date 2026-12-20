@@ -1,0 +1,42 @@
+--- PASS: TestHRIntegrationConfigWritePermission (11.04s)
+--- PASS: TestHRDisabled (13.53s)
+--- PASS: TestHRRequiresSession (6.61s)
+--- PASS: TestHROpenWithoutKey (6.70s)
+--- PASS: TestHROpenWithKey (6.82s)
+--- PASS: TestHROpenUnlinkedDeletesKey (6.48s)
+--- FAIL: TestHROpenKeepsKeyOnFailure (101.06s)
+    --- FAIL: TestHROpenKeepsKeyOnFailure/200_이지만_입장권이_공백뿐 (8.16s)
+    --- FAIL: TestHROpenKeepsKeyOnFailure/200_이지만_입장권에_제어_문자 (9.94s)
+    --- FAIL: TestHROpenKeepsKeyOnFailure/200_이지만_몸이_64KiB_를_넘는다 (9.96s)
+    --- FAIL: TestHROpenKeepsKeyOnFailure/401_이지만_error_키가_두_번 (5.80s)
+    --- FAIL: TestHROpenKeepsKeyOnFailure/401_이지만_몸이_64KiB_를_넘는다 (6.04s)
+--- PASS: TestHRDoesNotFollowRedirects (12.34s)
+--- PASS: TestHRCallbackLinks (6.27s)
+--- PASS: TestHRCallbackRejectsBadState (6.28s)
+--- FAIL: TestHRCallbackKeepsKeyOnFailure (49.52s)
+    --- FAIL: TestHRCallbackKeepsKeyOnFailure/200_이지만_열쇠가_공백뿐 (6.09s)
+    --- FAIL: TestHRCallbackKeepsKeyOnFailure/200_이지만_열쇠에_제어_문자 (6.00s)
+    --- FAIL: TestHRCallbackKeepsKeyOnFailure/200_이지만_몸이_64KiB_를_넘는다 (6.34s)
+--- PASS: TestHRKeyNotExposed (6.16s)
+--- PASS: TestHRCallbackRejectsOversizedKey (6.08s)
+--- PASS: TestHRCallbackUserDeletedWhileWaiting (6.52s)
+--- FAIL: TestHROpenStaleUnlinkedKeepsNewKey (7.14s)
+--- PASS: TestHRAudit (6.62s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/api4	261.063s
+FAIL
+--- PASS: TestHRDisabled (13.13s)
+--- FAIL: TestHRRejectsIntegrationSessions (12.61s)
+    --- FAIL: TestHRRejectsIntegrationSessions/OAuth_앱_세션 (6.62s)
+    --- FAIL: TestHRRejectsIntegrationSessions/개인_액세스_토큰 (5.99s)
+--- PASS: TestHRCookieSessionNeedsCSRF (5.81s)
+--- PASS: TestHROpenSiteURLWithTrailingSlash (6.60s)
+--- PASS: TestHRAudit (6.46s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/api4	46.396s
+FAIL
+--- 변이: callback 이 인사 호출 전에 502(codex 지적 4)
+--- FAIL: TestHRCallbackUserDeletedWhileWaiting (6.05s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/api4	7.770s
+FAIL

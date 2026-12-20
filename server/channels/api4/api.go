@@ -378,6 +378,7 @@ func Init(srv *app.Server) (*API, error) {
 	api.InitNotificationHistory()
 	api.InitHealthDashboard()
 	api.InitAgents()
+	api.InitHRIntegration()
 
 	// If we allow testing then listen for manual testing URL hits
 	if *srv.Config().ServiceSettings.EnableTesting {

@@ -61,11 +61,11 @@ description: "메신저 → 인사 자동 로그인 (okrbest 쪽) 과제 목록"
 
 ## Phase 5: O5·O6 API + 감사 (US2 · US3 · US4)
 
-- [ ] T018 [US2] 실패 시험: `server/channels/api4/hr_integration_test.go` — 가짜 인사(`httptest`)로 `TestHROpen*` · `TestHRCallback*`(contracts/hr-api.md 의 모든 분기, 6절 항목)
-- [ ] T019 [US2] 구현: `server/channels/api4/hr_integration.go`(새 파일) `InitHRIntegration` · `openHR` · `hrCallback` · 인사 호출(리디렉션 금지 · 5초), `server/channels/api4/api.go` 등록
-- [ ] T020 [P] [US4] 구현: `server/public/model/audit_events.go` 에 `AuditEventLinkHR` · `AuditEventOpenHR`, 핸들러에서 감사 기록
-- [ ] T021 [US2] `server/i18n/{en,ko}.json` 오류 문구
-- [ ] T022 게이트 · 리뷰 · commit(O5·O6)
+- [X] T018 [US2] 실패 시험: `server/channels/api4/hr_integration_test.go` — 가짜 인사(`httptest`)로 `TestHROpen*` · `TestHRCallback*`(contracts/hr-api.md 의 모든 분기, 6절 항목)
+- [X] T019 [US2] 구현: `server/channels/api4/hr_integration.go`(새 파일) `InitHRIntegration` · `openHR` · `hrCallback` · 인사 호출(리디렉션 금지 · 5초), `server/channels/api4/api.go` 등록
+- [X] T020 [P] [US4] 구현: `server/public/model/audit_events.go` 에 `AuditEventLinkHR` · `AuditEventOpenHR`, 핸들러에서 감사 기록
+- [X] T021 [US2] `server/i18n/{en,ko}.json` 오류 문구
+- [X] T022 게이트 · 리뷰 · commit(O5·O6) — 리뷰 3회. 질문 4 ①(다시 읽고 비교), 질문 5 ①(3차 사소 3건 반영). 계획 밖 추가: 통합 세션 거절(FR-017)
 
 ---
 

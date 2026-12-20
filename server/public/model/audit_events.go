@@ -219,6 +219,12 @@ const (
 	AuditEventUnmuteHealthFinding  = "unmuteHealthFinding"  // unmute health dashboard finding
 )
 
+// HR Integration
+const (
+	AuditEventLinkHR = "linkHR" // link the user's messenger account to the HR system
+	AuditEventOpenHR = "openHR" // open the HR system with automatic login
+)
+
 // Imports
 const (
 	AuditEventBulkImport   = "bulkImport"   // bulk import data from a file

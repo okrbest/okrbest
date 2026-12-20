@@ -1,0 +1,31 @@
+vet: channels/api4/hr_integration_test.go:370:15: undefined: setHRRequestTimeout
+--- FAIL: TestHRDisabled (2.73s)
+--- FAIL: TestHROpenWithoutKey (1.34s)
+--- FAIL: TestHROpenWithKey (1.33s)
+--- FAIL: TestHROpenUnlinkedDeletesKey (1.33s)
+--- FAIL: TestHROpenKeepsKeyOnFailure (10.77s)
+--- FAIL: TestHRDoesNotFollowRedirects (2.83s)
+--- FAIL: TestHRCallbackLinks (1.46s)
+--- FAIL: TestHRCallbackRejectsBadState (1.41s)
+--- FAIL: TestHRCallbackKeepsKeyOnFailure (5.57s)
+--- FAIL: TestHRCallbackRejectsOversizedKey (1.51s)
+--- FAIL: TestHRAudit (1.51s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/api4	42.823s
+FAIL
+--- 변이: APISessionRequired → APIHandler
+--- FAIL: TestHRRequiresSession (2.33s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/api4	3.960s
+FAIL
+--- 변이: SaveHRLinkKey 활성 확인 제거
+--- FAIL: TestHRCallbackUserDeletedWhileWaiting (2.60s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/api4	4.224s
+FAIL
+--- 변이: 400 을 unlinked 로 취급(오케스트레이터 알림 뒤 추가한 400 사례)
+--- FAIL: TestHROpenKeepsKeyOnFailure (53.15s)
+    --- FAIL: TestHROpenKeepsKeyOnFailure/400_몸_꼴_오류 (4.95s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/api4	54.967s
+FAIL

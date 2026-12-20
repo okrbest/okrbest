@@ -1,0 +1,6 @@
+# O5·O6 3차 지적 5-B: 실패 감사 기록을 빼는 변이
+--- FAIL: TestHRAudit (4.64s)
+        	Messages:   	인사가 거절한 열기도 실패로 남는다
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/api4	6.481s
+FAIL

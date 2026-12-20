@@ -2378,6 +2378,26 @@
     "translation": "인스턴스 사이트 URL을 가져올 수 없습니다."
   },
   {
+    "id": "api.hr_integration.disabled.app_error",
+    "translation": "인사 연동이 설정되지 않았습니다."
+  },
+  {
+    "id": "api.hr_integration.hr_unavailable.app_error",
+    "translation": "지금은 인사 시스템을 열 수 없습니다. 잠시 후 다시 시도하세요."
+  },
+  {
+    "id": "api.hr_integration.invalid_callback.app_error",
+    "translation": "인사 연결 요청이 완전하지 않습니다. 메뉴에서 인사를 다시 여세요."
+  },
+  {
+    "id": "api.hr_integration.link_failed.app_error",
+    "translation": "인사 시스템과 계정을 연결할 수 없습니다. 잠시 후 다시 시도하세요."
+  },
+  {
+    "id": "api.hr_integration.session_not_allowed.app_error",
+    "translation": "인사는 로그인한 메신저 세션에서만 열 수 있습니다. 앱 · 봇 · 액세스 토큰으로는 열 수 없습니다."
+  },
+  {
     "id": "api.image.get.app_error",
     "translation": "요청된 이미지 URL을 구문 분석할 수 없습니다."
   },

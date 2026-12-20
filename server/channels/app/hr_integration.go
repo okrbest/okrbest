@@ -100,3 +100,19 @@ func (a *App) DeleteHRLinkKey(userID string) error {
 	}
 	return nil
 }
+
+// DeleteHRLinkKeyIfMatches 는 저장된 열쇠가 key 와 같을 때만 지운다. 인사가 무효라고 한 열쇠를 지우는 사이
+// 다른 탭이 새 열쇠를 저장했으면 그 열쇠는 남긴다. 읽기와 삭제 사이의 짧은 틈은 남는다(질문 4).
+func (a *App) DeleteHRLinkKeyIfMatches(userID, key string) (bool, error) {
+	current, err := a.GetHRLinkKey(userID)
+	if err != nil {
+		return false, err
+	}
+	if current == "" || current != key {
+		return false, nil
+	}
+	if err := a.DeleteHRLinkKey(userID); err != nil {
+		return false, err
+	}
+	return true, nil
+}
