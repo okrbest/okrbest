@@ -1,0 +1,2 @@
+ok  	github.com/mattermost/mattermost/server/public/model	20.657s
+ok  	github.com/mattermost/mattermost/server/v8/channels/app	50.324s

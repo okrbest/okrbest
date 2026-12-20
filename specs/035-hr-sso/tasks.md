@@ -47,15 +47,15 @@ description: "메신저 → 인사 자동 로그인 (okrbest 쪽) 과제 목록"
   Embedding)과 같은 형식, 편집 잠금은 `ServiceSettings.SiteURL` 과 같은 조건, 접근성은 공통 컴포넌트가 처리(새 마크업 없음).
   한국어 문구는 리뷰 지적으로 카탈로그 관례(「활성화하면」 · 「환경 변수」 · 조사 붙여 쓰기)에 맞췄다.
   **브라우저 확인은 미검증** — 「함께 확인」(Playwright)에서 본다.
-- [ ] T014 게이트 · 리뷰 · commit(O2·O3)
+- [X] T014 게이트 · 리뷰 · commit(O2·O3) — `cfcd0e6ef8`
 
 ---
 
 ## Phase 4: O4 저장 (US2 · US4 기반)
 
-- [ ] T015 [US2] 실패 시험: `server/public/model/token_test.go` 또는 api4 시험에서 `TokenTypeHRState` 상수, `server/channels/app/user_test.go` 에 `TestPermanentDeleteUserRemovesHRLink`(data-model.md 「연결 열쇠」)
-- [ ] T016 [US2] 구현: `server/public/model/token.go` `TokenTypeHRState = "hr_state"`, `server/channels/app/user.go` `permanentDeleteUserData` 에서 `HRLink_<userId>` 삭제
-- [ ] T017 게이트 · 리뷰 · commit(O4)
+- [X] T015 [US2] 실패 시험: `server/channels/app/hr_integration_test.go`(새 파일 — plan 구조에 app 층 파일을 더했다) 에 `TestHRLinkKeyStorage` · `TestHRLinkKeyRequiresActiveUser` · `TestHRState` · `TestPermanentDeleteUserRemovesHRLink`(data-model.md 「연결 열쇠」 · 「state」). 실패: `evidence/o4-red.txt` · `o4-fix-red.txt` · `o4-r3-red.txt`
+- [X] T016 [US2] 구현: `server/public/model/token.go` `TokenTypeHRState = "hr_state"`, `model.HRLinkSystemKey`, `server/channels/app/hr_integration.go`(state 생성 · 한 번 꺼내기 · 형식 검사 · 열쇠 읽기 · 저장 전 활성 사용자 확인 · 삭제), `server/channels/app/user.go` `permanentDeleteUserData` 에서 `HRLink_<userId>` 삭제
+- [X] T017 게이트 · 리뷰 · commit(O4) — 리뷰 3회, 3차 새 지적 2건은 질문 3 ① 로 4차 없이 반영
 
 ---
 

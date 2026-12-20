@@ -23,3 +23,8 @@ func (s *HRIntegrationSettings) IsReady() bool {
 		s.SiteURL != nil && *s.SiteURL != "" &&
 		HRSharedSecret() != ""
 }
+
+// HRLinkSystemKey 는 사용자별 연결 열쇠를 두는 Systems 표의 이름이다.
+func HRLinkSystemKey(userID string) string {
+	return "HRLink_" + userID
+}

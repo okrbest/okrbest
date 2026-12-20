@@ -1,0 +1,5 @@
+--- PASS: TestHRLinkKeyStorage (0.67s)
+--- PASS: TestHRLinkKeyRequiresActiveUser (0.69s)
+--- PASS: TestHRState (0.61s)
+--- PASS: TestPermanentDeleteUserRemovesHRLink (0.64s)
+ok  	github.com/mattermost/mattermost/server/v8/channels/app	4.269s

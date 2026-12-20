@@ -8661,6 +8661,41 @@
     "description": "Admin API error (404) when trying to unmute a server health-check finding that no longer exists."
   },
   {
+    "id": "app.hr_integration.consume_state.app_error",
+    "translation": "Unable to check the HR link request.",
+    "description": "Server error shown when the messenger cannot read the one-time state used to link the user's account to the HR system."
+  },
+  {
+    "id": "app.hr_integration.delete_link.app_error",
+    "translation": "Unable to remove the HR link.",
+    "description": "Server error shown when the messenger cannot delete the stored link between the user and the HR system."
+  },
+  {
+    "id": "app.hr_integration.get_link.app_error",
+    "translation": "Unable to read the HR link.",
+    "description": "Server error shown when the messenger cannot read the stored link between the user and the HR system."
+  },
+  {
+    "id": "app.hr_integration.inactive_user.app_error",
+    "translation": "The HR link can only be made for an active user.",
+    "description": "Error shown when the messenger refuses to start or store a link to the HR system because the user is missing, deactivated or deleted."
+  },
+  {
+    "id": "app.hr_integration.invalid_state.app_error",
+    "translation": "The HR link request is invalid or has expired. Open HR from the menu again.",
+    "description": "Error shown when the user returns from the HR login with a state that is missing, already used, expired or belongs to someone else. 'HR' is the menu name."
+  },
+  {
+    "id": "app.hr_integration.save_link.app_error",
+    "translation": "Unable to save the HR link.",
+    "description": "Server error shown when the messenger cannot store the link between the user and the HR system."
+  },
+  {
+    "id": "app.hr_integration.save_state.app_error",
+    "translation": "Unable to start linking with the HR system.",
+    "description": "Server error shown when the messenger cannot store the one-time state used to link the user's account to the HR system."
+  },
+  {
     "id": "app.import.attachment.bad_file.error",
     "translation": "Error reading the file at: \"{{.FilePath}}\"",
     "description": "Bulk import error when a file attachment referenced by the import cannot be read; {{.FilePath}} is the file's path."

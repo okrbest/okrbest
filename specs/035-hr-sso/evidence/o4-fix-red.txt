@@ -1,0 +1,23 @@
+--- PASS: TestHRLinkKeyStorage (0.66s)
+--- FAIL: TestHRLinkKeyRequiresActiveUser (0.65s)
+    --- FAIL: TestHRLinkKeyRequiresActiveUser/빈_사용자_id_는_저장하지_않는다 (0.00s)
+    --- FAIL: TestHRLinkKeyRequiresActiveUser/영구_삭제된_사용자에게_늦게_온_열쇠는_저장하지_않는다 (0.04s)
+    --- FAIL: TestHRLinkKeyRequiresActiveUser/비활성_사용자에게는_저장하지_않는다 (0.01s)
+--- FAIL: TestHRState (0.61s)
+    --- FAIL: TestHRState/형식이_다른_state_는_DB_오류_없이_거절한다 (0.00s)
+    --- FAIL: TestHRState/빈_사용자_id_는_state_를_만들지도_받지도_않는다 (0.00s)
+--- PASS: TestPermanentDeleteUserRemovesHRLink (0.61s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/app	4.227s
+FAIL
+--- FAIL: TestHRState (0.66s)
+    --- FAIL: TestHRState/만든_사용자가_한_번_쓴다 (0.00s)
+    --- PASS: TestHRState/남의_state_는_거절한다 (0.00s)
+    --- PASS: TestHRState/10분_지난_state_는_거절한다 (0.00s)
+    --- PASS: TestHRState/10분_안의_state_는_받는다 (0.00s)
+    --- FAIL: TestHRState/다른_종류의_토큰은_거절하고_지우지_않는다 (0.00s)
+    --- PASS: TestHRState/형식이_다른_state_는_DB_오류_없이_거절한다 (0.00s)
+    --- PASS: TestHRState/빈_사용자_id_는_state_를_만들지도_받지도_않는다 (0.00s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/app	2.321s
+FAIL

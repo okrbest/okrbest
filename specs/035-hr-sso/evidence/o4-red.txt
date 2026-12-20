@@ -1,0 +1,37 @@
+# github.com/mattermost/mattermost/server/v8/channels/app [github.com/mattermost/mattermost/server/v8/channels/app.test]
+channels/app/hr_integration_test.go:21:24: th.App.GetHRLinkKey undefined (type *App has no field or method GetHRLinkKey)
+channels/app/hr_integration_test.go:25:24: th.App.SaveHRLinkKey undefined (type *App has no field or method SaveHRLinkKey)
+channels/app/hr_integration_test.go:26:23: th.App.GetHRLinkKey undefined (type *App has no field or method GetHRLinkKey)
+channels/app/hr_integration_test.go:30:24: th.App.SaveHRLinkKey undefined (type *App has no field or method SaveHRLinkKey)
+channels/app/hr_integration_test.go:31:18: th.App.GetHRLinkKey undefined (type *App has no field or method GetHRLinkKey)
+channels/app/hr_integration_test.go:38:24: th.App.DeleteHRLinkKey undefined (type *App has no field or method DeleteHRLinkKey)
+channels/app/hr_integration_test.go:39:18: th.App.GetHRLinkKey undefined (type *App has no field or method GetHRLinkKey)
+channels/app/hr_integration_test.go:41:24: th.App.DeleteHRLinkKey undefined (type *App has no field or method DeleteHRLinkKey)
+channels/app/hr_integration_test.go:50:27: th.App.CreateHRState undefined (type *App has no field or method CreateHRState)
+channels/app/hr_integration_test.go:54:25: th.App.ConsumeHRState undefined (type *App has no field or method ConsumeHRState)
+channels/app/hr_integration_test.go:54:25: too many errors
+--- FAIL: TestHRLinkKeyStorage (0.65s)
+--- FAIL: TestHRState (0.63s)
+    --- FAIL: TestHRState/만든_사용자가_한_번_쓴다 (0.00s)
+    --- FAIL: TestHRState/남의_state_는_거절한다 (0.00s)
+    --- FAIL: TestHRState/10분_지난_state_는_거절한다 (0.00s)
+    --- PASS: TestHRState/10분_안의_state_는_받는다 (0.00s)
+    --- FAIL: TestHRState/다른_종류의_토큰은_거절하고_지우지_않는다 (0.00s)
+    --- FAIL: TestHRState/빈_state_는_거절한다 (0.00s)
+--- PASS: TestPermanentDeleteUserRemovesHRLink (0.68s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/app	3.651s
+FAIL
+--- PASS: TestHRLinkKeyStorage (0.66s)
+--- PASS: TestHRState (0.65s)
+    --- PASS: TestHRState/만든_사용자가_한_번_쓴다 (0.00s)
+    --- PASS: TestHRState/남의_state_는_거절한다 (0.00s)
+    --- PASS: TestHRState/10분_지난_state_는_거절한다 (0.00s)
+    --- PASS: TestHRState/10분_안의_state_는_받는다 (0.00s)
+    --- PASS: TestHRState/다른_종류의_토큰은_거절하고_지우지_않는다 (0.00s)
+    --- PASS: TestHRState/빈_state_는_거절한다 (0.00s)
+        	Error:      	An error is expected but got nil.
+--- FAIL: TestPermanentDeleteUserRemovesHRLink (0.68s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/app	3.742s
+FAIL

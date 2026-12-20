@@ -25,6 +25,9 @@ const (
 	TokenTypeOAuth           = "oauth"
 	TokenTypeSaml            = "saml"
 	TokenTypeSSOCodeExchange = "sso-code-exchange"
+
+	// TokenTypeHRState 는 인사 로그인으로 보낸 state 다. Extra 에 만든 사용자 id 를 둔다.
+	TokenTypeHRState = "hr_state"
 )
 
 type Token struct {

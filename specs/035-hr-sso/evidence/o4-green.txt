@@ -1,0 +1,10 @@
+--- PASS: TestHRLinkKeyStorage (0.69s)
+--- PASS: TestHRState (0.68s)
+--- PASS: TestPermanentDeleteUserRemovesHRLink (0.69s)
+--- PASS: TestPermanentDeleteUser (0.77s)
+--- PASS: TestPermanentDeleteUserRemovesUserMetadata (0.77s)
+--- PASS: TestPermanentDeleteUserCanBeResumedAfterAnyFailedDelete (16.85s)
+--- PASS: TestPermanentDeleteUserFailureCanBeRetried (0.90s)
+--- PASS: TestPermanentDeleteUserRemovesHalfRemovedProfileImageDirectory (0.83s)
+--- PASS: TestPermanentDeleteUserOverPostLimit (1.98s)
+ok  	github.com/mattermost/mattermost/server/v8/channels/app	25.871s
