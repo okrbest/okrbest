@@ -1,0 +1,99 @@
+---
+description: "메신저 → 인사 자동 로그인 (okrbest 쪽) 과제 목록"
+---
+
+# Tasks: 메신저 → 인사 자동 로그인 (okrbest 쪽)
+
+**Input**: `specs/035-hr-sso/` 의 plan.md · spec.md · research.md · data-model.md · contracts/hr-api.md
+
+**Tests**: 원칙 III 과 오케스트레이터 지시에 따라 모든 단위가 실패 시험을 먼저 쓴다. 실패 출력은 `evidence/` 에 남긴다.
+
+**Organization**: 구현 계획 5절 순서의 단위(O1 → O2·O3 → O4 → O5·O6 → O7 → O8)로 단계를 나눈다. 단위마다
+리뷰 합의와 commit 으로 끝낸다. 사용자 이야기 표지는 spec.md 의 US1~US4 다.
+
+## Format: `[ID] [P?] [Story] Description`
+
+---
+
+## Phase 1: Setup — 기준선
+
+- [ ] T001 서버 기준선 저장: `cd server && make check-style` 와 대상 패키지 시험(`./public/model/ ./config/ ./channels/api4/ -run 'TestConfig|TestGetClientConfig|TestHR'`) 출력을 `specs/035-hr-sso/evidence/baseline-server.txt` 에
+- [ ] T002 [P] 웹앱 기준선 저장: `cd webapp && npm run check` · `npm run check-types` 출력을 `specs/035-hr-sso/evidence/baseline-webapp.txt` 에
+
+---
+
+## Phase 2: O1 설정 (US1 기반)
+
+**Goal**: `HRIntegrationSettings{Enable, SiteURL}` 과 검사, 시스템 관리자만 바꾸기, 비밀 · 준비 판정 한곳.
+
+- [ ] T003 [US1] 실패 시험: `server/public/model/config_test.go` 에 `TestHRIntegrationSettingsIsValid`(꺼짐이면 아무 주소나 통과 · 켜짐+`http://hr.example.com` 거절 · `https://hr.example.com` 통과 · `http://localhost:3743` · `http://127.0.0.1` 통과 · 빈 주소 · 경로 · 쿼리 거절)와 기본값(`Enable=false`) 시험. data-model.md `HRIntegrationSettings.Enable` · `HRIntegrationSettings.SiteURL` 을 따른다
+- [ ] T004 [US1] 실패 시험: `server/public/model/hr_integration_test.go` 에 비밀 판정(빈 값 · 공백 = 없음)과 `IsHRIntegrationReady` 시험(data-model.md 「준비 판정」)
+- [ ] T005 [US1] 실패 시험: `server/channels/api4/config_test.go` 또는 `hr_integration_test.go` 에 `TestHRIntegrationConfigWritePermission` — 시스템 콘솔 쓰기 권한(`sysconsole_write_integrations_cors`)을 가진 비관리자가 `HRIntegrationSettings.SiteURL` 을 바꿔도 바뀌지 않고, 시스템 관리자는 바꾼다
+- [ ] T006 [US1] 구현: `server/public/model/config.go` 에 `HRIntegrationSettings` · `SetDefaults` · `isValid` 와 `Config` 필드 · 등록, `server/public/model/hr_integration.go`(새 파일)에 환경값 이름 · 비밀 읽기 · 준비 판정 · 열쇠 이름, `server/i18n/{en,ko}.json` 오류 문구
+- [ ] T007 [P] [US1] `webapp/platform/types/src/config.ts` 에 `HRIntegrationSettings` 타입과 `ClientConfig.HRIntegrationEnabled`
+- [ ] T008 게이트 · 리뷰 · commit(O1)
+
+---
+
+## Phase 3: O2·O3 관리 화면 + 클라이언트 설정 (US1)
+
+- [ ] T009 [US1] 실패 시험: `server/config/client_test.go` 에 `TestGetClientConfigHRIntegration` — 꺼짐 · 주소 없음 · 비밀 없음 각각 `"false"`, 모두 있으면 `"true"`, 주소와 비밀 값이 어떤 키에도 없다. 제한 설정(`GenerateLimitedClientConfig`)에는 키가 없다
+- [ ] T010 [P] [US1] 실패 시험: `webapp/channels/src/components/admin_console/admin_definition.test.tsx`(있으면 그 파일)에 「인사 연동」 화면 정의가 통합 아래 있고 `integrations/cors` 리소스 열쇠를 쓰는지
+- [ ] T011 [US1] 구현: `server/config/client.go` `GenerateClientConfig` 에 `HRIntegrationEnabled`
+- [ ] T012 [US1] 구현: `webapp/channels/src/components/admin_console/admin_definition.tsx` 에 「인사 연동」(사용 여부 bool · 인사 주소 text, `RESOURCE_KEYS.INTEGRATIONS.CORS`), `webapp/channels/src/i18n/{en,ko}.json`
+- [ ] T013 UI 검토: `check-design-skills.sh` 실행 결과와 `web-design-guidelines` 검토 범위 · 결과 기록
+- [ ] T014 게이트 · 리뷰 · commit(O2·O3)
+
+---
+
+## Phase 4: O4 저장 (US2 · US4 기반)
+
+- [ ] T015 [US2] 실패 시험: `server/public/model/token_test.go` 또는 api4 시험에서 `TokenTypeHRState` 상수, `server/channels/app/user_test.go` 에 `TestPermanentDeleteUserRemovesHRLink`(data-model.md 「연결 열쇠」)
+- [ ] T016 [US2] 구현: `server/public/model/token.go` `TokenTypeHRState = "hr_state"`, `server/channels/app/user.go` `permanentDeleteUserData` 에서 `HRLink_<userId>` 삭제
+- [ ] T017 게이트 · 리뷰 · commit(O4)
+
+---
+
+## Phase 5: O5·O6 API + 감사 (US2 · US3 · US4)
+
+- [ ] T018 [US2] 실패 시험: `server/channels/api4/hr_integration_test.go` — 가짜 인사(`httptest`)로 `TestHROpen*` · `TestHRCallback*`(contracts/hr-api.md 의 모든 분기, 6절 항목)
+- [ ] T019 [US2] 구현: `server/channels/api4/hr_integration.go`(새 파일) `InitHRIntegration` · `openHR` · `hrCallback` · 인사 호출(리디렉션 금지 · 5초), `server/channels/api4/api.go` 등록
+- [ ] T020 [P] [US4] 구현: `server/public/model/audit_events.go` 에 `AuditEventLinkHR` · `AuditEventOpenHR`, 핸들러에서 감사 기록
+- [ ] T021 [US2] `server/i18n/{en,ko}.json` 오류 문구
+- [ ] T022 게이트 · 리뷰 · commit(O5·O6)
+
+---
+
+## Phase 6: O7 메뉴 (US1 · US3)
+
+- [ ] T023 [US3] 실패 시험: `webapp/platform/client/src/client4.test.ts` 에 `openHR` 이 `POST /api/v4/hr/open`, 팀 사이드바 · 좁은 화면 메뉴 시험(켜짐일 때만 보임, 누르면 빈 탭 → `opener=null` → 주소 설정, 실패 시 탭 닫기)
+- [ ] T024 [US3] 구현: `webapp/platform/client/src/client4.ts` `openHR`, 공통 열기 함수, `team_sidebar` 버튼, `mobile_sidebar_right_items` 메뉴 항목, `webapp/channels/src/i18n/{en,ko}.json`
+- [ ] T025 UI 검토(`web-design-guidelines`) 기록
+- [ ] T026 게이트 · 리뷰 · commit(O7)
+
+---
+
+## Phase 7: O8 시험 마무리
+
+- [ ] T027 6절 okrbest 시험 항목 대응표를 아래에 채우고, 빠진 항목의 시험을 `server/channels/api4/hr_integration_test.go` · `server/config/client_test.go` 에 보탠다(사용자 API 응답에 열쇠 없음 포함)
+- [ ] T028 전체 게이트를 다시 돌려 기준선 diff 를 `evidence/` 에 남긴다
+- [ ] T029 리뷰 · commit(O8)
+
+---
+
+## Phase 8: 마감
+
+- [ ] T030 개발 서버를 띄워 「함께 확인」 준비 방법을 quickstart.md Q4 와 보고 파일 `## 완료` 에 적는다
+
+## 6절 대응표
+
+| 6절 항목 | 시험 | 결과 |
+|---|---|---|
+
+## Dependencies
+
+O1 → O2·O3 → O4 → O5·O6 → O8. O7 은 O3(클라이언트 설정 키) 뒤 아무 때나. 단위 안에서는 시험 → 구현 → 게이트 → 리뷰 → commit.
+
+## Implementation Strategy
+
+MVP 는 O1~O5(서버가 6절 시험을 통과). O7 메뉴로 사용자가 쓸 수 있게 되고, O8 로 6절 대응을 닫는다.
