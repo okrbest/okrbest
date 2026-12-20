@@ -1,0 +1,6 @@
+--- PASS: TestHRIntegrationSettingsSetDefaults (0.00s)
+--- PASS: TestHRIntegrationSettingsIsValid (0.00s)
+--- PASS: TestConfigIsValidChecksHRIntegration (0.00s)
+--- PASS: TestHRSharedSecret (0.00s)
+--- PASS: TestHRIntegrationSettingsIsReady (0.00s)
+ok  	github.com/mattermost/mattermost/server/public/model	0.338s

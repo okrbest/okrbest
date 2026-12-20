@@ -7,7 +7,7 @@
 | 필드 | 형 | 기본 | 권한 태그 | 검사 |
 |---|---|---|---|---|
 | `Enable` | `*bool` | `false` | `integrations_cors,manage_system_write` | — |
-| `SiteURL` | `*string` | `""` | `integrations_cors,manage_system_write` | `Enable` 일 때만: 비어 있지 않음 · 원점만(경로 `/` 이하 · 쿼리 · 조각 · 사용자 정보 없음) · `https`, 또는 `http` 이고 호스트가 `localhost`·`127.0.0.1` |
+| `SiteURL` | `*string` | `""` | `integrations_cors,manage_system_write` | `Enable` 일 때만: 호스트 이름이 있음 · 원점만(경로 `/` 이하 · 쿼리 · 조각 · 사용자 정보 없음) · 포트를 적었으면 0~65535 · `https`, 또는 `http` 이고 호스트가 `localhost`·`127.0.0.1` |
 
 ## 서버 비밀 (환경값)
 

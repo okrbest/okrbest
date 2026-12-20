@@ -1,0 +1,16 @@
+--- FAIL: TestHRIntegrationSettingsIsValid (0.00s)
+    --- FAIL: TestHRIntegrationSettingsIsValid/포트만_있고_호스트_이름이_없다 (0.00s)
+    --- FAIL: TestHRIntegrationSettingsIsValid/https_포트가_범위를_넘는다 (0.00s)
+    --- FAIL: TestHRIntegrationSettingsIsValid/http_localhost_포트가_범위를_넘는다 (0.00s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/public/model	0.326s
+FAIL
+--- FAIL: TestHRIntegrationConfigWritePermission (5.51s)
+    --- FAIL: TestHRIntegrationConfigWritePermission/통합_CORS_쓰기_권한만_있는_사용자는_인사_연동_설정을_바꾸지_못한다 (2.66s)
+        --- FAIL: TestHRIntegrationConfigWritePermission/통합_CORS_쓰기_권한만_있는_사용자는_인사_연동_설정을_바꾸지_못한다/PUT_/config (1.57s)
+        --- FAIL: TestHRIntegrationConfigWritePermission/통합_CORS_쓰기_권한만_있는_사용자는_인사_연동_설정을_바꾸지_못한다/PUT_/config/patch (1.07s)
+    --- PASS: TestHRIntegrationConfigWritePermission/시스템_관리자는_바꾼다 (1.06s)
+    --- PASS: TestHRIntegrationConfigWritePermission/http_운영_주소는_저장하지_않는다 (0.70s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/api4	7.156s
+FAIL

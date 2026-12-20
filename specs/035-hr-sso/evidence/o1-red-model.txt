@@ -1,0 +1,36 @@
+# github.com/mattermost/mattermost/server/public/model [github.com/mattermost/mattermost/server/public/model.test]
+public/model/hr_integration_test.go:15:7: undefined: HRIntegrationSettings
+public/model/hr_integration_test.go:47:10: undefined: HRIntegrationSettings
+public/model/hr_integration_test.go:64:7: cfg.HRIntegrationSettings undefined (type Config has no field or method HRIntegrationSettings)
+public/model/hr_integration_test.go:65:7: cfg.HRIntegrationSettings undefined (type Config has no field or method HRIntegrationSettings)
+public/model/hr_integration_test.go:72:36: undefined: HRSharedSecretEnv
+public/model/hr_integration_test.go:74:11: undefined: HRSharedSecretEnv
+public/model/hr_integration_test.go:75:22: undefined: HRSharedSecret
+public/model/hr_integration_test.go:77:11: undefined: HRSharedSecretEnv
+public/model/hr_integration_test.go:78:22: undefined: HRSharedSecret
+public/model/hr_integration_test.go:80:11: undefined: HRSharedSecretEnv
+public/model/hr_integration_test.go:80:11: too many errors
+FAIL	github.com/mattermost/mattermost/server/public/model [build failed]
+FAIL
+--- FAIL: TestHRIntegrationSettingsSetDefaults (0.00s)
+panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]
+panic({0x103f354f8?, 0x10408e220?})
+FAIL	github.com/mattermost/mattermost/server/public/model	0.333s
+FAIL
+--- FAIL: TestHRIntegrationSettingsIsValid (0.00s)
+    --- FAIL: TestHRIntegrationSettingsIsValid/켜져_있는데_주소가_비었다 (0.00s)
+    --- FAIL: TestHRIntegrationSettingsIsValid/http_운영_주소 (0.00s)
+    --- FAIL: TestHRIntegrationSettingsIsValid/http_localhost_로_시작하는_다른_호스트 (0.00s)
+    --- FAIL: TestHRIntegrationSettingsIsValid/경로가_있다 (0.00s)
+    --- FAIL: TestHRIntegrationSettingsIsValid/쿼리가_있다 (0.00s)
+    --- FAIL: TestHRIntegrationSettingsIsValid/조각이_있다 (0.00s)
+    --- FAIL: TestHRIntegrationSettingsIsValid/사용자_정보가_있다 (0.00s)
+    --- FAIL: TestHRIntegrationSettingsIsValid/다른_scheme (0.00s)
+    --- FAIL: TestHRIntegrationSettingsIsValid/호스트가_없다 (0.00s)
+    --- FAIL: TestHRIntegrationSettingsIsValid/주소가_아니다 (0.00s)
+--- FAIL: TestConfigIsValidChecksHRIntegration (0.00s)
+--- FAIL: TestHRSharedSecret (0.00s)
+--- FAIL: TestHRIntegrationSettingsIsReady (0.00s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/public/model	0.353s
+FAIL

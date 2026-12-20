@@ -1,0 +1,7 @@
+--- FAIL: TestHRIntegrationConfigWritePermission (3.91s)
+    --- FAIL: TestHRIntegrationConfigWritePermission/통합_CORS_쓰기_권한만_있는_사용자는_인사_연동_설정을_바꾸지_못한다 (1.39s)
+    --- PASS: TestHRIntegrationConfigWritePermission/시스템_관리자는_바꾼다 (0.92s)
+    --- PASS: TestHRIntegrationConfigWritePermission/http_운영_주소는_저장하지_않는다 (0.58s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/api4	5.609s
+FAIL

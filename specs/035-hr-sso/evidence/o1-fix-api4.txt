@@ -1,0 +1,8 @@
+--- PASS: TestHRIntegrationConfigWritePermission (5.76s)
+    --- PASS: TestHRIntegrationConfigWritePermission/통합_CORS_쓰기_권한만_있는_사용자는_인사_연동_설정을_바꾸지_못한다 (2.81s)
+        --- PASS: TestHRIntegrationConfigWritePermission/통합_CORS_쓰기_권한만_있는_사용자는_인사_연동_설정을_바꾸지_못한다/PUT_/config (1.70s)
+        --- PASS: TestHRIntegrationConfigWritePermission/통합_CORS_쓰기_권한만_있는_사용자는_인사_연동_설정을_바꾸지_못한다/PUT_/config/patch (1.10s)
+    --- PASS: TestHRIntegrationConfigWritePermission/시스템_관리자는_바꾼다 (1.09s)
+    --- PASS: TestHRIntegrationConfigWritePermission/http_운영_주소는_저장하지_않는다 (0.71s)
+ok  	github.com/mattermost/mattermost/server/v8/channels/api4	7.477s
+ok  	github.com/mattermost/mattermost/server/v8/channels/api4	3.703s

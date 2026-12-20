@@ -16985,6 +16985,11 @@
     "description": "Config validation error shown to system admins configuring guest accounts; MFA enforcement conflicts with magic-link (emailed sign-in link) authentication for guests."
   },
   {
+    "id": "model.config.is_valid.hr_integration.site_url.app_error",
+    "translation": "HR site URL must be an https origin with no path, query or fragment. http is allowed only for localhost and 127.0.0.1.",
+    "description": "Config validation error shown to system admins when the HR integration is enabled with an invalid HR site URL; 'https', 'http', 'localhost' and '127.0.0.1' are literal values and must not be translated."
+  },
+  {
     "id": "model.config.is_valid.image_decoder_concurrency.app_error",
     "translation": "Invalid decoder concurrency {{.Value}}. Should be a positive number or -1.",
     "description": "Config validation error shown to system admins for the image decoder concurrency setting; {{.Value}} is the rejected value and -1 means automatic."

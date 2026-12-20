@@ -4208,6 +4208,62 @@ func (s *ImageProxySettings) SetDefaults() {
 	}
 }
 
+// HRIntegrationSettings 는 인사(newhr) 연동 설정이다. 주소를 바꾸는 사람이 서버 간 비밀이 갈 곳을
+// 정하므로 쓰기는 시스템 관리자만 한다(manage_system_write). 서버 간 비밀은 설정이 아니라
+// 환경값(HRSharedSecretEnv)으로만 받는다.
+type HRIntegrationSettings struct {
+	Enable  *bool   `access:"integrations_cors,manage_system_write"`
+	SiteURL *string `access:"integrations_cors,manage_system_write"`
+}
+
+func (s *HRIntegrationSettings) SetDefaults() {
+	if s.Enable == nil {
+		s.Enable = new(false)
+	}
+
+	if s.SiteURL == nil {
+		s.SiteURL = new("")
+	}
+}
+
+// isValid 는 켜져 있을 때만 주소를 본다. https 원점만 받고, http 는 localhost · 127.0.0.1 일 때만 받는다.
+func (s *HRIntegrationSettings) isValid() *AppError {
+	if s.Enable == nil || !*s.Enable {
+		return nil
+	}
+
+	if s.SiteURL == nil || !isValidHROrigin(*s.SiteURL) {
+		return NewAppError("Config.IsValid", "model.config.is_valid.hr_integration.site_url.app_error", nil, "", http.StatusBadRequest)
+	}
+
+	return nil
+}
+
+func isValidHROrigin(raw string) bool {
+	u, err := url.Parse(raw)
+	if err != nil || u.Hostname() == "" || u.User != nil || u.RawQuery != "" || u.ForceQuery || u.Fragment != "" || strings.Contains(raw, "#") {
+		return false
+	}
+	if u.Path != "" && u.Path != "/" {
+		return false
+	}
+	if port := u.Port(); port != "" {
+		if _, err := strconv.ParseUint(port, 10, 16); err != nil {
+			return false
+		}
+	}
+
+	switch u.Scheme {
+	case "https":
+		return true
+	case "http":
+		host := u.Hostname()
+		return host == "localhost" || host == "127.0.0.1"
+	default:
+		return false
+	}
+}
+
 // ImportSettings defines configuration settings for file imports.
 type ImportSettings struct {
 	// The directory where to store the imported files.
@@ -4415,6 +4471,7 @@ type Config struct {
 	DisplaySettings             DisplaySettings
 	GuestAccountsSettings       GuestAccountsSettings
 	ImageProxySettings          ImageProxySettings
+	HRIntegrationSettings       HRIntegrationSettings
 	CloudSettings               CloudSettings  // telemetry: none
 	FeatureFlags                *FeatureFlags  `access:"*_read" json:",omitempty"`
 	ImportSettings              ImportSettings // telemetry: none
@@ -4533,6 +4590,7 @@ func (o *Config) SetDefaults() {
 	o.DisplaySettings.SetDefaults()
 	o.GuestAccountsSettings.SetDefaults()
 	o.ImageProxySettings.SetDefaults()
+	o.HRIntegrationSettings.SetDefaults()
 	o.CloudSettings.SetDefaults()
 	if o.FeatureFlags == nil {
 		o.FeatureFlags = &FeatureFlags{}
@@ -4677,6 +4735,10 @@ func (o *Config) IsValid() *AppError {
 	}
 
 	if appErr := o.ImageProxySettings.isValid(); appErr != nil {
+		return appErr
+	}
+
+	if appErr := o.HRIntegrationSettings.isValid(); appErr != nil {
 		return appErr
 	}
 

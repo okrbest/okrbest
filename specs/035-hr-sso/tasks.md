@@ -17,8 +17,8 @@ description: "메신저 → 인사 자동 로그인 (okrbest 쪽) 과제 목록"
 
 ## Phase 1: Setup — 기준선
 
-- [ ] T001 서버 기준선 저장: `cd server && make check-style` 와 대상 패키지 시험(`./public/model/ ./config/ ./channels/api4/ -run 'TestConfig|TestGetClientConfig|TestHR'`) 출력을 `specs/035-hr-sso/evidence/baseline-server.txt` 에
-- [ ] T002 [P] 웹앱 기준선 저장: `cd webapp && npm run check` · `npm run check-types` 출력을 `specs/035-hr-sso/evidence/baseline-webapp.txt` 에
+- [X] T001 서버 기준선 저장: `cd server && make check-style` 와 대상 패키지 시험(`./public/model/ ./config/ ./channels/api4/ -run 'TestConfig|TestGetClientConfig|TestHR'`) 출력을 `specs/035-hr-sso/evidence/baseline-server.txt` 에
+- [X] T002 [P] 웹앱 기준선 저장: `cd webapp && npm run check` · `npm run check-types` 출력을 `specs/035-hr-sso/evidence/baseline-webapp.txt` 에
 
 ---
 
@@ -26,11 +26,11 @@ description: "메신저 → 인사 자동 로그인 (okrbest 쪽) 과제 목록"
 
 **Goal**: `HRIntegrationSettings{Enable, SiteURL}` 과 검사, 시스템 관리자만 바꾸기, 비밀 · 준비 판정 한곳.
 
-- [ ] T003 [US1] 실패 시험: `server/public/model/config_test.go` 에 `TestHRIntegrationSettingsIsValid`(꺼짐이면 아무 주소나 통과 · 켜짐+`http://hr.example.com` 거절 · `https://hr.example.com` 통과 · `http://localhost:3743` · `http://127.0.0.1` 통과 · 빈 주소 · 경로 · 쿼리 거절)와 기본값(`Enable=false`) 시험. data-model.md `HRIntegrationSettings.Enable` · `HRIntegrationSettings.SiteURL` 을 따른다
-- [ ] T004 [US1] 실패 시험: `server/public/model/hr_integration_test.go` 에 비밀 판정(빈 값 · 공백 = 없음)과 `IsHRIntegrationReady` 시험(data-model.md 「준비 판정」)
-- [ ] T005 [US1] 실패 시험: `server/channels/api4/config_test.go` 또는 `hr_integration_test.go` 에 `TestHRIntegrationConfigWritePermission` — 시스템 콘솔 쓰기 권한(`sysconsole_write_integrations_cors`)을 가진 비관리자가 `HRIntegrationSettings.SiteURL` 을 바꿔도 바뀌지 않고, 시스템 관리자는 바꾼다
-- [ ] T006 [US1] 구현: `server/public/model/config.go` 에 `HRIntegrationSettings` · `SetDefaults` · `isValid` 와 `Config` 필드 · 등록, `server/public/model/hr_integration.go`(새 파일)에 환경값 이름 · 비밀 읽기 · 준비 판정 · 열쇠 이름, `server/i18n/{en,ko}.json` 오류 문구
-- [ ] T007 [P] [US1] `webapp/platform/types/src/config.ts` 에 `HRIntegrationSettings` 타입과 `ClientConfig.HRIntegrationEnabled`
+- [X] T003 [US1] 실패 시험: `server/public/model/hr_integration_test.go` 에 `TestHRIntegrationSettingsIsValid`(꺼짐이면 아무 주소나 통과 · 켜짐+`http://hr.example.com` 거절 · `https://hr.example.com` 통과 · `http://localhost:3743` · `http://127.0.0.1` 통과 · 빈 주소 · 경로 · 쿼리 거절)와 기본값(`Enable=false`) 시험. data-model.md `HRIntegrationSettings.Enable` · `HRIntegrationSettings.SiteURL` 을 따른다
+- [X] T004 [US1] 실패 시험: `server/public/model/hr_integration_test.go` 에 비밀 판정(빈 값 · 공백 = 없음)과 `HRIntegrationSettings.IsReady()` 시험(data-model.md 「준비 판정」)
+- [X] T005 [US1] 실패 시험: `server/channels/api4/hr_integration_test.go` 에 `TestHRIntegrationConfigWritePermission`(PUT `/config` · PUT `/config/patch` 둘 다) — 시스템 콘솔 쓰기 권한(`sysconsole_write_integrations_cors`)을 가진 비관리자가 `HRIntegrationSettings.SiteURL` 을 바꿔도 바뀌지 않고, 시스템 관리자는 바꾼다
+- [X] T006 [US1] 구현: `server/public/model/config.go` 에 `HRIntegrationSettings` · `SetDefaults` · `isValid` 와 `Config` 필드 · 등록, `server/public/model/hr_integration.go`(새 파일)에 환경값 이름 · 비밀 읽기 · 준비 판정(열쇠 이름은 O4 에서), `server/i18n/{en,ko}.json` 오류 문구
+- [X] T007 [P] [US1] `webapp/platform/types/src/config.ts` 에 `HRIntegrationSettings` 타입과 `ClientConfig.HRIntegrationEnabled`
 - [ ] T008 게이트 · 리뷰 · commit(O1)
 
 ---

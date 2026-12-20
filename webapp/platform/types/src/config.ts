@@ -143,6 +143,7 @@ export type ClientConfig = {
     HasImageProxy: string;
     HelpLink: string;
     HideGuestTags: string;
+    HRIntegrationEnabled: string;
     IosAppDownloadLink: string;
     IosLatestVersion: string;
     IosMinVersion: string;
@@ -1026,6 +1027,11 @@ export type ImageProxySettings = {
     ImageProxyType: string;
 };
 
+export type HRIntegrationSettings = {
+    Enable: boolean;
+    SiteURL: string;
+};
+
 export type CloudSettings = {
     CWSURL: string;
     CWSAPIURL: string;
@@ -1126,6 +1132,7 @@ export type AdminConfig = {
     DisplaySettings: DisplaySettings;
     GuestAccountsSettings: GuestAccountsSettings;
     ImageProxySettings: ImageProxySettings;
+    HRIntegrationSettings: HRIntegrationSettings;
     CloudSettings: CloudSettings;
     FeatureFlags: FeatureFlags;
     ImportSettings: ImportSettings;
