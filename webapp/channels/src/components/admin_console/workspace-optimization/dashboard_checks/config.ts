@@ -96,11 +96,11 @@ const rootUserCheck = async (
         id: 'root_status,',
         title: formatMessage({
             id: 'admin.reporting.workspace_optimization.configuration.root_status.title',
-            defaultMessage: 'Mattermost is running as root',
+            defaultMessage: "O'talk is running as root",
         }),
         description: formatMessage({
             id: 'admin.reporting.workspace_optimization.configuration.root_status.description',
-            defaultMessage: 'Running Mattermost as root is not recommended. Please use a non-root user.',
+            defaultMessage: "Running O'talk as root is not recommended. Please use a non-root user.",
         }),
         telemetryAction: 'root_status',
         status,
@@ -130,7 +130,7 @@ const fileStorage = async (
         }),
         description: formatMessage({
             id: 'admin.reporting.workspace_optimization.configuration.file_storage.description',
-            defaultMessage: 'Check your file storage settings to ensure your Mattermost workspace has access to the configured file storage.',
+            defaultMessage: "Check your file storage settings to ensure your O'talk workspace has access to the configured file storage.",
         }),
         configUrl: ConsolePages.FILE_STORAGE,
         configText: formatMessage({id: 'admin.reporting.workspace_optimization.configuration.file_storage.cta', defaultMessage: 'Config file storage'}),

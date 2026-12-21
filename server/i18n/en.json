@@ -276,7 +276,7 @@
   },
   {
     "id": "api.admin.test_email.body",
-    "translation": "It appears your Mattermost email is setup correctly!",
+    "translation": "It appears your O'talk email is setup correctly!",
     "description": "Body text of the test email sent when an admin clicks Test Connection in the System Console SMTP settings."
   },
   {
@@ -296,7 +296,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "Mattermost - Testing Email Settings",
+    "translation": "O'talk - Testing Email Settings",
     "description": "Subject line of the test email sent when an admin clicks Test Connection in the System Console SMTP settings."
   },
   {
@@ -346,7 +346,7 @@
   },
   {
     "id": "api.bot.teams_channels.add_message_mobile",
-    "translation": "Please add me to teams and channels you want me to interact in. To do this, use the browser or Mattermost Desktop App.",
+    "translation": "Please add me to teams and channels you want me to interact in. To do this, use the browser or O'talk Desktop App.",
     "description": "Message a bot sends to a mobile user asking to be added to teams and channels; instructs them to use the browser or the Mattermost Desktop App because mobile cannot do it."
   },
   {
@@ -1081,7 +1081,7 @@
   },
   {
     "id": "api.command.invite_people.desc",
-    "translation": "Send an email invite to your Mattermost team",
+    "translation": "Send an email invite to your O'talk team",
     "description": "Autocomplete description for the /invite_people slash command, which emails team invitations to the given addresses."
   },
   {
@@ -1539,7 +1539,7 @@
   },
   {
     "id": "api.command_help.desc",
-    "translation": "Show Mattermost help message",
+    "translation": "Show O'talk help message",
     "description": "Autocomplete description for the /help slash command, which posts a help message."
   },
   {
@@ -1549,7 +1549,7 @@
   },
   {
     "id": "api.command_help.success",
-    "translation": "Mattermost is an open source platform for secure communication, collaboration, and orchestration of work across tools and teams.\r\nMattermost contains two key tools:\r\n\r\n**Channels** - Stay connected with your team via 1:1 and group messaging.\r\n**[Playbooks](/playbooks)** - Build and configure repeatable processes to achieve specific and predictable outcomes.\r\n\r\n[View documentation and guides]({{.HelpLink}})",
+    "translation": "O'talk is an open source platform for secure communication, collaboration, and orchestration of work across tools and teams.\r\nO'talk contains two key tools:\r\n\r\n**Channels** - Stay connected with your team via 1:1 and group messaging.\r\n**[Playbooks](/playbooks)** - Build and configure repeatable processes to achieve specific and predictable outcomes.\r\n\r\n[View documentation and guides]({{.HelpLink}})",
     "description": "Ephemeral Markdown message posted by the /help slash command describing Mattermost; {{.HelpLink}} is the documentation URL; keep the Markdown links and bold formatting."
   },
   {
@@ -1559,7 +1559,7 @@
   },
   {
     "id": "api.command_invite.channel.error",
-    "translation": "Could not find the channel {{.Channel}}. Please use the [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) to identify channels.",
+    "translation": "Could not find the channel {{.Channel}}. Please use the [channel handle](https://docs.okrbest.com/collaborate/rename-channels.html) to identify channels.",
     "description": "Ephemeral Markdown error for the /invite slash command; {{.Channel}} is the channel name the user typed; keep the Markdown documentation link."
   },
   {
@@ -1609,7 +1609,7 @@
   },
   {
     "id": "api.command_invite.private_channel.app_error",
-    "translation": "Could not find the channel {{.Channel}}. Please use the [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) to identify channels.",
+    "translation": "Could not find the channel {{.Channel}}. Please use the [channel handle](https://docs.okrbest.com/collaborate/rename-channels.html) to identify channels.",
     "description": "Ephemeral Markdown error for the /invite slash command when the named private channel is not found; {{.Channel}} is the channel name typed; keep the Markdown documentation link."
   },
   {
@@ -1702,7 +1702,7 @@
   },
   {
     "id": "api.command_logout.desc",
-    "translation": "Logout of Mattermost",
+    "translation": "Logout of O'talk",
     "description": "Autocomplete description for the /logout slash command, which logs the user out of Mattermost."
   },
   {
@@ -1842,7 +1842,7 @@
   },
   {
     "id": "api.command_mute.error",
-    "translation": "Could not find the channel {{.Channel}}. Please use the [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) to identify channels.",
+    "translation": "Could not find the channel {{.Channel}}. Please use the [channel handle](https://docs.okrbest.com/collaborate/rename-channels.html) to identify channels.",
     "description": "Ephemeral Markdown error for the /mute slash command; {{.Channel}} is the channel name the user typed; keep the Markdown documentation link."
   },
   {
@@ -1857,7 +1857,7 @@
   },
   {
     "id": "api.command_mute.no_channel.error",
-    "translation": "Could not find the specified channel. Please use the [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) to identify channels.",
+    "translation": "Could not find the specified channel. Please use the [channel handle](https://docs.okrbest.com/collaborate/rename-channels.html) to identify channels.",
     "description": "Ephemeral Markdown error for the /mute slash command when the given channel cannot be found; keep the Markdown documentation link."
   },
   {
@@ -1917,7 +1917,7 @@
   },
   {
     "id": "api.command_remote.accept.help",
-    "translation": "Accept an invitation from an external Mattermost instance",
+    "translation": "Accept an invitation from an external O'talk instance",
     "description": "Autocomplete help for the 'accept' subcommand of the /secure-connection slash command, used for connecting Mattermost instances (shared channels)."
   },
   {
@@ -1962,7 +1962,7 @@
   },
   {
     "id": "api.command_remote.desc",
-    "translation": "Invite secure connections for communication across Mattermost instances.",
+    "translation": "Invite secure connections for communication across O'talk instances.",
     "description": "Autocomplete description for the /secure-connection slash command, which manages connections between Mattermost instances for shared channels."
   },
   {
@@ -2022,7 +2022,7 @@
   },
   {
     "id": "api.command_remote.invite_summary",
-    "translation": "Send the following AES 256-bit encrypted invitation to the external Mattermost System Admin along with the password. They will use the `{{.Command}}` slash command to accept the invitation.\n\n```\n{{.Invitation}}\n```\n\n**Ensure the secure connection can access your Mattermost instance via** {{.SiteURL}}",
+    "translation": "Send the following AES 256-bit encrypted invitation to the external O'talk System Admin along with the password. They will use the `{{.Command}}` slash command to accept the invitation.\n\n```\n{{.Invitation}}\n```\n\n**Ensure the secure connection can access your O'talk instance via** {{.SiteURL}}",
     "description": "Ephemeral Markdown message shown after creating a secure connection invitation; {{.Command}} is a slash command name, {{.Invitation}} is the encrypted invitation string inside a code block, {{.SiteURL}} is this server's URL; keep the code fences and bold."
   },
   {
@@ -2242,7 +2242,7 @@
   },
   {
     "id": "api.command_share.desc",
-    "translation": "Shares the current channel with an external Mattermost instance.",
+    "translation": "Shares the current channel with an external O'talk instance.",
     "description": "Autocomplete description for the /share-channel slash command; 'shares' is a verb, sharing the channel with another Mattermost instance."
   },
   {
@@ -2272,7 +2272,7 @@
   },
   {
     "id": "api.command_share.invite_remote.help",
-    "translation": "Invites an external Mattermost instance to the current shared channel",
+    "translation": "Invites an external O'talk instance to the current shared channel",
     "description": "Autocomplete help for the 'invite' subcommand of the /share-channel slash command; 'invites' is a verb, inviting another Mattermost instance to the shared channel."
   },
   {
@@ -2462,7 +2462,7 @@
   },
   {
     "id": "api.config.update.elasticsearch.autocomplete_cannot_be_enabled_error",
-    "translation": "Channel autocomplete cannot be enabled as channel index schema is out of date. It is recommended to regenerate your channel index. See the Mattermost changelog for more information",
+    "translation": "Channel autocomplete cannot be enabled as channel index schema is out of date. It is recommended to regenerate your channel index. See the O'talk changelog for more information",
     "description": "Admin console error when enabling Elasticsearch channel autocomplete with an outdated search index; 'channel index' is the Elasticsearch index of channels."
   },
   {
@@ -2832,7 +2832,7 @@
   },
   {
     "id": "api.email_batching.send_batched_email_notification.button",
-    "translation": "Open Mattermost",
+    "translation": "Open O'talk",
     "description": "Main button label in the batched notification email; opens the Mattermost site."
   },
   {
@@ -3015,7 +3015,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "Uploading via mmctl to a Cloud instance is not supported. Please check the documentation here: https://docs.mattermost.com/manage/cloud-data-export.html.",
+    "translation": "Uploading via mmctl to a Cloud instance is not supported. Please check the documentation here: https://docs.okrbest.com/manage/cloud-data-export.html.",
     "description": "API error when an mmctl import upload targets a Mattermost Cloud instance, which is unsupported; the URL is a documentation link and 'mmctl' is the CLI tool name."
   },
   {
@@ -3500,7 +3500,7 @@
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "We were unable to process the request due to limitations for embargoed countries. [Learn more in our documentation](https://mattermost.com/pl/limitations-for-embargoed-countries), or reach out to legal@mattermost.com for questions around export limitations.",
+    "translation": "We were unable to process the request due to limitations for embargoed countries. [Learn more in our documentation](https://docs.okrbest.com/about/faq-general.html), or reach out to legal@mattermost.com for questions around export limitations.",
     "description": "Error shown to admins when a trial license request is blocked due to trade-embargo restrictions; contains a markdown link that must keep its [text](url) format."
   },
   {
@@ -4466,7 +4466,7 @@
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
-    "translation": "Service only available in Mattermost Enterprise edition",
+    "translation": "Service only available in O'talk Enterprise edition",
     "description": "API error when a customer-portal-related endpoint is called on a server that is not Mattermost Enterprise edition; 'Mattermost Enterprise' is a product name."
   },
   {
@@ -4996,12 +4996,12 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "Open Mattermost",
+    "translation": "Open O'talk",
     "description": "Call-to-action button label in the Cloud welcome email that opens the user's new Mattermost workspace."
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
-    "translation": "Download the Mattermost App",
+    "translation": "Download the O'talk App",
     "description": "Section heading in the Cloud welcome email prompting the user to download the Mattermost desktop/mobile apps."
   },
   {
@@ -5161,7 +5161,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.info",
-    "translation": "This email was sent to you because someone requested a login link for Mattermost. If you did not request this, you can safely ignore this email.",
+    "translation": "This email was sent to you because someone requested a login link for O'talk. If you did not request this, you can safely ignore this email.",
     "description": "Footer paragraph in the guest magic-login-link email reassuring recipients who did not request the link."
   },
   {
@@ -5176,7 +5176,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.title",
-    "translation": "Sign in to Mattermost",
+    "translation": "Sign in to O'talk",
     "description": "Heading of the email containing a one-time sign-in (magic) link for a guest user."
   },
   {
@@ -5191,7 +5191,7 @@
   },
   {
     "id": "api.templates.invite_body.subTitle",
-    "translation": "Start collaborating with your team on Mattermost",
+    "translation": "Start collaborating with your team on O'talk",
     "description": "Subtitle line in the team invitation email, under the '{sender} invited you' heading."
   },
   {
@@ -5206,7 +5206,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "Mattermost is a flexible, open source messaging platform that enables secure team collaboration.",
+    "translation": "O'talk is a flexible, open source messaging platform that enables secure team collaboration.",
     "description": "Footer paragraph in invitation emails briefly describing what Mattermost is, for recipients unfamiliar with the product."
   },
   {
@@ -5216,7 +5216,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "What is Mattermost?",
+    "translation": "What is O'talk?",
     "description": "Footer heading in invitation emails, above the short description of Mattermost."
   },
   {
@@ -5316,7 +5316,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle",
-    "translation": "Your {{.SkuName}} license for <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> is due to expire in {{.Days}} days. We hope you’re enjoying the secure, mission-critical collaboration that Mattermost enables.",
+    "translation": "Your {{.SkuName}} license for <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> is due to expire in {{.Days}} days. We hope you’re enjoying the secure, mission-critical collaboration that O'talk enables.",
     "description": "Body text of the license renewal reminder email; {{.SkuName}} is the license edition, {{.Days}} the days until expiry, and the HTML <a> link wraps the site name."
   },
   {
@@ -5326,7 +5326,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_title",
-    "translation": "Your Mattermost license is up for renewal",
+    "translation": "Your O'talk license is up for renewal",
     "description": "Heading of the license renewal reminder email sent to system admins."
   },
   {
@@ -5371,7 +5371,7 @@
   },
   {
     "id": "api.templates.post_body.button",
-    "translation": "Reply in Mattermost",
+    "translation": "Reply in O'talk",
     "description": "Button label in message notification emails; clicking opens the message in Mattermost. 'Reply' is a verb."
   },
   {
@@ -5386,7 +5386,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.heading",
-    "translation": "Your Mattermost license has expired",
+    "translation": "Your O'talk license has expired",
     "description": "Heading of the email telling admins that the server's Mattermost license has expired."
   },
   {
@@ -5396,7 +5396,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle_two",
-    "translation": "Please renew your license now to continue using the full capabilities of Mattermost.",
+    "translation": "Please renew your license now to continue using the full capabilities of O'talk.",
     "description": "Body paragraph in the email sent to admins after their expired license is removed, urging renewal."
   },
   {
@@ -5501,7 +5501,7 @@
   },
   {
     "id": "api.templates.verify_body.info",
-    "translation": "This email address was used to create an account with Mattermost.",
+    "translation": "This email address was used to create an account with O'talk.",
     "description": "Body line in the email-verification email explaining why the recipient got it."
   },
   {
@@ -5556,7 +5556,7 @@
   },
   {
     "id": "api.templates.welcome_body.info",
-    "translation": "This email address was used to create an account with Mattermost.",
+    "translation": "This email address was used to create an account with O'talk.",
     "description": "Body line in the welcome email explaining why the recipient got it (their address was used to create an account)."
   },
   {
@@ -5871,7 +5871,7 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Permanent channel deletion feature is not enabled. ServiceSettings.EnableAPIChannelDeletion must be set to true to use this command. See https://mattermost.com/pl/environment-configuration-settings for more information",
+    "translation": "Permanent channel deletion feature is not enabled. ServiceSettings.EnableAPIChannelDeletion must be set to true to use this command. See https://docs.okrbest.com/configure/environment-configuration-settings.html for more information",
     "description": "Admin-facing variant of the permanent channel deletion error; 'ServiceSettings.EnableAPIChannelDeletion' is a literal config setting name and the URL is a documentation link."
   },
   {
@@ -5881,7 +5881,7 @@
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Permanent team deletion feature is not enabled. ServiceSettings.EnableAPITeamDeletion must be set to true to use this command. See https://mattermost.com/pl/environment-configuration-settings for more information.",
+    "translation": "Permanent team deletion feature is not enabled. ServiceSettings.EnableAPITeamDeletion must be set to true to use this command. See https://docs.okrbest.com/configure/environment-configuration-settings.html for more information.",
     "description": "API error shown to a system admin when permanent team deletion is disabled; 'ServiceSettings.EnableAPITeamDeletion' is a config setting name and the URL is a documentation link; neither should be translated."
   },
   {
@@ -5891,7 +5891,7 @@
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Permanent user deletion feature is not enabled. ServiceSettings.EnableAPIUserDeletion must be set to true to use this command. See https://mattermost.com/pl/environment-configuration-settings for more information.",
+    "translation": "Permanent user deletion feature is not enabled. ServiceSettings.EnableAPIUserDeletion must be set to true to use this command. See https://docs.okrbest.com/configure/environment-configuration-settings.html for more information.",
     "description": "API error shown to a system admin when permanent user deletion is disabled; 'ServiceSettings.EnableAPIUserDeletion' is a config setting name and the URL is a documentation link; neither should be translated."
   },
   {
@@ -9657,7 +9657,7 @@
   },
   {
     "id": "app.notification.footer.infoLogin",
-    "translation": "Login to Mattermost",
+    "translation": "Login to O'talk",
     "description": "Link/label text in the footer of notification emails inviting the recipient to sign in to the Mattermost server."
   },
   {
@@ -12934,7 +12934,7 @@
   },
   {
     "id": "ent.elasticsearch.test_config.license.error",
-    "translation": "Your Mattermost license doesn't support indexed search.",
+    "translation": "Your O'talk license doesn't support indexed search.",
     "description": "Admin console error when testing the Elasticsearch/search connection on a license tier that does not include indexed search."
   },
   {
@@ -12954,7 +12954,7 @@
   },
   {
     "id": "ent.intune.login.account_not_found.app_error",
-    "translation": "Your account isn't fully set up yet. Please sign in to Mattermost via the web or desktop app first.",
+    "translation": "Your account isn't fully set up yet. Please sign in to O'talk via the web or desktop app first.",
     "description": "Error shown on the mobile app sign-in flow via Microsoft Intune when no matching Mattermost account exists yet; end-user audience."
   },
   {
@@ -13069,7 +13069,7 @@
   },
   {
     "id": "ent.ldap.do_login.user_filtered.app_error",
-    "translation": "Your AD/LDAP account does not have permission to use this Mattermost server. Please ask your System Administrator to check the AD/LDAP user filter.",
+    "translation": "Your AD/LDAP account does not have permission to use this O'talk server. Please ask your System Administrator to check the AD/LDAP user filter.",
     "description": "Error shown to an end user whose AD/LDAP account is excluded by the configured user filter; 'user filter' is an LDAP setting name."
   },
   {
@@ -13119,12 +13119,12 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "Failed to search users in AD/LDAP. Test if the Mattermost server can connect to your AD/LDAP server and try again.",
+    "translation": "Failed to search users in AD/LDAP. Test if the O'talk server can connect to your AD/LDAP server and try again.",
     "description": "Error status of the AD/LDAP synchronization job when the directory search fails; advises admins to test connectivity."
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Size Limit Exceeded. Try increasing your Maximum page size setting. Check out https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded for more details.",
+    "translation": "Size Limit Exceeded. Try increasing your Maximum page size setting. Check out https://docs.okrbest.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded for more details.",
     "description": "AD/LDAP sync job error for admins; 'Maximum page size' is a System Console setting name and the URL is a documentation link that must stay intact."
   },
   {
@@ -13234,7 +13234,7 @@
   },
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
-    "translation": "Username already used by another Mattermost user.",
+    "translation": "Username already used by another O'talk user.",
     "description": "Error from the migrate-to-SAML admin command when a mapped username is already taken by another Mattermost account."
   },
   {
@@ -13539,7 +13539,7 @@
   },
   {
     "id": "health.reason.rule_panicked",
-    "translation": "The check failed unexpectedly and couldn't finish. This is a bug: report it to Mattermost with the server logs from that time.",
+    "translation": "The check failed unexpectedly and couldn't finish. This is a bug: report it to O'talk support with the server logs from that time.",
     "description": "Health dashboard reason shown when a health check crashed while running, so its status is unknown. It tells the admin this is a bug to report to Mattermost together with the server logs."
   },
   {
@@ -13776,12 +13776,12 @@
   },
   {
     "id": "health.rule.bind_privileged_port.message",
-    "translation": "`ServiceSettings.ListenAddress` binds port `{{.port}}`, which is below 1024. On Linux, a Mattermost server that does not run as root can bind this port only through the `CAP_NET_BIND_SERVICE` file capability on its binary. A package upgrade replaces the binary and clears that capability, so the server can fail to start after the next upgrade with \"bind: permission denied\". The configuration cannot show how the capability is granted, so this warning stays even after you grant it through the systemd unit.",
+    "translation": "`ServiceSettings.ListenAddress` binds port `{{.port}}`, which is below 1024. On Linux, an O'talk server that does not run as root can bind this port only through the `CAP_NET_BIND_SERVICE` file capability on its binary. A package upgrade replaces the binary and clears that capability, so the server can fail to start after the next upgrade with \"bind: permission denied\". The configuration cannot show how the capability is granted, so this warning stays even after you grant it through the systemd unit.",
     "description": "Health dashboard finding detail when the server listens on a privileged port (below 1024); {{.port}} is the port number. 'ServiceSettings.ListenAddress' is a config setting path, 'CAP_NET_BIND_SERVICE' is a Linux capability name and 'bind: permission denied' is a literal error message; do not translate them. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
     "id": "health.rule.bind_privileged_port.remediation",
-    "translation": "Add `AmbientCapabilities=CAP_NET_BIND_SERVICE` to the Mattermost systemd unit so the capability survives upgrades, or re-run `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost` after every upgrade. Alternatively, put a reverse proxy in front of Mattermost and bind Mattermost to a high port such as `8065`.",
+    "translation": "Add `AmbientCapabilities=CAP_NET_BIND_SERVICE` to the O'talk systemd unit so the capability survives upgrades, or re-run `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost` after every upgrade. Alternatively, put a reverse proxy in front of O'talk and bind O'talk to a high port such as `8065`.",
     "description": "Health dashboard fix-it step for a server that listens on a privileged port; 'AmbientCapabilities=CAP_NET_BIND_SERVICE' is a systemd setting and the setcap command is a literal shell command; do not translate them. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -13866,7 +13866,7 @@
   },
   {
     "id": "health.rule.cluster_lru_cache.message",
-    "translation": "With {{.users}} registered users on HA, the default in-memory LRU cache means each node maintains its own copy and uses gossip for invalidation. Mattermost recommends Redis at 100,000 users and above to reduce cache-invalidation traffic at this scale.",
+    "translation": "With {{.users}} registered users on HA, the default in-memory LRU cache means each node maintains its own copy and uses gossip for invalidation. O'talk recommends Redis at 100,000 users and above to reduce cache-invalidation traffic at this scale.",
     "description": "Health dashboard finding detail when a large high availability cluster uses the in-memory cache; {{.users}} is the registered user count, 'LRU' and 'Redis' are cache backend names and should not be translated, and 'gossip' is the protocol cluster nodes use to talk to each other."
   },
   {
@@ -13931,7 +13931,7 @@
   },
   {
     "id": "health.rule.cluster_not_licensed.remediation",
-    "translation": "Set `ClusterSettings.Enable` to `false`, for example with `mmctl config set ClusterSettings.Enable false`, and run Mattermost on a single app node. The System Console does not show the High Availability page on this license. To run high availability instead, upgrade to a license that includes it.",
+    "translation": "Set `ClusterSettings.Enable` to `false`, for example with `mmctl config set ClusterSettings.Enable false`, and run O'talk on a single app node. The System Console does not show the High Availability page on this license. To run high availability instead, upgrade to a license that includes it.",
     "description": "Health dashboard fix-it step when high availability is enabled on a license without the Cluster feature; 'ClusterSettings.Enable' is the config setting path and 'mmctl config set ClusterSettings.Enable false' is a command; do not translate either. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -13976,7 +13976,7 @@
   },
   {
     "id": "health.rule.cluster_version_skew.title",
-    "translation": "Multiple Mattermost versions detected in the cluster",
+    "translation": "Multiple O'talk versions detected in the cluster",
     "description": "Health dashboard finding title when cluster nodes run different Mattermost versions."
   },
   {
@@ -14091,7 +14091,7 @@
   },
   {
     "id": "health.rule.db_postgres_unsupported.message",
-    "translation": "PostgreSQL `{{.version}}` is below the minimum supported version, `{{.minimum}}`. Mattermost still starts on it, but unsupported versions may lead to unexpected behavior. Upgrade to PostgreSQL `{{.minimum}}` or later.",
+    "translation": "PostgreSQL `{{.version}}` is below the minimum supported version, `{{.minimum}}`. O'talk still starts on it, but unsupported versions may lead to unexpected behavior. Upgrade to PostgreSQL `{{.minimum}}` or later.",
     "description": "Health dashboard finding detail when the database runs an unsupported PostgreSQL version. Mattermost keeps running on it, so the text explains the risk rather than saying the version is required; {{.version}} is the reported server version and {{.minimum}} is the minimum major version. 'PostgreSQL' is a product name and should not be translated. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -14196,7 +14196,7 @@
   },
   {
     "id": "health.rule.env_unsupported_os.message",
-    "translation": "The server runs on `{{.os}}`. Mattermost supports Linux for production; other operating systems are suitable for development only.",
+    "translation": "The server runs on `{{.os}}`. O'talk supports Linux for production; other operating systems are suitable for development only.",
     "description": "Health dashboard finding detail when the server does not run on Linux; {{.os}} is the operating system name reported by Go, such as windows or darwin. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -14221,7 +14221,7 @@
   },
   {
     "id": "health.rule.es_cjk_plugins_missing.remediation",
-    "translation": "Install at least one of `analysis-nori`, `analysis-kuromoji` or `analysis-smartcn` on every search node and restart those nodes. If the plugins are already installed, check that the Mattermost search user can list plugins (`GET _cat/plugins`). Then restart every Mattermost server, so each one reloads the plugin list and writes the post index template with the CJK analyzers, and rebuild the post index so existing indexes get the CJK subfields. Alternatively, turn off `EnableCJKAnalyzers`.",
+    "translation": "Install at least one of `analysis-nori`, `analysis-kuromoji` or `analysis-smartcn` on every search node and restart those nodes. If the plugins are already installed, check that the O'talk search user can list plugins (`GET _cat/plugins`). Then restart every O'talk server, so each one reloads the plugin list and writes the post index template with the CJK analyzers, and rebuild the post index so existing indexes get the CJK subfields. Alternatively, turn off `EnableCJKAnalyzers`.",
     "description": "Health dashboard fix-it step when CJK analyzers are enabled but no CJK analysis plugin was found; plugin names, 'GET _cat/plugins' and 'EnableCJKAnalyzers' are literal and should not be translated, and 'CJK' stands for Chinese, Japanese and Korean. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -14336,7 +14336,7 @@
   },
   {
     "id": "health.rule.es_version_unsupported.message.too_new",
-    "translation": "{{.backend}} `{{.version}}` is newer than the supported major versions ({{.min}} to {{.max}}). Upgrade Mattermost to a release that supports it, or move the search cluster back to a supported version.",
+    "translation": "{{.backend}} `{{.version}}` is newer than the supported major versions ({{.min}} to {{.max}}). Upgrade O'talk to a release that supports it, or move the search cluster back to a supported version.",
     "description": "Health dashboard finding detail when the search engine major version is above the supported range; {{.backend}} is elasticsearch or opensearch, {{.version}} the reported version, {{.min}} and {{.max}} the supported major versions. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -14356,7 +14356,7 @@
   },
   {
     "id": "health.rule.es_version_unsupported.remediation",
-    "translation": "Run a major version of the search cluster that this Mattermost version supports.",
+    "translation": "Run a major version of the search cluster that this O'talk version supports.",
     "description": "Health dashboard fix-it step for an Elasticsearch or OpenSearch version that is older or newer than the supported range."
   },
   {
@@ -14386,7 +14386,7 @@
   },
   {
     "id": "health.rule.filestore_disk_full.remediation",
-    "translation": "Immediately expand the volume or remove unrelated data from its filesystem; do not manually delete files managed by Mattermost from `FileSettings.Directory`. Keep at least 10% or 10 GiB available, and never less than 1 GiB.",
+    "translation": "Immediately expand the volume or remove unrelated data from its filesystem; do not manually delete files managed by O'talk from `FileSettings.Directory`. Keep at least 10% or 10 GiB available, and never less than 1 GiB.",
     "description": "Health dashboard fix-it step for a critically low local file storage volume. It warns against deleting Mattermost-managed files and gives the free-space target. 'Mattermost' is a product name, 'FileSettings.Directory' is a config setting path and 'GiB' is a unit; none should be translated. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -14401,7 +14401,7 @@
   },
   {
     "id": "health.rule.filestore_disk_low.remediation",
-    "translation": "Expand the volume or remove unrelated data from its filesystem; do not manually delete files managed by Mattermost from `FileSettings.Directory`. Keep at least 10% or 10 GiB available, and never less than 1 GiB.",
+    "translation": "Expand the volume or remove unrelated data from its filesystem; do not manually delete files managed by O'talk from `FileSettings.Directory`. Keep at least 10% or 10 GiB available, and never less than 1 GiB.",
     "description": "Health dashboard fix-it step for a local file storage volume with low available space. It warns against deleting Mattermost-managed files and gives the free-space target. 'Mattermost' is a product name, 'FileSettings.Directory' is a config setting path and 'GiB' is a unit; none should be translated. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -14416,7 +14416,7 @@
   },
   {
     "id": "health.rule.filestore_local_in_cluster.remediation",
-    "translation": "On every app node, run `findmnt` with the `FileSettings.Directory` path. A relative path resolves against the Mattermost working directory, usually `/opt/mattermost`. Every node must show the same remote source, and the Mattermost user must be able to read and write there. If the directory is not a shared mount, move it to one or switch `FileSettings.DriverName` to `amazons3`.",
+    "translation": "On every app node, run `findmnt` with the `FileSettings.Directory` path. A relative path resolves against the O'talk working directory, usually `/opt/mattermost`. Every node must show the same remote source, and the O'talk user must be able to read and write there. If the directory is not a shared mount, move it to one or switch `FileSettings.DriverName` to `amazons3`.",
     "description": "Health dashboard fix-it step asking the admin to confirm that the file storage directory is a shared mount on every node; 'findmnt' is a Linux command, '/opt/mattermost' is a path and 'amazons3' is a setting value; do not translate them. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -14466,7 +14466,7 @@
   },
   {
     "id": "health.rule.filestore_unreachable.remediation",
-    "translation": "Check the file storage settings, then use Test Connection in System Console > Environment > File Storage. For local storage, check that `FileSettings.Directory` exists and the Mattermost user can write to it. For Amazon S3, check the bucket, endpoint and credentials.",
+    "translation": "Check the file storage settings, then use Test Connection in System Console > Environment > File Storage. For local storage, check that `FileSettings.Directory` exists and the O'talk user can write to it. For Amazon S3, check the bucket, endpoint and credentials.",
     "description": "Health dashboard fix-it step for a failed file storage connection test; 'Test Connection' and 'System Console > Environment > File Storage' name System Console elements; 'FileSettings.Directory' is a config setting path and should not be translated. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -14531,7 +14531,7 @@
   },
   {
     "id": "health.rule.ldap_id_is_email.message",
-    "translation": "`IdAttribute` is `{{.attribute}}`. Mattermost links each account to its directory entry by this attribute, so when a user's email changes (marriage, rebrand, department move) the link breaks and the user can no longer reach their existing account.",
+    "translation": "`IdAttribute` is `{{.attribute}}`. O'talk links each account to its directory entry by this attribute, so when a user's email changes (marriage, rebrand, department move) the link breaks and the user can no longer reach their existing account.",
     "description": "Health dashboard finding detail when the AD/LDAP ID attribute is an email attribute. {{.attribute}} is the configured attribute name. 'IdAttribute', 'objectGUID', 'entryUUID' and the command 'mmctl ldap idmigrate' are config or product names and should not be translated. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -14586,7 +14586,7 @@
   },
   {
     "id": "health.rule.ldap_probe_failed.remediation",
-    "translation": "Check the error details, then confirm `LdapServer`, `LdapPort`, `ConnectionSecurity` and the bind credentials, and that the Mattermost servers can reach the LDAP server. Use Test Connection on the AD/LDAP page to check again.",
+    "translation": "Check the error details, then confirm `LdapServer`, `LdapPort`, `ConnectionSecurity` and the bind credentials, and that the O'talk servers can reach the LDAP server. Use Test Connection on the AD/LDAP page to check again.",
     "description": "Health dashboard fix-it step when the AD/LDAP connection test run by the server failed. 'LdapServer', 'LdapPort', 'ConnectionSecurity' and the button label 'Test Connection' are config or product names and should not be translated. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -14611,12 +14611,12 @@
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.message",
-    "translation": "{{.users}} active user accounts are managed manually. Mattermost recommends single sign-on once a workspace has more than 100 users: manual account management at this scale leads to stale accounts, onboarding lag, and offboarding drift, each of which is a security and licensing risk.",
+    "translation": "{{.users}} active user accounts are managed manually. O'talk recommends single sign-on once a workspace has more than 100 users: manual account management at this scale leads to stale accounts, onboarding lag, and offboarding drift, each of which is a security and licensing risk.",
     "description": "Health dashboard finding detail when a workspace with more than 100 users uses no single sign-on provider (AD/LDAP, SAML, GitLab, Google, Office 365 or OpenID Connect). {{.users}} is the number of active user accounts. 'AD/LDAP', 'SAML' and 'OpenID Connect' are config or product names and should not be translated."
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.remediation",
-    "translation": "Connect Mattermost to your identity provider: AD/LDAP if you run a directory, otherwise SAML or OpenID Connect.",
+    "translation": "Connect O'talk to your identity provider: AD/LDAP if you run a directory, otherwise SAML or OpenID Connect.",
     "description": "Health dashboard fix-it step when a workspace with more than 100 users uses no single sign-on provider (AD/LDAP, SAML, GitLab, Google, Office 365 or OpenID Connect). 'AD/LDAP', 'SAML' and 'OpenID Connect' are config or product names and should not be translated."
   },
   {
@@ -14626,12 +14626,12 @@
   },
   {
     "id": "health.rule.ldap_skip_cert.message",
-    "translation": "Mattermost does not verify the LDAP server's TLS certificate, so connections to the directory are open to man-in-the-middle attacks. This is acceptable only for development and testing.",
+    "translation": "O'talk does not verify the LDAP server's TLS certificate, so connections to the directory are open to man-in-the-middle attacks. This is acceptable only for development and testing.",
     "description": "Health dashboard finding detail when AD/LDAP certificate verification is turned off. 'SkipCertificateVerification' is a config name and should not be translated."
   },
   {
     "id": "health.rule.ldap_skip_cert.remediation",
-    "translation": "Install the LDAP server's CA chain on the Mattermost servers and set `SkipCertificateVerification` to `false`.",
+    "translation": "Install the LDAP server's CA chain on the O'talk servers and set `SkipCertificateVerification` to `false`.",
     "description": "Health dashboard fix-it step when AD/LDAP certificate verification is turned off. 'SkipCertificateVerification' is a config name and should not be translated. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -14731,7 +14731,7 @@
   },
   {
     "id": "health.rule.log_file_off.message",
-    "translation": "`LogSettings.EnableFile` is `false`, so the server writes no log file. Support Packets then contain no server logs, even if an external collector captures `stdout` or `journald`, and troubleshooting with Mattermost Support takes longer.",
+    "translation": "`LogSettings.EnableFile` is `false`, so the server writes no log file. Support Packets then contain no server logs, even if an external collector captures `stdout` or `journald`, and troubleshooting with O'talk support takes longer.",
     "description": "Health dashboard finding detail when file logging is turned off; 'LogSettings.EnableFile' is a config setting path, 'stdout' and 'journald' are log destinations, and a 'sidecar' is a helper container; do not translate them. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -14776,7 +14776,7 @@
   },
   {
     "id": "health.rule.metrics_off.message",
-    "translation": "Mattermost isn't recording performance metrics, such as database connections, request latency and server load. Without them, there's no history to look back on when users report slowness, and nothing to share with Mattermost Support.",
+    "translation": "O'talk isn't recording performance metrics, such as database connections, request latency and server load. Without them, there's no history to look back on when users report slowness, and nothing to share with O'talk support.",
     "description": "Health dashboard finding detail when performance monitoring (MetricsSettings.Enable) is turned off, so no performance history is available for troubleshooting or for Mattermost Support; 'Mattermost Support' is a team name."
   },
   {
@@ -14796,7 +14796,7 @@
   },
   {
     "id": "health.rule.node_container_memory_pressure.remediation",
-    "translation": "Reduce memory use by Mattermost and its plugins, or raise the container memory limit. Keep enough headroom for plugin processes, the Go runtime and traffic spikes.",
+    "translation": "Reduce memory use by O'talk and its plugins, or raise the container memory limit. Keep enough headroom for plugin processes, the Go runtime and traffic spikes.",
     "description": "Health dashboard fix-it step when a node's container is close to its memory limit; 'Go' is the programming language name."
   },
   {
@@ -14821,7 +14821,7 @@
   },
   {
     "id": "health.rule.node_cpu_throttled.message",
-    "translation": "The container was throttled during {{.throttled}} of {{.periods}} CPU scheduling periods. Sustained CPU throttling can make Mattermost slow even when host CPU usage looks low.",
+    "translation": "The container was throttled during {{.throttled}} of {{.periods}} CPU scheduling periods. Sustained CPU throttling can make O'talk slow even when host CPU usage looks low.",
     "description": "Health dashboard finding detail when a node's container has been CPU-throttled in at least 10% of its scheduling periods; {{.throttled}} is the number of throttled periods and {{.periods}} is the total number of periods."
   },
   {
@@ -14841,7 +14841,7 @@
   },
   {
     "id": "health.rule.node_fd_exhaustion.remediation",
-    "translation": "Raise the open file limit: set `LimitNOFILE` in the Mattermost systemd unit, or raise the `nofile` ulimit of the container, then restart the server.",
+    "translation": "Raise the open file limit: set `LimitNOFILE` in the O'talk systemd unit, or raise the `nofile` ulimit of the container, then restart the server.",
     "description": "Health dashboard fix-it step for a node close to its open file limit; 'LimitNOFILE' is a systemd setting and 'nofile' is a ulimit name; do not translate them. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -14896,12 +14896,12 @@
   },
   {
     "id": "health.rule.node_host_memory_low.message",
-    "translation": "The host has {{.available}} MB available out of {{.total}} MB. Mattermost and other processes may be killed or become slow if memory continues to fall.",
+    "translation": "The host has {{.available}} MB available out of {{.total}} MB. O'talk and other processes may be killed or become slow if memory continues to fall.",
     "description": "Health dashboard finding detail when a non-containerized node has less than 10% of host memory available; {{.available}} and {{.total}} are values in MB."
   },
   {
     "id": "health.rule.node_host_memory_low.remediation",
-    "translation": "Find and reduce the processes using the most memory, or add memory to the host. Review Mattermost and plugin memory use before restarting services.",
+    "translation": "Find and reduce the processes using the most memory, or add memory to the host. Review O'talk and plugin memory use before restarting services.",
     "description": "Health dashboard fix-it step when a non-containerized server host has little memory available."
   },
   {
@@ -14916,7 +14916,7 @@
   },
   {
     "id": "health.rule.node_not_responding.remediation",
-    "translation": "Check that Mattermost is running on this node, review its logs and its CPU and memory use, and confirm it can reach the other nodes on the gossip port (`ClusterSettings.GossipPort`).",
+    "translation": "Check that O'talk is running on this node, review its logs and its CPU and memory use, and confirm it can reach the other nodes on the gossip port (`ClusterSettings.GossipPort`).",
     "description": "Health dashboard fix-it step for a cluster node that is not responding; 'ClusterSettings.GossipPort' is a config setting name and should not be translated, and 'gossip' is the protocol cluster nodes use to talk to each other. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -14926,7 +14926,7 @@
   },
   {
     "id": "health.rule.oauth_probe_failed.message",
-    "translation": "The OAuth/OIDC provider connectivity probe failed from every reporting Mattermost node, so sign-in through this provider is likely unavailable.",
+    "translation": "The OAuth/OIDC provider connectivity probe failed from every reporting O'talk node, so sign-in through this provider is likely unavailable.",
     "description": "Health dashboard finding detail when every reporting Mattermost node fails to reach an enabled OAuth or OpenID Connect provider."
   },
   {
@@ -14951,7 +14951,7 @@
   },
   {
     "id": "health.rule.open_signup_unverified.message.restricted",
-    "translation": "Open server and email signup are enabled while email verification is off. `TeamSettings.RestrictCreationToDomains` limits signup to some domains, but Mattermost only checks that the address ends in an allowed domain, not that the person owns it. Anyone who can reach this server can sign up under an allowed domain and appear to be a colleague. If open signup is intended, mute this finding.",
+    "translation": "Open server and email signup are enabled while email verification is off. `TeamSettings.RestrictCreationToDomains` limits signup to some domains, but O'talk only checks that the address ends in an allowed domain, not that the person owns it. Anyone who can reach this server can sign up under an allowed domain and appear to be a colleague. If open signup is intended, mute this finding.",
     "description": "Health dashboard finding detail when anyone can create an account with an unverified email address and the signup domain restriction can therefore be bypassed. 'TeamSettings.RestrictCreationToDomains' is a config setting path and should not be translated. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -15011,12 +15011,12 @@
   },
   {
     "id": "health.rule.process_runs_as_root.message",
-    "translation": "The Mattermost server process runs as root, and so do the plugins it starts. A flaw in the server or in any plugin would give an attacker full control of the host.",
+    "translation": "The O'talk server process runs as root, and so do the plugins it starts. A flaw in the server or in any plugin would give an attacker full control of the host.",
     "description": "Health dashboard finding detail when the Mattermost server process on a node runs with the root user's privileges (effective user ID 0); 'root' is the Unix superuser account name, do not translate it."
   },
   {
     "id": "health.rule.process_runs_as_root.remediation",
-    "translation": "Run the Mattermost service as a dedicated non-root user that owns the Mattermost directory, for example with `User=mattermost` in the systemd unit. If root was only needed to bind port `80` or `443`, add `AmbientCapabilities=CAP_NET_BIND_SERVICE` to the systemd unit or run `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost`, or put a reverse proxy in front of Mattermost and bind it to a high port such as `8065`. The official Docker image runs as user ID 2000, so root in a container means the user was overridden. With rootless Docker or user namespaces, root in the container is an unprivileged user on the host, and you can mute this finding.",
+    "translation": "Run the O'talk service as a dedicated non-root user that owns the O'talk directory, for example with `User=mattermost` in the systemd unit. If root was only needed to bind port `80` or `443`, add `AmbientCapabilities=CAP_NET_BIND_SERVICE` to the systemd unit or run `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost`, or put a reverse proxy in front of O'talk and bind it to a high port such as `8065`. The official Docker image runs as user ID 2000, so root in a container means the user was overridden. With rootless Docker or user namespaces, root in the container is an unprivileged user on the host, and you can mute this finding.",
     "description": "Health dashboard fix-it step for a server process that runs as root. 'User=mattermost' and 'AmbientCapabilities=CAP_NET_BIND_SERVICE' are systemd settings, the setcap command is a literal shell command and 'root' is the Unix superuser account name; do not translate them. 'Rootless Docker' and 'user namespaces' are container features where root inside the container has no privileges on the host. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -15086,7 +15086,7 @@
   },
   {
     "id": "health.rule.push_proxy_unreachable.remediation",
-    "translation": "Check `PushNotificationServer`, TLS certificates and push proxy health. Confirm every Mattermost app node can reach the configured host over HTTPS, then verify its `/version` endpoint.",
+    "translation": "Check `PushNotificationServer`, TLS certificates and push proxy health. Confirm every O'talk app node can reach the configured host over HTTPS, then verify its `/version` endpoint.",
     "description": "Health dashboard fix-it step for a failed push notification server connection test; 'PushNotificationServer' is a config setting path, '/version' is a literal endpoint, and neither should be translated. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -15116,12 +15116,12 @@
   },
   {
     "id": "health.rule.ratelimit_off_large.message",
-    "translation": "`RateLimitSettings.Enable` is `false` with {{.users}} registered users. Rate limiting protects the server against request floods and abusive or misbehaving clients; with this many users plus webhooks and bot integrations, a single misconfigured client can saturate the API. Mattermost documents its built-in rate limiter as intended for smaller deployments (up to a few hundred users), so at larger scale request throttling is often better handled at a load balancer or API gateway.",
+    "translation": "`RateLimitSettings.Enable` is `false` with {{.users}} registered users. Rate limiting protects the server against request floods and abusive or misbehaving clients; with this many users plus webhooks and bot integrations, a single misconfigured client can saturate the API. O'talk documents its built-in rate limiter as intended for smaller deployments (up to a few hundred users), so at larger scale request throttling is often better handled at a load balancer or API gateway.",
     "description": "Health dashboard finding detail when API rate limiting is off on a large instance; {{.users}} is the registered user count, and 'RateLimitSettings.Enable' is the config setting path and should not be translated. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
     "id": "health.rule.ratelimit_off_large.remediation",
-    "translation": "Make sure request throttling suited to this scale is in place, either Mattermost's built-in rate limiting (System Console > Environment > Rate Limiting) or at your load balancer or gateway.",
+    "translation": "Make sure request throttling suited to this scale is in place, either O'talk's built-in rate limiting (System Console > Environment > Rate Limiting) or at your load balancer or gateway.",
     "description": "Health dashboard fix-it step for disabled rate limiting on a large instance; 'System Console > Environment > Rate Limiting' is the admin UI path."
   },
   {
@@ -15176,12 +15176,12 @@
   },
   {
     "id": "health.rule.saml_id_is_email.message",
-    "translation": "Mattermost keys SAML accounts by email address, either because `IdAttribute` is empty or because it names an email attribute. When a user's email changes at the IdP, the link to their existing account breaks.",
+    "translation": "O'talk keys SAML accounts by email address, either because `IdAttribute` is empty or because it names an email attribute. When a user's email changes at the IdP, the link to their existing account breaks.",
     "description": "Health dashboard finding detail when the SAML ID attribute is empty or an email attribute. 'IdAttribute', 'SamlSettings.IdAttribute' and 'objectGUID' are config or product names and should not be translated. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
     "id": "health.rule.saml_id_is_email.remediation",
-    "translation": "Configure the IdP to send a stable identifier (such as `objectGUID` or an immutable ID), then set `SamlSettings.IdAttribute` to that attribute's name. Existing accounts move to the new identifier on their own: at each user's next sign-in, Mattermost finds the account by email and stores the new ID.",
+    "translation": "Configure the IdP to send a stable identifier (such as `objectGUID` or an immutable ID), then set `SamlSettings.IdAttribute` to that attribute's name. Existing accounts move to the new identifier on their own: at each user's next sign-in, O'talk finds the account by email and stores the new ID.",
     "description": "Health dashboard fix-it step when the SAML ID attribute is empty or an email attribute. 'IdAttribute', 'SamlSettings.IdAttribute' and 'objectGUID' are config or product names and should not be translated. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -15191,7 +15191,7 @@
   },
   {
     "id": "health.rule.saml_id_mutable.message",
-    "translation": "`IdAttribute` is `{{.attribute}}`. Usernames, uids and user principal names are often recycled across employees, and when that happens the second person inherits the first person's Mattermost account.",
+    "translation": "`IdAttribute` is `{{.attribute}}`. Usernames, uids and user principal names are often recycled across employees, and when that happens the second person inherits the first person's O'talk account.",
     "description": "Health dashboard finding detail when the SAML ID attribute is a username, uid or user principal name that the identity provider can reassign. {{.attribute}} is the configured attribute name. 'IdAttribute', 'objectGUID' and 'Microsoft Entra ID' are config or product names and should not be translated. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -15241,7 +15241,7 @@
   },
   {
     "id": "health.rule.saml_verify_off.message",
-    "translation": "Mattermost accepts SAML responses without verifying your IdP's signature, so it cannot tell a genuine authentication response from a forged one.",
+    "translation": "O'talk accepts SAML responses without verifying your IdP's signature, so it cannot tell a genuine authentication response from a forged one.",
     "description": "Health dashboard finding detail when SAML signature verification is turned off. 'SamlSettings.Verify' and 'AssertionConsumerServiceURL' are config or product names and should not be translated."
   },
   {
@@ -15386,7 +15386,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "Serve Mattermost over HTTPS and update Site URL to the `https://` address.",
+    "translation": "Serve O'talk over HTTPS and update Site URL to the `https://` address.",
     "description": "Health dashboard fix-it step for a Site URL that uses http://; Site URL is the name of the setting in the System Console; keep https:// as is. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -15426,7 +15426,7 @@
   },
   {
     "id": "health.rule.smtp_unreachable.remediation",
-    "translation": "Email notifications, invitations and password reset emails may not be delivered. Check the SMTP server, port, connection security and credentials in the System Console, confirm the Mattermost server can reach the SMTP host, then use Test Connection to verify.",
+    "translation": "Email notifications, invitations and password reset emails may not be delivered. Check the SMTP server, port, connection security and credentials in the System Console, confirm the O'talk server can reach the SMTP host, then use Test Connection to verify.",
     "description": "Health dashboard fix-it step when the SMTP connection test failed; 'Test Connection' is the name of the button on the SMTP page of the System Console."
   },
   {
@@ -15456,7 +15456,7 @@
   },
   {
     "id": "health.rule.tls_verify_outgoing_off.remediation",
-    "translation": "Add the internal CA certificate to the system trust store on every Mattermost server, then set `ServiceSettings.EnableInsecureOutgoingConnections` to `false`.",
+    "translation": "Add the internal CA certificate to the system trust store on every O'talk server, then set `ServiceSettings.EnableInsecureOutgoingConnections` to `false`.",
     "description": "Health dashboard fix-it step when the server skips TLS certificate verification on outgoing connections; 'ServiceSettings.EnableInsecureOutgoingConnections' is a config setting path and 'false' is a setting value; do not translate them. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
@@ -15516,37 +15516,37 @@
   },
   {
     "id": "health.rule.version_eol.message",
-    "translation": "Running Mattermost `{{.version}}`. Support for this release line ended on {{.eol_date}}. No security patches ship for this release line.",
+    "translation": "Running O'talk `{{.version}}`. Support for this release line ended on {{.eol_date}}. No security patches ship for this release line.",
     "description": "Health dashboard finding detail when the server's Extended Support Release is past end-of-life and no newer Extended Support Release is still supported; {{.version}} is the running version and {{.eol_date}} the day support for its release line ended (YYYY-MM-DD). 'Extended Support Release' is a Mattermost release type. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
     "id": "health.rule.version_eol.message.below_floor",
-    "translation": "Running Mattermost `{{.version}}`, an older release line that is no longer supported. No security patches ship for this release line.",
+    "translation": "Running O'talk `{{.version}}`, an older release line that is no longer supported. No security patches ship for this release line.",
     "description": "Health dashboard finding detail when the server runs a release line older than every line in this build's release table, all of which had reached end-of-life; {{.version}} is the running version. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
     "id": "health.rule.version_eol.message.below_floor_target",
-    "translation": "Running Mattermost `{{.version}}`, an older release line that is no longer supported. No security patches ship for this release line. The newest supported Extended Support Release is `{{.target}}`.",
+    "translation": "Running O'talk `{{.version}}`, an older release line that is no longer supported. No security patches ship for this release line. The newest supported Extended Support Release is `{{.target}}`.",
     "description": "Health dashboard finding detail when the server runs a release line older than every line in this build's release table; {{.version}} is the running version and {{.target}} the newest Extended Support Release still supported. 'Extended Support Release' is a Mattermost release type. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
     "id": "health.rule.version_eol.message.latest",
-    "translation": "Running Mattermost `{{.version}}`. Support for this release line ended on {{.eol_date}}. No security patches ship for this release line. Upgrade to the latest release.",
+    "translation": "Running O'talk `{{.version}}`. Support for this release line ended on {{.eol_date}}. No security patches ship for this release line. Upgrade to the latest release.",
     "description": "Health dashboard finding detail when the server runs a regular (non-Extended Support) release that is past end-of-life; {{.version}} is the running version and {{.eol_date}} the day support for its release line ended (YYYY-MM-DD). Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
     "id": "health.rule.version_eol.message.target",
-    "translation": "Running Mattermost `{{.version}}`. Support for this release line ended on {{.eol_date}}. No security patches ship for this release line. The newest supported Extended Support Release is `{{.target}}`.",
+    "translation": "Running O'talk `{{.version}}`. Support for this release line ended on {{.eol_date}}. No security patches ship for this release line. The newest supported Extended Support Release is `{{.target}}`.",
     "description": "Health dashboard finding detail when the server's Extended Support Release is past end-of-life; {{.version}} is the running version, {{.eol_date}} the day support for its release line ended (YYYY-MM-DD), and {{.target}} the newest Extended Support Release still supported. 'Extended Support Release' is a Mattermost release type. Text between backticks is shown as code: keep each backtick pair, and don't translate the text between them."
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "Plan a staged upgrade to a supported Extended Support Release or the latest release. Supported versions are listed at https://docs.mattermost.com/product-overview/mattermost-server-releases.html.",
+    "translation": "Plan a staged upgrade to a supported Extended Support Release or the latest release. Supported versions are listed at https://docs.okrbest.com/about/mattermost-server-releases.html.",
     "description": "Health dashboard fix-it step for a server past end-of-life; the URL is the Mattermost server releases page. 'Extended Support Release' is a Mattermost release type."
   },
   {
     "id": "health.rule.version_eol.title",
-    "translation": "Mattermost version is past end-of-life",
+    "translation": "O'talk version is past end-of-life",
     "description": "Health dashboard finding title when the server's release line no longer receives security patches."
   },
   {
@@ -18936,7 +18936,7 @@
   },
   {
     "id": "oauth.gitlab.tos.error",
-    "translation": "GitLab's Terms of Service have updated. Please go to {{.URL}} to accept them and then try logging into Mattermost again.",
+    "translation": "GitLab's Terms of Service have updated. Please go to {{.URL}} to accept them and then try logging into O'talk again.",
     "description": "Login error for GitLab SSO users who must accept GitLab's updated Terms of Service; {{.URL}} is the GitLab ToS page link. Keep 'GitLab' and 'Mattermost' as product names."
   },
   {
@@ -19196,7 +19196,7 @@
   },
   {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
-    "translation": "Download the Mattermost app or use a supported browser for a better experience.",
+    "translation": "Download the O'talk app or use a supported browser for a better experience.",
     "description": "Subtitle text on the full-page 'unsupported browser' screen suggesting alternatives; end-user facing, shown before login."
   },
   {
@@ -19251,12 +19251,12 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "This browser is no longer supported by Mattermost",
+    "translation": "This browser is no longer supported by O'talk",
     "description": "Main heading of the full-page error shown when someone opens Mattermost in an outdated/unsupported web browser."
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
-    "translation": "This version of your browser is no longer supported by Mattermost",
+    "translation": "This version of your browser is no longer supported by O'talk",
     "description": "Headline on the full-page error shown when someone opens Mattermost in an outdated browser version."
   },
   {

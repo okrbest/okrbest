@@ -98,11 +98,16 @@ description: "O'talk 리브랜딩 2차 구현 과제"
 
 ### Implementation for User Story 3
 
-- [ ] T016 [US3] 영문 판정표 — research R5 방법으로 `specs/036-otalk-links-en-brand/en-decisions.json`을 만든다. `data-model.md` 4절 `영문 문구 판정 기록.decision` 값을 쓰고, 직접 판단 24키는 `영문 문구 판정 기록.reason`을 채운다. 직접 판단 결과를 사용자에게 보고한다
-- [ ] T017 [US3] 서버 영문 — `server/i18n/en.json`의 `rebrand`·`manual-rebrand` 키를 바꾼다. 같은 문장의 라이선스 상품·회사명은 같은 키의 ko 처리와 맞춘다
-- [ ] T018 [US3] 웹앱 영문과 코드 기본 문구 — `webapp/channels/src/i18n/en.json`의 해당 키와 그 키를 정의하는 코드의 `defaultMessage` 리터럴을 같은 값으로 바꾼다(035 T055 방식, 어포스트로피 따옴표 처리). `npm run i18n-extract` 뒤 `i18n-extract:check` 종료 코드 0을 확인한다
-- [ ] T019 [P] [US3] ko 번역 안 링크 — `server/i18n/ko.json`(17), `webapp/channels/src/i18n/ko.json`(3)의 mattermost.com 링크를 `link-map.json`의 `i18n-link` 항목대로 바꾼다. 같은 키의 en도 같은 주소로 맞춘다(웹앱은 코드 기본 문구까지)
-- [ ] T020 [US3] 예외 목록 — `i18n/rebrand-exceptions.json`에 `webapp_en`·`server_en`(유지 17키 + `manual-keep`)과 `links`(유지 주소 패턴)를 더한다. `data-model.md` 2절 `예외 목록 확장`의 절·이유 값 규칙을 지킨다
+- [X] T016 [US3] 영문 판정표 — research R5 방법으로 `specs/036-otalk-links-en-brand/en-decisions.json`을 만든다. `data-model.md` 4절 `영문 문구 판정 기록.decision` 값을 쓰고, 직접 판단 24키는 `영문 문구 판정 기록.reason`을 채운다. 직접 판단 결과를 사용자에게 보고한다
+  - 증거: `tools/en_finalize.py`로 `en-decisions.json` 313키 작성 — webapp rebrand 184·manual-rebrand 16·manual-keep 5·keep 8, server rebrand 82·manual-rebrand 6·manual-keep 4·keep 8. 보호 명칭 6개(라이선스 계약, HPNS·TPNS, 고객 포털, 보안 공지, GitLab Mattermost)만 Mattermost로 남는다. 1차 예외였던 `about.enterpriseEditionLearn`은 US1에서 링크가 okr.best로 바뀌어 manual-rebrand로 돌렸다. 문구 안 링크에도 link-map을 적용했다
+- [X] T017 [US3] 서버 영문 — `server/i18n/en.json`의 `rebrand`·`manual-rebrand` 키를 바꾼다. 같은 문장의 라이선스 상품·회사명은 같은 키의 ko 처리와 맞춘다
+  - 증거: `tools/apply_en.py`로 server en 88키를 바꿨다. 판정표와 대조 결과 불일치 0, 예외 키 밖 Mattermost 0. 예전 문구를 담은 Go 테스트(health_dashboard·mmctl health·report)는 고정 문자열이라 그대로 통과
+- [X] T018 [US3] 웹앱 영문과 코드 기본 문구 — `webapp/channels/src/i18n/en.json`의 해당 키와 그 키를 정의하는 코드의 `defaultMessage` 리터럴을 같은 값으로 바꾼다(035 T055 방식, 어포스트로피 따옴표 처리). `npm run i18n-extract` 뒤 `i18n-extract:check` 종료 코드 0을 확인한다
+  - 증거: 코드 기본 문구 리터럴 206개(같은 키 중복 정의 포함)를 바꾸고 `npm run i18n-extract` → `i18n-extract:check` 종료 코드 0. 판정표와 en.json 313키 불일치 0. auto_translation.tsx의 선택지 `Mattermost Agents`와 조건식 대체 문구 2개도 Agents로 맞췄다. 예전 문구를 기대하던 Jest 8개 스위트(mobile_security, cloud_preview_announcement_bar, version_bar, cloud_preview_modal 2개, bot, linking_landing_page, site_url)를 고쳤다. eslint 오류 0. e2e 스펙 13개의 예전 문구는 고치지 않았다(미실행·미검증)
+- [X] T019 [P] [US3] ko 번역 안 링크 — `server/i18n/ko.json`(17), `webapp/channels/src/i18n/ko.json`(3)의 mattermost.com 링크를 `link-map.json`의 `i18n-link` 항목대로 바꾼다. 같은 키의 en도 같은 주소로 맞춘다(웹앱은 코드 기본 문구까지)
+  - 증거: `apply_links.py --include-json`으로 server en·ko 각 11줄, webapp ko 3줄. 네 카탈로그에 `kept` 밖 upstream 링크 0. 같은 키의 en·ko 링크 집합이 같다(문장 부호가 붙은 표기 차이 4건 제외). ko 오역 수정 4키(keyRemoveEntry, cloud_preview.message, listenDescription의 빠진 주어, enterpriseEditionLearn)
+- [X] T020 [US3] 예외 목록 — `i18n/rebrand-exceptions.json`에 `webapp_en`·`server_en`(유지 17키 + `manual-keep`)과 `links`(유지 주소 패턴)를 더한다. `data-model.md` 2절 `예외 목록 확장`의 절·이유 값 규칙을 지킨다
+  - 증거: `i18n/rebrand-exceptions.json` — webapp ko 12(보호 명칭 3키 추가, enterpriseEditionLearn 제거), server ko 10(보호 명칭 2키 추가), webapp_en 13, server_en 12, links 39. 기존 `check_rebrand.mjs` 통과(예외 22개), i18n 스크립트 테스트 98건 통과, `make i18n-verify` 실패 목록이 기준선과 같다(nl.json 중복 3건)
 
 **Checkpoint**: 영문 제품명과 번역 안 링크 정리 완료
 

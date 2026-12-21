@@ -17,11 +17,11 @@ const SAMLFeatureDiscovery: React.FC = () => {
             minimumSKURequiredForFeature={LicenseSkus.Professional}
             title={defineMessage({
                 id: 'admin.saml_feature_discovery.title',
-                defaultMessage: 'Integrate SAML 2.0 with Mattermost Professional',
+                defaultMessage: "Integrate SAML 2.0 with O'talk Professional",
             })}
             copy={defineMessage({
                 id: 'admin.saml_feature_discovery.copy',
-                defaultMessage: 'When you connect Mattermost with your organization\'s single sign-on provider, users can access Mattermost without having to re-enter their credentials.',
+                defaultMessage: "When you connect O'talk with your organization's single sign-on provider, users can access O'talk without having to re-enter their credentials.",
             })}
             learnMoreURL='https://docs.okrbest.com/onboard/sso-saml.html'
             featureDiscoveryImage={

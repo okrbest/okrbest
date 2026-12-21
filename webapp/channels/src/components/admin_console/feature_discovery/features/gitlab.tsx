@@ -17,11 +17,11 @@ const GitLabFeatureDiscovery: React.FC = () => {
             minimumSKURequiredForFeature={LicenseSkus.Professional}
             title={defineMessage({
                 id: 'admin.gitlab_feature_discovery.title',
-                defaultMessage: 'Integrate GitLab SSO with OpenID Connect in Mattermost Professional',
+                defaultMessage: "Integrate GitLab SSO with OpenID Connect in O'talk Professional",
             })}
             copy={defineMessage({
                 id: 'admin.gitlab_feature_discovery.copy',
-                defaultMessage: 'When you connect GitLab as your single sign-on provider, your team can access Mattermost without having to re-enter their GitLab credentials. Available only on Mattermost Professional and above.',
+                defaultMessage: "When you connect GitLab as your single sign-on provider, your team can access O'talk without having to re-enter their GitLab credentials. Available only on O'talk Professional and above.",
             })}
             learnMoreURL='https://docs.okrbest.com/onboard/sso-gitlab.html'
             featureDiscoveryImage={

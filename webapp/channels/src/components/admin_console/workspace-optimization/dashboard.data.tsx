@@ -195,7 +195,7 @@ const getEaseOfManagementData = async (
     }),
     description: formatMessage({
         id: 'admin.reporting.workspace_optimization.ease_of_management.description',
-        defaultMessage: 'Make it easier to manage your Mattermost workspace.',
+        defaultMessage: "Make it easier to manage your O'talk workspace.",
     }),
     descriptionOk: formatMessage({
         id: 'admin.reporting.workspace_optimization.ease_of_management.descriptionOk',
