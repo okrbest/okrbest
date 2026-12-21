@@ -39,10 +39,14 @@ RUN mkdir -p /mattermost/.postgresql \
   && chmod 700 /mattermost/.postgresql
 
 # Remove mattermost server and client
+# okrbest: 업스트림 패키지의 서버 번역(i18n)과 메일 템플릿(templates)도 지운다. 서버는 이 두 폴더를
+# 실행 중에 파일로 읽으므로, 남겨 두면 메일 제목·본문·푸터와 푸시 문구가 업스트림 판(Mattermost)으로
+# 나간다. 우리 판은 최종 스테이지에서 dist/i18n·dist/templates 로 넣는다. 지우지 않고 덮어쓰기만 하면
+# 포크에서 없앤 파일이 업스트림 판으로 남는다.
 RUN rm -f /mattermost/bin/mattermost \
   && rm -f /mattermost/bin/mmctl \
-  && rm -rf /mattermost/client/*
-# && rm -rf /mattermost/i18n/*
+  && rm -rf /mattermost/client/* \
+  && rm -rf /mattermost/i18n /mattermost/templates
 #  && rm -f /mattermost/config/config.json
 
 # okrbest: 업스트림 패키지에 든 공식 Playbooks·Boards·Agents·Google Calendar를 지운다.
@@ -58,8 +62,7 @@ RUN rm -f /mattermost/prepackaged_plugins/mattermost-plugin-{playbooks,boards,ag
 
 # 앱 바이너리와 클라이언트는 여기서 복사하지 않는다 (최종 스테이지에서 별도 레이어로 복사).
 # builder 단계에서 덮어쓰면 아래 `COPY --from=builder /mattermost` 레이어 전체가 매 빌드마다
-# 바뀌어 수백 MB가 매번 push된다.
-# COPY --chown=mattermost:mattermost --chmod=755 ../i18n/* /mattermost/i18n
+# 바뀌어 수백 MB가 매번 push된다. 서버 번역(i18n)·메일 템플릿도 같은 이유로 최종 스테이지에서 복사한다.
 # COPY --chown=mattermost:mattermost --chmod=755 ../config/config.json /mattermost/config/config.json
 
 # Final stage using distroless for minimal attack surface
@@ -96,11 +99,16 @@ COPY --from=builder /usr/lib/libfontconfig.so* /usr/lib/
 #    같은 레이어 digest가 나와 push 시 "Layer already exists"로 건너뛴다.
 COPY --from=builder --chown=2000:2000 /mattermost /mattermost
 
-# 2) 매 빌드마다 바뀌는 부분만 별도 레이어로 올린다. push되는 양이 이 세 레이어로 줄어든다.
+# 2) 포크에서 바뀌는 부분만 별도 레이어로 올린다. push되는 양이 아래 다섯 레이어로 줄어든다.
+#    서버 번역·메일 템플릿은 바이너리보다 덜 바뀌므로 앞에 둔다. 내용이 같으면 캐시 레이어를 쓴다.
+#    빌드 컨텍스트에 dist/i18n·dist/templates 가 없으면 빌드가 멈춘다. 컨텍스트는
+#    okrbest-deploy 워크플로우와 e2e-tests/playwright/script/build_server_image.sh 가 꾸민다.
 #    passwd 복사 전이라 사용자 이름 대신 숫자 UID/GID(2000)를 쓴다.
 #    dist/client/* (와일드카드)는 하위 디렉터리를 평탄화한다 — files/ 안의 폰트·CSS가
 #    /mattermost/client 최상위로 쏟아져 /static/files/... 가 전부 404가 된다.
 #    디렉터리를 통째로 넘겨야 구조가 보존된다.
+COPY --chown=2000:2000 dist/i18n /mattermost/i18n
+COPY --chown=2000:2000 dist/templates /mattermost/templates
 COPY --chown=2000:2000 --chmod=755 dist/server/mattermost /mattermost/bin/mattermost
 COPY --chown=2000:2000 --chmod=755 dist/server/mmctl /mattermost/bin/mmctl
 COPY --chown=2000:2000 dist/client /mattermost/client
