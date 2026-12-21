@@ -88,6 +88,18 @@ describe('components/AboutBuildModal', () => {
         expect(screen.getByRole('link', {name: 'mobile'})).toHaveAttribute('href', 'https://github.com/mattermost/mattermost-mobile/blob/master/NOTICE.txt');
     });
 
+    // okrbest: the About title names O'talk, not OKR.BEST or Mattermost (specs/035-otalk-rebrand-assets).
+    test('titles the modal with the O\'talk brand', () => {
+        const teamConfig = {
+            ...config,
+            BuildEnterpriseReady: 'false',
+            BuildHashEnterprise: '',
+        };
+
+        renderAboutBuildModal({config: teamConfig, license: {}, socketStatus: {connected: false}});
+        expect(screen.getByRole('heading', {level: 3})).toHaveTextContent("O'talk Team Edition");
+    });
+
     test('should render for team edition', () => {
         const teamConfig = {
             ...config,

@@ -330,11 +330,11 @@ const HelpFormatting = (): JSX.Element => {
                         </thead>
                         <tbody>
                             <tr>
-                                <td><code>{'![OKR.BEST Logo](/static/images/logo_email_dark.png)'}</code></td>
+                                <td><code>{"![O'talk Logo](/static/images/logo_email_dark.png)"}</code></td>
                                 <td>
                                     <img
                                         src='/static/images/logo_email_dark.png'
-                                        alt='OKR.BEST Logo'
+                                        alt="O'talk Logo"
                                         className='Help__inline-image'
                                     />
                                 </td>

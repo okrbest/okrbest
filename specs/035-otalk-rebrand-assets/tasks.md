@@ -135,6 +135,11 @@ description: "O'talk 리브랜딩 1차 구현 과제"
       - 발견: 로컬 랜딩 화면이 "데스크톱 앱에서 Mattermost을(를) 보거나"로 나왔다. 넓힌 검색 ``['"`] ?Mattermost ?['"`]``에서 UA 판별(`browser_info.ts`)·테마 ID(`preferences.ts`)는 기능 식별자라 제외
       - RED(`$S/red-extra.txt`): 4건 실패(랜딩 2·푸터 1·클라우드 About 1, 클라우드 About은 `Received: Mattermost Cloud`) → GREEN 14개 통과. eslint 경고 수 수정 전후 21건 동일
 
+- [X] T033b [US2] (T033 중 추가 발견) 예전 포크가 `'Mattermost'`를 `'OKR.BEST'` 리터럴로 바꿔 둔 화면 문구 6곳 — About 제목(`about_build_modal.tsx`), 문제 보고 메일 제목(`report_a_problem.ts`), 서식 도움말 이미지 예시 2곳(`help/formatting.tsx`), 라이선스 화면 요금제 이름 2곳(`enterprise_edition_left_panel.tsx`)
+      - 발견: About 화면 제목이 "OKR.BEST 팀 에디션"으로 나왔다. ko 카탈로그 검사로는 잡히지 않는 코드 리터럴이다
+      - RED(`$S/red-extra2.txt`): 새로 5건 실패(About 제목 테스트 신설, 문제 보고 2·Entry 1은 기대값을 O'talk으로, 서식 도움말 테스트 신설) → GREEN 42개 통과. 남은 About 4건은 기준선 실패와 같은 이름(`Mattermost Team Edition`·커뮤니티 링크 등 예전 포크가 코드만 바꾸고 남긴 낡은 기대값)이라 이번 범위에서 고치지 않았다
+      - 확인: 화면용 `OKR.BEST` 문자열 리터럴(주석·en 기본 문구 제외) 0건, 해당 파일 eslint 오류 0
+
 **Checkpoint**: US1·US2 완료 — 사용자가 보는 로고·탭·메일이 모두 O'talk
 
 ---

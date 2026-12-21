@@ -55,7 +55,7 @@ export const getDefaultReportAProblemMailtoLink = createSelector(
             logsInstructions = 'browser console logs';
         }
 
-        const subject = 'Problem with OKR.BEST app';
+        const subject = "Problem with O'talk app";
         const body =
             `Please share a description of the problem with reproduction steps:
 

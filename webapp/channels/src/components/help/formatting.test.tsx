@@ -21,4 +21,12 @@ describe('components/help/HelpFormatting', () => {
 
         expect(container.textContent).not.toMatch(/Mattermost/);
     });
+
+    // okrbest: the image example uses the O'talk logo name (specs/035-otalk-rebrand-assets).
+    test('names the O\'talk logo in the image example', () => {
+        renderWithContext(<HelpFormatting/>);
+
+        expect(screen.getByAltText("O'talk Logo")).toBeInTheDocument();
+        expect(screen.getByText("![O'talk Logo](/static/images/logo_email_dark.png)")).toBeInTheDocument();
+    });
 });

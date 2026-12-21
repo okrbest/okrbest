@@ -118,7 +118,7 @@ const EnterpriseEditionLeftPanel = ({
                 <div className='EnterpriseEditionLeftPanel__Header'>
                     <div>
                         <div className='EnterpriseEditionLeftPanel__Title'>
-                            {`OKR.BEST ${getSkuDisplayName(unsanitizedLicense.SkuShortName, unsanitizedLicense.IsGovSku === 'true')}`}
+                            {`O'talk ${getSkuDisplayName(unsanitizedLicense.SkuShortName, unsanitizedLicense.IsGovSku === 'true')}`}
                         </div>
                     </div>
                     {viewPlansButton}
@@ -202,7 +202,7 @@ const EnterpriseEditionLeftPanel = ({
             <div className='EnterpriseEditionLeftPanel__Header'>
                 <div>
                     <div className='EnterpriseEditionLeftPanel__Title'>
-                        {`OKR.BEST ${skuName}`}
+                        {`O'talk ${skuName}`}
                         {isTrialLicense && (
                             <Tag
                                 text={formatMessage({
