@@ -50,11 +50,24 @@ spec을 만들고, spec-kit 파이프라인(plan → tasks → implement)을 따
   - 재발 방지 검사 `node i18n/scripts/check_rebrand.mjs`(`make -C server i18n-verify-all`에 포함)와
     예외 목록 [i18n/rebrand-exceptions.json](i18n/rebrand-exceptions.json)
 
+- **2차 리브랜딩(2026-12, [specs/036-otalk-links-en-brand](specs/036-otalk-links-en-brand/))**:
+  - 이용약관·개인정보·소개·도움말·문제 보고·앱 다운로드 기본값 8개를 O'talk 주소로 바꾸고,
+    운영 서버에 저장된 예전 기본값은 기동 때 이관한다(전환 절차는
+    [ops-switch.md](specs/036-otalk-links-en-brand/ops-switch.md))
+  - 웹앱·서버 화면과 번역의 mattermost.com 링크를 docs.okrbest.com·okr.best로 바꾸고, 예전 포크가 도메인만
+    바꿔 404가 된 `okr.best/pl/*` 링크를 바로잡았다(대응표
+    [link-map.json](specs/036-otalk-links-en-brand/link-map.json))
+  - en 문구(웹앱·서버)의 제품명을 O'talk으로 바꿨다. 라이선스 계약·HPNS·고객 포털 같은 Mattermost 고유 명칭은 남긴다
+  - 검사 확장: `check_rebrand.mjs`가 en 제품명과 화면·번역의 mattermost.com 링크까지 보고,
+    `node i18n/scripts/check_links.mjs`가 O'talk 링크를 실접속 확인한다(수동, CI 밖)
+
 아직 남은 것:
 
-- en 문구(웹앱 `OKR.BEST` 82건, `Mattermost` 다수)와 한국어·영어 외 언어 — 후속 spec
-- 메일의 mattermost.com 링크(앱 다운로드·마켓플레이스·영업 문의)와 지원 링크 기본값 — 5단계
-- 푸시 프록시 주소(`GenericNotificationServer`) — 5단계
+- 한국어·영어 외 언어(ja, zh 등)의 Mattermost 표기 — 업스트림 번역 갱신을 받는 파일이라 따로 판단한다
+- 앱 다운로드 전용 페이지 — 지금은 `https://okr.best/`로 임시 연결한다. 페이지가 생기면 `config.go` 기본값 3개와
+  `link-map.json`의 `decided` 항목을 바꾼다
+- 푸시 프록시 주소(`GenericNotificationServer`)와 시스템 콘솔 푸시 설정의 공식 앱 링크 — 모바일 푸시 인프라 결정 때 다룬다
+- e2e 스펙(Cypress·Playwright)에 남은 예전 영문 문구 — e2e를 돌릴 때 함께 고친다
 
 ## 0단계 — 브랜드 자산을 준비한다
 

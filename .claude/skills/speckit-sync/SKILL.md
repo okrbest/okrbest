@@ -128,6 +128,9 @@ okrbest는 mattermost/mattermost의 heavily-diverged 포크다. upstream 커밋�
 1. **품질 게이트** (constitution 원칙 I — 변경된 패키지만):
    - `server/` 변경 시: `cd server && make check-style` (+ 영향 패키지 `go test`)
    - `webapp/` 변경 시: `cd webapp && npm run check && npm run check-types` (+ 관련 `npm run test`)
+   - 문구·링크·메일 템플릿을 받은 경우: `node i18n/scripts/check_rebrand.mjs`(제품명·mattermost.com 링크, 오프라인)와
+     `node i18n/scripts/check_links.mjs`(okr.best·docs.okrbest.com 링크 실접속, 외부 사이트 상태에 따라 흔들려 CI 밖) 결과를 남긴다.
+     docs.okrbest.com의 `Redirect` 제목 페이지는 200이어도 `stub`으로 실패한다
    - 통과 증거를 보인 후에만 완료 선언 (verification-before-completion).
 2. **ledger 커밋 (sync 브랜치 위에서)**:
    ```bash
