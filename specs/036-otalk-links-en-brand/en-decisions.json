@@ -1,0 +1,2260 @@
+[
+  {
+    "surface": "webapp",
+    "key": "about.enterpriseEditionLearn",
+    "before": "Learn more about Mattermost {planName} at ",
+    "decision": "manual-rebrand",
+    "after": "Learn more about O'talk {planName} at ",
+    "reason": "the link after this sentence now opens okr.best",
+    "ko_fix": [
+      "Mattermost {planName}",
+      "O'talk {planName}"
+    ]
+  },
+  {
+    "surface": "webapp",
+    "key": "activity_log.sessionsDescription",
+    "before": "Sessions are created when you log in through a new browser on a device. Sessions let you use Mattermost without having to log in again for a time period specified by the system administrator. To end the session sooner, use the 'Log Out' button.",
+    "decision": "manual-rebrand",
+    "after": "Sessions are created when you log in through a new browser on a device. Sessions let you use O'talk without having to log in again for a time period specified by the system administrator. To end the session sooner, use the 'Log Out' button.",
+    "reason": "product the user signs in to; ko omits the name"
+  },
+  {
+    "surface": "webapp",
+    "key": "add_command.doneHelp",
+    "before": "Your slash command is set up. The following token will be sent in the outgoing payload. Please use it to verify the request came from your Mattermost team (details at <link>Slash Commands</link>).",
+    "decision": "manual-rebrand",
+    "after": "Your slash command is set up. The following token will be sent in the outgoing payload. Please use it to verify the request came from your O'talk team (details at <link>Slash Commands</link>).",
+    "reason": "the user's own workspace"
+  },
+  {
+    "surface": "webapp",
+    "key": "add_command.method.help",
+    "before": "Specify the type of request, either POST or GET, sent to the endpoint that Mattermost hits to reach your application.",
+    "decision": "rebrand",
+    "after": "Specify the type of request, either POST or GET, sent to the endpoint that O'talk hits to reach your application."
+  },
+  {
+    "surface": "webapp",
+    "key": "add_command.username.help",
+    "before": "(Optional) Specify the name to use when posting responses for this slash command. Usernames can be up to 22 characters, and contain lowercase letters, numbers, and the symbols \\\"-\\\", \\\"_\\\", and \\\".\\\". If left blank, your Mattermost username is used.",
+    "decision": "rebrand",
+    "after": "(Optional) Specify the name to use when posting responses for this slash command. Usernames can be up to 22 characters, and contain lowercase letters, numbers, and the symbols \\\"-\\\", \\\"_\\\", and \\\".\\\". If left blank, your O'talk username is used."
+  },
+  {
+    "surface": "webapp",
+    "key": "add_oauth_app.trusted.help",
+    "before": "If true, the OAuth 2.0 application is considered trusted by the Mattermost server and does not require the user to accept authorization. If false, a window opens to ask the user to accept or deny the authorization.",
+    "decision": "manual-rebrand",
+    "after": "If true, the OAuth 2.0 application is considered trusted by the O'talk server and does not require the user to accept authorization. If false, a window opens to ask the user to accept or deny the authorization.",
+    "reason": "the server the admin runs"
+  },
+  {
+    "surface": "webapp",
+    "key": "add_outgoing_webhook.doneHelp",
+    "before": "Your outgoing webhook is set up. The following token will be sent in the outgoing payload. Please use it to verify that the request came from your Mattermost team (details at <link>Outgoing Webhooks</link>).",
+    "decision": "manual-rebrand",
+    "after": "Your outgoing webhook is set up. The following token will be sent in the outgoing payload. Please use it to verify that the request came from your O'talk team (details at <link>Outgoing Webhooks</link>).",
+    "reason": "the user's own workspace"
+  },
+  {
+    "surface": "webapp",
+    "key": "adldap_upsell_banner.confirm.license_trial",
+    "before": "Welcome to your Mattermost Enterprise trial! It expires on {endDate}. You now have access to high-security Enterprise features, for free.",
+    "decision": "rebrand",
+    "after": "Welcome to your O'talk Enterprise trial! It expires on {endDate}. You now have access to high-security Enterprise features, for free."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.announcement_banner_feature_discovery.title",
+    "before": "Create custom announcement banners with Mattermost Professional",
+    "decision": "rebrand",
+    "after": "Create custom announcement banners with O'talk Professional"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.attribute_based_access_control_feature_discovery.desc",
+    "before": "Create policies containing access rules based on user attributes and apply them to channels and other resources within Mattermost.",
+    "decision": "rebrand",
+    "after": "Create policies containing access rules based on user attributes and apply them to channels and other resources within O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.attribute_based_access_control_feature_discovery.title",
+    "before": "Use attribute based access policies to control channel access with Mattermost Enterprise Advanced",
+    "decision": "rebrand",
+    "after": "Use attribute based access policies to control channel access with O'talk Enterprise Advanced"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.authentication.ldap.dn_and_filters.subtitle",
+    "before": "Tell Mattermost how to identify your users within LDAP",
+    "decision": "rebrand",
+    "after": "Tell O'talk how to identify your users within LDAP"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.billing.subscription.privateCloudCard.cloudEnterprise.description",
+    "before": "At Mattermost, we work with you and your organization to meet your needs throughout the product. If you're considering a wider rollout, talk to us.",
+    "decision": "rebrand",
+    "after": "At O'talk, we work with you and your organization to meet your needs throughout the product. If you're considering a wider rollout, talk to us."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.billing.subscription.privateCloudCard.cloudEnterprise.title",
+    "before": "Looking to rollout Mattermost for your entire organization? ",
+    "decision": "rebrand",
+    "after": "Looking to rollout O'talk for your entire organization? "
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.burn_on_read_feature_discovery.description",
+    "before": "With Mattermost Enterprise Advanced, users can send transient messages that are automatically deleted a fixed time after they are read by a recipient.",
+    "decision": "rebrand",
+    "after": "With O'talk Enterprise Advanced, users can send transient messages that are automatically deleted a fixed time after they are read by a recipient."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.cluster.enableDescription",
+    "before": "When true, Mattermost will run in High Availability mode. Please see <link>documentation</link> to learn more about configuring High Availability for Mattermost.",
+    "decision": "rebrand",
+    "after": "When true, O'talk will run in High Availability mode. Please see <link>documentation</link> to learn more about configuring High Availability for O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.cluster.should_not_change",
+    "before": "WARNING: These settings may not sync with the other servers in the cluster. High Availability inter-node communication will not start until you modify the config.json to be identical on all servers and restart Mattermost. Please see the <link>documentation</link> on how to add or remove a server from the cluster. If you are accessing the System Console through a load balancer and experiencing issues, please see the Troubleshooting Guide in our <link>documentation</link>.",
+    "decision": "rebrand",
+    "after": "WARNING: These settings may not sync with the other servers in the cluster. High Availability inter-node communication will not start until you modify the config.json to be identical on all servers and restart O'talk. Please see the <link>documentation</link> on how to add or remove a server from the cluster. If you are accessing the System Console through a load balancer and experiencing issues, please see the Troubleshooting Guide in our <link>documentation</link>."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.cluster.version_mismatch_warning",
+    "before": "WARNING: Multiple Mattermost versions have been detected in your HA cluster, or the running versions cannot be properly identified. Unless upgrading, ensure all nodes are on the same version and can communicate via Gossip to prevent platform issues.",
+    "decision": "rebrand",
+    "after": "WARNING: Multiple O'talk versions have been detected in your HA cluster, or the running versions cannot be properly identified. Unless upgrading, ensure all nodes are on the same version and can communicate via Gossip to prevent platform issues."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.compliance_export_feature_discovery.title",
+    "before": "Run compliance exports with Mattermost Enterprise",
+    "decision": "keep",
+    "after": "Run compliance exports with Mattermost Enterprise"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.compliance.enableDailyDesc",
+    "before": "When true, Mattermost will generate a daily compliance report.",
+    "decision": "rebrand",
+    "after": "When true, O'talk will generate a daily compliance report."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.compliance.enableDesc",
+    "before": "When true, Mattermost allows compliance reporting from the <strong>Compliance and Auditing</strong> tab. See <link>documentation</link> to learn more.",
+    "decision": "rebrand",
+    "after": "When true, O'talk allows compliance reporting from the <strong>Compliance and Auditing</strong> tab. See <link>documentation</link> to learn more."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.custom_terms_of_service_feature_discovery.copy",
+    "before": "Create your own terms of service that new users must accept before accessing your Mattermost instance on desktop, web, or mobile.",
+    "decision": "rebrand",
+    "after": "Create your own terms of service that new users must accept before accessing your O'talk instance on desktop, web, or mobile."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.custom_terms_of_service_feature_discovery.title",
+    "before": "Create custom terms of service with Mattermost Enterprise",
+    "decision": "rebrand",
+    "after": "Create custom terms of service with O'talk Enterprise"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.customization.appDownloadLinkTitle",
+    "before": "Mattermost Apps Download Page Link:",
+    "decision": "rebrand",
+    "after": "O'talk Apps Download Page Link:"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.customization.enablePermalinkPreviewsDesc",
+    "before": "When enabled, links to Mattermost messages will generate a preview for any users that have access to the original message. Please review our <link>documentation</link> for details.",
+    "decision": "rebrand",
+    "after": "When enabled, links to O'talk messages will generate a preview for any users that have access to the original message. Please review our <link>documentation</link> for details."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.customization.minimumDesktopAppVersionDesc",
+    "before": "Specify the minimum version of the Mattermost Desktop App required to connect to this server (e.g., 5.10.0). Users connecting with a Desktop App version below this minimum will be shown an update required page and will not be able to use the application until they update. Leave this field blank to allow all Desktop App versions to connect without restriction.",
+    "decision": "rebrand",
+    "after": "Specify the minimum version of the O'talk Desktop App required to connect to this server (e.g., 5.10.0). Users connecting with a Desktop App version below this minimum will be shown an update required page and will not be able to use the application until they update. Leave this field blank to allow all Desktop App versions to connect without restriction."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.customProfileAttribDesc",
+    "before": "(Optional) The attribute in the AD/LDAP server used to populate the {name} of users in Mattermost. When set, users cannot edit their {name}, since it is synchronized with the LDAP server. When left blank, users can set their {name} in <strong>Account Menu > Account Settings > Profile</strong>.",
+    "decision": "manual-rebrand",
+    "after": "(Optional) The attribute in the AD/LDAP server used to populate the {name} of users in O'talk. When set, users cannot edit their {name}, since it is synchronized with the LDAP server. When left blank, users can set their {name} in <strong>Account Menu > Account Settings > Profile</strong>.",
+    "reason": "users of this product"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.customProfileAttribDescSaml",
+    "before": "(Optional) The attribute in the SAML Assertion that will be used to populate the {name} of users in Mattermost.",
+    "decision": "rebrand",
+    "after": "(Optional) The attribute in the SAML Assertion that will be used to populate the {name} of users in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.data_retention_feature_discovery.title",
+    "before": "Create data retention schedules with Mattermost Enterprise",
+    "decision": "rebrand",
+    "after": "Create data retention schedules with O'talk Enterprise"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.elasticsearch.skipTLSVerificationDescription",
+    "before": "When true, Mattermost will not require the Elasticsearch certificate to be signed by a trusted Certificate Authority.",
+    "decision": "rebrand",
+    "after": "When true, O'talk will not require the Elasticsearch certificate to be signed by a trusted Certificate Authority."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.elasticsearch.testHelpText",
+    "before": "Tests if the Mattermost server can connect to the Elasticsearch server specified. Testing the connection only saves the configuration if the test is successful. A successful test will also re-initialize the client if you have started Elasticsearch after starting Mattermost. But this will not restart the workers. To do that, please toggle \"Enable Elasticsearch Indexing\".",
+    "decision": "rebrand",
+    "after": "Tests if the O'talk server can connect to the Elasticsearch server specified. Testing the connection only saves the configuration if the test is successful. A successful test will also re-initialize the client if you have started Elasticsearch after starting O'talk. But this will not restart the workers. To do that, please toggle \"Enable Elasticsearch Indexing\"."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.email.agreeHPNS",
+    "before": " I understand and accept the Mattermost Hosted Push Notification Service <linkTerms>Terms of Service</linkTerms> and <linkPrivacy>Privacy Policy</linkPrivacy>.",
+    "decision": "manual-keep",
+    "after": " I understand and accept the Mattermost Hosted Push Notification Service <linkTerms>Terms of Service</linkTerms> and <linkPrivacy>Privacy Policy</linkPrivacy>.",
+    "reason": "names Mattermost Hosted Push Notification Service (upstream-service)",
+    "ko_fix": [
+      "O'talk Hosted Push Notification Service",
+      "Mattermost Hosted Push Notification Service"
+    ]
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.email.allowEmailSignInDescription",
+    "before": "When true, Mattermost allows users to sign in using their email and password.",
+    "decision": "manual-rebrand",
+    "after": "When true, O'talk allows users to sign in using their email and password.",
+    "reason": "this product as the subject"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.email.allowSignupDescription",
+    "before": "When true, Mattermost allows account creation using email and password. This value should be false only when you want to limit sign up to a single sign-on service like AD/LDAP, SAML or GitLab.",
+    "decision": "manual-rebrand",
+    "after": "When true, O'talk allows account creation using email and password. This value should be false only when you want to limit sign up to a single sign-on service like AD/LDAP, SAML or GitLab.",
+    "reason": "this product as the subject"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.email.mtpnsHelp",
+    "before": "Download <linkIOS>O'talk iOS app</linkIOS> from iTunes. Download <linkAndroid>O'talk Android app</linkAndroid> from Google Play. Learn more about the <linkTPNS>Mattermost Test Push Notification Service</linkTPNS>.",
+    "decision": "manual-keep",
+    "after": "Download <linkIOS>O'talk iOS app</linkIOS> from iTunes. Download <linkAndroid>O'talk Android app</linkAndroid> from Google Play. Learn more about the <linkTPNS>Mattermost Test Push Notification Service</linkTPNS>.",
+    "reason": "names Mattermost Test Push Notification Service (upstream-service)"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.environment.notifications.contents.help",
+    "before": "**Send full message contents** - Sender name and channel are included in email notifications. **Send generic description with only sender name** - Only the name of the person who sent the message, with no information about channel name or message contents are included in email notifications. Typically used for compliance reasons if Mattermost contains confidential information and policy dictates it cannot be stored in email.",
+    "decision": "rebrand",
+    "after": "**Send full message contents** - Sender name and channel are included in email notifications. **Send generic description with only sender name** - Only the name of the person who sent the message, with no information about channel name or message contents are included in email notifications. Typically used for compliance reasons if O'talk contains confidential information and policy dictates it cannot be stored in email."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.environment.smtp.skipServerCertificateVerificationProductionWarning.text",
+    "before": "Mattermost will not validate the SMTP server's TLS certificate, exposing email delivery to man-in-the-middle attacks. Enable only while troubleshooting.",
+    "decision": "rebrand",
+    "after": "O'talk will not validate the SMTP server's TLS certificate, exposing email delivery to man-in-the-middle attacks. Enable only while troubleshooting."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.feature_discovery.trial-request.accept-terms",
+    "before": "By clicking <highlight>Start trial</highlight>, I agree to the <linkEvaluation>Mattermost Software and Services License Agreement</linkEvaluation>, <linkPrivacy>Privacy Policy</linkPrivacy> and receiving product emails.",
+    "decision": "keep",
+    "after": "By clicking <highlight>Start trial</highlight>, I agree to the <linkEvaluation>Mattermost Software and Services License Agreement</linkEvaluation>, <linkPrivacy>Privacy Policy</linkPrivacy> and receiving product emails."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.gitlab_feature_discovery.copy",
+    "before": "When you connect GitLab as your single sign-on provider, your team can access Mattermost without having to re-enter their GitLab credentials. Available only on Mattermost Professional and above.",
+    "decision": "rebrand",
+    "after": "When you connect GitLab as your single sign-on provider, your team can access O'talk without having to re-enter their GitLab credentials. Available only on O'talk Professional and above."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.gitlab_feature_discovery.title",
+    "before": "Integrate GitLab SSO with OpenID Connect in Mattermost Professional",
+    "decision": "rebrand",
+    "after": "Integrate GitLab SSO with OpenID Connect in O'talk Professional"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.google.EnableMarkdownDesc",
+    "before": "1. <linkLogin>Log in</linkLogin> to your Google account.\n2. Go to <linkConsole>https://console.developers.google.com</linkConsole>, click <strong>Credentials</strong> in the left hand sidebar and enter \"Mattermost - your-company-name\" as the <strong>Project Name</strong>, then click <strong>Create</strong>.\n3. Click the <strong>OAuth consent screen</strong> header and enter \"Mattermost\" as the <strong>Product name shown to users</strong>, then click <strong>Save</strong>.\n4. Under the <strong>Credentials</strong> header, click <strong>Create credentials</strong>, choose <strong>OAuth client ID</strong> and select <strong>Web Application</strong>.\n5. Under <strong>Restrictions</strong> and <strong>Authorized redirect URIs</strong> enter <strong>\"your-mattermost-url/signup/google/complete\"</strong> (example: http://localhost:8065/signup/google/complete). Click <strong>Create</strong>.\n6. Paste the <strong>Client ID</strong> and <strong>Client Secret</strong> to the fields below, then click <strong>Save</strong>.\n7. Go to the <linkAPI>Google People API</linkAPI> and click <strong>Enable</strong>.",
+    "decision": "rebrand",
+    "after": "1. <linkLogin>Log in</linkLogin> to your Google account.\n2. Go to <linkConsole>https://console.developers.google.com</linkConsole>, click <strong>Credentials</strong> in the left hand sidebar and enter \"O'talk - your-company-name\" as the <strong>Project Name</strong>, then click <strong>Create</strong>.\n3. Click the <strong>OAuth consent screen</strong> header and enter \"O'talk\" as the <strong>Product name shown to users</strong>, then click <strong>Save</strong>.\n4. Under the <strong>Credentials</strong> header, click <strong>Create credentials</strong>, choose <strong>OAuth client ID</strong> and select <strong>Web Application</strong>.\n5. Under <strong>Restrictions</strong> and <strong>Authorized redirect URIs</strong> enter <strong>\"your-mattermost-url/signup/google/complete\"</strong> (example: http://localhost:8065/signup/google/complete). Click <strong>Create</strong>.\n6. Paste the <strong>Client ID</strong> and <strong>Client Secret</strong> to the fields below, then click <strong>Save</strong>.\n7. Go to the <linkAPI>Google People API</linkAPI> and click <strong>Enable</strong>."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.google.EnableMarkdownDescOpenId",
+    "before": "1. <linkLogin>Log in</linkLogin> to your Google account.\n2. Go to <linkConsole>https://console.developers.google.com]</linkConsole>, click <strong>Credentials</strong> in the left hand side.\n 3. Under the <strong>Credentials</strong> header, click <strong>Create credentials</strong>, choose <strong>OAuth client ID</strong> and select <strong>Web Application</strong>.\n 4. Enter \"Mattermost - your-company-name\" as the <strong>Name</strong>.\n 5. Under <strong>Authorized redirect URIs</strong> enter <strong>\"your-mattermost-url/signup/google/complete\"</strong> (example: http://localhost:8065/signup/google/complete). Click <strong>Create</strong>.\n 6. Paste the <strong>Client ID</strong> and <strong>Client Secret</strong> to the fields below, then click <strong>Save</strong>.\n 7. Go to the <linkAPI>Google People API</linkAPI> and click <strong>Enable</strong>.",
+    "decision": "rebrand",
+    "after": "1. <linkLogin>Log in</linkLogin> to your Google account.\n2. Go to <linkConsole>https://console.developers.google.com]</linkConsole>, click <strong>Credentials</strong> in the left hand side.\n 3. Under the <strong>Credentials</strong> header, click <strong>Create credentials</strong>, choose <strong>OAuth client ID</strong> and select <strong>Web Application</strong>.\n 4. Enter \"O'talk - your-company-name\" as the <strong>Name</strong>.\n 5. Under <strong>Authorized redirect URIs</strong> enter <strong>\"your-mattermost-url/signup/google/complete\"</strong> (example: http://localhost:8065/signup/google/complete). Click <strong>Create</strong>.\n 6. Paste the <strong>Client ID</strong> and <strong>Client Secret</strong> to the fields below, then click <strong>Save</strong>.\n 7. Go to the <linkAPI>Google People API</linkAPI> and click <strong>Enable</strong>."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.group_settings.group_detail.groupUsersDescription",
+    "before": "Listing of users in Mattermost associated with this group.",
+    "decision": "rebrand",
+    "after": "Listing of users in O'talk associated with this group."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.group_settings.groups_list.mappingHeader",
+    "before": "Mattermost Linking",
+    "decision": "rebrand",
+    "after": "O'talk Linking"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.group_settings.ldapGroupsDescription",
+    "before": "Connect AD/LDAP and create groups in Mattermost. To get started, configure group attributes on the <link>AD/LDAP</link> configuration page.",
+    "decision": "rebrand",
+    "after": "Connect AD/LDAP and create groups in O'talk. To get started, configure group attributes on the <link>AD/LDAP</link> configuration page."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.groups_feature_discovery.title",
+    "before": "Synchronize your Active Directory/LDAP groups with Mattermost Enterprise",
+    "decision": "rebrand",
+    "after": "Synchronize your Active Directory/LDAP groups with O'talk Enterprise"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.guest_access_feature_discovery.title",
+    "before": "Enable guest accounts with Mattermost Professional",
+    "decision": "rebrand",
+    "after": "Enable guest accounts with O'talk Professional"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.guest_access.disableConfirmMessage",
+    "before": "Disabling guest access will revoke all current Guest Account sessions. Guests will no longer be able to login and new guests cannot be invited into Mattermost. Guest users will be marked as inactive in user lists. Enabling this feature will not reinstate previous guest accounts. Are you sure you wish to remove these users?",
+    "decision": "rebrand",
+    "after": "Disabling guest access will revoke all current Guest Account sessions. Guests will no longer be able to login and new guests cannot be invited into O'talk. Guest users will be marked as inactive in user lists. Enabling this feature will not reinstate previous guest accounts. Are you sure you wish to remove these users?"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.guest_access.disableMagicLinkConfirmMessage",
+    "before": "Disabling guest magic link access will revoke all current Guest Magic Link Account sessions. Those accounts will no longer be able to login and new guests cannot be invited into Mattermost as passwordless accounts. These accounts will be marked as inactive in user lists. Enabling this feature will not reinstate previous guest magic link accounts. Are you sure you wish to remove these users?",
+    "decision": "rebrand",
+    "after": "Disabling guest magic link access will revoke all current Guest Magic Link Account sessions. Those accounts will no longer be able to login and new guests cannot be invited into O'talk as passwordless accounts. These accounts will be marked as inactive in user lists. Enabling this feature will not reinstate previous guest magic link accounts. Are you sure you wish to remove these users?"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.guest_access.hideTagsDescription",
+    "before": "When true, the \"guest\" tag will not be shown next to the name of all guest users in the Mattermost chat interface.",
+    "decision": "rebrand",
+    "after": "When true, the \"guest\" tag will not be shown next to the name of all guest users in the O'talk chat interface."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.guest_access.mfaDescription",
+    "before": "When true, <link>multi-factor authentication</link> for guests is required for login. New guest users will be required to configure MFA on signup. Logged in guest users without MFA configured are redirected to the MFA setup page until configuration is complete.\n \nIf your system has guest users with login methods other than AD/LDAP and email, MFA must be enforced with the authentication provider outside of Mattermost.",
+    "decision": "rebrand",
+    "after": "When true, <link>multi-factor authentication</link> for guests is required for login. New guest users will be required to configure MFA on signup. Logged in guest users without MFA configured are redirected to the MFA setup page until configuration is complete.\n \nIf your system has guest users with login methods other than AD/LDAP and email, MFA must be enforced with the authentication provider outside of O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.image.amazonS3RegionDescription",
+    "before": "AWS region you selected when creating your S3 bucket. If no region is set, Mattermost attempts to get the appropriate region from AWS, or sets it to \"us-east-1\" if none found.",
+    "decision": "rebrand",
+    "after": "AWS region you selected when creating your S3 bucket. If no region is set, O'talk attempts to get the appropriate region from AWS, or sets it to \"us-east-1\" if none found."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.image.azureEndpointDescription",
+    "before": "Full Blob service URL, including scheme and storage account. Mattermost does not modify this URL, so the storage account must already be embedded in the hostname (vhost-style, e.g. \"https://acmemattermost.blob.core.chinacloudapi.cn/\") or in the path (path-style, e.g. \"http://localhost:10000/devstoreaccount1/\"). Shared-key auth signs against the host this URL points at, so make sure it actually serves the storage account named above.",
+    "decision": "rebrand",
+    "after": "Full Blob service URL, including scheme and storage account. O'talk does not modify this URL, so the storage account must already be embedded in the hostname (vhost-style, e.g. \"https://acmemattermost.blob.core.chinacloudapi.cn/\") or in the path (path-style, e.g. \"http://localhost:10000/devstoreaccount1/\"). Shared-key auth signs against the host this URL points at, so make sure it actually serves the storage account named above."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.intune_feature_discovery.description",
+    "before": "With Mattermost Enterprise Advanced, you can enable Microsoft Intune Mobile Application Management (MAM) to enforce App Protection Policies (APP) on Mattermost Mobile. Users sign in with Microsoft Entra ID (Azure AD), and Intune MAM applies data protection, selective wipe, and compliance policies on supported iOS devices.",
+    "decision": "keep",
+    "after": "With Mattermost Enterprise Advanced, you can enable Microsoft Intune Mobile Application Management (MAM) to enforce App Protection Policies (APP) on Mattermost Mobile. Users sign in with Microsoft Entra ID (Azure AD), and Intune MAM applies data protection, selective wipe, and compliance policies on supported iOS devices."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.intune.authServiceDescription",
+    "before": "Select how users authenticate into Mattermost.\n* **OpenID Connect** – Use when users sign in to Mattermost via Microsoft 365 / Entra ID using OIDC.\n* **SAML 2.0** – Use when users authenticate via a SAML provider that ultimately maps to Microsoft Entra ID.\nChoose the option that matches how your organization already authenticates users into Mattermost on other clients.",
+    "decision": "rebrand",
+    "after": "Select how users authenticate into O'talk.\n* **OpenID Connect** – Use when users sign in to O'talk via Microsoft 365 / Entra ID using OIDC.\n* **SAML 2.0** – Use when users authenticate via a SAML provider that ultimately maps to Microsoft Entra ID.\nChoose the option that matches how your organization already authenticates users into O'talk on other clients."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.intune.clientIdDescription",
+    "before": "The Application (Client) ID of your Intune MAM–enabled app registration in Microsoft Entra ID.\nThis is the client identifier that the Mattermost Mobile app uses to request MSAL tokens for Intune MAM enrollment and policy evaluation.",
+    "decision": "rebrand",
+    "after": "The Application (Client) ID of your Intune MAM–enabled app registration in Microsoft Entra ID.\nThis is the client identifier that the O'talk Mobile app uses to request MSAL tokens for Intune MAM enrollment and policy evaluation."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.intune.enableDescription",
+    "before": "When enabled, Mattermost Mobile uses Microsoft Entra ID (Azure AD) for app authentication and policy enforcement. Users authenticate using MSAL tokens, and Intune MAM policies (App Protection Policies) are applied to protect corporate data.",
+    "decision": "rebrand",
+    "after": "When enabled, O'talk Mobile uses Microsoft Entra ID (Azure AD) for app authentication and policy enforcement. Users authenticate using MSAL tokens, and Intune MAM policies (App Protection Policies) are applied to protect corporate data."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.intune.tenantIdDescription",
+    "before": "The Microsoft Entra ID (Azure AD) Tenant ID (also called the Directory ID).\nThis is the globally unique identifier that represents your organization in Microsoft Entra ID.\nMattermost uses this ID to validate tokens issued for Intune MAM.",
+    "decision": "rebrand",
+    "after": "The Microsoft Entra ID (Azure AD) Tenant ID (also called the Directory ID).\nThis is the globally unique identifier that represents your organization in Microsoft Entra ID.\nO'talk uses this ID to validate tokens issued for Intune MAM."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap_feature_discovery.copy",
+    "before": "When you connect Mattermost with your organization's Active Directory/LDAP, users can log in without having to create new usernames and passwords.",
+    "decision": "rebrand",
+    "after": "When you connect O'talk with your organization's Active Directory/LDAP, users can log in without having to create new usernames and passwords."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap_feature_discovery.title",
+    "before": "Integrate Active Directory/LDAP with Mattermost Professional",
+    "decision": "rebrand",
+    "after": "Integrate Active Directory/LDAP with O'talk Professional"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.adminFilterFilterDescHover",
+    "before": "The users selected by the query will have access to your Mattermost server as System Admins. By default, System Admins have complete access to the Mattermost System Console. Existing members that are identified by this attribute will be promoted from member to System Admin upon next login. The next login is based upon Session lengths set in System Console > Session Lengths. It is highly recommended to manually demote users to members in System Console > User Management to ensure access is restricted immediately.\n \nNote: If this filter is removed/changed, System Admins that were promoted via this filter will be demoted to members and will not retain access to the System Console. When this filter is not in use, System Admins can be manually promoted/demoted in System Console > User Management.",
+    "decision": "rebrand",
+    "after": "The users selected by the query will have access to your O'talk server as System Admins. By default, System Admins have complete access to the O'talk System Console. Existing members that are identified by this attribute will be promoted from member to System Admin upon next login. The next login is based upon Session lengths set in System Console > Session Lengths. It is highly recommended to manually demote users to members in System Console > User Management to ensure access is restricted immediately.\n \nNote: If this filter is removed/changed, System Admins that were promoted via this filter will be demoted to members and will not retain access to the System Console. When this filter is not in use, System Admins can be manually promoted/demoted in System Console > User Management."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.baseDesc",
+    "before": "The Base DN is the Distinguished Name of the location where Mattermost should start its search for user and group objects in the AD/LDAP tree.",
+    "decision": "rebrand",
+    "after": "The Base DN is the Distinguished Name of the location where O'talk should start its search for user and group objects in the AD/LDAP tree."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.bindUserDescHover",
+    "before": "This should typically be an account created specifically for use with Mattermost. It should have access limited to read the portion of the AD/LDAP tree specified in the Base DN field.",
+    "decision": "rebrand",
+    "after": "This should typically be an account created specifically for use with O'talk. It should have access limited to read the portion of the AD/LDAP tree specified in the Base DN field."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.emailAttrDesc",
+    "before": "The attribute in the AD/LDAP server used to populate the email address field in Mattermost.",
+    "decision": "rebrand",
+    "after": "The attribute in the AD/LDAP server used to populate the email address field in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.enableDesc",
+    "before": "When true, Mattermost allows login using AD/LDAP",
+    "decision": "manual-rebrand",
+    "after": "When true, O'talk allows login using AD/LDAP",
+    "reason": "this product as the subject"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.enableSyncDesc",
+    "before": "When true, Mattermost periodically synchronizes users from AD/LDAP. When false, user attributes are updated from AD/LDAP during user login only.",
+    "decision": "rebrand",
+    "after": "When true, O'talk periodically synchronizes users from AD/LDAP. When false, user attributes are updated from AD/LDAP during user login only."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.firstnameAttrDesc",
+    "before": "(Optional) The attribute in the AD/LDAP server used to populate the first name of users in Mattermost.",
+    "decision": "rebrand",
+    "after": "(Optional) The attribute in the AD/LDAP server used to populate the first name of users in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.groupFilterFilterDescHover",
+    "before": "Only the groups selected by the query will be available to Mattermost.",
+    "decision": "rebrand",
+    "after": "Only the groups selected by the query will be available to O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.guestFilterFilterDescHover",
+    "before": "Only the users selected by the query will be able to access Mattermost as Guests. Guests are prevented from accessing teams or channels upon logging in until they are assigned a team and at least one channel.\n \nNote: If this filter is removed/changed, active guests will not be promoted to a member and will retain their Guest role. Guests can be promoted in System Console > User Management. Existing members that are identified by this attribute as a guest will be demoted from a member to a guest when they are asked to log in next. The next login is based upon Session lengths set in System Console > Session Lengths. It is highly recommended to manually demote users to guests in System Console > User Management to ensure access is restricted immediately.",
+    "decision": "rebrand",
+    "after": "Only the users selected by the query will be able to access O'talk as Guests. Guests are prevented from accessing teams or channels upon logging in until they are assigned a team and at least one channel.\n \nNote: If this filter is removed/changed, active guests will not be promoted to a member and will retain their Guest role. Guests can be promoted in System Console > User Management. Existing members that are identified by this attribute as a guest will be demoted from a member to a guest when they are asked to log in next. The next login is based upon Session lengths set in System Console > Session Lengths. It is highly recommended to manually demote users to guests in System Console > User Management to ensure access is restricted immediately."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.idAttrDesc",
+    "before": "The attribute in the AD/LDAP server used as a unique identifier in Mattermost. If you need to change this field after users have already logged in, use the <link>mattermost ldap idmigrate</link> CLI tool.",
+    "decision": "rebrand",
+    "after": "The attribute in the AD/LDAP server used as a unique identifier in O'talk. If you need to change this field after users have already logged in, use the <link>mattermost ldap idmigrate</link> CLI tool."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.idAttrDescHover",
+    "before": "It should be an AD/LDAP attribute with a value that does not change such as uid for LDAP or objectGUID for Active Directory. If a user's ID Attribute changes, it will create a new Mattermost account unassociated with their old one.",
+    "decision": "rebrand",
+    "after": "It should be an AD/LDAP attribute with a value that does not change such as uid for LDAP or objectGUID for Active Directory. If a user's ID Attribute changes, it will create a new O'talk account unassociated with their old one."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.lastnameAttrDesc",
+    "before": "(Optional) The attribute in the AD/LDAP server used to populate the last name of users in Mattermost.",
+    "decision": "rebrand",
+    "after": "(Optional) The attribute in the AD/LDAP server used to populate the last name of users in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.loginAttrDesc",
+    "before": "The attribute in the AD/LDAP server used to log in to Mattermost.",
+    "decision": "rebrand",
+    "after": "The attribute in the AD/LDAP server used to log in to O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.maximumLoginAttemptsDesc",
+    "before": "The maximum number of login attempts before the Mattermost account is locked.",
+    "decision": "rebrand",
+    "after": "The maximum number of login attempts before the O'talk account is locked."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.maximumLoginAttemptsDescHover",
+    "before": "You can unlock the account in system console on the users page. Setting this value lower than your LDAP maximum login attempts ensures that the users won't be locked out of your LDAP server because of failed login attempts in Mattermost.",
+    "decision": "rebrand",
+    "after": "You can unlock the account in system console on the users page. Setting this value lower than your LDAP maximum login attempts ensures that the users won't be locked out of your LDAP server because of failed login attempts in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.maxPageSizeHelpText",
+    "before": "The maximum number of users the Mattermost server will request from the AD/LDAP server at one time. 0 is unlimited.",
+    "decision": "rebrand",
+    "after": "The maximum number of users the O'talk server will request from the AD/LDAP server at one time. 0 is unlimited."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.nicknameAttrDesc",
+    "before": "(Optional) The attribute in the AD/LDAP server used to populate the nickname of users in Mattermost.",
+    "decision": "rebrand",
+    "after": "(Optional) The attribute in the AD/LDAP server used to populate the nickname of users in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.pictureAttrDesc",
+    "before": "(Optional) The attribute in the AD/LDAP server used to populate the profile picture in Mattermost.",
+    "decision": "rebrand",
+    "after": "(Optional) The attribute in the AD/LDAP server used to populate the profile picture in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.portDesc",
+    "before": "The port Mattermost will use to connect to the AD/LDAP server. Default is 389.",
+    "decision": "rebrand",
+    "after": "The port O'talk will use to connect to the AD/LDAP server. Default is 389."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.positionAttrDesc",
+    "before": "(Optional) The attribute in the AD/LDAP server used to populate the position field in Mattermost.",
+    "decision": "rebrand",
+    "after": "(Optional) The attribute in the AD/LDAP server used to populate the position field in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.skipCertificateVerificationProductionWarning.text",
+    "before": "Mattermost will not validate the AD/LDAP server's TLS certificate, exposing the connection to man-in-the-middle attacks. Enable only while troubleshooting in non-production environments.",
+    "decision": "rebrand",
+    "after": "O'talk will not validate the AD/LDAP server's TLS certificate, exposing the connection to man-in-the-middle attacks. Enable only while troubleshooting in non-production environments."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.syncIntervalHelpText",
+    "before": "AD/LDAP Synchronization updates Mattermost user information to reflect updates on the AD/LDAP server. For example, when a user's name changes on the AD/LDAP server, the change updates in Mattermost when synchronization is performed. Accounts removed from or disabled in the AD/LDAP server have their Mattermost accounts set to \"Inactive\" and have their account sessions revoked. Mattermost performs synchronization on the interval entered. For example, if 60 is entered, Mattermost synchronizes every 60 minutes.",
+    "decision": "rebrand",
+    "after": "AD/LDAP Synchronization updates O'talk user information to reflect updates on the AD/LDAP server. For example, when a user's name changes on the AD/LDAP server, the change updates in O'talk when synchronization is performed. Accounts removed from or disabled in the AD/LDAP server have their O'talk accounts set to \"Inactive\" and have their account sessions revoked. O'talk performs synchronization on the interval entered. For example, if 60 is entered, O'talk synchronizes every 60 minutes."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.testHelpText",
+    "before": "Tests if the Mattermost server can connect to the AD/LDAP server specified. Please review \"System Console > Logs\" and <link>documentation</link> to troubleshoot errors.",
+    "decision": "rebrand",
+    "after": "Tests if the O'talk server can connect to the AD/LDAP server specified. Please review \"System Console > Logs\" and <link>documentation</link> to troubleshoot errors."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.userFilterDescHover",
+    "before": "Only the users selected by the query will be able to access Mattermost.",
+    "decision": "rebrand",
+    "after": "Only the users selected by the query will be able to access O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.ldap.usernameAttrDesc",
+    "before": "The attribute in the AD/LDAP server used to populate the username field in Mattermost.",
+    "decision": "rebrand",
+    "after": "The attribute in the AD/LDAP server used to populate the username field in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.license.diff.banner.downgrade_advanced_to_enterprise.description",
+    "before": "You will lose access to Mattermost Enterprise Advanced features, including Zero Trust security, sensitive information controls, and mobile security hardening.",
+    "decision": "rebrand",
+    "after": "You will lose access to O'talk Enterprise Advanced features, including Zero Trust security, sensitive information controls, and mobile security hardening."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.license.diff.banner.entry_to_advanced.description",
+    "before": "Mattermost Enterprise Advanced includes all Enterprise features, unlocks unlimited message history, and adds exclusive capabilities like Zero Trust security, sensitive information controls, and mobile security hardening for mission-critical operations.",
+    "decision": "rebrand",
+    "after": "O'talk Enterprise Advanced includes all Enterprise features, unlocks unlimited message history, and adds exclusive capabilities like Zero Trust security, sensitive information controls, and mobile security hardening for mission-critical operations."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.license.diff.banner.entry_to_enterprise.description",
+    "before": "Mattermost Enterprise includes unlimited message history and adds enterprise-grade scale, compliance, and administration capabilities. Some features in Mattermost Entry are not included in Enterprise.",
+    "decision": "rebrand",
+    "after": "O'talk Enterprise includes unlimited message history and adds enterprise-grade scale, compliance, and administration capabilities. Some features in O'talk Entry are not included in Enterprise."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.license.diff.banner.entry_to_professional.description",
+    "before": "Mattermost Professional adds paid-tier capabilities such as unlimited message history. Some features in Mattermost Entry are not included in Professional (see plan differences).",
+    "decision": "rebrand",
+    "after": "O'talk Professional adds paid-tier capabilities such as unlimited message history. Some features in O'talk Entry are not included in Professional (see plan differences)."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.license.diff.banner.upgrade_enterprise_to_advanced.description",
+    "before": "Mattermost Enterprise Advanced includes all Enterprise features, plus Zero Trust security, sensitive information controls, and mobile security hardening for mission-critical operations.",
+    "decision": "rebrand",
+    "after": "O'talk Enterprise Advanced includes all Enterprise features, plus Zero Trust security, sensitive information controls, and mobile security hardening for mission-critical operations."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.license.diff.banner.upgrade_professional_to_advanced.description",
+    "before": "Mattermost Enterprise Advanced includes all Professional and Enterprise features — enterprise scale, advanced compliance and administration — plus Zero Trust security, sensitive information controls, and mobile security hardening for mission-critical operations.",
+    "decision": "rebrand",
+    "after": "O'talk Enterprise Advanced includes all Professional and Enterprise features — enterprise scale, advanced compliance and administration — plus Zero Trust security, sensitive information controls, and mobile security hardening for mission-critical operations."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.license.diff.banner.upgrade_professional_to_enterprise.description",
+    "before": "Mattermost Enterprise includes all features available in Mattermost Professional, plus enterprise scale and high availability, advanced compliance and administration features, and enterprise support options.",
+    "decision": "rebrand",
+    "after": "O'talk Enterprise includes all features available in O'talk Professional, plus enterprise scale and high availability, advanced compliance and administration features, and enterprise support options."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.license.keyRemove",
+    "before": "Remove license and downgrade to Mattermost Free",
+    "decision": "rebrand",
+    "after": "Remove license and downgrade to O'talk Free"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.license.keyRemoveEntry",
+    "before": "Remove license and downgrade to Mattermost Entry",
+    "decision": "manual-rebrand",
+    "after": "Remove license and downgrade to O'talk Entry",
+    "reason": "plan name follows the O'talk plan names; ko mistranslated Mattermost as 가장 중요한",
+    "ko_fix": [
+      "가장 중요한 항목으로",
+      "O'talk Entry로"
+    ]
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.license.trial-request.accept-terms",
+    "before": "By clicking <strong>Start trial</strong>, I agree to the <linkEvaluation>Mattermost Software and Services License Agreement</linkEvaluation>, <linkPrivacy>Privacy Policy</linkPrivacy>, and receiving product emails.",
+    "decision": "manual-keep",
+    "after": "By clicking <strong>Start trial</strong>, I agree to the <linkEvaluation>Mattermost Software and Services License Agreement</linkEvaluation>, <linkPrivacy>Privacy Policy</linkPrivacy>, and receiving product emails.",
+    "reason": "names Mattermost Software and Services License Agreement (license-agreement)",
+    "ko_fix": [
+      "O'talk 소프트웨어 및 서비스 라이선스 계약",
+      "Mattermost 소프트웨어 및 서비스 라이선스 계약"
+    ]
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.license.trial-request.title",
+    "before": "Experience all that Mattermost Enterprise Advanced has to offer with a free trial for the next 30 days. No obligation to buy and no credit card required. ",
+    "decision": "rebrand",
+    "after": "Experience all that O'talk Enterprise Advanced has to offer with a free trial for the next 30 days. No obligation to buy and no credit card required. "
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.license.trialCard.licenseExpiring",
+    "before": "You’re currently on a free trial of our Mattermost {licenseType}.",
+    "decision": "rebrand",
+    "after": "You’re currently on a free trial of our O'talk {licenseType}."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.manage_roles.postAllPublicRole",
+    "before": "Access to post to all Mattermost public channels.",
+    "decision": "rebrand",
+    "after": "Access to post to all O'talk public channels."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.manage_roles.postAllRole",
+    "before": "Access to post to all Mattermost channels including direct messages.",
+    "decision": "rebrand",
+    "after": "Access to post to all O'talk channels including direct messages."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.manage_tokens.userAccessTokensDescription",
+    "before": "Personal access tokens function similarly to session tokens and can be used by integrations to <linkAuthentication>interact with this Mattermost server</linkAuthentication>. Tokens are disabled if the user is deactivated. Learn more about <linkPersonalAccessTokens>personal access tokens</linkPersonalAccessTokens>.",
+    "decision": "rebrand",
+    "after": "Personal access tokens function similarly to session tokens and can be used by integrations to <linkAuthentication>interact with this O'talk server</linkAuthentication>. Tokens are disabled if the user is deactivated. Learn more about <linkPersonalAccessTokens>personal access tokens</linkPersonalAccessTokens>."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.mobile_security_feature_discovery.title",
+    "before": "Enhance mobile app security with Mattermost Enterprise",
+    "decision": "rebrand",
+    "after": "Enhance mobile app security with O'talk Enterprise"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.mobileSecurity.ephemeralMode_feature_discovery.description",
+    "before": "With Mattermost Enterprise Advanced, you can enable Mobile Ephemeral Mode to enforce data persistence policies on mobile devices. Configure disconnection timeouts, offline data retention, and automatic cache cleanup.",
+    "decision": "rebrand",
+    "after": "With O'talk Enterprise Advanced, you can enable Mobile Ephemeral Mode to enforce data persistence policies on mobile devices. Configure disconnection timeouts, offline data retention, and automatic cache cleanup."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.notices.enableSecurityFixAlertDescription",
+    "before": "When enabled, the server checks Mattermost daily for security bulletins and requests the latest Mattermost release from GitHub to report whether it is out of date. System Admins are emailed relevant bulletins when SMTP is configured. When disabled, the server makes neither request.",
+    "decision": "keep",
+    "after": "When enabled, the server checks Mattermost daily for security bulletins and requests the latest Mattermost release from GitHub to report whether it is out of date. System Admins are emailed relevant bulletins when SMTP is configured. When disabled, the server makes neither request."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.oauth.dcrDescription",
+    "before": "When true, external applications can dynamically register as OAuth 2.0 clients with Mattermost. Only enable this if you need third-party applications to register OAuth clients programmatically.",
+    "decision": "rebrand",
+    "after": "When true, external applications can dynamically register as OAuth 2.0 clients with O'talk. Only enable this if you need third-party applications to register OAuth clients programmatically."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.office365.EnableMarkdownDesc",
+    "before": "1. <linkLogin>Log in</linkLogin> to your Microsoft account. \n2. In Microsoft, go to <strong>Applications</strong> and <strong>App Registrations</strong> in the left pane.\n3. Select <strong>New registration</strong>, then enter \"Mattermost - your-company-name\" as the <strong>Application Name</strong>. \n4. Under <strong>Redirect URI</strong>, select <strong>Web</strong>, and enter \"your-mattermost-url/signup/office365/complete\" as the <strong>Redirect URI</strong>. Select <strong>Register</strong>.\n5. Copy the Microsoft <strong>Application (client) ID</strong> value, and paste it below as the <strong>Client ID</strong> value. \n6. Copy the Microsoft <strong>Directory (tenant) ID</strong> value, and paste it below as the <strong>Directory (tenant) ID</strong> value. \n7. In Microsoft, create a new client secret. Copy the resulting client secret value, and paste it below as the <strong>Client Secret</strong> value. Select <strong>Save</strong>.",
+    "decision": "rebrand",
+    "after": "1. <linkLogin>Log in</linkLogin> to your Microsoft account. \n2. In Microsoft, go to <strong>Applications</strong> and <strong>App Registrations</strong> in the left pane.\n3. Select <strong>New registration</strong>, then enter \"O'talk - your-company-name\" as the <strong>Application Name</strong>. \n4. Under <strong>Redirect URI</strong>, select <strong>Web</strong>, and enter \"your-mattermost-url/signup/office365/complete\" as the <strong>Redirect URI</strong>. Select <strong>Register</strong>.\n5. Copy the Microsoft <strong>Application (client) ID</strong> value, and paste it below as the <strong>Client ID</strong> value. \n6. Copy the Microsoft <strong>Directory (tenant) ID</strong> value, and paste it below as the <strong>Directory (tenant) ID</strong> value. \n7. In Microsoft, create a new client secret. Copy the resulting client secret value, and paste it below as the <strong>Client Secret</strong> value. Select <strong>Save</strong>."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.openid_feature_discovery.title",
+    "before": "Integrate OpenID Connect with Mattermost Professional",
+    "decision": "rebrand",
+    "after": "Integrate OpenID Connect with O'talk Professional"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.openid.usePreferredUsernameDescription",
+    "before": "When true, use the `preferred_username` claim as the Mattermost username for the user. The scope must include `profile` and `openid` to use this feature.",
+    "decision": "rebrand",
+    "after": "When true, use the `preferred_username` claim as the O'talk username for the user. The scope must include `profile` and `openid` to use this feature."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.permissions.sysconsole_section_authentication.description",
+    "before": "Review the configuration around how users can signup and access Mattermost.",
+    "decision": "rebrand",
+    "after": "Review the configuration around how users can signup and access O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.plugin.addOn.notLicensedWarning",
+    "before": "This plugin is a licensed add-on. Your license does not include it, so it cannot be enabled. Contact your Mattermost account team to purchase it.",
+    "decision": "keep",
+    "after": "This plugin is a licensed add-on. Your license does not include it, so it cannot be enabled. Contact your Mattermost account team to purchase it."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.plugin.uploadDesc",
+    "before": "Upload a plugin for your Mattermost server. See <link>documentation</link> to learn more.",
+    "decision": "rebrand",
+    "after": "Upload a plugin for your O'talk server. See <link>documentation</link> to learn more."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.reporting.workspace_optimization.configuration.file_storage.description",
+    "before": "Check your file storage settings to ensure your Mattermost workspace has access to the configured file storage.",
+    "decision": "rebrand",
+    "after": "Check your file storage settings to ensure your O'talk workspace has access to the configured file storage."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.reporting.workspace_optimization.configuration.root_status.description",
+    "before": "Running Mattermost as root is not recommended. Please use a non-root user.",
+    "decision": "rebrand",
+    "after": "Running O'talk as root is not recommended. Please use a non-root user."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.reporting.workspace_optimization.configuration.root_status.title",
+    "before": "Mattermost is running as root",
+    "decision": "rebrand",
+    "after": "O'talk is running as root"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.reporting.workspace_optimization.ease_of_management.description",
+    "before": "Make it easier to manage your Mattermost workspace.",
+    "decision": "rebrand",
+    "after": "Make it easier to manage your O'talk workspace."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.reporting.workspace_optimization.overall_workspace_score_description",
+    "before": "Stay on top of optimizing your Mattermost workspace by reviewing your overall score below based on our recommended indicators of health and growth. Ensure your workspace is running smoothly so your users can get the most out of Mattermost.",
+    "decision": "rebrand",
+    "after": "Stay on top of optimizing your O'talk workspace by reviewing your overall score below based on our recommended indicators of health and growth. Ensure your workspace is running smoothly so your users can get the most out of O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml_feature_discovery.copy",
+    "before": "When you connect Mattermost with your organization's single sign-on provider, users can access Mattermost without having to re-enter their credentials.",
+    "decision": "rebrand",
+    "after": "When you connect O'talk with your organization's single sign-on provider, users can access O'talk without having to re-enter their credentials."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml_feature_discovery.title",
+    "before": "Integrate SAML 2.0 with Mattermost Professional",
+    "decision": "rebrand",
+    "after": "Integrate SAML 2.0 with O'talk Professional"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.adminAttrDesc",
+    "before": "(Optional) The attribute in the SAML Assertion for designating System Admins. The users selected by the query will have access to your Mattermost server as System Admins. By default, System Admins have complete access to the Mattermost System Console. Existing members that are identified by this attribute will be promoted from member to System Admin upon next login. The next login is based upon Session lengths set in **System Console > Session Lengths.** It is highly recommended to manually demote users to members in **System Console > User Management** to ensure access is restricted immediately. Note: If this filter is removed/changed, System Admins that were promoted via this filter will be demoted to members and will not retain access to the System Console. When this filter is not in use, System Admins can be manually promoted/demoted in **System Console > User Management**.",
+    "decision": "rebrand",
+    "after": "(Optional) The attribute in the SAML Assertion for designating System Admins. The users selected by the query will have access to your O'talk server as System Admins. By default, System Admins have complete access to the O'talk System Console. Existing members that are identified by this attribute will be promoted from member to System Admin upon next login. The next login is based upon Session lengths set in **System Console > Session Lengths.** It is highly recommended to manually demote users to members in **System Console > User Management** to ensure access is restricted immediately. Note: If this filter is removed/changed, System Admins that were promoted via this filter will be demoted to members and will not retain access to the System Console. When this filter is not in use, System Admins can be manually promoted/demoted in **System Console > User Management**."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.emailAttrDesc",
+    "before": "The attribute in the SAML Assertion that will be used to populate the email addresses of users in Mattermost.",
+    "decision": "rebrand",
+    "after": "The attribute in the SAML Assertion that will be used to populate the email addresses of users in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.enableDescription",
+    "before": "When true, Mattermost allows login using SAML 2.0. Please see <link>documentation</link> to learn more about configuring SAML for Mattermost.",
+    "decision": "rebrand",
+    "after": "When true, O'talk allows login using SAML 2.0. Please see <link>documentation</link> to learn more about configuring SAML for O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.enableSyncWithLdapDescription",
+    "before": "When true, Mattermost periodically synchronizes SAML user attributes, including user deactivation and removal, from AD/LDAP. Enable and configure synchronization settings at <strong>Authentication > AD/LDAP</strong>. When false, user attributes are updated from SAML during user login. See <link>documentation</link> to learn more.",
+    "decision": "rebrand",
+    "after": "When true, O'talk periodically synchronizes SAML user attributes, including user deactivation and removal, from AD/LDAP. Enable and configure synchronization settings at <strong>Authentication > AD/LDAP</strong>. When false, user attributes are updated from SAML during user login. See <link>documentation</link> to learn more."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.enableSyncWithLdapIncludeAuthDescription",
+    "before": "When true, Mattermost will override the SAML ID attribute with the AD/LDAP ID attribute if configured or override the SAML Email attribute with the AD/LDAP Email attribute if SAML ID attribute is not present. This will allow you to automatically migrate users from Email binding to ID binding to prevent creation of new users when an email address changes for a user. Moving from true to false will remove the override from happening. <strong>Note:</strong> SAML IDs must match the LDAP IDs to prevent disabling of user accounts. Please review <link>documentation</link> for more information.",
+    "decision": "rebrand",
+    "after": "When true, O'talk will override the SAML ID attribute with the AD/LDAP ID attribute if configured or override the SAML Email attribute with the AD/LDAP Email attribute if SAML ID attribute is not present. This will allow you to automatically migrate users from Email binding to ID binding to prevent creation of new users when an email address changes for a user. Moving from true to false will remove the override from happening. <strong>Note:</strong> SAML IDs must match the LDAP IDs to prevent disabling of user accounts. Please review <link>documentation</link> for more information."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.encryptDescription",
+    "before": "When false, Mattermost will not decrypt SAML Assertions encrypted with your Service Provider Public Certificate. Disabling encryption is not recommended for production environments.",
+    "decision": "rebrand",
+    "after": "When false, O'talk will not decrypt SAML Assertions encrypted with your Service Provider Public Certificate. Disabling encryption is not recommended for production environments."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.firstnameAttrDesc",
+    "before": "(Optional) The attribute in the SAML Assertion that will be used to populate the first name of users in Mattermost.",
+    "decision": "rebrand",
+    "after": "(Optional) The attribute in the SAML Assertion that will be used to populate the first name of users in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.guestAttrDesc",
+    "before": "(Optional) Requires Guest Access to be enabled before being applied. The attribute in the SAML Assertion that will be used to apply a guest role to users in Mattermost. Guests are prevented from accessing teams or channels upon logging in until they are assigned a team and at least one channel. Note: If this attribute is removed/changed from your guest user in SAML and the user is still active, they will not be promoted to a member and will retain their Guest role. Guests can be promoted in **System Console > User Management**. Existing members that are identified by this attribute as a guest will be demoted from a member to a guest when they are asked to log in next. The next login is based upon Session lengths set in **System Console > Session Lengths**. It is highly recommended to manually demote users to guests in **System Console > User Management** to ensure access is restricted immediately.",
+    "decision": "rebrand",
+    "after": "(Optional) Requires Guest Access to be enabled before being applied. The attribute in the SAML Assertion that will be used to apply a guest role to users in O'talk. Guests are prevented from accessing teams or channels upon logging in until they are assigned a team and at least one channel. Note: If this attribute is removed/changed from your guest user in SAML and the user is still active, they will not be promoted to a member and will retain their Guest role. Guests can be promoted in **System Console > User Management**. Existing members that are identified by this attribute as a guest will be demoted from a member to a guest when they are asked to log in next. The next login is based upon Session lengths set in **System Console > Session Lengths**. It is highly recommended to manually demote users to guests in **System Console > User Management** to ensure access is restricted immediately."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.idAttrDesc",
+    "before": "(Optional) The attribute in the SAML Assertion that will be used to bind users from SAML to users in Mattermost.",
+    "decision": "rebrand",
+    "after": "(Optional) The attribute in the SAML Assertion that will be used to bind users from SAML to users in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.idpUrlDesc",
+    "before": "The URL where Mattermost sends a SAML request to start login sequence.",
+    "decision": "rebrand",
+    "after": "The URL where O'talk sends a SAML request to start login sequence."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.ignoreGuestsLdapSyncDesc",
+    "before": "When true, Mattermost will ignore Guest Users who are identified by the Guest Attribute, when synchronizing with AD/LDAP for user deactivation and removal and Guest deactivation will need to be managed manually via System Console > Users.",
+    "decision": "rebrand",
+    "after": "When true, O'talk will ignore Guest Users who are identified by the Guest Attribute, when synchronizing with AD/LDAP for user deactivation and removal and Guest deactivation will need to be managed manually via System Console > Users."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.lastnameAttrDesc",
+    "before": "(Optional) The attribute in the SAML Assertion that will be used to populate the last name of users in Mattermost.",
+    "decision": "rebrand",
+    "after": "(Optional) The attribute in the SAML Assertion that will be used to populate the last name of users in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.localeAttrDesc",
+    "before": "(Optional) The attribute in the SAML Assertion that will be used to populate the language of users in Mattermost.",
+    "decision": "rebrand",
+    "after": "(Optional) The attribute in the SAML Assertion that will be used to populate the language of users in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.nicknameAttrDesc",
+    "before": "(Optional) The attribute in the SAML Assertion that will be used to populate the nickname of users in Mattermost.",
+    "decision": "rebrand",
+    "after": "(Optional) The attribute in the SAML Assertion that will be used to populate the nickname of users in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.positionAttrDesc",
+    "before": "(Optional) The attribute in the SAML Assertion that will be used to populate the position of users in Mattermost.",
+    "decision": "rebrand",
+    "after": "(Optional) The attribute in the SAML Assertion that will be used to populate the position of users in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.publicCertificateFileDesc",
+    "before": "The certificate used to generate the signature on a SAML request to the Identity Provider for a service provider initiated SAML login, when Mattermost is the Service Provider.",
+    "decision": "rebrand",
+    "after": "The certificate used to generate the signature on a SAML request to the Identity Provider for a service provider initiated SAML login, when O'talk is the Service Provider."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.publicCertificateFileRemoveDesc",
+    "before": "Remove the certificate used to generate the signature on a SAML request to the Identity Provider for a service provider initiated SAML login, when Mattermost is the Service Provider.",
+    "decision": "rebrand",
+    "after": "Remove the certificate used to generate the signature on a SAML request to the Identity Provider for a service provider initiated SAML login, when O'talk is the Service Provider."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.signRequestDescription",
+    "before": "When true, Mattermost will sign the SAML request using your private key. When false, Mattermost will not sign the SAML request.",
+    "decision": "rebrand",
+    "after": "When true, O'talk will sign the SAML request using your private key. When false, O'talk will not sign the SAML request."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.usernameAttrDesc",
+    "before": "The attribute in the SAML Assertion that will be used to populate the username field in Mattermost.",
+    "decision": "rebrand",
+    "after": "The attribute in the SAML Assertion that will be used to populate the username field in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.saml.verifyDescription",
+    "before": "When false, Mattermost will not verify that the signature sent from a SAML Response matches the Service Provider Login URL. Disabling verification is not recommended for production environments.",
+    "decision": "rebrand",
+    "after": "When false, O'talk will not verify that the signature sent from a SAML Response matches the Service Provider Login URL. Disabling verification is not recommended for production environments."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.service.complianceExportDesc",
+    "before": "When true, Mattermost will export all messages that were posted in the last 24 hours. The export task is scheduled to run once per day. See <link>the documentation</link> to learn more.",
+    "decision": "rebrand",
+    "after": "When true, O'talk will export all messages that were posted in the last 24 hours. The export task is scheduled to run once per day. See <link>the documentation</link> to learn more."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.service.enforceMfaDesc",
+    "before": "When true, <link>multi-factor authentication</link> is required for login. New users will be required to configure MFA on signup. Logged in users without MFA configured are redirected to the MFA setup page until configuration is complete.\n \nIf your system has users with login methods other than AD/LDAP and email, MFA must be enforced with the authentication provider outside of Mattermost.",
+    "decision": "rebrand",
+    "after": "When true, <link>multi-factor authentication</link> is required for login. New users will be required to configure MFA on signup. Logged in users without MFA configured are redirected to the MFA setup page until configuration is complete.\n \nIf your system has users with login methods other than AD/LDAP and email, MFA must be enforced with the authentication provider outside of O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.service.insecureTlsProductionWarning.text",
+    "before": "Mattermost will not verify TLS certificates for outbound connections, exposing them to man-in-the-middle attacks. Enable only for testing.",
+    "decision": "rebrand",
+    "after": "O'talk will not verify TLS certificates for outbound connections, exposing them to man-in-the-middle attacks. Enable only for testing."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.service.listenDescription",
+    "before": "The address and port to which to bind and listen. Specifying \":8065\" will bind to all network interfaces. Specifying \"127.0.0.1:8065\" will only bind to the network interface having that IP address. If you choose a port of a lower level (called \"system ports\" or \"well-known ports\", in the range of 0-1023), you must have permissions to bind to that port. On Linux you can use: \"sudo setcap cap_net_bind_service=+ep ./bin/mattermost\" to allow Mattermost to bind to well-known ports.",
+    "decision": "manual-rebrand",
+    "after": "The address and port to which to bind and listen. Specifying \":8065\" will bind to all network interfaces. Specifying \"127.0.0.1:8065\" will only bind to the network interface having that IP address. If you choose a port of a lower level (called \"system ports\" or \"well-known ports\", in the range of 0-1023), you must have permissions to bind to that port. On Linux you can use: \"sudo setcap cap_net_bind_service=+ep ./bin/mattermost\" to allow O'talk to bind to well-known ports.",
+    "reason": "the running server; ./bin/mattermost is the binary path and stays",
+    "ko_fix": [
+      "를 사용하여 가 잘 알려진",
+      "를 사용하여 O'talk이 잘 알려진"
+    ]
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.service.ssoSessionHoursDesc.extendLength",
+    "before": "Set the number of hours from the last activity in O'talk to the expiry of the user's session for SSO authentication, such as SAML, GitLab and OAuth 2.0. If the authentication method is SAML or GitLab, the user may automatically be logged back in to Mattermost if they are already logged in to SAML or GitLab. After changing this setting, the setting will take effect after the next time the user enters their credentials.",
+    "decision": "rebrand",
+    "after": "Set the number of hours from the last activity in O'talk to the expiry of the user's session for SSO authentication, such as SAML, GitLab and OAuth 2.0. If the authentication method is SAML or GitLab, the user may automatically be logged back in to O'talk if they are already logged in to SAML or GitLab. After changing this setting, the setting will take effect after the next time the user enters their credentials."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.support.enableTermsOfServiceHelp",
+    "before": "When true, new users must accept the terms of service before accessing any Mattermost teams on desktop, web or mobile. Existing users must accept them after login or a page refresh. To update terms of service link displayed in account creation and login pages, go to <a>Site Configuration > Customization</a>",
+    "decision": "rebrand",
+    "after": "When true, new users must accept the terms of service before accessing any O'talk teams on desktop, web or mobile. Existing users must accept them after login or a page refresh. To update terms of service link displayed in account creation and login pages, go to <a>Site Configuration > Customization</a>"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.system_properties.user_properties.dotmenu.ad_ldap.modal.helpText",
+    "before": "The attribute in the AD/LDAP server used to sync as a custom attribute in user's profile in Mattermost.",
+    "decision": "rebrand",
+    "after": "The attribute in the AD/LDAP server used to sync as a custom attribute in user's profile in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.system_properties.user_properties.dotmenu.saml.modal.helpText",
+    "before": "The attribute in the SAML server used to sync as a custom attribute in user's profile in Mattermost.",
+    "decision": "rebrand",
+    "after": "The attribute in the SAML server used to sync as a custom attribute in user's profile in O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.system_roles_feature_discovery.title",
+    "before": "Provide controlled access to the System Console with Mattermost Enterprise",
+    "decision": "rebrand",
+    "after": "Provide controlled access to the System Console with O'talk Enterprise"
+  },
+  {
+    "surface": "webapp",
+    "key": "admin.user_attributes_feature_discovery.title",
+    "before": "Add critical metadata to user profiles using custom user attributes with Mattermost Enterprise",
+    "decision": "rebrand",
+    "after": "Add critical metadata to user profiles using custom user attributes with O'talk Enterprise"
+  },
+  {
+    "surface": "webapp",
+    "key": "announcement_bar.cloud_preview.message",
+    "before": "This is your Mattermost preview environment. Time left: {timeLeft}",
+    "decision": "manual-rebrand",
+    "after": "This is your O'talk preview environment. Time left: {timeLeft}",
+    "reason": "ko mistranslated Mattermost as 가장 중요한",
+    "ko_fix": [
+      "여기가 가장 중요한 미리보기 환경입니다. 시간이 남았습니다: {timeLeft}",
+      "O'talk 미리보기 환경입니다. 남은 시간: {timeLeft}"
+    ]
+  },
+  {
+    "surface": "webapp",
+    "key": "announcement_bar.error.site_url_gitlab.full",
+    "before": "Please configure your <linkSite>site URL</linkSite> either on the <linkConsole>System Console</linkConsole> or, if you're using GitLab Mattermost, in gitlab.rb.",
+    "decision": "manual-keep",
+    "after": "Please configure your <linkSite>site URL</linkSite> either on the <linkConsole>System Console</linkConsole> or, if you're using GitLab Mattermost, in gitlab.rb.",
+    "reason": "names GitLab Mattermost (upstream-service)",
+    "ko_fix": [
+      "GitLab O'talk을",
+      "GitLab Mattermost를"
+    ]
+  },
+  {
+    "surface": "webapp",
+    "key": "announcement_bar.error.trial_license_expiring_last_day",
+    "before": "This is the last day of your free trial. Purchase a license now to continue using Mattermost Professional and Enterprise features.",
+    "decision": "rebrand",
+    "after": "This is the last day of your free trial. Purchase a license now to continue using O'talk Professional and Enterprise features."
+  },
+  {
+    "surface": "webapp",
+    "key": "app.agents.bridge.not_available.plugin_not_active",
+    "before": "Mattermost Agents plugin is not active.",
+    "decision": "manual-rebrand",
+    "after": "Agents plugin is not active.",
+    "reason": "brand removed like ko: the plugin's product name is Agents"
+  },
+  {
+    "surface": "webapp",
+    "key": "app.agents.bridge.not_available.plugin_not_registered",
+    "before": "Mattermost Agents plugin is not registered.",
+    "decision": "manual-rebrand",
+    "after": "Agents plugin is not registered.",
+    "reason": "brand removed like ko: the plugin's product name is Agents"
+  },
+  {
+    "surface": "webapp",
+    "key": "app.agents.bridge.not_available.plugin_version_too_old",
+    "before": "Mattermost Agents plugin version is too old. Please update to the latest version.",
+    "decision": "manual-rebrand",
+    "after": "Agents plugin version is too old. Please update to the latest version.",
+    "reason": "brand removed like ko: the plugin's product name is Agents"
+  },
+  {
+    "surface": "webapp",
+    "key": "app.agents.bridge.unavailable_reason",
+    "before": "Mattermost Agents plugin is unavailable.",
+    "decision": "manual-rebrand",
+    "after": "Agents plugin is unavailable.",
+    "reason": "brand removed like ko: the plugin's product name is Agents"
+  },
+  {
+    "surface": "webapp",
+    "key": "authorize.connectTitle",
+    "before": "Authorize <b>{appName}</b> to Connect to Your <b>Mattermost</b> User Account",
+    "decision": "rebrand",
+    "after": "Authorize <b>{appName}</b> to Connect to Your <b>O'talk</b> User Account"
+  },
+  {
+    "surface": "webapp",
+    "key": "bot.add.post_all.help",
+    "before": "Bot will have access to post to all Mattermost channels including direct messages.",
+    "decision": "rebrand",
+    "after": "Bot will have access to post to all O'talk channels including direct messages."
+  },
+  {
+    "surface": "webapp",
+    "key": "bot.add.post_channels.help",
+    "before": "Bot will have access to post to all Mattermost public channels.",
+    "decision": "rebrand",
+    "after": "Bot will have access to post to all O'talk public channels."
+  },
+  {
+    "surface": "webapp",
+    "key": "bots.manage.description",
+    "before": "Use bot accounts to integrate with Mattermost through plugins or the API",
+    "decision": "rebrand",
+    "after": "Use bot accounts to integrate with O'talk through plugins or the API"
+  },
+  {
+    "surface": "webapp",
+    "key": "bots.manage.help1",
+    "before": "Use {botAccounts} to integrate with Mattermost through plugins or the API. Bot accounts are available to everyone on your server. ",
+    "decision": "rebrand",
+    "after": "Use {botAccounts} to integrate with O'talk through plugins or the API. Bot accounts are available to everyone on your server. "
+  },
+  {
+    "surface": "webapp",
+    "key": "bots.managed_by.system",
+    "before": "Managed by Mattermost",
+    "decision": "rebrand",
+    "after": "Managed by O'talk"
+  },
+  {
+    "surface": "webapp",
+    "key": "call_options.audio_sub",
+    "before": "Mattermost Call",
+    "decision": "rebrand",
+    "after": "O'talk Call"
+  },
+  {
+    "surface": "webapp",
+    "key": "channel_loader.socketError",
+    "before": "Please check connection, Mattermost unreachable. If issue persists, ask administrator to [check WebSocket port](!https://docs.mattermost.com/install/troubleshooting.html#please-check-connection-mattermost-unreachable-if-issue-persists-ask-administrator-to-check-websocket-port).",
+    "decision": "rebrand",
+    "after": "Please check connection, O'talk unreachable. If issue persists, ask administrator to [check WebSocket port](!https://docs.okrbest.com/deploy/server/troubleshooting.html#please-check-connection-mattermost-unreachable-if-issue-persists-ask-administrator-to-check-websocket-port)."
+  },
+  {
+    "surface": "webapp",
+    "key": "claim.ldap_to_email.email",
+    "before": "After switching your authentication method, you will use {email} to login. Your AD/LDAP credentials will no longer allow access to Mattermost.",
+    "decision": "rebrand",
+    "after": "After switching your authentication method, you will use {email} to login. Your AD/LDAP credentials will no longer allow access to O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "cloud_preview_modal.cyberdefense.ai.title",
+    "before": "Bring your own AI model with Mattermost Agents",
+    "decision": "rebrand",
+    "after": "Bring your own AI model with O'talk Agents"
+  },
+  {
+    "surface": "webapp",
+    "key": "cloud_preview_modal.cyberdefense.welcome.subtitle",
+    "before": "This hands-on, 1-hour preview of Mattermost Enterprise Advanced lets your cyber defense team explore secure, threat-aware collaboration. The workspace is preloaded with data to show the platform in action. Watch the 4-minute video to get started.",
+    "decision": "rebrand",
+    "after": "This hands-on, 1-hour preview of O'talk Enterprise Advanced lets your cyber defense team explore secure, threat-aware collaboration. The workspace is preloaded with data to show the platform in action. Watch the 4-minute video to get started."
+  },
+  {
+    "surface": "webapp",
+    "key": "cloud_preview_modal.cyberdefense.welcome.title",
+    "before": "Welcome to your Mattermost preview",
+    "decision": "rebrand",
+    "after": "Welcome to your O'talk preview"
+  },
+  {
+    "surface": "webapp",
+    "key": "cloud_preview_modal.devsecops.ai.title",
+    "before": "Bring your own AI model with Mattermost Agents",
+    "decision": "rebrand",
+    "after": "Bring your own AI model with O'talk Agents"
+  },
+  {
+    "surface": "webapp",
+    "key": "cloud_preview_modal.devsecops.welcome.subtitle",
+    "before": "This hands-on, 1-hour preview of Mattermost Enterprise Advanced lets your DevSecOps team explore secure, collaborative development. The workspace is preloaded with data to show the platform in action. Watch the 4-minute video to get started.",
+    "decision": "rebrand",
+    "after": "This hands-on, 1-hour preview of O'talk Enterprise Advanced lets your DevSecOps team explore secure, collaborative development. The workspace is preloaded with data to show the platform in action. Watch the 4-minute video to get started."
+  },
+  {
+    "surface": "webapp",
+    "key": "cloud_preview_modal.devsecops.welcome.title",
+    "before": "Welcome to your Mattermost preview",
+    "decision": "rebrand",
+    "after": "Welcome to your O'talk preview"
+  },
+  {
+    "surface": "webapp",
+    "key": "cloud_preview_modal.missionops.ai.title",
+    "before": "Bring your own AI model with Mattermost Agents",
+    "decision": "rebrand",
+    "after": "Bring your own AI model with O'talk Agents"
+  },
+  {
+    "surface": "webapp",
+    "key": "cloud_preview_modal.missionops.welcome.subtitle",
+    "before": "This hands-on, 1-hour preview of Mattermost Enterprise Advanced lets your team explore secure, mission-critical collaboration. The workspace is preloaded with data to show the platform in action. Watch the 4-minute video to get started.",
+    "decision": "rebrand",
+    "after": "This hands-on, 1-hour preview of O'talk Enterprise Advanced lets your team explore secure, mission-critical collaboration. The workspace is preloaded with data to show the platform in action. Watch the 4-minute video to get started."
+  },
+  {
+    "surface": "webapp",
+    "key": "cloud_preview_modal.missionops.welcome.title",
+    "before": "Welcome to your Mattermost preview",
+    "decision": "rebrand",
+    "after": "Welcome to your O'talk preview"
+  },
+  {
+    "surface": "webapp",
+    "key": "commercial_support_modal.description",
+    "before": "If you're experiencing issues, <supportLink>submit a support ticket</supportLink>. To help with troubleshooting, it's recommended to download the Support Packet below that includes more details about your Mattermost environment.",
+    "decision": "rebrand",
+    "after": "If you're experiencing issues, <supportLink>submit a support ticket</supportLink>. To help with troubleshooting, it's recommended to download the Support Packet below that includes more details about your O'talk environment."
+  },
+  {
+    "surface": "webapp",
+    "key": "desktop_auth_token.complete.havingTrouble",
+    "before": "Having trouble logging in? <a>Open Mattermost in your browser</a>",
+    "decision": "rebrand",
+    "after": "Having trouble logging in? <a>Open O'talk in your browser</a>"
+  },
+  {
+    "surface": "webapp",
+    "key": "desktop_auth_token.complete.openMattermost",
+    "before": "Click on <b>Open Mattermost</b> in the browser prompt to <a>launch the desktop app</a>",
+    "decision": "rebrand",
+    "after": "Click on <b>Open O'talk</b> in the browser prompt to <a>launch the desktop app</a>"
+  },
+  {
+    "surface": "webapp",
+    "key": "error.generic.link",
+    "before": "Back to Mattermost",
+    "decision": "rebrand",
+    "after": "Back to O'talk"
+  },
+  {
+    "surface": "webapp",
+    "key": "error.local_storage.message",
+    "before": "Mattermost was unable to load because a setting in your browser prevents the use of its local storage features. To allow Mattermost to load, try the following actions:",
+    "decision": "rebrand",
+    "after": "O'talk was unable to load because a setting in your browser prevents the use of its local storage features. To allow O'talk to load, try the following actions:"
+  },
+  {
+    "surface": "webapp",
+    "key": "error.local_storage.title",
+    "before": "Cannot Load Mattermost",
+    "decision": "rebrand",
+    "after": "Cannot Load O'talk"
+  },
+  {
+    "surface": "webapp",
+    "key": "error.oauth_access_denied",
+    "before": "You must authorize Mattermost to log in with {service}.",
+    "decision": "rebrand",
+    "after": "You must authorize O'talk to log in with {service}."
+  },
+  {
+    "surface": "webapp",
+    "key": "error.oauth_missing_code.office365",
+    "before": "For {link} make sure the administrator of your Microsoft organization has enabled the Mattermost app.",
+    "decision": "rebrand",
+    "after": "For {link} make sure the administrator of your Microsoft organization has enabled the O'talk app."
+  },
+  {
+    "surface": "webapp",
+    "key": "error.oauth_missing_code.title",
+    "before": "Mattermost Needs Your Help",
+    "decision": "rebrand",
+    "after": "O'talk Needs Your Help"
+  },
+  {
+    "surface": "webapp",
+    "key": "export_user_data_modal.date_range.all_time",
+    "before": "You're about to export user data for all time. When the export is ready, a CSV file will be sent to you in a Mattermost direct message. This export will take a few minutes.",
+    "decision": "rebrand",
+    "after": "You're about to export user data for all time. When the export is ready, a CSV file will be sent to you in an O'talk direct message. This export will take a few minutes."
+  },
+  {
+    "surface": "webapp",
+    "key": "export_user_data_modal.date_range.last_30_days",
+    "before": "You're about to export user data for the last 30 days. When the export is ready, a CSV file will be sent to you in a Mattermost direct message. This export will take a few minutes.",
+    "decision": "rebrand",
+    "after": "You're about to export user data for the last 30 days. When the export is ready, a CSV file will be sent to you in an O'talk direct message. This export will take a few minutes."
+  },
+  {
+    "surface": "webapp",
+    "key": "export_user_data_modal.date_range.last_6_months",
+    "before": "You're about to export user data for the last 6 months. When the export is ready, a CSV file will be sent to you in a Mattermost direct message. This export will take a few minutes.",
+    "decision": "rebrand",
+    "after": "You're about to export user data for the last 6 months. When the export is ready, a CSV file will be sent to you in an O'talk direct message. This export will take a few minutes."
+  },
+  {
+    "surface": "webapp",
+    "key": "export_user_data_modal.date_range.previous_month",
+    "before": "You're about to export user data for the previous month. When the export is ready, a CSV file will be sent to you in a Mattermost direct message. This export will take a few minutes.",
+    "decision": "rebrand",
+    "after": "You're about to export user data for the previous month. When the export is ready, a CSV file will be sent to you in an O'talk direct message. This export will take a few minutes."
+  },
+  {
+    "surface": "webapp",
+    "key": "feature_restricted_modal.agreement",
+    "before": "By selecting <highlight>Try free for {trialLength} days</highlight>, I agree to the <linkEvaluation>Mattermost Software and Services License Agreement</linkEvaluation>, <linkPrivacy>Privacy Policy</linkPrivacy>, and receiving product emails.",
+    "decision": "keep",
+    "after": "By selecting <highlight>Try free for {trialLength} days</highlight>, I agree to the <linkEvaluation>Mattermost Software and Services License Agreement</linkEvaluation>, <linkPrivacy>Privacy Policy</linkPrivacy>, and receiving product emails."
+  },
+  {
+    "surface": "webapp",
+    "key": "get_app.openingLink",
+    "before": "Opening link in Mattermost...",
+    "decision": "rebrand",
+    "after": "Opening link in O'talk..."
+  },
+  {
+    "surface": "webapp",
+    "key": "installed_oauth_apps.help",
+    "before": "Create {oauthApplications} to securely integrate bots and third-party apps with Mattermost. Visit the {appDirectory} to find available self-hosted apps.",
+    "decision": "rebrand",
+    "after": "Create {oauthApplications} to securely integrate bots and third-party apps with O'talk. Visit the {appDirectory} to find available self-hosted apps."
+  },
+  {
+    "surface": "webapp",
+    "key": "installed_outgoing_oauth_connections.help",
+    "before": "Create {outgoingOauthConnections} to securely integrate bots and third-party apps with Mattermost.",
+    "decision": "rebrand",
+    "after": "Create {outgoingOauthConnections} to securely integrate bots and third-party apps with O'talk."
+  },
+  {
+    "surface": "webapp",
+    "key": "integrations.oauthApps.description",
+    "before": "Auth 2.0 allows external applications to make authorized requests to the Mattermost API",
+    "decision": "rebrand",
+    "after": "Auth 2.0 allows external applications to make authorized requests to the O'talk API"
+  },
+  {
+    "surface": "webapp",
+    "key": "licensingPage.infoBanner.startTrialTitle",
+    "before": "Start a free 30-day trial of Mattermost Enterprise Advanced",
+    "decision": "manual-keep",
+    "after": "Start a free 30-day trial of Mattermost Enterprise Advanced",
+    "reason": "license-product"
+  },
+  {
+    "surface": "webapp",
+    "key": "marketplace_modal.web_marketplace_link.desc",
+    "before": "Connect the tools you use most to Mattermost",
+    "decision": "rebrand",
+    "after": "Connect the tools you use most to O'talk"
+  },
+  {
+    "surface": "webapp",
+    "key": "next_steps_view.welcomeToMattermost",
+    "before": "Welcome to Mattermost",
+    "decision": "rebrand",
+    "after": "Welcome to O'talk"
+  },
+  {
+    "surface": "webapp",
+    "key": "onboarding_wizard.site_url.description",
+    "before": "This is the URL that users will use to access Mattermost. <a>See documentation</a> for more.",
+    "decision": "rebrand",
+    "after": "This is the URL that users will use to access O'talk. <a>See documentation</a> for more."
+  },
+  {
+    "surface": "webapp",
+    "key": "onboarding_wizard.site_url.hint_loopback",
+    "before": "This address only works on this computer. Other people won’t be able to reach Mattermost at it.",
+    "decision": "rebrand",
+    "after": "This address only works on this computer. Other people won’t be able to reach O'talk at it."
+  },
+  {
+    "surface": "webapp",
+    "key": "onboarding_wizard.site_url.test_unsuccessful",
+    "before": "Test unsuccessful. Mattermost couldn’t reach this URL.",
+    "decision": "rebrand",
+    "after": "Test unsuccessful. O'talk couldn’t reach this URL."
+  },
+  {
+    "surface": "webapp",
+    "key": "onboardingTask.checklist.completed_subtitle",
+    "before": "We hope Mattermost is more familiar now.",
+    "decision": "rebrand",
+    "after": "We hope O'talk is more familiar now."
+  },
+  {
+    "surface": "webapp",
+    "key": "onboardingTask.checklist.disclaimer",
+    "before": "By clicking “Start trial”, I agree to the <linkEvaluation>Mattermost Software and Services License Agreement</linkEvaluation>, <linkPrivacy>privacy policy</linkPrivacy> and receiving product emails.",
+    "decision": "keep",
+    "after": "By clicking “Start trial”, I agree to the <linkEvaluation>Mattermost Software and Services License Agreement</linkEvaluation>, <linkPrivacy>privacy policy</linkPrivacy> and receiving product emails."
+  },
+  {
+    "surface": "webapp",
+    "key": "start_trial_form.disclaimer",
+    "before": "By selecting Start trial, I agree to the <agreement>Mattermost Software Evaluation Agreement</agreement>, <privacypolicy>Privacy Policy</privacypolicy>, and receiving product emails.",
+    "decision": "keep",
+    "after": "By selecting Start trial, I agree to the <agreement>Mattermost Software Evaluation Agreement</agreement>, <privacypolicy>Privacy Policy</privacypolicy>, and receiving product emails."
+  },
+  {
+    "surface": "webapp",
+    "key": "team_members_dropdown.confirmDemoteDescription",
+    "before": "If you demote yourself from the System Admin role and there is not another user with System Admin privileges, you'll need to re-assign a System Admin by accessing the Mattermost server through a terminal and running the following command.",
+    "decision": "rebrand",
+    "after": "If you demote yourself from the System Admin role and there is not another user with System Admin privileges, you'll need to re-assign a System Admin by accessing the O'talk server through a terminal and running the following command."
+  },
+  {
+    "surface": "webapp",
+    "key": "trial_benefits.modal.trialStartedDescriptionIntro",
+    "before": "Welcome to your Mattermost Enterprise trial! It expires on {trialExpirationDate}. ",
+    "decision": "rebrand",
+    "after": "Welcome to your O'talk Enterprise trial! It expires on {trialExpirationDate}. "
+  },
+  {
+    "surface": "webapp",
+    "key": "user.settings.notifications.desktopAndMobile.notificationSection.permissionDenied.message",
+    "before": "You're missing important message and call notifications from Mattermost. To start receiving notifications, please enable notifications for Mattermost in your browser settings.",
+    "decision": "rebrand",
+    "after": "You're missing important message and call notifications from O'talk. To start receiving notifications, please enable notifications for O'talk in your browser settings."
+  },
+  {
+    "surface": "webapp",
+    "key": "user.settings.notifications.desktopAndMobile.notificationSection.permissionDeniedDesktop.message",
+    "before": "You're missing important message and call notifications from Mattermost. To start receiving them, please enable them manually.",
+    "decision": "rebrand",
+    "after": "You're missing important message and call notifications from O'talk. To start receiving them, please enable them manually."
+  },
+  {
+    "surface": "webapp",
+    "key": "user.settings.notifications.desktopAndMobile.notificationSection.permissionDeniedDesktop.messageDenied",
+    "before": "Notifications for this Mattermost server are blocked. To receive notifications, please enable them manually.",
+    "decision": "rebrand",
+    "after": "Notifications for this O'talk server are blocked. To receive notifications, please enable them manually."
+  },
+  {
+    "surface": "webapp",
+    "key": "user.settings.notifications.desktopAndMobile.notificationSection.permissionNeverGranted.message",
+    "before": "You're missing important message and call notifications from Mattermost. Mattermost notifications are disabled by this browser.",
+    "decision": "rebrand",
+    "after": "You're missing important message and call notifications from O'talk. O'talk notifications are disabled by this browser."
+  },
+  {
+    "surface": "webapp",
+    "key": "user.settings.notifications.desktopAndMobile.notificationSection.permissionUnsupported.message",
+    "before": "You're missing important message and call notifications from Mattermost. To start receiving notifications, please update to a supported browser.",
+    "decision": "rebrand",
+    "after": "You're missing important message and call notifications from O'talk. To start receiving notifications, please update to a supported browser."
+  },
+  {
+    "surface": "webapp",
+    "key": "user.settings.notifications.keywordsWithHighlight.userModal.messageEndUser",
+    "before": "Get the ability to passively highlight keywords that you care about.{br}{br}Request your admin to upgrade to Mattermost Professional to access this feature.",
+    "decision": "rebrand",
+    "after": "Get the ability to passively highlight keywords that you care about.{br}{br}Request your admin to upgrade to O'talk Professional to access this feature."
+  },
+  {
+    "surface": "webapp",
+    "key": "user.settings.notifications.keywordsWithHighlight.userModal.titleAdminPostTrial",
+    "before": "Highlight keywords without notifications with Mattermost Professional",
+    "decision": "rebrand",
+    "after": "Highlight keywords without notifications with O'talk Professional"
+  },
+  {
+    "surface": "webapp",
+    "key": "user.settings.notifications.keywordsWithHighlight.userModal.titleAdminPreTrial",
+    "before": "Highlight keywords without notifications with Mattermost Professional",
+    "decision": "rebrand",
+    "after": "Highlight keywords without notifications with O'talk Professional"
+  },
+  {
+    "surface": "webapp",
+    "key": "user.settings.notifications.keywordsWithHighlight.userModal.titleEndUser",
+    "before": "Highlight keywords without notifications with Mattermost Professional",
+    "decision": "rebrand",
+    "after": "Highlight keywords without notifications with O'talk Professional"
+  },
+  {
+    "surface": "webapp",
+    "key": "user.settings.security.ssoUsernameSyncNote",
+    "before": "Note: When using Google SSO, changes to your Google username or email do not automatically sync to Mattermost. To update your username, switch temporarily to email/password login, update your username, and then switch back to Google SSO.",
+    "decision": "rebrand",
+    "after": "Note: When using Google SSO, changes to your Google username or email do not automatically sync to O'talk. To update your username, switch temporarily to email/password login, update your username, and then switch back to Google SSO."
+  },
+  {
+    "surface": "webapp",
+    "key": "user.settings.tokens.confirmDelete.description",
+    "before": "Any integrations using this token will no longer be able to access the Mattermost API. You cannot undo this action.",
+    "decision": "rebrand",
+    "after": "Any integrations using this token will no longer be able to access the O'talk API. You cannot undo this action."
+  },
+  {
+    "surface": "webapp",
+    "key": "version_bar.new",
+    "before": "A new version of Mattermost is available.",
+    "decision": "rebrand",
+    "after": "A new version of O'talk is available."
+  },
+  {
+    "surface": "server",
+    "key": "api.admin.test_email.body",
+    "before": "It appears your Mattermost email is setup correctly!",
+    "decision": "rebrand",
+    "after": "It appears your O'talk email is setup correctly!"
+  },
+  {
+    "surface": "server",
+    "key": "api.admin.test_email.subject",
+    "before": "Mattermost - Testing Email Settings",
+    "decision": "rebrand",
+    "after": "O'talk - Testing Email Settings"
+  },
+  {
+    "surface": "server",
+    "key": "api.bot.teams_channels.add_message_mobile",
+    "before": "Please add me to teams and channels you want me to interact in. To do this, use the browser or Mattermost Desktop App.",
+    "decision": "rebrand",
+    "after": "Please add me to teams and channels you want me to interact in. To do this, use the browser or O'talk Desktop App."
+  },
+  {
+    "surface": "server",
+    "key": "api.command.invite_people.desc",
+    "before": "Send an email invite to your Mattermost team",
+    "decision": "rebrand",
+    "after": "Send an email invite to your O'talk team"
+  },
+  {
+    "surface": "server",
+    "key": "api.command_help.desc",
+    "before": "Show Mattermost help message",
+    "decision": "rebrand",
+    "after": "Show O'talk help message"
+  },
+  {
+    "surface": "server",
+    "key": "api.command_help.success",
+    "before": "Mattermost is an open source platform for secure communication, collaboration, and orchestration of work across tools and teams.\r\nMattermost contains two key tools:\r\n\r\n**Channels** - Stay connected with your team via 1:1 and group messaging.\r\n**[Playbooks](/playbooks)** - Build and configure repeatable processes to achieve specific and predictable outcomes.\r\n\r\n[View documentation and guides]({{.HelpLink}})",
+    "decision": "rebrand",
+    "after": "O'talk is an open source platform for secure communication, collaboration, and orchestration of work across tools and teams.\r\nO'talk contains two key tools:\r\n\r\n**Channels** - Stay connected with your team via 1:1 and group messaging.\r\n**[Playbooks](/playbooks)** - Build and configure repeatable processes to achieve specific and predictable outcomes.\r\n\r\n[View documentation and guides]({{.HelpLink}})"
+  },
+  {
+    "surface": "server",
+    "key": "api.command_logout.desc",
+    "before": "Logout of Mattermost",
+    "decision": "rebrand",
+    "after": "Logout of O'talk"
+  },
+  {
+    "surface": "server",
+    "key": "api.command_remote.accept.help",
+    "before": "Accept an invitation from an external Mattermost instance",
+    "decision": "rebrand",
+    "after": "Accept an invitation from an external O'talk instance"
+  },
+  {
+    "surface": "server",
+    "key": "api.command_remote.desc",
+    "before": "Invite secure connections for communication across Mattermost instances.",
+    "decision": "rebrand",
+    "after": "Invite secure connections for communication across O'talk instances."
+  },
+  {
+    "surface": "server",
+    "key": "api.command_remote.invite_summary",
+    "before": "Send the following AES 256-bit encrypted invitation to the external Mattermost System Admin along with the password. They will use the `{{.Command}}` slash command to accept the invitation.\n\n```\n{{.Invitation}}\n```\n\n**Ensure the secure connection can access your Mattermost instance via** {{.SiteURL}}",
+    "decision": "rebrand",
+    "after": "Send the following AES 256-bit encrypted invitation to the external O'talk System Admin along with the password. They will use the `{{.Command}}` slash command to accept the invitation.\n\n```\n{{.Invitation}}\n```\n\n**Ensure the secure connection can access your O'talk instance via** {{.SiteURL}}"
+  },
+  {
+    "surface": "server",
+    "key": "api.command_share.desc",
+    "before": "Shares the current channel with an external Mattermost instance.",
+    "decision": "rebrand",
+    "after": "Shares the current channel with an external O'talk instance."
+  },
+  {
+    "surface": "server",
+    "key": "api.command_share.invite_remote.help",
+    "before": "Invites an external Mattermost instance to the current shared channel",
+    "decision": "rebrand",
+    "after": "Invites an external O'talk instance to the current shared channel"
+  },
+  {
+    "surface": "server",
+    "key": "api.config.update.elasticsearch.autocomplete_cannot_be_enabled_error",
+    "before": "Channel autocomplete cannot be enabled as channel index schema is out of date. It is recommended to regenerate your channel index. See the Mattermost changelog for more information",
+    "decision": "rebrand",
+    "after": "Channel autocomplete cannot be enabled as channel index schema is out of date. It is recommended to regenerate your channel index. See the O'talk changelog for more information"
+  },
+  {
+    "surface": "server",
+    "key": "api.email_batching.send_batched_email_notification.button",
+    "before": "Open Mattermost",
+    "decision": "rebrand",
+    "after": "Open O'talk"
+  },
+  {
+    "surface": "server",
+    "key": "api.license.request-trial.bad-request.terms-not-accepted",
+    "before": "You must accept the Mattermost Software Evaluation Agreement and Privacy Policy to request a license.",
+    "decision": "keep",
+    "after": "You must accept the Mattermost Software Evaluation Agreement and Privacy Policy to request a license."
+  },
+  {
+    "surface": "server",
+    "key": "api.server.cws.disabled",
+    "before": "Interactions with the Mattermost Customer Portal have been disabled by the system admin.",
+    "decision": "manual-keep",
+    "after": "Interactions with the Mattermost Customer Portal have been disabled by the system admin.",
+    "reason": "names Mattermost Customer Portal (upstream-service)",
+    "ko_fix": [
+      "O'talk 고객 포탈",
+      "Mattermost 고객 포탈"
+    ]
+  },
+  {
+    "surface": "server",
+    "key": "api.server.cws.needs_enterprise_edition",
+    "before": "Service only available in Mattermost Enterprise edition",
+    "decision": "rebrand",
+    "after": "Service only available in O'talk Enterprise edition"
+  },
+  {
+    "surface": "server",
+    "key": "api.templates.cloud_welcome_email.button",
+    "before": "Open Mattermost",
+    "decision": "rebrand",
+    "after": "Open O'talk"
+  },
+  {
+    "surface": "server",
+    "key": "api.templates.cloud_welcome_email.download_mm_info",
+    "before": "Download the Mattermost App",
+    "decision": "rebrand",
+    "after": "Download the O'talk App"
+  },
+  {
+    "surface": "server",
+    "key": "api.templates.guest_magic_link_body.footer.info",
+    "before": "This email was sent to you because someone requested a login link for Mattermost. If you did not request this, you can safely ignore this email.",
+    "decision": "rebrand",
+    "after": "This email was sent to you because someone requested a login link for O'talk. If you did not request this, you can safely ignore this email."
+  },
+  {
+    "surface": "server",
+    "key": "api.templates.guest_magic_link_body.title",
+    "before": "Sign in to Mattermost",
+    "decision": "rebrand",
+    "after": "Sign in to O'talk"
+  },
+  {
+    "surface": "server",
+    "key": "api.templates.invite_body.subTitle",
+    "before": "Start collaborating with your team on Mattermost",
+    "decision": "rebrand",
+    "after": "Start collaborating with your team on O'talk"
+  },
+  {
+    "surface": "server",
+    "key": "api.templates.invite_body_footer.info",
+    "before": "Mattermost is a flexible, open source messaging platform that enables secure team collaboration.",
+    "decision": "rebrand",
+    "after": "O'talk is a flexible, open source messaging platform that enables secure team collaboration."
+  },
+  {
+    "surface": "server",
+    "key": "api.templates.invite_body_footer.title",
+    "before": "What is Mattermost?",
+    "decision": "rebrand",
+    "after": "What is O'talk?"
+  },
+  {
+    "surface": "server",
+    "key": "api.templates.license_need_help.info",
+    "before": "<a href=\"https://mattermost.com/contact-sales/\">Talk to a Mattermost expert</a> for help with plans and renewal options.",
+    "decision": "manual-keep",
+    "after": "<a href=\"https://mattermost.com/contact-sales/\">Talk to a Mattermost expert</a> for help with plans and renewal options.",
+    "reason": "license-vendor"
+  },
+  {
+    "surface": "server",
+    "key": "api.templates.license_up_for_renewal_subtitle",
+    "before": "Your {{.SkuName}} license for <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> is due to expire in {{.Days}} days. We hope you’re enjoying the secure, mission-critical collaboration that Mattermost enables.",
+    "decision": "rebrand",
+    "after": "Your {{.SkuName}} license for <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> is due to expire in {{.Days}} days. We hope you’re enjoying the secure, mission-critical collaboration that O'talk enables."
+  },
+  {
+    "surface": "server",
+    "key": "api.templates.license_up_for_renewal_title",
+    "before": "Your Mattermost license is up for renewal",
+    "decision": "rebrand",
+    "after": "Your O'talk license is up for renewal"
+  },
+  {
+    "surface": "server",
+    "key": "api.templates.post_body.button",
+    "before": "Reply in Mattermost",
+    "decision": "rebrand",
+    "after": "Reply in O'talk"
+  },
+  {
+    "surface": "server",
+    "key": "api.templates.remove_expired_license.body.heading",
+    "before": "Your Mattermost license has expired",
+    "decision": "rebrand",
+    "after": "Your O'talk license has expired"
+  },
+  {
+    "surface": "server",
+    "key": "api.templates.remove_expired_license.body.subtitle_two",
+    "before": "Please renew your license now to continue using the full capabilities of Mattermost.",
+    "decision": "rebrand",
+    "after": "Please renew your license now to continue using the full capabilities of O'talk."
+  },
+  {
+    "surface": "server",
+    "key": "api.templates.verify_body.info",
+    "before": "This email address was used to create an account with Mattermost.",
+    "decision": "rebrand",
+    "after": "This email address was used to create an account with O'talk."
+  },
+  {
+    "surface": "server",
+    "key": "api.templates.welcome_body.info",
+    "before": "This email address was used to create an account with Mattermost.",
+    "decision": "rebrand",
+    "after": "This email address was used to create an account with O'talk."
+  },
+  {
+    "surface": "server",
+    "key": "app.admin.get_latest_version.disabled.app_error",
+    "before": "Checking for the latest Mattermost release is disabled. Turn on Check for Security and Release Updates to allow it.",
+    "decision": "keep",
+    "after": "Checking for the latest Mattermost release is disabled. Turn on Check for Security and Release Updates to allow it."
+  },
+  {
+    "surface": "server",
+    "key": "app.export.generate_presigned_url.direct_download.app_error",
+    "before": "Direct download of exports is only available in Mattermost Cloud.",
+    "decision": "manual-keep",
+    "after": "Direct download of exports is only available in Mattermost Cloud.",
+    "reason": "upstream-service"
+  },
+  {
+    "surface": "server",
+    "key": "app.notification.footer.infoLogin",
+    "before": "Login to Mattermost",
+    "decision": "rebrand",
+    "after": "Login to O'talk"
+  },
+  {
+    "surface": "server",
+    "key": "ent.elasticsearch.test_config.license.error",
+    "before": "Your Mattermost license doesn't support indexed search.",
+    "decision": "rebrand",
+    "after": "Your O'talk license doesn't support indexed search."
+  },
+  {
+    "surface": "server",
+    "key": "ent.intune.login.account_not_found.app_error",
+    "before": "Your account isn't fully set up yet. Please sign in to Mattermost via the web or desktop app first.",
+    "decision": "rebrand",
+    "after": "Your account isn't fully set up yet. Please sign in to O'talk via the web or desktop app first."
+  },
+  {
+    "surface": "server",
+    "key": "ent.ldap.do_login.user_filtered.app_error",
+    "before": "Your AD/LDAP account does not have permission to use this Mattermost server. Please ask your System Administrator to check the AD/LDAP user filter.",
+    "decision": "rebrand",
+    "after": "Your AD/LDAP account does not have permission to use this O'talk server. Please ask your System Administrator to check the AD/LDAP user filter."
+  },
+  {
+    "surface": "server",
+    "key": "ent.ldap.syncronize.search_failure.app_error",
+    "before": "Failed to search users in AD/LDAP. Test if the Mattermost server can connect to your AD/LDAP server and try again.",
+    "decision": "rebrand",
+    "after": "Failed to search users in AD/LDAP. Test if the O'talk server can connect to your AD/LDAP server and try again."
+  },
+  {
+    "surface": "server",
+    "key": "ent.migration.migratetosaml.username_already_used_by_other_user",
+    "before": "Username already used by another Mattermost user.",
+    "decision": "rebrand",
+    "after": "Username already used by another O'talk user."
+  },
+  {
+    "surface": "server",
+    "key": "health.reason.rule_panicked",
+    "before": "The check failed unexpectedly and couldn't finish. This is a bug: report it to Mattermost with the server logs from that time.",
+    "decision": "manual-rebrand",
+    "after": "The check failed unexpectedly and couldn't finish. This is a bug: report it to O'talk support with the server logs from that time.",
+    "reason": "bug reports go to our support"
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.bind_privileged_port.message",
+    "before": "`ServiceSettings.ListenAddress` binds port `{{.port}}`, which is below 1024. On Linux, a Mattermost server that does not run as root can bind this port only through the `CAP_NET_BIND_SERVICE` file capability on its binary. A package upgrade replaces the binary and clears that capability, so the server can fail to start after the next upgrade with \"bind: permission denied\". The configuration cannot show how the capability is granted, so this warning stays even after you grant it through the systemd unit.",
+    "decision": "rebrand",
+    "after": "`ServiceSettings.ListenAddress` binds port `{{.port}}`, which is below 1024. On Linux, an O'talk server that does not run as root can bind this port only through the `CAP_NET_BIND_SERVICE` file capability on its binary. A package upgrade replaces the binary and clears that capability, so the server can fail to start after the next upgrade with \"bind: permission denied\". The configuration cannot show how the capability is granted, so this warning stays even after you grant it through the systemd unit."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.bind_privileged_port.remediation",
+    "before": "Add `AmbientCapabilities=CAP_NET_BIND_SERVICE` to the Mattermost systemd unit so the capability survives upgrades, or re-run `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost` after every upgrade. Alternatively, put a reverse proxy in front of Mattermost and bind Mattermost to a high port such as `8065`.",
+    "decision": "rebrand",
+    "after": "Add `AmbientCapabilities=CAP_NET_BIND_SERVICE` to the O'talk systemd unit so the capability survives upgrades, or re-run `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost` after every upgrade. Alternatively, put a reverse proxy in front of O'talk and bind O'talk to a high port such as `8065`."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.cluster_lru_cache.message",
+    "before": "With {{.users}} registered users on HA, the default in-memory LRU cache means each node maintains its own copy and uses gossip for invalidation. Mattermost recommends Redis at 100,000 users and above to reduce cache-invalidation traffic at this scale.",
+    "decision": "manual-rebrand",
+    "after": "With {{.users}} registered users on HA, the default in-memory LRU cache means each node maintains its own copy and uses gossip for invalidation. O'talk recommends Redis at 100,000 users and above to reduce cache-invalidation traffic at this scale.",
+    "reason": "product recommendation"
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.cluster_not_enabled.message",
+    "before": "With {{.users}} registered users, this server runs on a single node without high availability. Mattermost's reference architectures recommend high availability above 200 users, so plan for it before a node failure or upgrade takes the workspace offline.",
+    "decision": "keep",
+    "after": "With {{.users}} registered users, this server runs on a single node without high availability. Mattermost's reference architectures recommend high availability above 200 users, so plan for it before a node failure or upgrade takes the workspace offline."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.cluster_not_enabled_at_scale.message",
+    "before": "With {{.users}} registered users, this server runs on a single node without high availability. Any node failure, restart or upgrade takes the whole workspace offline. Mattermost's reference architectures require high availability at this scale.",
+    "decision": "keep",
+    "after": "With {{.users}} registered users, this server runs on a single node without high availability. Any node failure, restart or upgrade takes the whole workspace offline. Mattermost's reference architectures require high availability at this scale."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.cluster_not_licensed.remediation",
+    "before": "Set `ClusterSettings.Enable` to `false`, for example with `mmctl config set ClusterSettings.Enable false`, and run Mattermost on a single app node. The System Console does not show the High Availability page on this license. To run high availability instead, upgrade to a license that includes it.",
+    "decision": "manual-rebrand",
+    "after": "Set `ClusterSettings.Enable` to `false`, for example with `mmctl config set ClusterSettings.Enable false`, and run O'talk on a single app node. The System Console does not show the High Availability page on this license. To run high availability instead, upgrade to a license that includes it.",
+    "reason": "the running server"
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.cluster_version_skew.title",
+    "before": "Multiple Mattermost versions detected in the cluster",
+    "decision": "rebrand",
+    "after": "Multiple O'talk versions detected in the cluster"
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.db_postgres_unsupported.message",
+    "before": "PostgreSQL `{{.version}}` is below the minimum supported version, `{{.minimum}}`. Mattermost still starts on it, but unsupported versions may lead to unexpected behavior. Upgrade to PostgreSQL `{{.minimum}}` or later.",
+    "decision": "rebrand",
+    "after": "PostgreSQL `{{.version}}` is below the minimum supported version, `{{.minimum}}`. O'talk still starts on it, but unsupported versions may lead to unexpected behavior. Upgrade to PostgreSQL `{{.minimum}}` or later."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.env_unsupported_os.message",
+    "before": "The server runs on `{{.os}}`. Mattermost supports Linux for production; other operating systems are suitable for development only.",
+    "decision": "rebrand",
+    "after": "The server runs on `{{.os}}`. O'talk supports Linux for production; other operating systems are suitable for development only."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.es_cjk_plugins_missing.remediation",
+    "before": "Install at least one of `analysis-nori`, `analysis-kuromoji` or `analysis-smartcn` on every search node and restart those nodes. If the plugins are already installed, check that the Mattermost search user can list plugins (`GET _cat/plugins`). Then restart every Mattermost server, so each one reloads the plugin list and writes the post index template with the CJK analyzers, and rebuild the post index so existing indexes get the CJK subfields. Alternatively, turn off `EnableCJKAnalyzers`.",
+    "decision": "manual-rebrand",
+    "after": "Install at least one of `analysis-nori`, `analysis-kuromoji` or `analysis-smartcn` on every search node and restart those nodes. If the plugins are already installed, check that the O'talk search user can list plugins (`GET _cat/plugins`). Then restart every O'talk server, so each one reloads the plugin list and writes the post index template with the CJK analyzers, and rebuild the post index so existing indexes get the CJK subfields. Alternatively, turn off `EnableCJKAnalyzers`.",
+    "reason": "the running server"
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.es_version_unsupported.message.too_new",
+    "before": "{{.backend}} `{{.version}}` is newer than the supported major versions ({{.min}} to {{.max}}). Upgrade Mattermost to a release that supports it, or move the search cluster back to a supported version.",
+    "decision": "rebrand",
+    "after": "{{.backend}} `{{.version}}` is newer than the supported major versions ({{.min}} to {{.max}}). Upgrade O'talk to a release that supports it, or move the search cluster back to a supported version."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.es_version_unsupported.remediation",
+    "before": "Run a major version of the search cluster that this Mattermost version supports.",
+    "decision": "rebrand",
+    "after": "Run a major version of the search cluster that this O'talk version supports."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.filestore_disk_full.remediation",
+    "before": "Immediately expand the volume or remove unrelated data from its filesystem; do not manually delete files managed by Mattermost from `FileSettings.Directory`. Keep at least 10% or 10 GiB available, and never less than 1 GiB.",
+    "decision": "rebrand",
+    "after": "Immediately expand the volume or remove unrelated data from its filesystem; do not manually delete files managed by O'talk from `FileSettings.Directory`. Keep at least 10% or 10 GiB available, and never less than 1 GiB."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.filestore_disk_low.remediation",
+    "before": "Expand the volume or remove unrelated data from its filesystem; do not manually delete files managed by Mattermost from `FileSettings.Directory`. Keep at least 10% or 10 GiB available, and never less than 1 GiB.",
+    "decision": "rebrand",
+    "after": "Expand the volume or remove unrelated data from its filesystem; do not manually delete files managed by O'talk from `FileSettings.Directory`. Keep at least 10% or 10 GiB available, and never less than 1 GiB."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.filestore_local_in_cluster.remediation",
+    "before": "On every app node, run `findmnt` with the `FileSettings.Directory` path. A relative path resolves against the Mattermost working directory, usually `/opt/mattermost`. Every node must show the same remote source, and the Mattermost user must be able to read and write there. If the directory is not a shared mount, move it to one or switch `FileSettings.DriverName` to `amazons3`.",
+    "decision": "rebrand",
+    "after": "On every app node, run `findmnt` with the `FileSettings.Directory` path. A relative path resolves against the O'talk working directory, usually `/opt/mattermost`. Every node must show the same remote source, and the O'talk user must be able to read and write there. If the directory is not a shared mount, move it to one or switch `FileSettings.DriverName` to `amazons3`."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.filestore_unreachable.remediation",
+    "before": "Check the file storage settings, then use Test Connection in System Console > Environment > File Storage. For local storage, check that `FileSettings.Directory` exists and the Mattermost user can write to it. For Amazon S3, check the bucket, endpoint and credentials.",
+    "decision": "rebrand",
+    "after": "Check the file storage settings, then use Test Connection in System Console > Environment > File Storage. For local storage, check that `FileSettings.Directory` exists and the O'talk user can write to it. For Amazon S3, check the bucket, endpoint and credentials."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.ldap_id_is_email.message",
+    "before": "`IdAttribute` is `{{.attribute}}`. Mattermost links each account to its directory entry by this attribute, so when a user's email changes (marriage, rebrand, department move) the link breaks and the user can no longer reach their existing account.",
+    "decision": "rebrand",
+    "after": "`IdAttribute` is `{{.attribute}}`. O'talk links each account to its directory entry by this attribute, so when a user's email changes (marriage, rebrand, department move) the link breaks and the user can no longer reach their existing account."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.ldap_probe_failed.remediation",
+    "before": "Check the error details, then confirm `LdapServer`, `LdapPort`, `ConnectionSecurity` and the bind credentials, and that the Mattermost servers can reach the LDAP server. Use Test Connection on the AD/LDAP page to check again.",
+    "decision": "rebrand",
+    "after": "Check the error details, then confirm `LdapServer`, `LdapPort`, `ConnectionSecurity` and the bind credentials, and that the O'talk servers can reach the LDAP server. Use Test Connection on the AD/LDAP page to check again."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.ldap_recommended_at_scale.message",
+    "before": "{{.users}} active user accounts are managed manually. Mattermost recommends single sign-on once a workspace has more than 100 users: manual account management at this scale leads to stale accounts, onboarding lag, and offboarding drift, each of which is a security and licensing risk.",
+    "decision": "rebrand",
+    "after": "{{.users}} active user accounts are managed manually. O'talk recommends single sign-on once a workspace has more than 100 users: manual account management at this scale leads to stale accounts, onboarding lag, and offboarding drift, each of which is a security and licensing risk."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.ldap_recommended_at_scale.remediation",
+    "before": "Connect Mattermost to your identity provider: AD/LDAP if you run a directory, otherwise SAML or OpenID Connect.",
+    "decision": "rebrand",
+    "after": "Connect O'talk to your identity provider: AD/LDAP if you run a directory, otherwise SAML or OpenID Connect."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.ldap_skip_cert.message",
+    "before": "Mattermost does not verify the LDAP server's TLS certificate, so connections to the directory are open to man-in-the-middle attacks. This is acceptable only for development and testing.",
+    "decision": "rebrand",
+    "after": "O'talk does not verify the LDAP server's TLS certificate, so connections to the directory are open to man-in-the-middle attacks. This is acceptable only for development and testing."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.ldap_skip_cert.remediation",
+    "before": "Install the LDAP server's CA chain on the Mattermost servers and set `SkipCertificateVerification` to `false`.",
+    "decision": "rebrand",
+    "after": "Install the LDAP server's CA chain on the O'talk servers and set `SkipCertificateVerification` to `false`."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.log_file_off.message",
+    "before": "`LogSettings.EnableFile` is `false`, so the server writes no log file. Support Packets then contain no server logs, even if an external collector captures `stdout` or `journald`, and troubleshooting with Mattermost Support takes longer.",
+    "decision": "manual-rebrand",
+    "after": "`LogSettings.EnableFile` is `false`, so the server writes no log file. Support Packets then contain no server logs, even if an external collector captures `stdout` or `journald`, and troubleshooting with O'talk support takes longer.",
+    "reason": "support for this product is ours"
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.metrics_off.message",
+    "before": "Mattermost isn't recording performance metrics, such as database connections, request latency and server load. Without them, there's no history to look back on when users report slowness, and nothing to share with Mattermost Support.",
+    "decision": "manual-rebrand",
+    "after": "O'talk isn't recording performance metrics, such as database connections, request latency and server load. Without them, there's no history to look back on when users report slowness, and nothing to share with O'talk support.",
+    "reason": "support for this product is ours"
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.node_container_memory_pressure.remediation",
+    "before": "Reduce memory use by Mattermost and its plugins, or raise the container memory limit. Keep enough headroom for plugin processes, the Go runtime and traffic spikes.",
+    "decision": "rebrand",
+    "after": "Reduce memory use by O'talk and its plugins, or raise the container memory limit. Keep enough headroom for plugin processes, the Go runtime and traffic spikes."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.node_cpu_throttled.message",
+    "before": "The container was throttled during {{.throttled}} of {{.periods}} CPU scheduling periods. Sustained CPU throttling can make Mattermost slow even when host CPU usage looks low.",
+    "decision": "rebrand",
+    "after": "The container was throttled during {{.throttled}} of {{.periods}} CPU scheduling periods. Sustained CPU throttling can make O'talk slow even when host CPU usage looks low."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.node_fd_exhaustion.remediation",
+    "before": "Raise the open file limit: set `LimitNOFILE` in the Mattermost systemd unit, or raise the `nofile` ulimit of the container, then restart the server.",
+    "decision": "rebrand",
+    "after": "Raise the open file limit: set `LimitNOFILE` in the O'talk systemd unit, or raise the `nofile` ulimit of the container, then restart the server."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.node_host_memory_low.message",
+    "before": "The host has {{.available}} MB available out of {{.total}} MB. Mattermost and other processes may be killed or become slow if memory continues to fall.",
+    "decision": "rebrand",
+    "after": "The host has {{.available}} MB available out of {{.total}} MB. O'talk and other processes may be killed or become slow if memory continues to fall."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.node_host_memory_low.remediation",
+    "before": "Find and reduce the processes using the most memory, or add memory to the host. Review Mattermost and plugin memory use before restarting services.",
+    "decision": "rebrand",
+    "after": "Find and reduce the processes using the most memory, or add memory to the host. Review O'talk and plugin memory use before restarting services."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.node_not_responding.remediation",
+    "before": "Check that Mattermost is running on this node, review its logs and its CPU and memory use, and confirm it can reach the other nodes on the gossip port (`ClusterSettings.GossipPort`).",
+    "decision": "rebrand",
+    "after": "Check that O'talk is running on this node, review its logs and its CPU and memory use, and confirm it can reach the other nodes on the gossip port (`ClusterSettings.GossipPort`)."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.oauth_probe_failed.message",
+    "before": "The OAuth/OIDC provider connectivity probe failed from every reporting Mattermost node, so sign-in through this provider is likely unavailable.",
+    "decision": "rebrand",
+    "after": "The OAuth/OIDC provider connectivity probe failed from every reporting O'talk node, so sign-in through this provider is likely unavailable."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.open_signup_unverified.message.restricted",
+    "before": "Open server and email signup are enabled while email verification is off. `TeamSettings.RestrictCreationToDomains` limits signup to some domains, but Mattermost only checks that the address ends in an allowed domain, not that the person owns it. Anyone who can reach this server can sign up under an allowed domain and appear to be a colleague. If open signup is intended, mute this finding.",
+    "decision": "rebrand",
+    "after": "Open server and email signup are enabled while email verification is off. `TeamSettings.RestrictCreationToDomains` limits signup to some domains, but O'talk only checks that the address ends in an allowed domain, not that the person owns it. Anyone who can reach this server can sign up under an allowed domain and appear to be a colleague. If open signup is intended, mute this finding."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.process_runs_as_root.message",
+    "before": "The Mattermost server process runs as root, and so do the plugins it starts. A flaw in the server or in any plugin would give an attacker full control of the host.",
+    "decision": "rebrand",
+    "after": "The O'talk server process runs as root, and so do the plugins it starts. A flaw in the server or in any plugin would give an attacker full control of the host."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.process_runs_as_root.remediation",
+    "before": "Run the Mattermost service as a dedicated non-root user that owns the Mattermost directory, for example with `User=mattermost` in the systemd unit. If root was only needed to bind port `80` or `443`, add `AmbientCapabilities=CAP_NET_BIND_SERVICE` to the systemd unit or run `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost`, or put a reverse proxy in front of Mattermost and bind it to a high port such as `8065`. The official Docker image runs as user ID 2000, so root in a container means the user was overridden. With rootless Docker or user namespaces, root in the container is an unprivileged user on the host, and you can mute this finding.",
+    "decision": "rebrand",
+    "after": "Run the O'talk service as a dedicated non-root user that owns the O'talk directory, for example with `User=mattermost` in the systemd unit. If root was only needed to bind port `80` or `443`, add `AmbientCapabilities=CAP_NET_BIND_SERVICE` to the systemd unit or run `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost`, or put a reverse proxy in front of O'talk and bind it to a high port such as `8065`. The official Docker image runs as user ID 2000, so root in a container means the user was overridden. With rootless Docker or user namespaces, root in the container is an unprivileged user on the host, and you can mute this finding."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.push_proxy_unreachable.remediation",
+    "before": "Check `PushNotificationServer`, TLS certificates and push proxy health. Confirm every Mattermost app node can reach the configured host over HTTPS, then verify its `/version` endpoint.",
+    "decision": "rebrand",
+    "after": "Check `PushNotificationServer`, TLS certificates and push proxy health. Confirm every O'talk app node can reach the configured host over HTTPS, then verify its `/version` endpoint."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.push_test_proxy.message",
+    "before": "`push-test.mattermost.com` is the Mattermost test push proxy. It has no SLA, limited throughput, and is not intended for production use. Mobile push delivery will be unreliable for anything beyond small-scale testing.",
+    "decision": "keep",
+    "after": "`push-test.mattermost.com` is the Mattermost test push proxy. It has no SLA, limited throughput, and is not intended for production use. Mobile push delivery will be unreliable for anything beyond small-scale testing."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.push_test_proxy.message.hosted",
+    "before": "`push-test.mattermost.com` is the Mattermost test push proxy. It has no SLA, limited throughput, and is not intended for production use. Your license includes the Mattermost Hosted Push Notification Service: set `PushNotificationServer` to `https://global.push.mattermost.com`.",
+    "decision": "keep",
+    "after": "`push-test.mattermost.com` is the Mattermost test push proxy. It has no SLA, limited throughput, and is not intended for production use. Your license includes the Mattermost Hosted Push Notification Service: set `PushNotificationServer` to `https://global.push.mattermost.com`."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.push_test_proxy.remediation",
+    "before": "Point `PushNotificationServer` at a production push proxy: a self-hosted Mattermost Push Proxy serving your own builds of the mobile apps.",
+    "decision": "keep",
+    "after": "Point `PushNotificationServer` at a production push proxy: a self-hosted Mattermost Push Proxy serving your own builds of the mobile apps."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.ratelimit_off_large.message",
+    "before": "`RateLimitSettings.Enable` is `false` with {{.users}} registered users. Rate limiting protects the server against request floods and abusive or misbehaving clients; with this many users plus webhooks and bot integrations, a single misconfigured client can saturate the API. Mattermost documents its built-in rate limiter as intended for smaller deployments (up to a few hundred users), so at larger scale request throttling is often better handled at a load balancer or API gateway.",
+    "decision": "rebrand",
+    "after": "`RateLimitSettings.Enable` is `false` with {{.users}} registered users. Rate limiting protects the server against request floods and abusive or misbehaving clients; with this many users plus webhooks and bot integrations, a single misconfigured client can saturate the API. O'talk documents its built-in rate limiter as intended for smaller deployments (up to a few hundred users), so at larger scale request throttling is often better handled at a load balancer or API gateway."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.ratelimit_off_large.remediation",
+    "before": "Make sure request throttling suited to this scale is in place, either Mattermost's built-in rate limiting (System Console > Environment > Rate Limiting) or at your load balancer or gateway.",
+    "decision": "rebrand",
+    "after": "Make sure request throttling suited to this scale is in place, either O'talk's built-in rate limiting (System Console > Environment > Rate Limiting) or at your load balancer or gateway."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.saml_id_is_email.message",
+    "before": "Mattermost keys SAML accounts by email address, either because `IdAttribute` is empty or because it names an email attribute. When a user's email changes at the IdP, the link to their existing account breaks.",
+    "decision": "rebrand",
+    "after": "O'talk keys SAML accounts by email address, either because `IdAttribute` is empty or because it names an email attribute. When a user's email changes at the IdP, the link to their existing account breaks."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.saml_id_is_email.remediation",
+    "before": "Configure the IdP to send a stable identifier (such as `objectGUID` or an immutable ID), then set `SamlSettings.IdAttribute` to that attribute's name. Existing accounts move to the new identifier on their own: at each user's next sign-in, Mattermost finds the account by email and stores the new ID.",
+    "decision": "rebrand",
+    "after": "Configure the IdP to send a stable identifier (such as `objectGUID` or an immutable ID), then set `SamlSettings.IdAttribute` to that attribute's name. Existing accounts move to the new identifier on their own: at each user's next sign-in, O'talk finds the account by email and stores the new ID."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.saml_id_mutable.message",
+    "before": "`IdAttribute` is `{{.attribute}}`. Usernames, uids and user principal names are often recycled across employees, and when that happens the second person inherits the first person's Mattermost account.",
+    "decision": "rebrand",
+    "after": "`IdAttribute` is `{{.attribute}}`. Usernames, uids and user principal names are often recycled across employees, and when that happens the second person inherits the first person's O'talk account."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.saml_verify_off.message",
+    "before": "Mattermost accepts SAML responses without verifying your IdP's signature, so it cannot tell a genuine authentication response from a forged one.",
+    "decision": "rebrand",
+    "after": "O'talk accepts SAML responses without verifying your IdP's signature, so it cannot tell a genuine authentication response from a forged one."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.site_url_http.remediation",
+    "before": "Serve Mattermost over HTTPS and update Site URL to the `https://` address.",
+    "decision": "rebrand",
+    "after": "Serve O'talk over HTTPS and update Site URL to the `https://` address."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.smtp_unreachable.remediation",
+    "before": "Email notifications, invitations and password reset emails may not be delivered. Check the SMTP server, port, connection security and credentials in the System Console, confirm the Mattermost server can reach the SMTP host, then use Test Connection to verify.",
+    "decision": "rebrand",
+    "after": "Email notifications, invitations and password reset emails may not be delivered. Check the SMTP server, port, connection security and credentials in the System Console, confirm the O'talk server can reach the SMTP host, then use Test Connection to verify."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.tls_verify_outgoing_off.remediation",
+    "before": "Add the internal CA certificate to the system trust store on every Mattermost server, then set `ServiceSettings.EnableInsecureOutgoingConnections` to `false`.",
+    "decision": "rebrand",
+    "after": "Add the internal CA certificate to the system trust store on every O'talk server, then set `ServiceSettings.EnableInsecureOutgoingConnections` to `false`."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.version_eol.message",
+    "before": "Running Mattermost `{{.version}}`. Support for this release line ended on {{.eol_date}}. No security patches ship for this release line.",
+    "decision": "rebrand",
+    "after": "Running O'talk `{{.version}}`. Support for this release line ended on {{.eol_date}}. No security patches ship for this release line."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.version_eol.message.below_floor",
+    "before": "Running Mattermost `{{.version}}`, an older release line that is no longer supported. No security patches ship for this release line.",
+    "decision": "rebrand",
+    "after": "Running O'talk `{{.version}}`, an older release line that is no longer supported. No security patches ship for this release line."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.version_eol.message.below_floor_target",
+    "before": "Running Mattermost `{{.version}}`, an older release line that is no longer supported. No security patches ship for this release line. The newest supported Extended Support Release is `{{.target}}`.",
+    "decision": "rebrand",
+    "after": "Running O'talk `{{.version}}`, an older release line that is no longer supported. No security patches ship for this release line. The newest supported Extended Support Release is `{{.target}}`."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.version_eol.message.latest",
+    "before": "Running Mattermost `{{.version}}`. Support for this release line ended on {{.eol_date}}. No security patches ship for this release line. Upgrade to the latest release.",
+    "decision": "rebrand",
+    "after": "Running O'talk `{{.version}}`. Support for this release line ended on {{.eol_date}}. No security patches ship for this release line. Upgrade to the latest release."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.version_eol.message.target",
+    "before": "Running Mattermost `{{.version}}`. Support for this release line ended on {{.eol_date}}. No security patches ship for this release line. The newest supported Extended Support Release is `{{.target}}`.",
+    "decision": "rebrand",
+    "after": "Running O'talk `{{.version}}`. Support for this release line ended on {{.eol_date}}. No security patches ship for this release line. The newest supported Extended Support Release is `{{.target}}`."
+  },
+  {
+    "surface": "server",
+    "key": "health.rule.version_eol.title",
+    "before": "Mattermost version is past end-of-life",
+    "decision": "rebrand",
+    "after": "O'talk version is past end-of-life"
+  },
+  {
+    "surface": "server",
+    "key": "mattermost.bulletin.subject",
+    "before": "Mattermost Security Bulletin",
+    "decision": "manual-keep",
+    "after": "Mattermost Security Bulletin",
+    "reason": "names Mattermost Security Bulletin (upstream-service)",
+    "ko_fix": [
+      "O'talk 보안 공지",
+      "Mattermost 보안 공지"
+    ]
+  },
+  {
+    "surface": "server",
+    "key": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
+    "before": "The 'atmos/camo' image proxy type was removed in Mattermost v12.0. Set ImageProxySettings.ImageProxyType to 'local', or set ImageProxySettings.Enable to false to disable the image proxy.",
+    "decision": "keep",
+    "after": "The 'atmos/camo' image proxy type was removed in Mattermost v12.0. Set ImageProxySettings.ImageProxyType to 'local', or set ImageProxySettings.Enable to false to disable the image proxy."
+  },
+  {
+    "surface": "server",
+    "key": "oauth.gitlab.tos.error",
+    "before": "GitLab's Terms of Service have updated. Please go to {{.URL}} to accept them and then try logging into Mattermost again.",
+    "decision": "rebrand",
+    "after": "GitLab's Terms of Service have updated. Please go to {{.URL}} to accept them and then try logging into O'talk again."
+  },
+  {
+    "surface": "server",
+    "key": "web.error.unsupported_browser.download_app_or_upgrade_browser",
+    "before": "Download the Mattermost app or use a supported browser for a better experience.",
+    "decision": "rebrand",
+    "after": "Download the O'talk app or use a supported browser for a better experience."
+  },
+  {
+    "surface": "server",
+    "key": "web.error.unsupported_browser.no_longer_support",
+    "before": "This browser is no longer supported by Mattermost",
+    "decision": "rebrand",
+    "after": "This browser is no longer supported by O'talk"
+  },
+  {
+    "surface": "server",
+    "key": "web.error.unsupported_browser.no_longer_support_version",
+    "before": "This version of your browser is no longer supported by Mattermost",
+    "decision": "rebrand",
+    "after": "This version of your browser is no longer supported by O'talk"
+  }
+]

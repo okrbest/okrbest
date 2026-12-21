@@ -137,7 +137,7 @@ export default function AboutBuildModal(props: Props) {
                 <div>
                     <FormattedMessage
                         id='about.enterpriseEditionLearn'
-                        defaultMessage='Learn more about Mattermost {planName} at '
+                        defaultMessage="Learn more about O'talk {planName} at "
                         values={{planName: skuName}}
                     />
                     <ExternalLink

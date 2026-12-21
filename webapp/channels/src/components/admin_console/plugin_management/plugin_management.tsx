@@ -218,7 +218,7 @@ const messages = defineMessages({
     uploadTitle: {id: 'admin.plugin.uploadTitle', defaultMessage: 'Upload Plugin: '},
     installedTitle: {id: 'admin.plugin.installedTitle', defaultMessage: 'Installed Plugins: '},
     installedDesc: {id: 'admin.plugin.installedDesc', defaultMessage: "Installed plugins on your O'talk server."},
-    uploadDesc: {id: 'admin.plugin.uploadDesc', defaultMessage: 'Upload a plugin for your Mattermost server. See <link>documentation</link> to learn more.'},
+    uploadDesc: {id: 'admin.plugin.uploadDesc', defaultMessage: "Upload a plugin for your O'talk server. See <link>documentation</link> to learn more."},
     uploadDisabledDesc: {id: 'admin.plugin.uploadDisabledDesc', defaultMessage: 'Enable plugin uploads in config.json. See <link>documentation</link> to learn more.'},
     enableMarketplace: {id: 'admin.plugins.settings.enableMarketplace', defaultMessage: 'Enable Marketplace:'},
     enableMarketplaceDesc: {id: 'admin.plugins.settings.enableMarketplaceDesc', defaultMessage: 'When true, enables System Administrators to install plugins from the <link>marketplace</link>.'},

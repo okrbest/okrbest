@@ -17,11 +17,11 @@ const LDAPFeatureDiscovery: React.FC = () => {
             minimumSKURequiredForFeature={LicenseSkus.Professional}
             title={defineMessage({
                 id: 'admin.ldap_feature_discovery.title',
-                defaultMessage: 'Integrate Active Directory/LDAP with Mattermost Professional',
+                defaultMessage: "Integrate Active Directory/LDAP with O'talk Professional",
             })}
             copy={defineMessage({
                 id: 'admin.ldap_feature_discovery.copy',
-                defaultMessage: 'When you connect Mattermost with your organization\'s Active Directory/LDAP, users can log in without having to create new usernames and passwords.',
+                defaultMessage: "When you connect O'talk with your organization's Active Directory/LDAP, users can log in without having to create new usernames and passwords.",
             })}
             learnMoreURL='https://docs.okrbest.com/onboard/ad-ldap.html'
             featureDiscoveryImage={

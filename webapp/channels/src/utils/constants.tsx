@@ -915,7 +915,7 @@ export const announcementBarMessageDescriptors = defineMessages({
     },
     socketError: {
         id: 'channel_loader.socketError',
-        defaultMessage: 'Please check connection, Mattermost unreachable. If issue persists, ask administrator to [check WebSocket port](!https://docs.okrbest.com/deploy/server/troubleshooting.html#please-check-connection-mattermost-unreachable-if-issue-persists-ask-administrator-to-check-websocket-port).',
+        defaultMessage: "Please check connection, O'talk unreachable. If issue persists, ask administrator to [check WebSocket port](!https://docs.okrbest.com/deploy/server/troubleshooting.html#please-check-connection-mattermost-unreachable-if-issue-persists-ask-administrator-to-check-websocket-port).",
     },
     trialLicenseExpiring: {
         id: 'announcement_bar.error.trial_license_expiring',

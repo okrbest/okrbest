@@ -1187,7 +1187,7 @@
   },
   {
     "id": "api.command_invite.channel.error",
-    "translation": "{{.Channel}} 채널을 찾을 수 없습니다. 채널을 식별하려면 [채널 핸들](https://docs.okrbest.com/messaging/managing-channels.html#naming-a-channel) 을 사용하세요."
+    "translation": "{{.Channel}} 채널을 찾을 수 없습니다. 채널을 식별하려면 [채널 핸들](https://docs.okrbest.com/collaborate/rename-channels.html) 을 사용하세요."
   },
   {
     "id": "api.command_invite.channel_constrained_user_denied",
@@ -1227,7 +1227,7 @@
   },
   {
     "id": "api.command_invite.private_channel.app_error",
-    "translation": "{{.Channel}} 채널을 찾을 수 없습니다. 채널을 식별하려면 [채널 핸들을](https://docs.okrbest.com/messaging/managing-channels.html#naming-a-channel) 사용하세요."
+    "translation": "{{.Channel}} 채널을 찾을 수 없습니다. 채널을 식별하려면 [채널 핸들을](https://docs.okrbest.com/collaborate/rename-channels.html) 사용하세요."
   },
   {
     "id": "api.command_invite.success",
@@ -1365,7 +1365,7 @@
   },
   {
     "id": "api.command_mute.error",
-    "translation": "{{.Channel}} 채널을 찾을 수 없습니다. 채널을 식별하려면 [채널 핸들](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) 을 사용하세요."
+    "translation": "{{.Channel}} 채널을 찾을 수 없습니다. 채널을 식별하려면 [채널 핸들](https://docs.okrbest.com/collaborate/rename-channels.html) 을 사용하세요."
   },
   {
     "id": "api.command_mute.hint",
@@ -1377,7 +1377,7 @@
   },
   {
     "id": "api.command_mute.no_channel.error",
-    "translation": "지정한 채널을 찾을 수 없습니다. 채널을 식별하려면 [채널 핸들](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)을 사용하세요."
+    "translation": "지정한 채널을 찾을 수 없습니다. 채널을 식별하려면 [채널 핸들](https://docs.okrbest.com/collaborate/rename-channels.html)을 사용하세요."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -2235,7 +2235,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "Cloud 인스턴스에 mmctl을 통한 업로드는 지원되지 않습니다. 다음 문서를 확인해주세요: https://docs.mattermost.com/manage/cloud-data-export.html"
+    "translation": "Cloud 인스턴스에 mmctl을 통한 업로드는 지원되지 않습니다. 다음 문서를 확인해주세요: https://docs.okrbest.com/manage/cloud-data-export.html"
   },
   {
     "id": "api.file.file_exists.app_error",
@@ -2527,7 +2527,7 @@
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "금지된 국가에 대한 제한으로 인해 요청을 처리할 수 없습니다. [문서에서 자세히 알아보기](https://mattermost.com/pl/limitations-for-embargoed-countries), 또는 내보내기 제한에 대한 질문에 대해 legal@mattermost.com에 문의해 주시기 바랍니다."
+    "translation": "금지된 국가에 대한 제한으로 인해 요청을 처리할 수 없습니다. [문서에서 자세히 알아보기](https://docs.okrbest.com/about/faq-general.html), 또는 내보내기 제한에 대한 질문에 대해 legal@mattermost.com에 문의해 주시기 바랍니다."
   },
   {
     "id": "api.license.upgrade_needed.app_error",
@@ -3371,7 +3371,7 @@
   },
   {
     "id": "api.server.cws.disabled",
-    "translation": "O'talk 고객 포탈과의 상호작용이 시스템 관리자에 의해 비활성화되었습니다."
+    "translation": "Mattermost 고객 포탈과의 상호작용이 시스템 관리자에 의해 비활성화되었습니다."
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
@@ -5319,15 +5319,15 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "영구 채널 삭제 기능이 활성화되어 있지 않습니다. 이 명령을 사용하려면 ServiceSettings.EnableAPIChannelDeletion을 true로 설정해야 합니다. 자세한 내용은 https://mattermost.com/pl/environment-configuration-settings 를 참고하세요"
+    "translation": "영구 채널 삭제 기능이 활성화되어 있지 않습니다. 이 명령을 사용하려면 ServiceSettings.EnableAPIChannelDeletion을 true로 설정해야 합니다. 자세한 내용은 https://docs.okrbest.com/configure/environment-configuration-settings.html 를 참고하세요"
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "영구 팀 삭제 기능이 활성화되어 있지 않습니다. 이 명령을 사용하려면 ServiceSettings.EnableAPITeamDeletion을 true로 설정해야 합니다. 자세한 내용은 https://mattermost.com/pl/environment-configuration-settings 를 참고하세요."
+    "translation": "영구 팀 삭제 기능이 활성화되어 있지 않습니다. 이 명령을 사용하려면 ServiceSettings.EnableAPITeamDeletion을 true로 설정해야 합니다. 자세한 내용은 https://docs.okrbest.com/configure/environment-configuration-settings.html 를 참고하세요."
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "영구 사용자 삭제 기능이 활성화되어 있지 않습니다. 이 명령을 사용하려면 ServiceSettings.EnableAPIUserDeletion을 true로 설정해야 합니다. 자세한 내용은 https://mattermost.com/pl/environment-configuration-settings 를 참고하세요."
+    "translation": "영구 사용자 삭제 기능이 활성화되어 있지 않습니다. 이 명령을 사용하려면 ServiceSettings.EnableAPIUserDeletion을 true로 설정해야 합니다. 자세한 내용은 https://docs.okrbest.com/configure/environment-configuration-settings.html 를 참고하세요."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -10297,7 +10297,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "크기 제한을 초과했습니다. 최대 페이지 크기 설정을 늘려보세요. 자세한 내용은 https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded 를 확인하세요."
+    "translation": "크기 제한을 초과했습니다. 최대 페이지 크기 설정을 늘려보세요. 자세한 내용은 https://docs.okrbest.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded 를 확인하세요."
   },
   {
     "id": "ent.ldap.update_cpa.empty_attribute",
@@ -10613,7 +10613,7 @@
   },
   {
     "id": "mattermost.bulletin.subject",
-    "translation": "O'talk 보안 공지"
+    "translation": "Mattermost 보안 공지"
   },
   {
     "id": "mfa.activate.app_error",
@@ -15439,7 +15439,7 @@
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "지원되는 Extended Support Release나 최신 릴리스로 단계적 업그레이드를 계획하세요. 지원되는 버전은 https://docs.mattermost.com/product-overview/mattermost-server-releases.html 에서 확인하세요."
+    "translation": "지원되는 Extended Support Release나 최신 릴리스로 단계적 업그레이드를 계획하세요. 지원되는 버전은 https://docs.okrbest.com/about/mattermost-server-releases.html 에서 확인하세요."
   },
   {
     "id": "health.rule.version_eol.title",
