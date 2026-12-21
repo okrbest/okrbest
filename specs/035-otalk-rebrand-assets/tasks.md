@@ -1,0 +1,238 @@
+---
+description: "O'talk 리브랜딩 1차 구현 과제"
+---
+
+# Tasks: O'talk 리브랜딩 1차 — 브랜드 자산과 사용자 노출 제품명
+
+**Input**: `specs/035-otalk-rebrand-assets/`의 설계 문서
+
+**Prerequisites**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [contracts/](contracts/), [quickstart.md](quickstart.md)
+
+**Tests**: 헌법 원칙 III에 따라 동작이 바뀌는 지점마다 테스트를 먼저 쓰고 **구현 전 실패 출력**을 과제 옆에 남긴다. 이미지 교체처럼 동작이 바뀌지 않는 과제는 화면 캡처로 검증한다.
+
+**Organization**: spec.md의 사용자 스토리별로 묶었다. US1·US2는 Phase 2의 브랜드 원본이 있어야 시작한다. US3은 Phase 1만 끝나면 시작할 수 있다.
+
+## Format: `[ID] [P?] [Story] Description`
+
+- **[P]**: 다른 파일을 다루고 미완료 과제에 의존하지 않아 동시에 진행할 수 있다
+- **[Story]**: 과제가 속한 사용자 스토리(US1~US4)
+- 스크래치 경로 `$S` = `/tmp/claude-1000/s/213535514799/scratchpad/035` (세션마다 다르면 그 세션의 스크래치 디렉터리로 바꾼다)
+
+---
+
+## Phase 1: Setup (공통 준비)
+
+**Purpose**: 회귀 판정 기준선과 일회성 도구를 마련한다
+
+- [ ] T001 품질 게이트 기준선 저장 — 변경 없는 상태에서 `cd webapp && npm run check`, `npm run check-types`, `npm run test -- --silent`, `cd server && make check-style`, `go test ./channels/web/ ./public/model/ ./config/ ./channels/app/email/ -count=1`, `make -C server i18n-verify-all`을 돌려 각 실패 목록을 `$S/baseline-*.txt`에 저장한다(헌법 원칙 I)
+- [ ] T002 [P] 시작 수치 기록 — quickstart.md 2절의 `grep -c` 세 줄 결과(ko Mattermost 27·8, OKR.BEST 264·87, 템플릿 1개 파일)를 `$S/baseline-brand-counts.txt`에 저장한다
+- [ ] T003 [P] 스크래치 도구 준비 — `$S/tools`에서 `npm i opentype.js`를 실행한다. 저장소 `package.json`·lockfile은 건드리지 않는다(헌법 원칙 II, research R2)
+
+---
+
+## Phase 2: Foundational (브랜드 원본 — US1·US2를 막는다)
+
+**Purpose**: 모든 로고·파비콘의 원본을 만들고 사용자 확정을 받는다
+
+**⚠️ CRITICAL**: T008(사용자 확정) 전에는 `webapp/`·`server/`의 어떤 이미지도 교체하지 않는다(FR-002)
+
+- [ ] T004 아이콘 원본 작성 — research R1 측정값(R=1, 링 안쪽 0.66, 점 0.347, `#0866FF`)으로 `branding/otalk/icon.svg`(투명 배경)와 `branding/otalk/app-icon.svg`(파란 라운드 사각형, 모서리 0.22×변, 흰 링·흰 점)를 만든다. `data-model.md` 1절 `브랜드 원본.검증 규칙`(텍스트 요소 없음, 토큰 색만)을 지킨다
+- [ ] T005 아이콘 대조 — `sharp`로 `icon.svg`·`app-icon.svg`를 667px·152px로 렌더링해 okrbest-mobile의 `assets/base/images/logo.png`·`icon.png`와 나란히 놓은 비교 이미지를 `$S/icon-compare.png`로 만들고 육안 확인한다
+- [ ] T006 글자 윤곽선 추출 — `$S/tools`에서 `opentype.js`로 `webapp/channels/src/fonts/Metropolis-SemiBold.woff`와 `Metropolis-Black.woff`의 `O'talk`(시안 A)·`'talk`(시안 B) 윤곽선 path를 뽑아 `$S/glyphs-*.json`에 저장한다
+- [ ] T007 워드마크 시안 렌더링 — research R11의 시안 A·B × SemiBold·Black 네 벌을 SVG로 조립하고, 각각을 메일 실제 크기(높이 22px, 2배 렌더), 로그인 헤더 크기(높이 30px), 흰 배경·다크 배경(`#1F1F1F` 계열)에서 렌더링한 비교판 `$S/wordmark-proposals.png`를 만든다
+- [ ] T008 **사용자 확정 (FR-002)** — `$S/wordmark-proposals.png`를 사용자에게 보여 시안·굵기를 고르게 한다. 결정과 가로세로 비율 `R`을 이 과제 옆에 적는다. 확정 전에는 다음 과제로 가지 않는다
+- [ ] T009 확정 원본 커밋 — 고른 시안을 `branding/otalk/wordmark.svg`(글자 `#333D9D`)와 `branding/otalk/wordmark-white.svg`(전부 `#FFFFFF`)로 정리한다. `branding/otalk/README.md`에 색 토큰, 글꼴(Metropolis, 굵기), 기준 원본 출처(okrbest-mobile 경로), 재생성 명령을 적는다
+- [ ] T010 생성 스크립트 — `branding/otalk/build.mjs`를 만든다. `webapp/node_modules/sharp`를 `createRequire`로 불러 [contracts/brand-assets.md](contracts/brand-assets.md)의 모든 파생 파일(워드마크 7개, 파비콘 26개)을 기존 경로에 쓴다. `--only=email|web|favicon` 인자로 묶음별 생성을 지원한다. `data-model.md` 1절 `브랜드 원본.검증 규칙`의 재현성(두 번 실행해도 같은 바이트)을 지킨다
+- [ ] T011 생성 스크립트 재현성 확인 — 스크래치 출력 디렉터리로 `build.mjs`를 두 번 돌려 `cmp`로 모든 파일이 같은지 확인하고 출력을 남긴다
+
+**Checkpoint**: 브랜드 원본 확정 — US1·US2 시작 가능
+
+---
+
+## Phase 3: User Story 1 - 알림 메일 수신자가 O'talk 브랜드를 본다 (Priority: P1) 🎯 MVP
+
+**Goal**: 모든 알림 메일 상단 로고가 O'talk, 푸터가 OKR Best Inc
+
+**Independent Test**: 로컬 Inbucket 또는 개발 서버에서 비밀번호 재설정 메일을 받아 로고·대체 텍스트·푸터를 확인한다(quickstart.md 5절)
+
+### Tests for User Story 1 ⚠️
+
+> 먼저 쓰고 실패를 본다
+
+- [ ] T012 [US1] 메일 렌더링 테스트 — `server/channels/app/email/`의 기존 템플릿 테스트 방식으로 비밀번호 재설정 메일 본문을 렌더링해 (1) `Mattermost, Inc.`·`Geng Road`가 없고 (2) `OKR Best Inc`가 있으며 (3) 로고 `<img>`의 `alt`가 `O'talk`인지 검사하는 테스트를 `server/channels/app/email/email_branding_test.go`에 추가한다. 기존 헬퍼가 DB를 요구하면 템플릿 저장소를 직접 불러 렌더링하는 방식으로 바꾼다. 구현 전 실패 출력을 남긴다
+
+### Implementation for User Story 1
+
+- [ ] T013 [US1] 메일 로고 파일 생성 — `node branding/otalk/build.mjs --only=email`로 `webapp/channels/src/images/logo_email_dark.png`, `logo_email_blue.png`, `logo_email_gray.png`, `logo-email.png`를 교체한다(contracts/brand-assets.md 워드마크 표)
+- [ ] T014 [US1] 메일 로고 표시 크기와 대체 텍스트 — `server/templates/partials/style.mjml`의 `<mj-class name="logo">`를 `height="22px"`, `width="(22·R)px"`로 고치고, `server/templates/partials/logo.mjml`의 `<mj-image>`에 `alt="O'talk"`를 더한다
+- [ ] T015 [US1] 메일 템플릿 재컴파일 — research R4대로 `npx -y mjml@4.9.0`으로 `server/templates/*.mjml` 전부를 다시 컴파일해 `server/templates/*.html`을 갱신한다. `git diff --stat server/templates`에서 바뀐 줄이 로고 크기·alt뿐인지 확인한다
+- [ ] T016 [P] [US1] 메일 푸터 저작권 — `server/i18n/*.json` 22개의 `api.templates.email_footer_v2`를 `© {{ .CurrentYear }} OKR Best Inc.`로 바꾼다
+- [ ] T017 [P] [US1] 데스크톱 앱 미지원 페이지 — `server/templates/unsupported_desktop_app.html`의 `© {{.Props.CopyrightYear}} Mattermost Inc.`를 `OKR Best Inc.`로, 본문의 제품명을 O'talk으로 바꾼다. 이 페이지가 쓰는 `logo.svg`는 T022에서 교체된다
+- [ ] T018 [US1] T012 테스트 통과 확인 — `go test ./channels/app/email/ -run Branding -count=1` 출력을 남긴다
+
+**Checkpoint**: 메일만 배포해도 US1을 단독 검증할 수 있다
+
+---
+
+## Phase 4: User Story 2 - 웹앱 사용자가 처음 보는 화면에서 O'talk 브랜드를 본다 (Priority: P1)
+
+**Goal**: 탭 제목·파비콘·로그인 헤더·About·로딩 화면·홈 화면 아이콘이 O'talk
+
+**Independent Test**: 새 브라우저 프로필로 로컬 서버를 열어 quickstart.md 4절 표를 캡처한다
+
+### Tests for User Story 2 ⚠️
+
+> 먼저 쓰고 실패를 본다
+
+- [ ] T019 [P] [US2] 기본값 테스트 — `server/public/model/config_test.go`에 `TestTeamSettingsDefaultSiteNameIsOtalk`(기본값이 `"O'talk"`)를 추가하고 실패 출력을 남긴다
+- [ ] T020 [P] [US2] 제목 결합 테스트 — `server/channels/web/root_html_title_test.go`에 `TestRootHTMLTitleMatchesDefaultSiteName`을 추가한다. `webapp/channels/src/root.html`을 읽어 `<title>` + `html.EscapeString(model.TeamSettingsDefaultSiteName)` + `</title>`이 정확히 한 번 들어 있는지 검사한다(research R5). T021만 먼저 적용했을 때 실패하는 것을 확인해 출력을 남긴다
+- [ ] T021 [P] [US2] 로그인 헤더 테스트 — `webapp/channels/src/components/header_footer_route/header.test.tsx`를 만들어 (1) `SiteName`이 `"O'talk"`이거나 빈 값이면 워드마크(`Logo`)를 그리고 (2) 라이선스가 없어도 `TEAM EDITION` 배지를 그리지 않으며 (3) 다른 사이트 이름이면 그 이름 글자를 그리는지 검사한다. 실패 출력을 남긴다
+
+### Implementation for User Story 2
+
+- [ ] T022 [US2] 사이트 이름 기본값 — `server/public/model/config.go`의 `TeamSettingsDefaultSiteName`을 `"O'talk"`으로 바꾸고 `// okrbest:` 마커를 단다. T019 통과를 확인한다
+- [ ] T023 [US2] 탭 제목 — `webapp/channels/src/root.html`의 `<title>`을 `O&#39;talk`으로, `application-name`을 `O'talk`으로 바꾼다. T020 통과를 확인한다
+- [ ] T024 [P] [US2] PWA 매니페스트 — `webapp/channels/webpack.config.js`의 `WebpackPwaManifest` `name`·`short_name`을 `O'talk`, `description`을 정식 명칭(OKRBEST O'talk)을 쓴 한 문장으로 바꾼다
+- [ ] T025 [US2] 웹 로고·파비콘 생성 — `node branding/otalk/build.mjs --only=web,favicon`으로 `webapp/channels/src/images/logo.png`, `logoWhite.png`, `logo.svg`, `favicon/` 26개를 교체한다(contracts/brand-assets.md)
+- [ ] T026 [P] [US2] 워드마크 컴포넌트 — `webapp/channels/src/components/common/svg_images_components/logo_dark_blue_svg.tsx`의 path와 기본 `width`·`height`·`viewBox`를 `branding/otalk/wordmark.svg` 기준으로 바꾼다. export와 prop 이름은 유지한다
+- [ ] T027 [P] [US2] 아이콘 컴포넌트 — `webapp/channels/src/components/widgets/icons/mattermost_logo.tsx`의 `viewBox`·path를 `branding/otalk/icon.svg` 기준으로 바꾼다. `style`로 fill을 덮어쓰는 방식과 export 이름 `MattermostLogo`는 유지한다(시스템 메시지 아바타·About이 쓴다)
+- [ ] T028 [US2] 로그인 헤더 — `webapp/channels/src/components/header_footer_route/header.tsx`에서 사이트 이름이 비었거나 `"O'talk"`이면 워드마크를 그리고 에디션 배지를 그리지 않게 바꾼다(research R6). `// okrbest:` 마커를 단다. T021 통과를 확인한다
+- [ ] T029 [P] [US2] 사이트 이름 대체값 — research R6의 `'Mattermost'` 대체값 15곳(`report_a_problem.ts`, `unreads_status_handler.tsx`, `signup.tsx`, `sidebar_team_menu.tsx`, `password_reset_send_link.tsx`, `password_reset_form.tsx`, `mobile_sidebar_right_items.tsx`, `linking_landing_page.tsx`, `create_team.tsx`, `admin_navbar_dropdown.tsx`, `about_build_modal_cloud.tsx`, `about_build_modal.tsx`)과 `components/common/site_name_and_description.tsx` 기본 인자를 `"O'talk"`으로 바꾼다. 위치는 `grep -rnE "\|\| ?'Mattermost'|= ?'Mattermost'[,)]" webapp/channels/src`로 다시 확인한다
+- [ ] T030 [US2] About 저작권 — `about.copyright`를 en `Copyright {currentYear} OKR Best Inc. All rights reserved`, ko `저작권 {currentYear} OKR Best Inc. 모든 권리 보유`로 바꾸고, `webapp/channels/src/components/about_build_modal/about_build_modal.tsx`·`about_build_modal_cloud/about_build_modal_cloud.tsx`의 `defaultMessage`를 en과 같게 맞춘다(헌법 원칙 V). `about.notice`의 Mattermost 출처 문구는 건드리지 않는다(FR-011)
+- [ ] T031 [US2] 로딩 화면 — `webapp/channels/src/components/initial_loading_screen/initial_loading_screen_template.html`의 나침반 그룹(`LoadingAnimation__compass*`)과 바늘 마스크를 지우고, 회전 링 가운데에 `icon.svg`의 과녁(링+점, `#0866FF`)을 넣는다(research R7). 회전 링은 유지한다
+- [ ] T032 [US2] 웹앱 테스트·스냅샷 정리 — `cd webapp/channels && npm run test -- header_footer_route about_build_modal mattermost_logo logo_dark_blue site_name_and_description unreads_status_handler linking_landing_page signup password_reset select_team admin_navbar_dropdown`를 돌린다. 스냅샷 갱신은 diff가 로고 path·브랜드 문구뿐일 때만 하고, 갱신한 스냅샷 파일 목록을 남긴다
+- [ ] T033 [US2] 화면 캡처 — 로컬 서버(`npm run run`, `make run-server`)를 새 브라우저 프로필로 열어 quickstart.md 4절 표의 7개 화면을 라이트·다크 테마로 캡처한다. 사이트 이름을 비운 경우와 `테스트회사`로 설정한 경우의 `curl -s http://localhost:8065/ | grep -o '<title>[^<]*</title>'` 출력도 남긴다
+
+**Checkpoint**: US1·US2 완료 — 사용자가 보는 로고·탭·메일이 모두 O'talk
+
+---
+
+## Phase 5: User Story 3 - 한국어 사용자가 화면 문구에서 하나의 제품명을 본다 (Priority: P2)
+
+**Goal**: ko 문구의 제품명이 O'talk 하나
+
+**Independent Test**: 예외 목록 밖 위반 0건(T048 검사), 환영 화면·시스템 콘솔 표본 확인
+
+### Tests for User Story 3 ⚠️
+
+- [ ] T034 [US3] 용어집 검사 테스트 — `i18n/scripts/check_glossary.test.mjs`의 okrbest 케이스(75–78행)를 `Mattermost: {target: "O'talk"}`로 바꾸고, `node --test i18n/scripts/check_glossary.test.mjs`가 실패하는 것을 확인해 출력을 남긴다
+
+### Implementation for User Story 3
+
+- [ ] T035 [US3] 용어집 — `i18n/scripts/check_glossary.mjs`의 `REBRANDED_TARGETS`를 `{ko: {Mattermost: "O'talk"}}`로, 위 주석을 O'talk 규칙으로 바꾼다. `i18n/glossary/ko.json`의 `Mattermost`·`Mattermost Cloud` 항목 `target`·`note`와 `i18n/glossary/README.md`의 okrbest 문단을 O'talk 규칙(제품명 O'talk, 저작권 OKR Best Inc)으로 고친다. T034 통과와 `node i18n/scripts/check_glossary.mjs` 통과를 확인한다
+- [ ] T036 [US3] 치환 스크립트 — `$S/rebrand_ko.py`를 작성한다. 두 ko 파일에서 `OKR.BEST, Inc.`는 `OKR Best Inc.`로, 그 밖의 `OKR.BEST`는 `O'talk`으로 바꾸고, 바로 뒤 조사를 research R8 대응표(는→은, 가→이, 를→을, 와→과, 로→으로)로 고친다. 원래 JSON 서식(들여쓰기·키 순서·이스케이프)을 그대로 유지한다
+- [ ] T037 [US3] webapp ko 치환 — T036 스크립트를 `webapp/channels/src/i18n/ko.json`에 적용하고 `git diff`를 키 단위로 전수 검토한다. 조사가 어색한 곳(예: `O'talk에서`가 아니라 `O'talk에서는`처럼 대응표 밖 조사)을 손으로 고친다. 검토한 건수를 남긴다(시작 301건)
+- [ ] T038 [US3] server ko 치환 — 같은 방식으로 `server/i18n/ko.json`에 적용하고 전수 검토한다(시작 95건, 복수형 객체 포함)
+- [ ] T039 [US3] ko Mattermost 15키 — research R8 "O'talk으로 바꿈" 15키를 `webapp/channels/src/i18n/ko.json`에서 손으로 고친다. "Mattermost 모바일 앱"·"Mattermost Mobile"은 "O'talk 모바일 앱"으로 쓴다. `generic_icons.mattermost`의 ko 값은 `O'talk 로고`로 맞춘다
+- [ ] T040 [US3] 예외 목록 — research R8 "그대로 둠" 17키를 `i18n/rebrand-exceptions.json`에 쓴다. 각 값은 `data-model.md` 3절 `브랜드 예외 목록.이유`의 다섯 값 중 하나다
+- [ ] T041 [US3] i18n 검증 — `make -C server i18n-verify-all`과 `cd webapp/channels && npm run i18n-verify-translations`를 돌려 T001 기준선과 실패 목록을 diff한다
+
+**Checkpoint**: ko 화면 문구 통일 완료
+
+---
+
+## Phase 6: User Story 4 - 유지보수자가 브랜드 잔존을 자동으로 검사한다 (Priority: P3)
+
+**Goal**: 다음 업스트림 반영·번역에서 Mattermost·OKR.BEST가 되돌아오지 않는다
+
+**Independent Test**: 위반 문구를 일부러 넣으면 검사가 실패하고, 빼면 통과한다
+
+### Tests for User Story 4 ⚠️
+
+- [ ] T042 [US4] 검사 테스트 — `i18n/scripts/check_rebrand.test.mjs`를 `i18n/scripts/lib/fixture.mjs` 방식으로 작성해 [contracts/check-rebrand-cli.md](contracts/check-rebrand-cli.md) 테스트 절의 7경우를 검증한다. 스크립트가 없는 상태에서 실패 출력을 남긴다
+
+### Implementation for User Story 4
+
+- [ ] T043 [US4] 검사 스크립트 — `i18n/scripts/check_rebrand.mjs`를 contracts/check-rebrand-cli.md대로 구현한다. 예외 목록 검증은 `data-model.md` 3절 `브랜드 예외 목록.이유`·`브랜드 예외 목록.키` 규칙(허용 이유 다섯 값, ko 파일에 없는 키는 실패)을 따른다. 출력 형식은 `data-model.md` 4절 `검사 결과.위치`·`검사 결과.키`·`검사 결과.발견`·`검사 결과.문맥`을 따른다. T042 통과를 확인한다
+- [ ] T044 [US4] 검증 진입점 — `server/Makefile`의 `i18n-verify-all`에 `cd .. && node i18n/scripts/check_rebrand.mjs` 한 줄을 `check_glossary.mjs` 다음에 더한다. CI 워크플로 파일은 고치지 않는다
+- [ ] T045 [P] [US4] 표기 규칙 문서 — research R10 표대로 `.claude/skills/speckit-sync/SKILL.md`·`.cursor/skills/speckit-sync/SKILL.md`·`.agents/skills/speckit-sync/SKILL.md`(세 사본 같은 내용), `SPEC_KIT_GUIDE.md`, `REBRAND.md`, `spec-docs/rebrand.md`를 O'talk·OKR Best Inc 규칙과 `branding/otalk/`·`check_rebrand.mjs` 위치로 고친다
+- [ ] T046 [P] [US4] 헌법 PATCH 개정 — `.specify/memory/constitution.md`의 제목·서문·원칙 IV의 리브랜드 이름을 O'talk으로 바꾸고 버전을 1.5.2, Last Amended를 작업일로 올린다. Sync Impact Report에 변경 사유와 영향 문서를 적는다. 원칙 IV의 저작권 헤더·NOTICE 요건은 바꾸지 않는다
+- [ ] T047 [US4] 분기 기록 — `spec-docs/upstream/upstream-adapted-divergences.md`에 `data-model.md` 5절 `업스트림 분기 기록 항목.바꾼 업스트림 파일`·`.재적용 방법`·`.충돌 예상 지점`을 채운 절을 더한다
+- [ ] T048 [US4] 현재 저장소 검사 — `node i18n/scripts/check_rebrand.mjs`가 위반 0건으로 통과하는지, ko 값 하나에 `Mattermost`를 넣으면 그 키를 보이며 실패하는지 두 출력을 남기고 되돌린다(SC-005)
+
+**Checkpoint**: 모든 사용자 스토리 완료
+
+---
+
+## Phase 7: Polish & Cross-Cutting Concerns
+
+- [ ] T049 `web-design-guidelines` 검토 — 스킬을 호출해 바꾼 파일(`header.tsx`, `about_build_modal.tsx`, `mattermost_logo.tsx`, `logo_dark_blue_svg.tsx`, `initial_loading_screen_template.html`, `server/templates/partials/logo.mjml`)과 관련 공통 컴포넌트를 검토한다. 대체 텍스트·`aria-label`·다크 테마 대비를 본다. 결과와 미검증 항목을 이 과제 옆에 적는다
+- [ ] T050 [P] 브랜드 원본 README 보강 — `branding/otalk/README.md`에 확정 시안 캡처와 파생 파일 목록을 연결한다
+
+### 완료 검증 (고정 — 지우지 않는다)
+
+증거를 남기는 과제다. 셋 다 없으면 게이트를 통과해도 결함이 남는다
+(근거: WORKFLOW_PORTING_GUIDE.md 4-3·4-4절).
+
+- [ ] T051 품질 게이트 — 접촉 패키지 게이트를 돌리고, 실패 목록이 구현 전 기준선과
+      같은지 **diff로 보인다**. 개수 비교로 대신하지 않는다
+- [ ] T052 종단 검증 — 빌드·배포 후 quickstart.md 시나리오를 **실제 환경에서** 훑고
+      절별 통과·실패를 기록한다. 환경이 없어 못 돌리면 `미실행`으로 적는다
+- [ ] T053 SC 검증 — spec.md의 SC-### 각각을 **실측값**으로 확인한다 (추정 금지)
+
+---
+
+## Dependencies & Execution Order
+
+### Phase Dependencies
+
+- **Setup (Phase 1)**: 의존 없음
+- **Foundational (Phase 2)**: Setup 뒤. **T008 사용자 확정**에서 멈춘다. US1·US2를 막는다
+- **US1 (Phase 3)**: Phase 2 뒤
+- **US2 (Phase 4)**: Phase 2 뒤. US1과 독립(공유 파일 없음 — 메일 로고는 US1, 웹 로고는 US2)
+- **US3 (Phase 5)**: Phase 1 뒤라면 언제든. 브랜드 원본이 필요 없다. T039의 `generic_icons.mattermost`는 T027과 같은 기능이지만 파일이 다르다
+- **US4 (Phase 6)**: T042·T043은 언제든. T048(현재 저장소 통과)은 US3 완료 뒤
+- **Polish (Phase 7)**: 모든 스토리 뒤
+
+### Within Each User Story
+
+- 테스트 과제를 먼저 쓰고 실패 출력을 남긴 뒤 구현한다
+- 같은 파일을 다루는 과제(T022↔T019, T023↔T020, T028↔T021)는 순서대로 진행한다
+- `webapp/channels/src/i18n/ko.json`을 고치는 T030·T037·T039는 동시에 하지 않는다
+
+### Parallel Opportunities
+
+- Phase 1: T002·T003
+- US1: T016·T017 (T013~T015와 파일이 다름)
+- US2: 테스트 T019·T020·T021, 구현 T024·T026·T027·T029
+- US4: T045·T046
+- Phase 2가 끝나면 US1과 US2를, Phase 1이 끝나면 US3를 따로 진행할 수 있다
+
+---
+
+## Parallel Example: User Story 2
+
+```bash
+# 테스트 먼저 (서로 다른 파일)
+Task: "TestTeamSettingsDefaultSiteNameIsOtalk in server/public/model/config_test.go"
+Task: "TestRootHTMLTitleMatchesDefaultSiteName in server/channels/web/root_html_title_test.go"
+Task: "header.test.tsx in webapp/channels/src/components/header_footer_route/"
+
+# 서로 다른 파일의 구현
+Task: "PWA 매니페스트 in webapp/channels/webpack.config.js"
+Task: "워드마크 컴포넌트 in logo_dark_blue_svg.tsx"
+Task: "아이콘 컴포넌트 in mattermost_logo.tsx"
+```
+
+---
+
+## Implementation Strategy
+
+### MVP First (User Story 1)
+
+1. Phase 1 → Phase 2(사용자 확정 포함)
+2. Phase 3(US1, 메일) → 개발 서버 메일로 검증
+3. 메일이 고객사에 가장 먼저 닿는 접점이므로 여기서 멈추고 배포해도 가치가 있다
+
+### Incremental Delivery
+
+1. 브랜드 원본 확정 → US1 메일 → US2 웹앱 화면 → US3 ko 문구 → US4 재발 방지
+2. US3는 원본 확정을 기다리는 동안 먼저 진행해도 된다
+
+---
+
+## Notes
+
+- 커밋은 과제 묶음 단위로 Conventional Commits(`feat(035):`, `fix(035):`, `docs(035):`)를 쓴다
+- 업스트림 파일을 고친 곳에는 `// okrbest:` 마커를 남긴다(JSON·이미지 제외)
+- 스크래치(`$S`) 결과물은 커밋하지 않는다. 확정 원본만 `branding/otalk/`에 넣는다
