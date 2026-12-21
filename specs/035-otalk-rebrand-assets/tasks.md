@@ -143,17 +143,25 @@ description: "O'talk 리브랜딩 1차 구현 과제"
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T034 [US3] 용어집 검사 테스트 — `i18n/scripts/check_glossary.test.mjs`의 okrbest 케이스(75–78행)를 `Mattermost: {target: "O'talk"}`로 바꾸고, `node --test i18n/scripts/check_glossary.test.mjs`가 실패하는 것을 확인해 출력을 남긴다
+- [X] T034 [US3] 용어집 검사 테스트 — `i18n/scripts/check_glossary.test.mjs`의 okrbest 케이스(75–78행)를 `Mattermost: {target: "O'talk"}`로 바꾸고, `node --test i18n/scripts/check_glossary.test.mjs`가 실패하는 것을 확인해 출력을 남긴다
+      - RED(`$S/red-T034.txt`): `accepts the okrbest rebrand target` 실패(pass 3, fail 1). 옛 표기 `OKR.BEST`도 거부하도록 넓혔다
 
 ### Implementation for User Story 3
 
-- [ ] T035 [US3] 용어집 — `i18n/scripts/check_glossary.mjs`의 `REBRANDED_TARGETS`를 `{ko: {Mattermost: "O'talk"}}`로, 위 주석을 O'talk 규칙으로 바꾼다. `i18n/glossary/ko.json`의 `Mattermost`·`Mattermost Cloud` 항목 `target`·`note`와 `i18n/glossary/README.md`의 okrbest 문단을 O'talk 규칙(제품명 O'talk, 저작권 OKR Best Inc)으로 고친다. T034 통과와 `node i18n/scripts/check_glossary.mjs` 통과를 확인한다
-- [ ] T036 [US3] 치환 스크립트 — `$S/rebrand_ko.py`를 작성한다. 두 ko 파일에서 `OKR.BEST, Inc.`는 `OKR Best Inc.`로, 그 밖의 `OKR.BEST`는 `O'talk`으로 바꾸고, 바로 뒤 조사를 research R8 대응표(는→은, 가→이, 를→을, 와→과, 로→으로)로 고친다. 원래 JSON 서식(들여쓰기·키 순서·이스케이프)을 그대로 유지한다
-- [ ] T037 [US3] webapp ko 치환 — T036 스크립트를 `webapp/channels/src/i18n/ko.json`에 적용하고 `git diff`를 키 단위로 전수 검토한다. 조사가 어색한 곳(예: `O'talk에서`가 아니라 `O'talk에서는`처럼 대응표 밖 조사)을 손으로 고친다. 검토한 건수를 남긴다(시작 301건)
-- [ ] T038 [US3] server ko 치환 — 같은 방식으로 `server/i18n/ko.json`에 적용하고 전수 검토한다(시작 95건, 복수형 객체 포함)
-- [ ] T039 [US3] ko Mattermost 15키 — research R8 "O'talk으로 바꿈" 15키를 `webapp/channels/src/i18n/ko.json`에서 손으로 고친다. "Mattermost 모바일 앱"·"Mattermost Mobile"은 "O'talk 모바일 앱"으로 쓴다. `generic_icons.mattermost`의 ko 값은 `O'talk 로고`로 맞춘다
-- [ ] T040 [US3] 예외 목록 — research R8 "그대로 둠" 17키를 `i18n/rebrand-exceptions.json`에 쓴다. 각 값은 `data-model.md` 3절 `브랜드 예외 목록.이유`의 다섯 값 중 하나다
-- [ ] T041 [US3] i18n 검증 — `make -C server i18n-verify-all`과 `cd webapp/channels && npm run i18n-verify-translations`를 돌려 T001 기준선과 실패 목록을 diff한다
+- [X] T035 [US3] 용어집 — `i18n/scripts/check_glossary.mjs`의 `REBRANDED_TARGETS`를 `{ko: {Mattermost: "O'talk"}}`로, 위 주석을 O'talk 규칙으로 바꾼다. `i18n/glossary/ko.json`의 `Mattermost`·`Mattermost Cloud` 항목 `target`·`note`와 `i18n/glossary/README.md`의 okrbest 문단을 O'talk 규칙(제품명 O'talk, 저작권 OKR Best Inc)으로 고친다. T034 통과와 `node i18n/scripts/check_glossary.mjs` 통과를 확인한다
+      - GREEN: check_glossary.test 4개 통과, `check_glossary.mjs` 통과(143 terms), eslint 통과. ko 용어집 note에 받침 조사 규칙과 예외 목록 위치를 적었다
+- [X] T036 [US3] 치환 스크립트 — `$S/rebrand_ko.py`를 작성한다. 두 ko 파일에서 `OKR.BEST, Inc.`는 `OKR Best Inc.`로, 그 밖의 `OKR.BEST`는 `O'talk`으로 바꾸고, 바로 뒤 조사를 research R8 대응표(는→은, 가→이, 를→을, 와→과, 로→으로)로 고친다. 원래 JSON 서식(들여쓰기·키 순서·이스케이프)을 그대로 유지한다
+      - 스크래치 사본에서 먼저 돌려 건수가 실측과 맞음을 확인(webapp 301 = 저작권 2 + 조사 76 + 일반 223, server 95 = 조사 23 + 일반 72). 대응표 밖 받침 의존 어미(라는·예요 등)는 0건. `\"OKR.BEST\"를`처럼 따옴표 뒤 조사 2건도 처리
+- [X] T037 [US3] webapp ko 치환 — T036 스크립트를 `webapp/channels/src/i18n/ko.json`에 적용하고 `git diff`를 키 단위로 전수 검토한다. 조사가 어색한 곳(예: `O'talk에서`가 아니라 `O'talk에서는`처럼 대응표 밖 조사)을 손으로 고친다. 검토한 건수를 남긴다(시작 301건)
+      - 적용 결과 webapp 저작권 1·조사 76·일반 223(About 저작권은 T030에서 먼저 바뀜). 조사 99건 전부와 일반 치환 뒤 글자 유형(에서·에·의·띄어쓰기 등)을 검토 — 어색한 곳 없음. `OKR.BEST Enterprise/Professional`(39건)은 예전 포크가 상표를 걷어 낸 요금제 표기라 Mattermost로 되돌리지 않고 `O'talk Enterprise/Professional`로 일관되게 둠. 원문이 GitLab Mattermost였을 `GitLab O'talk` 1건은 그대로
+- [X] T038 [US3] server ko 치환 — 같은 방식으로 `server/i18n/ko.json`에 적용하고 전수 검토한다(시작 95건, 복수형 객체 포함)
+      - server 조사 23·일반 71(메일 푸터는 T016에서 먼저 바뀜). `OKR.BEST` 0건
+- [X] T039 [US3] ko Mattermost 15키 — research R8 "O'talk으로 바꿈" 15키를 `webapp/channels/src/i18n/ko.json`에서 손으로 고친다. "Mattermost 모바일 앱"·"Mattermost Mobile"은 "O'talk 모바일 앱"으로 쓴다. `generic_icons.mattermost`의 ko 값은 `O'talk 로고`로 맞춘다
+      - 15개 키 + 같은 Intune 문장의 "이미 사용 중인 Mattermost 인증 방식" 1곳. 남은 Mattermost 값은 webapp 10키·server 8키로 모두 예외 분류
+- [X] T040 [US3] 예외 목록 — research R8 "그대로 둠" 17키를 `i18n/rebrand-exceptions.json`에 쓴다. 각 값은 `data-model.md` 3절 `브랜드 예외 목록.이유`의 다섯 값 중 하나다
+      - 18키(webapp 10, server 8). research R8 표의 "17"은 합계 오기 — 실제 분류 결과는 18
+- [X] T041 [US3] i18n 검증 — `make -C server i18n-verify-all`과 `cd webapp/channels && npm run i18n-verify-translations`를 돌려 T001 기준선과 실패 목록을 diff한다
+      - `make i18n-verify` 실패 목록 기준선과 동일(nl.json 중복 3, 경고 3,612). `check_icu.mjs`는 기준선 카탈로그(fc139b344d)에서도 실패하며 오류 목록 diff 0줄. node 테스트 89개·용어집 통과
 
 **Checkpoint**: ko 화면 문구 통일 완료
 

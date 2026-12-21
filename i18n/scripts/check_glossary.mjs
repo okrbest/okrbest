@@ -30,9 +30,9 @@ const PARTS_OF_SPEECH = new Set(['noun', 'verb', 'adjective', 'noun/verb']);
 const LOCALE_FIELDS = new Set(['target', 'note']);
 const STYLE_FIELDS = new Set(['address', 'use', 'avoid', 'matchCase', 'skipSentenceStart']);
 
-// okrbest: the product name is OKR.BEST in our UI (spec-docs/rebrand.md), so these
+// okrbest: the product name is O'talk in our UI (spec-docs/rebrand.md), so these
 // doNotTranslate terms carry the rebranded target instead of the term itself.
-const REBRANDED_TARGETS = {ko: {Mattermost: 'OKR.BEST'}};
+const REBRANDED_TARGETS = {ko: {Mattermost: "O'talk"}};
 
 const tree = workingTree(process.cwd());
 const problems = [];
