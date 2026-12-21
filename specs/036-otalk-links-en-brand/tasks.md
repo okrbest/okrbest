@@ -49,16 +49,23 @@ description: "O'talk 리브랜딩 2차 구현 과제"
 
 ### Tests for User Story 1 ⚠️
 
-- [ ] T006 [P] [US1] 설정 이관 테스트 — `server/public/model/config_test.go`에 `TestSupportSettingsLinkDefaults`·`TestNativeAppSettingsLinkDefaults`를 contracts/checks.md 3절 표(값 없음·예전 업스트림 값·관리자 값·빈 문자열) × 8개 설정으로 작성하고 실패 출력을 남긴다. 기대값은 `data-model.md` 3절 `서버 설정 기본값과 이관`의 새 기본값과 상태 전이를 따른다
-- [ ] T007 [P] [US1] About 링크 테스트 — `webapp/channels/src/components/about_build_modal/about_build_modal.test.tsx`의 이용약관·개인정보·커뮤니티 링크 단언을 확정 표 주소(`okr.best/terms-of-service`, `okr.best/privacy-policy`, `okr.best/faq`)로 바꾸고 실패 출력을 남긴다
+- [X] T006 [P] [US1] 설정 이관 테스트 — `server/public/model/config_test.go`에 `TestSupportSettingsLinkDefaults`·`TestNativeAppSettingsLinkDefaults`를 contracts/checks.md 3절 표(값 없음·예전 업스트림 값·관리자 값·빈 문자열) × 8개 설정으로 작성하고 실패 출력을 남긴다. 기대값은 `data-model.md` 3절 `서버 설정 기본값과 이관`의 새 기본값과 상태 전이를 따른다
+  - 증거: 구현 전 `go test ./public/model/ -run "LinkDefaults"` 16개 하위 테스트 실패(unset·upstream_default × 8개 설정). 관리자 값·빈 문자열 하위 테스트는 기존 동작이라 처음부터 통과. 구현 뒤 통과
+- [X] T007 [P] [US1] About 링크 테스트 — `webapp/channels/src/components/about_build_modal/about_build_modal.test.tsx`의 이용약관·개인정보·커뮤니티 링크 단언을 확정 표 주소(`okr.best/terms-of-service`, `okr.best/privacy-policy`, `okr.best/faq`)로 바꾸고 실패 출력을 남긴다
+  - 증거: 구현 전 About 테스트 3건 실패(이용약관·개인정보 링크 2건, 커뮤니티 링크 1건). T009에서 About "Learn more" 링크(`mattermost.com` → `okr.best`) 단언을 더한 뒤 예전 코드로 다시 돌려 4건 실패 확인. 새 코드에서 14건 통과
 
 ### Implementation for User Story 1
 
-- [ ] T008 [US1] 설정 기본값과 이관 — `server/public/model/config.go`의 8개 기본값 상수를 바꾸고, `SupportSettings.SetDefaults()`·`NativeAppSettings.SetDefaults()`에 예전 업스트림 기본값과 정확히 같은 값만 새 값으로 바꾸는 조건을 더한다(`// okrbest:` 마커). 예전 값은 이름 있는 상수로 둔다. T006 통과를 확인한다
-- [ ] T009 [US1] 사용자 화면 링크 상수 — `webapp/channels/src/utils/constants.tsx`의 `AboutLinks`와 사용자 화면이 쓰는 링크(About 커뮤니티, 도움말 메뉴 교육 자료 `academy.okr.best`, 앱 다운로드·데스크톱 다운로드 등)를 `link-map.json`의 `user-link` 항목대로 바꾼다. T007 통과를 확인한다
-- [ ] T010 [US1] 사용자 화면 하드코딩 링크 — `link-map.json`에서 `class`가 `user-link`인 나머지 항목(오류 페이지 `error_page/error_message.tsx`, 개인 토큰 `user_access_token_section.tsx`, 통합 확인 `confirm_integration.tsx`, 상업 지원 `commercial_support_modal.tsx` 등)을 적용하고 관련 Jest 테스트를 돌린다. 옛 주소를 기대하던 테스트는 바뀐 주소로 고친다
-- [ ] T011 [US1] 서버 메일 링크 — `server/channels/app/email/email.go`의 앱 다운로드 대체값(`https://mattermost.com/pl/download-apps`)을 새 설정 기본값 상수로 바꾼다. 영업 문의·마켓플레이스 링크는 `link-map.json`의 `kept`로 둔다. `go test ./channels/app/email/` 통과를 확인한다
-- [ ] T012 [US1] 운영 전환 절차 — `specs/036-otalk-links-en-brand/ops-switch.md`에 (1) 새 이미지 배포만으로 이관되는 원리와 확인 명령(`mmctl config get`, `/api/v4/config/client`), (2) 배포 환경 변수 `MM_SUPPORTSETTINGS_*`·`MM_NATIVEAPPSETTINGS_*`로 링크를 덮어쓰는 서버의 확인·수정 단계, (3) 시스템 콘솔에서 확인할 화면, (4) 되돌리는 방법을 적는다
+- [X] T008 [US1] 설정 기본값과 이관 — `server/public/model/config.go`의 8개 기본값 상수를 바꾸고, `SupportSettings.SetDefaults()`·`NativeAppSettings.SetDefaults()`에 예전 업스트림 기본값과 정확히 같은 값만 새 값으로 바꾸는 조건을 더한다(`// okrbest:` 마커). 예전 값은 이름 있는 상수로 둔다. T006 통과를 확인한다
+  - 증거: `go test ./public/model/` ok, `go vet` 경고 없음, gofmt 깨끗. 이관 함수는 `migrateUpstreamLink`
+- [X] T009 [US1] 사용자 화면 링크 상수 — `webapp/channels/src/utils/constants.tsx`의 `AboutLinks`와 사용자 화면이 쓰는 링크(About 커뮤니티, 도움말 메뉴 교육 자료 `academy.okr.best`, 앱 다운로드·데스크톱 다운로드 등)를 `link-map.json`의 `user-link` 항목대로 바꾼다. T007 통과를 확인한다
+  - 증거: `apply_links.py --classes user-link,settings-default --rules decided`로 18개 파일 30줄 적용. About 링크 글자는 손으로 고쳤다(`okr.best/community/` → `okr.best/faq`, `mattermost.com` → `okr.best`). About 테스트 14건 통과
+- [X] T010 [US1] 사용자 화면 하드코딩 링크 — `link-map.json`에서 `class`가 `user-link`인 나머지 항목(오류 페이지 `error_page/error_message.tsx`, 개인 토큰 `user_access_token_section.tsx`, 통합 확인 `confirm_integration.tsx`, 상업 지원 `commercial_support_modal.tsx` 등)을 적용하고 관련 Jest 테스트를 돌린다. 옛 주소를 기대하던 테스트는 바뀐 주소로 고친다
+  - 증거: 같은 명령으로 다시 dry-run하면 변경 0줄. 바뀐 파일 옆 테스트 164개 스위트를 돌려 새 실패 2건(`report_a_problem.test.ts`가 404인 `okr.best/pl/report_a_problem_unlicensed` 기대, `admin_navbar_dropdown.test.tsx`가 `mattermost.com/support/` 기대)을 새 주소로 고쳤다. 나머지 실패 4개 스위트(local_storage·datetime·users·channels)는 기준선에 있던 실패다. `error_message.tsx`의 SSO 문서 링크는 `admin-doc`이라 T013에서 적용한다. 개인 토큰 API 문서·봇 계정 안내·상업 지원 문의·포럼 링크는 upstream 서비스라 `kept`로 둔다
+- [X] T011 [US1] 서버 메일 링크 — `server/channels/app/email/email.go`의 앱 다운로드 대체값(`https://mattermost.com/pl/download-apps`)을 새 설정 기본값 상수로 바꾼다. 영업 문의·마켓플레이스 링크는 `link-map.json`의 `kept`로 둔다. `go test ./channels/app/email/` 통과를 확인한다
+  - 증거: `TestOtalkAppDownloadFallbackInCloudWelcomeEmail`(email_branding_test.go)이 구현 전 `mattermost.com/pl/download-apps`를 찾아 실패. 대체값을 `model.NativeappSettingsDefaultAppDownloadLink`로 바꾼 뒤 `go test ./channels/app/email/` ok. 마켓플레이스·영업 문의 링크는 그대로 둔다
+- [X] T012 [US1] 운영 전환 절차 — `specs/036-otalk-links-en-brand/ops-switch.md`에 (1) 새 이미지 배포만으로 이관되는 원리와 확인 명령(`mmctl config get`, `/api/v4/config/client`), (2) 배포 환경 변수 `MM_SUPPORTSETTINGS_*`·`MM_NATIVEAPPSETTINGS_*`로 링크를 덮어쓰는 서버의 확인·수정 단계, (3) 시스템 콘솔에서 확인할 화면, (4) 되돌리는 방법을 적는다
+  - 증거: `ops-switch.md` 작성. 설정 저장소가 기동 뒤 바뀐 값을 다시 쓰는 근거(`server/config/store.go`)와 링크 8개가 로그인 없이 조회되는 근거(`GenerateLimitedClientConfig`)를 코드로 확인했다. `okrbest-deploy`·`okrbest-operator`에는 링크 환경 변수가 없다
 
 **Checkpoint**: 사용자 화면 링크 정리 완료
 

@@ -377,7 +377,7 @@ function LeaveTeamMenuItem() {
     );
 }
 
-const MATTERMOST_ACADEMY_TEAM_TRAINING_LINK = 'https://mattermost.com/pl/mattermost-academy-team-training';
+const MATTERMOST_ACADEMY_TEAM_TRAINING_LINK = 'https://docs.okrbest.com/guides/use-mattermost.html';
 
 function LearnAboutTeamsMenuItem() {
     const handleClick = useCallback(() => {

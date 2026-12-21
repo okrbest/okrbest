@@ -106,9 +106,9 @@ export default function AboutBuildModal(props: Props) {
             />
             <ExternalLink
                 location='about_build_modal'
-                href='https://okr.best/community/'
+                href='https://okr.best/faq'
             >
-                {'okr.best/community/'}
+                {'okr.best/faq'}
             </ExternalLink>
         </div>
     );
@@ -142,9 +142,9 @@ export default function AboutBuildModal(props: Props) {
                     />
                     <ExternalLink
                         location='about_build_modal'
-                        href='https://mattermost.com/'
+                        href='https://okr.best/'
                     >
-                        {'mattermost.com'}
+                        {'okr.best'}
                     </ExternalLink>
                 </div>
             );
@@ -166,9 +166,9 @@ export default function AboutBuildModal(props: Props) {
                     />
                     <ExternalLink
                         location='about_build_modal'
-                        href='https://mattermost.com/'
+                        href='https://okr.best/'
                     >
-                        {'mattermost.com'}
+                        {'okr.best'}
                     </ExternalLink>
                 </div>
             );

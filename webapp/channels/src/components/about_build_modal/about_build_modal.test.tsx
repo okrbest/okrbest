@@ -79,7 +79,7 @@ describe('components/AboutBuildModal', () => {
         expect(screen.getByTestId('aboutModalVersionInfo')).toHaveTextContent('Build Number: 123456');
         expect(screen.getByText("O'talk Entry")).toBeInTheDocument();
         expect(screen.getByText('Modern communication from behind your firewall.')).toBeInTheDocument();
-        expect(screen.getByRole('link', {name: 'mattermost.com'})).toHaveAttribute('href', 'https://mattermost.com/?utm_source=mattermost&utm_medium=in-product&utm_content=about_build_modal&uid=&sid=&edition=enterprise&server_version=3.6.0');
+        expect(screen.getByRole('link', {name: 'okr.best'})).toHaveAttribute('href', 'https://okr.best/');
         expect(screen.getByText('EE Build Hash: 0123456789abcdef', {exact: false})).toBeInTheDocument();
         expect(screen.queryByText('Hostname: mock.localhost', {exact: false})).toBeInTheDocument();
 
@@ -114,7 +114,7 @@ describe('components/AboutBuildModal', () => {
         expect(screen.getByTestId('aboutModalVersionInfo')).toHaveTextContent('Build Number: 123456');
         expect(screen.getByText("O'talk Team Edition")).toBeInTheDocument();
         expect(screen.getByText('All your team communication in one place, instantly searchable and accessible anywhere.')).toBeInTheDocument();
-        expect(screen.getByRole('link', {name: 'okr.best/community/'})).toHaveAttribute('href', 'https://okr.best/community/');
+        expect(screen.getByRole('link', {name: 'okr.best/faq'})).toHaveAttribute('href', 'https://okr.best/faq');
         expect(screen.queryByText('EE Build Hash: 0123456789abcdef')).not.toBeInTheDocument();
         expect(screen.queryByText('Hostname: disconnected', {exact: false})).toBeInTheDocument();
 
@@ -164,7 +164,7 @@ describe('components/AboutBuildModal', () => {
         expect(screen.getByTestId('aboutModalVersionInfo')).toHaveTextContent('Build Number: n/a');
         expect(screen.getByText("O'talk Team Edition")).toBeInTheDocument();
         expect(screen.getByText('All your team communication in one place, instantly searchable and accessible anywhere.')).toBeInTheDocument();
-        expect(screen.getByRole('link', {name: 'okr.best/community/'})).toHaveAttribute('href', 'https://okr.best/community/');
+        expect(screen.getByRole('link', {name: 'okr.best/faq'})).toHaveAttribute('href', 'https://okr.best/faq');
         expect(screen.queryByText('EE Build Hash: 0123456789abcdef')).not.toBeInTheDocument();
         expect(screen.queryByText('Hostname: server did not provide hostname', {exact: false})).toBeInTheDocument();
 
@@ -235,9 +235,9 @@ describe('components/AboutBuildModal', () => {
         );
 
         // No tracking parameters: useExternalLink only tracks mattermost.com, and both links are on our own domain.
-        expect(screen.getByRole('link', {name: 'Terms of Use'})).toHaveAttribute('href', AboutLinks.TERMS_OF_SERVICE);
+        expect(screen.getByRole('link', {name: 'Terms of Use'})).toHaveAttribute('href', 'https://okr.best/terms-of-service');
 
-        expect(screen.getByRole('link', {name: 'Privacy Policy'})).toHaveAttribute('href', AboutLinks.PRIVACY_POLICY);
+        expect(screen.getByRole('link', {name: 'Privacy Policy'})).toHaveAttribute('href', 'https://okr.best/privacy-policy');
 
         expect(screen.getByRole('link', {name: 'Terms of Use'})).not.toHaveAttribute('href', configWithOwnLinks.TermsOfServiceLink);
         expect(screen.getByRole('link', {name: 'Privacy Policy'})).not.toHaveAttribute('href', configWithOwnLinks.PrivacyPolicyLink);

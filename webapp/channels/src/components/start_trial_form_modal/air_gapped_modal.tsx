@@ -21,9 +21,9 @@ function AirGappedModal({onClose}: Props) {
     const airGappedLink = (
         <ExternalLink
             location='start_trial_air_gapped_modal'
-            href='https://mattermost.com/trial/'
+            href='https://okr.best/pricing'
         >
-            {'https://mattermost.com/trial/'}
+            {'https://okr.best/pricing'}
         </ExternalLink>
     );
     return (

@@ -130,7 +130,7 @@ describe('getReportAProblemLink', () => {
             },
         } as unknown as GlobalState;
 
-        expect(getReportAProblemLink(state)).toContain('https://okr.best/pl/report_a_problem_unlicensed');
+        expect(getReportAProblemLink(state)).toContain('https://okr.best/contact');
     });
 
     it('should return the default unlicensed URL if licensed with entry SKU', () => {
@@ -150,7 +150,7 @@ describe('getReportAProblemLink', () => {
             },
         } as unknown as GlobalState;
 
-        expect(getReportAProblemLink(state)).toContain('https://okr.best/pl/report_a_problem_unlicensed');
+        expect(getReportAProblemLink(state)).toContain('https://okr.best/contact');
     });
 });
 

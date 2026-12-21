@@ -158,7 +158,7 @@ const AdminNavbarDropdown = (firstItemFocusProps: Menu.FirstMenuItemProps) => {
             ) : (
                 <Menu.ItemExternalLink
                     id='adminConsoleCommercialSupport'
-                    href='https://mattermost.com/support/'
+                    href='https://okr.best/contact'
                     location='admin_navbar_dropdown'
                     showOpenInNewIcon={true}
                     labels={commercialSupportLabels}

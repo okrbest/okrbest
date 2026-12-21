@@ -1036,20 +1036,20 @@ export const DraggingStateTypes = {
 };
 
 export const AboutLinks = {
-    TERMS_OF_SERVICE: 'https://okr.best/pl/terms-of-use/',
-    PRIVACY_POLICY: 'https://okr.best/pl/privacy-policy/',
+    TERMS_OF_SERVICE: 'https://okr.best/terms-of-service',
+    PRIVACY_POLICY: 'https://okr.best/privacy-policy',
 };
 
 export const CloudLinks = {
     BILLING_DOCS: 'https://docs.okrbest.com/pl/cloud-billing',
-    PRICING: 'https://okr.best/pl/pricing/',
+    PRICING: 'https://okr.best/pricing',
     PRORATED_PAYMENT: 'https://okr.best/pl/mattermost-cloud-prorate-documentation',
-    DEPLOYMENT_OPTIONS: 'https://okr.best/deploy/',
-    DOWNLOAD_UPDATE: 'https://okr.best/deploy/',
-    CLOUD_SIGNUP_PAGE: 'https://okr.best/sign-up/',
+    DEPLOYMENT_OPTIONS: 'https://okr.best/',
+    DOWNLOAD_UPDATE: 'https://okr.best/',
+    CLOUD_SIGNUP_PAGE: 'https://okr.best/auth/sign-up',
     SELF_HOSTED_SIGNUP: 'https://customers.okr.best/signup',
     DELINQUENCY_DOCS: 'https://docs.okrbest.com/about/cloud-subscriptions.html#failed-or-late-payments',
-    SELF_HOSTED_PRICING: 'https://okr.best/pl/pricing/#self-hosted',
+    SELF_HOSTED_PRICING: 'https://okr.best/pricing',
 };
 
 export const HostedCustomerLinks = {
@@ -1057,7 +1057,7 @@ export const HostedCustomerLinks = {
     SELF_HOSTED_BILLING: 'https://okr.best/pl/self-hosted-billing',
     TERMS_AND_CONDITIONS: 'https://okr.best/enterprise-edition-terms/',
     SECURITY_UPDATES: 'https://okr.best/security-updates/',
-    DOWNLOAD: 'https://okr.best/download',
+    DOWNLOAD: 'https://okr.best/',
     NEWSLETTER_UNSUBSCRIBE_LINK: 'https://forms.okr.best/UnsubscribePage.html',
     PRIVACY: AboutLinks.PRIVACY_POLICY,
 };
@@ -1116,9 +1116,9 @@ export const DeveloperLinks = {
 };
 
 export const LicenseLinks = {
-    CONTACT_SALES: 'https://okr.best/contact-sales/',
+    CONTACT_SALES: 'https://okr.best/contact',
     ENTRY_LIMITS_INFO: 'https://okr.best/pl/mattermost-entry-limits',
-    TRIAL_INFO_LINK: 'https://okr.best/trial',
+    TRIAL_INFO_LINK: 'https://okr.best/pricing',
     EMBARGOED_COUNTRIES: 'https://okr.best/pl/limitations-for-embargoed-countries',
     SOFTWARE_SERVICES_LICENSE_AGREEMENT: 'https://okr.best/pl/software-and-services-license-agreement',
     SOFTWARE_SERVICES_LICENSE_AGREEMENT_TEXT: 'Software Services and License Agreement',

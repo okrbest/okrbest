@@ -903,9 +903,9 @@
  },
  {
   "from": "https://mattermost.com/pl/about-mattermost",
-  "to": "https://docs.okrbest.com/about/product.html",
+  "to": "https://okr.best/",
   "class": "settings-default",
-  "rule": "same-path",
+  "rule": "decided",
   "status": 200,
   "final": "https://docs.mattermost.com/about/product",
   "files": [
@@ -934,6 +934,9 @@
    "server/public/model/config.go:227",
    "webapp/channels/src/components/admin_console/push_settings.tsx:221",
    "webapp/channels/src/components/admin_console/push_settings.tsx:254"
+  ],
+  "keep_in": [
+   "webapp/channels/src/components/admin_console/push_settings.tsx"
   ]
  },
  {
@@ -1081,6 +1084,9 @@
    "server/public/model/config.go:228",
    "webapp/channels/src/components/admin_console/push_settings.tsx:213",
    "webapp/channels/src/components/admin_console/push_settings.tsx:246"
+  ],
+  "keep_in": [
+   "webapp/channels/src/components/admin_console/push_settings.tsx"
   ]
  },
  {
