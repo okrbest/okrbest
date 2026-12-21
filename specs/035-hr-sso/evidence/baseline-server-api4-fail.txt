@@ -1,0 +1,23 @@
+# 기준 commit aa97d35d95(기능 코드 전)에서 api4 실패 시험만 다시 돌린 결과
+# 시험 환경에 SMTP(:10025) · S3(:9000) 가 없다
+--- FAIL: TestListChannelBookmarksForChannelAuditsNonMemberAccess
+--- FAIL: TestEmailTest
+    --- FAIL: TestEmailTest/tests_the_submitted_settings_when_no_SMTP_server_is_saved
+    --- FAIL: TestEmailTest/accepts_a_body_without_ServiceSettings
+    --- FAIL: TestEmailTest/empty_body_tests_the_saved_settings
+    --- FAIL: TestEmailTest/null_body_tests_the_saved_settings
+    --- FAIL: TestEmailTest/as_system_manager,_tests_the_saved_SMTP_settings
+--- FAIL: TestS3TestConnection
+    --- FAIL: TestS3TestConnection/as_system_admin
+    --- FAIL: TestS3TestConnection/desanitizes_FakeSetting_using_running_config
+--- FAIL: TestInviteUsersToTeam
+--- FAIL: TestInviteUsersToTeamWithProfiles
+    --- FAIL: TestInviteUsersToTeamWithProfiles/accepted_from_a_regular_member_with_invite_permission
+    --- FAIL: TestInviteUsersToTeamWithProfiles/accepted_from_a_system_admin
+    --- FAIL: TestInviteUsersToTeamWithProfiles/mixed_valid_and_taken_usernames_only_fails_the_taken_one
+    --- FAIL: TestInviteUsersToTeamWithProfiles/uppercase_profile_emails_and_usernames_are_normalized
+--- FAIL: TestInviteGuestsToTeam
+--- FAIL: TestUpdateUserHashedPasswordForGuestSessionAndEmail
+    --- FAIL: TestUpdateUserHashedPasswordForGuestSessionAndEmail/magic_link_guest_password_change_email
+    --- FAIL: TestUpdateUserHashedPasswordForGuestSessionAndEmail/password_change_email
+FAIL	github.com/mattermost/mattermost/server/v8/channels/api4	54.834s

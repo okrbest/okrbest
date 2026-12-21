@@ -84,20 +84,38 @@ description: "메신저 → 인사 자동 로그인 (okrbest 쪽) 과제 목록"
 
 ## Phase 7: O8 시험 마무리
 
-- [ ] T027 6절 okrbest 시험 항목 대응표를 아래에 채우고, 빠진 항목의 시험을 `server/channels/api4/hr_integration_test.go` · `server/config/client_test.go` 에 보탠다(사용자 API 응답에 열쇠 없음 포함)
-- [ ] T028 전체 게이트를 다시 돌려 기준선 diff 를 `evidence/` 에 남긴다
-- [ ] T029 리뷰 · commit(O8)
+- [X] T027 6절 okrbest 시험 항목 대응표를 아래에 채우고, 빠진 항목의 시험을 `server/channels/api4/hr_integration_test.go` · `server/config/client_test.go` 에 보탠다(사용자 API 응답에 열쇠 없음 포함)
+- [X] T028 전체 게이트를 다시 돌려 기준선 diff 를 `evidence/` 에 남긴다 — model · config ok, app 실패 6줄 · api4 실패 19줄은 기준 commit `aa97d35d95` 에서도 같다(SMTP · S3 없는 환경, 북마크 시험 1개 포함). `o8-gate-server.txt` · `o8-gate-server-api4.txt` · `baseline-server-*-fail.txt`, check-style 0 issues
+- [X] T029 리뷰 · commit(O8) — 리뷰 3회, 3차 뒤 문서 사소 1건(Q3 서브셸)만 반영
 
 ---
 
 ## Phase 8: 마감
 
-- [ ] T030 개발 서버를 띄워 「함께 확인」 준비 방법을 quickstart.md Q4 와 보고 파일 `## 완료` 에 적는다
+- [X] T030 개발 서버를 띄워 「함께 확인」 준비 방법을 quickstart.md Q4 와 보고 파일 `## 완료` 에 적는다
 
 ## 6절 대응표
 
 | 6절 항목 | 시험 | 결과 |
 |---|---|---|
+| 꺼져 있거나 비밀이 없으면 `open` · `callback` 이 거절하고 `HRIntegrationEnabled` 가 거짓 | api4 `TestHRDisabled`(꺼짐 · 비밀 없음 → 501, 인사 호출 0, 설정 "false"), config `TestGetClientConfigHRIntegration`(꺼짐 · 주소 없음 · 비밀 없음 → "false"), model `TestHRIntegrationSettingsIsReady` | 통과 |
+| 남의 · 10분 지난 · 한 번 쓴 `state`, 다른 종류 토큰(초대 · 비밀번호 재설정)은 `callback` 이 거절 | api4 `TestHRCallbackRejectsBadState`(남의 것 · 11분 · 없는 값 · 재설정 · 팀 초대 · 게스트 초대 → 400, 인사 호출 0, 몸에 state · code 없음), `TestHRCallbackLinks/한_번_쓴_state_는_거절한다`, app `TestHRState` | 통과 |
+| 클라이언트 설정 · 사용자 API 응답 어디에도 연결 열쇠와 비밀이 없다 | api4 `TestHRKeyNotExposed`(본인 · 다른 사용자 · 시스템 관리자 세션 각각으로 `/users/me` · `/users/{id}` · `/users/username/{u}` · `/users` · `POST /users/ids` · `POST /users/search` · 환경설정 · 클라이언트 설정 · ping, 관리자 `/config`. 누출 변이 두 가지(`getUser` · `SanitizeProfile`)로 실패 확인 `evidence/o8-red.txt`), config `TestGetClientConfigHRIntegration`(full · limited 모두 주소 · 비밀 없음) | 통과 |
+| ③ 이 `401 unlinked` 면 열쇠를 지우고 ① 주소, `403` · `404` · `500` · 시간 초과 · 3xx 에는 열쇠가 남는다 | api4 `TestHROpenUnlinkedDeletesKey`, `TestHROpenKeepsKeyOnFailure`(400 · 403 · 404 · 500 · 다른 401 · 중복 키 · 64KiB 초과 · 잘못된 입장권 · 시간 초과), `TestHRDoesNotFollowRedirects/open`, `TestHROpenStaleUnlinkedKeepsNewKey` | 통과 |
+| `callback` 에서 ② 가 `401` 을 줘도 있던 열쇠는 남는다 | api4 `TestHRCallbackKeepsKeyOnFailure/401_unlinked`(외 400 · 403 · 500 · 잘못된 열쇠 · 64KiB 초과) | 통과 |
+| 인사가 다른 원점으로 3xx 를 주면 그 원점은 요청을 받지 않는다 | api4 `TestHRDoesNotFollowRedirects`(open · callback, 다른 원점 요청 0회) | 통과 |
+| `http://` 운영 주소는 설정 검사에서 거절, 시스템 관리자가 아니면 주소를 바꿀 수 없다 | model `TestHRIntegrationSettingsIsValid` · `TestConfigIsValidChecksHRIntegration`, api4 `TestHRIntegrationConfigWritePermission`(비관리자 PUT · PATCH 무시, 관리자 http 주소 400) | 통과 |
+
+## 결과 기록
+
+| 항목 | 명령 | 결과 | 증거 |
+|---|---|---|---|
+| 6절 okrbest 시험 | quickstart Q1 | 7개 항목 모두 통과(위 대응표) | `o8-green.txt` · `o56-fix-green.txt` · `o8-red.txt` |
+| 웹앱 시험 | quickstart Q2 | 53 + client4 31 PASS | `o7-jest.txt` |
+| 서버 게이트 | `make check-style`, `go test` model · config · app · api4 | 0 issues. 실패 목록이 기준 commit 과 같다(새 실패 0) | `o8-gate-checkstyle.txt` · `o8-gate-server.txt` · `o8-gate-server-api4.txt` · `baseline-server-*-fail.txt` |
+| 웹앱 게이트 | `npm run check` · `check-types` | 실패 목록이 기준선과 같다 | `o7-gate-webapp.fail.txt` · `baseline-webapp.fail.txt` |
+| 종단(API) | quickstart Q4, 개발 서버 + 가짜 인사 | 19/19 통과, DB 열쇠가 로그 · 감사에 0 | `t030-quickstart.txt` |
+| 종단(브라우저) | quickstart Q4 4단계 | **미실행** — 「함께 확인」에서 진짜 인사와 함께 본다 | — |
 
 ## Dependencies
 

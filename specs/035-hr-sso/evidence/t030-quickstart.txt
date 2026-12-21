@@ -1,0 +1,30 @@
+# T030 quickstart Q4 실주행 — 개발 서버(:8065, 이 브랜치 빌드) + 가짜 인사(:8099, 계획 2절 ①~④ 의 모양만 흉내)
+# 2026-12-21 09:29:19  API 로만 돌렸다. 브라우저 단계(메뉴 · 새 탭 입장)는 「함께 확인」에서 본다.
+# 이번 실행의 기록만 본다: 로그는 시작 위치부터, 가짜 인사 요청 기록은 시작 때 비운다, 감사는 이번 사용자의 사건 줄만.
+# 감사 파일은 비동기로 적혀 마지막 몇 건이 검사 시점에 아직 없을 수 있다 — 감사 검사는 사건이 있는지만 본다.
+# 열쇠 값은 스크립트가 모른다 — 끝에서 DB 의 열쇠를 로그 전체와 대조한다(값은 싣지 않는다). 값(비밀 · state · 코드 · 열쇠 · 입장권)은 이 파일에 없다.
+PASS 꺼짐: HRIntegrationEnabled 가 "false" — 'false'
+PASS 꺼짐: 열기가 501 — 501
+PASS 관리자: http 운영 주소는 400 — 400
+PASS 관리자: 로컬 인사 주소로 켜기 — 200
+PASS 켜짐: HRIntegrationEnabled 가 "true" — 'true'
+PASS 클라이언트 설정에 인사 주소 · 비밀 없음
+PASS 처음 열기: 인사 로그인 주소 — 200 http://localhost:8099/org/login
+PASS state 모양(64자 영소문자 · 숫자)
+PASS 인사 ①: callback 으로 돌려보냄 — 302
+PASS callback: 연결 뒤 <인사>/org 로 302 — 302 http://localhost:8099/org
+PASS callback: 같은 state 재사용은 400 — 400
+PASS 다시 열기: 입장 주소(#t=) — 200 /org/login/messenger/enter
+PASS 사용자 API · 환경설정 · 설정: 200 이고 비밀 · state · 입장권 · hr_link 흔적 없음 — [200, 200, 200, 200] []
+PASS 인사 장애: 502 — 502
+PASS 장애 뒤: 열쇠가 남아 바로 입장 주소 — 200
+PASS 인사 해제: 로그인 주소로 돌아감 — 200
+PASS 서버 로그 · 감사에 비밀 · state · 코드 · 입장권 · 토큰 없음 — 54320 바이트 검사
+PASS 감사 기록(이번 사용자)에 openHR · linkHR 사건 — openHR 5 · linkHR 2
+PASS 해제 뒤 다시 연결 — 200 302 302
+인사가 받은 요청: GET /_debug/reset 200, GET /org/login 302, POST /org/login/messenger/link 200, POST /org/login/messenger/ticket 200, POST /org/login/messenger/ticket 200, GET /_debug/revoke 200, POST /org/login/messenger/ticket 401, GET /org/login 302, POST /org/login/messenger/link 200
+
+19/19 통과
+exit=0
+DB 열쇠 행 수: 3 길이: [43, 43, 43]
+로그 · 감사(전체 파일)에 열쇠가 있는 행: 0 (193985 바이트 검사)

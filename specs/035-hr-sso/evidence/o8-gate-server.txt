@@ -1,0 +1,14 @@
+# O8 서버 게이트(접촉 패키지 전체) — model · config · app. 원본 35MB 는 commit 하지 않고 줄 요약만 남긴다
+# 명령: go test ./public/model/ ./config/ ./channels/app/ -count=1 (api4 는 o8-gate-server-api4.txt)
+ok  	github.com/mattermost/mattermost/server/public/model	20.992s
+ok  	github.com/mattermost/mattermost/server/v8/config	20.416s
+--- FAIL: TestBasicAPIPlugins
+    --- FAIL: TestBasicAPIPlugins/test_send_mail_plugin
+--- FAIL: TestStartServerNoS3Bucket
+--- FAIL: TestSendDueInviteReminders
+    --- FAIL: TestSendDueInviteReminders/reminds_a_due_invite_once,_replacing_its_token
+    --- FAIL: TestSendDueInviteReminders/reminds_even_when_the_sender_has_used_up_their_invitation_allowance
+FAIL	github.com/mattermost/mattermost/server/v8/channels/app	2176.538s
+
+# 기준선(baseline-server-app-fail.txt)과 비교한 app 실패 목록:
+diff 0 — 새 실패 없음

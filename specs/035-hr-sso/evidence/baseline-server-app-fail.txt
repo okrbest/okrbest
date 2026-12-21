@@ -1,0 +1,10 @@
+# 기준 commit aa97d35d95(기능 코드 전)에서 app 실패 세 시험 — SMTP(:10025) · S3 가 없는 시험 환경
+--- FAIL: TestBasicAPIPlugins
+    --- FAIL: TestBasicAPIPlugins/test_send_mail_plugin
+--- FAIL: TestStartServerNoS3Bucket
+--- FAIL: TestSendDueInviteReminders
+    --- FAIL: TestSendDueInviteReminders/reminds_a_due_invite_once,_replacing_its_token
+    --- FAIL: TestSendDueInviteReminders/reminds_even_when_the_sender_has_used_up_their_invitation_allowance
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/app	211.881s
+FAIL

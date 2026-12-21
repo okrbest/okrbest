@@ -193,9 +193,22 @@ func setupHRWith(t *testing.T, th *TestHelper) *hrTest {
 // do 는 리디렉션을 따르지 않고 기본 사용자 세션으로 부른다.
 func (h *hrTest) do(t *testing.T, method, path string) (int, http.Header, string) {
 	t.Helper()
-	req, err := http.NewRequest(method, h.th.Client.APIURL+path, nil)
+	return h.doAs(t, h.th.Client, method, path, "")
+}
+
+// doAs 는 리디렉션을 따르지 않고 client 의 세션으로 부른다. body 가 있으면 JSON 으로 보낸다.
+func (h *hrTest) doAs(t *testing.T, c *model.Client4, method, path, body string) (int, http.Header, string) {
+	t.Helper()
+	var reqBody io.Reader
+	if body != "" {
+		reqBody = strings.NewReader(body)
+	}
+	req, err := http.NewRequest(method, c.APIURL+path, reqBody)
 	require.NoError(t, err)
-	req.Header.Set(model.HeaderAuth, model.HeaderBearer+" "+h.th.Client.AuthToken)
+	req.Header.Set(model.HeaderAuth, model.HeaderBearer+" "+c.AuthToken)
+	if body != "" {
+		req.Header.Set("Content-Type", "application/json")
+	}
 	client := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 	resp, err := client.Do(req)
 	require.NoError(t, err)
@@ -596,12 +609,41 @@ func TestHRKeyNotExposed(t *testing.T) {
 	h := setupHR(t)
 	h.setKey(t, testHRKey)
 
-	for _, path := range []string{"/users/me", "/users/" + h.userID, "/users/me/preferences", "/config/client?format=old", "/system/ping?get_server_status=true"} {
-		status, _, body := h.do(t, http.MethodGet, path)
-		require.Equal(t, http.StatusOK, status, path)
-		assert.NotContains(t, body, testHRKey, path)
-		assert.NotContains(t, body, testHRSecret, path)
+	u := h.th.BasicUser
+	ids := `["` + u.Id + `"]`
+	search := `{"term":"` + u.Username + `"}`
+	// 본인 · 다른 사용자(BasicUser2) · 시스템 관리자 세션으로, 한 명 조회와 여러 명 조회를 모두 본다.
+	for _, who := range []struct {
+		name   string
+		client *model.Client4
+	}{{"본인", h.th.Client}, {"다른 사용자", h.th.CreateClient()}, {"시스템 관리자", h.th.SystemAdminClient}} {
+		if who.name == "다른 사용자" {
+			_, _, err := who.client.Login(context.Background(), h.th.BasicUser2.Email, h.th.BasicUser2.Password)
+			require.NoError(t, err)
+		}
+		for _, r := range []struct{ method, path, body string }{
+			{http.MethodGet, "/users/me", ""},
+			{http.MethodGet, "/users/" + u.Id, ""},
+			{http.MethodGet, "/users/username/" + u.Username, ""},
+			{http.MethodGet, "/users?per_page=200", ""},
+			{http.MethodPost, "/users/ids", ids},
+			{http.MethodPost, "/users/search", search},
+			{http.MethodGet, "/users/me/preferences", ""},
+			{http.MethodGet, "/config/client?format=old", ""},
+			{http.MethodGet, "/system/ping?get_server_status=true", ""},
+		} {
+			name := who.name + " " + r.method + " " + r.path
+			status, _, body := h.doAs(t, who.client, r.method, r.path, r.body)
+			require.Equal(t, http.StatusOK, status, name)
+			assert.NotContains(t, body, testHRKey, name)
+			assert.NotContains(t, body, testHRSecret, name)
+		}
 	}
+	// 시스템 관리자가 보는 전체 설정에도 비밀은 없다(환경값에서만 읽는다).
+	status, _, body := h.doAs(t, h.th.SystemAdminClient, http.MethodGet, "/config", "")
+	require.Equal(t, http.StatusOK, status)
+	assert.NotContains(t, body, testHRSecret)
+	assert.NotContains(t, body, testHRKey)
 }
 
 func TestHRCallbackRejectsOversizedKey(t *testing.T) {

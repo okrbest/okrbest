@@ -1,0 +1,25 @@
+# O8 서버 게이트 api4 전체 — go test ./channels/api4/ -count=1 -timeout 150m. 원본 출력은 크기 때문에 commit 하지 않고 줄 요약만 남긴다
+    --- FAIL: TestEmailTest/accepts_a_body_without_ServiceSettings
+    --- FAIL: TestEmailTest/as_system_manager,_tests_the_saved_SMTP_settings
+    --- FAIL: TestEmailTest/empty_body_tests_the_saved_settings
+    --- FAIL: TestEmailTest/null_body_tests_the_saved_settings
+    --- FAIL: TestEmailTest/tests_the_submitted_settings_when_no_SMTP_server_is_saved
+    --- FAIL: TestInviteUsersToTeamWithProfiles/accepted_from_a_regular_member_with_invite_permission
+    --- FAIL: TestInviteUsersToTeamWithProfiles/accepted_from_a_system_admin
+    --- FAIL: TestInviteUsersToTeamWithProfiles/mixed_valid_and_taken_usernames_only_fails_the_taken_one
+    --- FAIL: TestInviteUsersToTeamWithProfiles/uppercase_profile_emails_and_usernames_are_normalized
+    --- FAIL: TestS3TestConnection/as_system_admin
+    --- FAIL: TestS3TestConnection/desanitizes_FakeSetting_using_running_config
+    --- FAIL: TestUpdateUserHashedPasswordForGuestSessionAndEmail/magic_link_guest_password_change_email
+    --- FAIL: TestUpdateUserHashedPasswordForGuestSessionAndEmail/password_change_email
+--- FAIL: TestEmailTest
+--- FAIL: TestInviteGuestsToTeam
+--- FAIL: TestInviteUsersToTeam
+--- FAIL: TestInviteUsersToTeamWithProfiles
+--- FAIL: TestListChannelBookmarksForChannelAuditsNonMemberAccess
+--- FAIL: TestS3TestConnection
+--- FAIL: TestUpdateUserHashedPasswordForGuestSessionAndEmail
+FAIL	github.com/mattermost/mattermost/server/v8/channels/api4	6619.908s
+exit=1
+
+# 기준선(baseline-server-api4-fail.txt)과 비교: diff 0 — 새 실패 없음
