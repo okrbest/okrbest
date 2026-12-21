@@ -123,4 +123,13 @@ describe('check_rebrand.mjs', () => {
         assert.match(r.output, /server en\s+app\.welcome: OKR\.BEST/);
         assert.doesNotMatch(r.output, /about\.notice/);
     });
+
+    // okrbest: a link to the upstream site is as visible as the name (invite email "Learn more").
+    test('reports a mattermost.com link in template markup', () => {
+        write('server/templates/invite_body.html', '<p><a href="mattermost.com">더 알아보기</a></p>\n<p>mailto:support@mattermost.com</p>\n');
+        const r = run();
+        assert.equal(r.status, 1);
+        assert.match(r.output, /server\/templates\/invite_body\.html\s+1: mattermost\.com/);
+        assert.match(r.output, /server\/templates\/invite_body\.html\s+2: mattermost\.com/);
+    });
 });

@@ -57,3 +57,17 @@ node branding/otalk/build.mjs --only=email      # email | web | favicon
 
 워드마크 비율을 바꾸면 메일 표시 크기(`server/templates/partials/style.mjml`의
 `logo` 클래스)와 코드 안의 SVG(`logo_dark_blue_svg.tsx`)도 함께 고친다.
+
+## 캐시와 버전 표시
+
+`/static/`의 파일은 1년(`max-age=31556926`)짜리 캐시로 나간다. 파일 이름은 업스트림 그대로 두므로,
+메일 클라이언트·이미지 프록시(Gmail 등)·브라우저가 옛 그림을 계속 쓸 수 있다. 그래서 고정 경로로
+그림을 부르는 곳에는 `?v=otalk`를 붙여 둔다.
+
+- 메일: `server/templates/partials/logo.mjml`, `ip_filters_changed.mjml`, `license_notification.mjml`,
+  손 관리 HTML 7개(`logo_email_dark.png`, `logo-email.png`), `unsupported_desktop_app.html`(`logo.svg`)
+- 웹: `webapp/channels/src/root.html`의 기본 파비콘 5개(`TestRootHTMLFaviconsAreVersioned`가 지킨다)
+
+**그림을 다시 바꾸면 이 값도 함께 올린다**(예: `?v=otalk2`). 웹앱 안에서 import하는 이미지는
+웹팩이 해시 이름을 붙이므로 해당하지 않는다.
+

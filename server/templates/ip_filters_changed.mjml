@@ -6,7 +6,7 @@
         <mj-wrapper mj-class="email">
             <mj-section padding="0px 0px 40px 0px">
                 <mj-column>
-                    <mj-image mj-class="logo" src="{{.Props.PortalURL}}/static/images/logo_email_dark.png" />
+                    <mj-image mj-class="logo" src="{{.Props.PortalURL}}/static/images/logo_email_dark.png?v=otalk" />
                 </mj-column>
             </mj-section>
             <mj-include path="./partials/header.mjml" />

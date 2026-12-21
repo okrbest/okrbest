@@ -32,6 +32,10 @@ func receiveOnlyEmail(t *testing.T, to string) mail.JSONMessageInbucket {
 	return msg
 }
 
+// The logo URL carries a version so mail clients and image proxies that cached the upstream
+// logo under the same path fetch the O'talk one (Cache-Control is a year).
+var versionedLogo = regexp.MustCompile(`logo_email_dark\.png\?v=otalk`)
+
 var otalkLogoAlt = regexp.MustCompile(`<img[^>]*alt="O(&#39;|'|&#x27;)talk"[^>]*logo_email_dark\.png|<img[^>]*logo_email_dark\.png[^>]*alt="O(&#39;|'|&#x27;)talk"`)
 
 func TestOtalkBrandingInPasswordResetEmail(t *testing.T) {
@@ -54,6 +58,7 @@ func TestOtalkBrandingInPasswordResetEmail(t *testing.T) {
 			require.NotContains(t, body, "Geng Road", "footer still carries the upstream address")
 			require.Contains(t, body, "OKR Best Inc.", "footer lacks the O'talk copyright holder")
 			require.Regexp(t, otalkLogoAlt, body, "logo image lacks the O'talk alt text")
+			require.Regexp(t, versionedLogo, body, "logo URL is not versioned past the upstream cache")
 		})
 	}
 }
@@ -74,4 +79,27 @@ func TestOtalkSupportAddressInEmailChangeVerifyEmail(t *testing.T) {
 	body := receiveOnlyEmail(t, to).Body.HTML
 	require.NotContains(t, body, "feedback@mattermost.com")
 	require.Contains(t, body, "support@okr.best")
+}
+
+func TestOtalkBrandingInInviteEmail(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	th.ConfigureInbucketMail(t)
+
+	to := strings.ToLower(model.NewId()) + "@example.com"
+	require.NoError(t, mail.DeleteMailBox(to))
+
+	err := th.service.SendInviteEmails(th.Context, InviteEmailData{
+		Team:         th.BasicTeam,
+		SenderName:   "test-user",
+		SenderUserID: th.BasicUser.Id,
+		Invites:      []string{to},
+		SiteURL:      "http://testserver",
+	})
+	require.NoError(t, err)
+
+	body := receiveOnlyEmail(t, to).Body.HTML
+	require.NotContains(t, body, "mattermost.com", "the invite still links to the upstream site")
+	require.Contains(t, body, `href="https://okr.best/"`, "the learn-more link should open the O'talk site")
+	require.Regexp(t, versionedLogo, body)
 }

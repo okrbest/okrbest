@@ -7,7 +7,8 @@
 //   node i18n/scripts/check_rebrand.mjs
 //
 // Run from the repository root. Exits 1 when a ko value says Mattermost, 매터모스트 or
-// OKR.BEST, an English value says OKR.BEST, or a template says Mattermost, outside
+// OKR.BEST, an English value says OKR.BEST, or a template says Mattermost or links to
+// mattermost.com, outside
 // i18n/rebrand-exceptions.json. The
 // :mattermost: emoji code and HTML comments (source copyright notices) do not count.
 // An exception whose key is gone or no longer names a brand fails too, so the list
@@ -16,7 +17,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const CATALOG_BRANDS = /Mattermost|매터모스트|OKR\.BEST/;
-const TEMPLATE_BRANDS = /Mattermost/;
+
+// Templates are what customers receive, so a link to the upstream site counts as much as the name.
+const TEMPLATE_BRANDS = /Mattermost|mattermost\.com/;
 const REASONS = new Set(['oss-notice', 'license-product', 'license-agreement', 'upstream-service', 'license-vendor']);
 const CATALOGS = {
     webapp: 'webapp/channels/src/i18n/ko.json',

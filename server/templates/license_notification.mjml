@@ -6,7 +6,7 @@
     <mj-wrapper mj-class="email" border-radius="0">
       <mj-section padding="24px" border-top="1px solid #E5E5E5" border-left="1px solid #E5E5E5" border-right="1px solid #E5E5E5">
         <mj-column>
-          <mj-image mj-class="logo" align="center" src="{{.Props.SiteURL}}/static/images/logo_email_dark.png" />
+          <mj-image mj-class="logo" align="center" src="{{.Props.SiteURL}}/static/images/logo_email_dark.png?v=otalk" />
         </mj-column>
       </mj-section>
 

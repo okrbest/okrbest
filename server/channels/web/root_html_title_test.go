@@ -9,6 +9,7 @@ import (
 	"html"
 	"os"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"testing"
 
@@ -30,4 +31,19 @@ func TestRootHTMLTitleMatchesDefaultSiteName(t *testing.T) {
 	title := fmt.Sprintf("<title>%s</title>", html.EscapeString(model.TeamSettingsDefaultSiteName))
 	require.Equal(t, 1, bytes.Count(contents, []byte(title)),
 		"webapp/channels/src/root.html must contain %s exactly once", title)
+}
+
+// okrbest: root.html names the tab icons by fixed path and /static is cached for a year, so a
+// browser that saw the upstream icon keeps it unless the URL changes (specs/035-otalk-rebrand-assets).
+func TestRootHTMLFaviconsAreVersioned(t *testing.T) {
+	_, self, _, ok := runtime.Caller(0)
+	require.True(t, ok)
+	contents, err := os.ReadFile(filepath.Join(filepath.Dir(self), "..", "..", "..", "webapp", "channels", "src", "root.html"))
+	require.NoError(t, err)
+
+	icons := regexp.MustCompile(`href="(/static/images/favicon/[^"]+)"`).FindAllSubmatch(contents, -1)
+	require.NotEmpty(t, icons)
+	for _, icon := range icons {
+		require.Contains(t, string(icon[1]), "?v=otalk", "favicon %s is not versioned", icon[1])
+	}
 }
