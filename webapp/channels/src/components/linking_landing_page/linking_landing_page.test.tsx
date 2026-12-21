@@ -41,6 +41,14 @@ describe('components/LinkingLandingPage', () => {
         localStorage.clear();
     });
 
+    // okrbest: the desktop prompt names our product, not Mattermost (specs/035-otalk-rebrand-assets).
+    test.each(["O'talk", '테스트회사'])('names the site %j in the desktop app prompt', (siteName) => {
+        renderWithContext(<LinkingLandingPage {...{...baseProps, siteName}}/>);
+
+        expect(screen.getByText(`You can view ${siteName} in the desktop app or continue in your web browser.`)).toBeVisible();
+        expect(screen.queryByText(/Mattermost in the desktop app/)).not.toBeInTheDocument();
+    });
+
     describe('when the desktop landing page is enabled', () => {
         test('should show the landing page instead of redirecting', () => {
             renderWithContext(<LinkingLandingPage {...baseProps}/>);
