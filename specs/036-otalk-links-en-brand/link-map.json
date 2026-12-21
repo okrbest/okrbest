@@ -1,0 +1,2153 @@
+[
+ {
+  "from": "http://docs.mattermost.com/deployment/sso-saml.html",
+  "to": "https://docs.okrbest.com/onboard/sso-saml.html",
+  "class": "admin-doc",
+  "rule": "same-basename",
+  "status": 200,
+  "final": "http://docs.mattermost.com/deployment/sso-saml.html",
+  "files": [
+   "webapp/channels/src/components/admin_console/admin_definition.tsx:4461"
+  ]
+ },
+ {
+  "from": "http://docs.mattermost.com/help/settings/theme-colors.html#custom-theme-examples",
+  "to": "https://docs.okrbest.com/preferences/customize-your-theme.html",
+  "class": "admin-doc",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "http://docs.mattermost.com/help/settings/theme-colors.html#custom-theme-examples",
+  "files": [
+   "webapp/channels/src/components/user_settings/display/user_settings_theme/user_settings_theme.tsx:239"
+  ]
+ },
+ {
+  "from": "http://mattermost.com",
+  "to": "http://mattermost.com",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "http://mattermost.com",
+  "files": [
+   "webapp/channels/src/utils/message_html_to_component.tsx:142"
+  ],
+  "reason": "functional"
+ },
+ {
+  "from": "https://academy.okr.best/",
+  "to": "https://docs.okrbest.com/guides/use-mattermost.html",
+  "class": "user-link",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://academy.okr.best/",
+  "files": [
+   "webapp/channels/src/components/global_header/center_controls/user_guide_dropdown/user_guide_dropdown.tsx:20"
+  ]
+ },
+ {
+  "from": "https://ap.push.mattermost.com",
+  "to": "https://ap.push.mattermost.com",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://ap.push.mattermost.com",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:2030"
+  ],
+  "reason": "functional"
+ },
+ {
+  "from": "https://api.integrations.mattermost.com",
+  "to": "https://api.integrations.mattermost.com",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://api.integrations.mattermost.com",
+  "files": [
+   "server/public/model/config.go:276"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://api.internal.test.cloud.mattermost.com",
+  "to": "https://api.internal.test.cloud.mattermost.com",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://api.internal.test.cloud.mattermost.com",
+  "files": [
+   "server/public/model/config.go:315"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://api.mattermost.com/#tag/authentication",
+  "to": "https://api.mattermost.com/#tag/authentication",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://api.mattermost.com/#tag/authentication",
+  "files": [
+   "webapp/channels/src/components/admin_console/manage_tokens_modal/manage_tokens_modal.tsx:209",
+   "webapp/channels/src/components/user_settings/security/user_access_token_section/user_access_token_section.tsx:795",
+   "webapp/channels/src/components/user_settings/security/user_access_token_section/user_access_token_section.tsx:822"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://community-daily.mattermost.com/core/channels/folded-reply-threads",
+  "to": "https://community-daily.mattermost.com/core/channels/folded-reply-threads",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://community-daily.mattermost.com/core/channels/folded-reply-threads",
+  "files": [
+   "webapp/channels/src/components/admin_console/admin_definition.tsx:3473"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://customers.mattermost.com",
+  "to": "https://customers.mattermost.com",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://customers.mattermost.com",
+  "files": [
+   "server/public/model/config.go:312"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://customers.mattermost.com/cloud/contact-us",
+  "to": "https://customers.mattermost.com/cloud/contact-us",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://customers.mattermost.com/cloud/contact-us",
+  "files": [
+   "webapp/channels/src/components/commercial_support_modal/commercial_support_modal.tsx:305"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://customers.mattermost.com/console/ip_filtering",
+  "to": "https://customers.mattermost.com/console/ip_filtering",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://customers.mattermost.com/console/ip_filtering",
+  "files": [
+   "webapp/channels/src/components/admin_console/ip_filtering/save_confirmation_modal.tsx:57"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://customers.okr.best/signup",
+  "to": "https://customers.mattermost.com/signup",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://customers.okr.best/signup",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1050"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://docs.mattermost.com/",
+  "to": "https://docs.okrbest.com/",
+  "class": "admin-doc",
+  "rule": "docs-root",
+  "status": 200,
+  "final": "https://docs.mattermost.com/",
+  "files": [
+   "webapp/channels/src/components/admin_console/push_settings.tsx:279"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/administration-guide/manage/admin/attribute-based-access-control.html",
+  "to": "https://docs.okrbest.com/guides/administration-guide.html",
+  "class": "admin-doc",
+  "rule": "section-index",
+  "status": 200,
+  "final": "https://docs.mattermost.com/administration-guide/manage/admin/attribute-based-access-control.html",
+  "files": [
+   "webapp/channels/src/components/admin_console/feature_discovery/features/attribute_based_access_control.tsx:26"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/administration-guide/manage/admin/autotranslation.html",
+  "to": "https://docs.okrbest.com/guides/administration-guide.html",
+  "class": "admin-doc",
+  "rule": "section-index",
+  "status": 200,
+  "final": "https://docs.mattermost.com/administration-guide/manage/admin/autotranslation.html",
+  "files": [
+   "webapp/channels/src/components/admin_console/feature_discovery/features/auto_translation.tsx:37"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/administration-guide/onboard/connected-workspaces.html",
+  "to": "https://docs.okrbest.com/onboard/connected-workspaces.html",
+  "class": "admin-doc",
+  "rule": "redirect-inverse",
+  "status": 200,
+  "final": "https://docs.mattermost.com/administration-guide/onboard/connected-workspaces.html",
+  "files": [
+   "webapp/channels/src/components/admin_console/system_roles/system_role/system_role_permissions.tsx:256"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/administration-guide/onboard/sso-gitlab.html",
+  "to": "https://docs.okrbest.com/onboard/sso-gitlab.html",
+  "class": "admin-doc",
+  "rule": "redirect-inverse",
+  "status": 200,
+  "final": "https://docs.mattermost.com/administration-guide/onboard/sso-gitlab.html",
+  "files": [
+   "webapp/channels/src/components/admin_console/feature_discovery/features/gitlab.tsx:26"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/administration/announcement-banner.html",
+  "to": "https://docs.okrbest.com/configure/site-configuration-settings.html",
+  "class": "admin-doc",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/administration/announcement-banner.html",
+  "files": [
+   "webapp/channels/src/components/admin_console/feature_discovery/features/announcement_banner.tsx:26"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/administration/config-settings.html#jobs",
+  "to": "https://docs.okrbest.com/configure/configuration-settings.html",
+  "class": "admin-doc",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/administration/config-settings.html#jobs",
+  "files": [
+   "webapp/channels/src/components/admin_console/permission_schemes_settings/permission_schemes_settings.tsx:151"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/administration/data-retention.html",
+  "to": "https://docs.okrbest.com/comply/data-retention-policy.html",
+  "class": "admin-doc",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/administration/data-retention.html",
+  "files": [
+   "webapp/channels/src/components/admin_console/feature_discovery/features/data_retention.tsx:26"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/administration/statistics.html",
+  "to": "https://docs.okrbest.com/manage/statistics.html",
+  "class": "admin-doc",
+  "rule": "same-basename",
+  "status": 200,
+  "final": "https://docs.mattermost.com/administration/statistics.html",
+  "files": [
+   "webapp/channels/src/components/analytics/system_analytics/system_analytics.tsx:189",
+   "webapp/channels/src/components/analytics/team_analytics/team_analytics.tsx:228"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/cloud/cloud-administration/custom-terms-of-service.html",
+  "to": "https://docs.okrbest.com/comply/custom-terms-of-service.html",
+  "class": "admin-doc",
+  "rule": "same-basename",
+  "status": 200,
+  "final": "https://docs.mattermost.com/cloud/cloud-administration/custom-terms-of-service.html",
+  "files": [
+   "webapp/channels/src/components/admin_console/feature_discovery/features/custom_terms_of_service.tsx:26"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/cloud/cloud-administration/sso-openid-connect.html",
+  "to": "https://docs.okrbest.com/onboard/sso-openidconnect.html",
+  "class": "admin-doc",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/cloud/cloud-administration/sso-openid-connect.html",
+  "files": [
+   "webapp/channels/src/components/admin_console/feature_discovery/features/openid.tsx:26"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/collaborate/format-messages.html",
+  "to": "https://docs.okrbest.com/collaborate/format-messages.html",
+  "class": "admin-doc",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/collaborate/format-messages.html",
+  "files": [
+   "webapp/channels/src/components/textbox/textbox_links.tsx:120"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/configure/environment-configuration-settings.html#mobile-security",
+  "to": "https://docs.okrbest.com/configure/environment-configuration-settings.html#mobile-security",
+  "class": "admin-doc",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/configure/environment-configuration-settings.html#mobile-security",
+  "files": [
+   "webapp/channels/src/components/admin_console/admin_definition.tsx:2470",
+   "webapp/channels/src/components/admin_console/feature_discovery/features/mobile_security.tsx:26"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/deployment-guide/mobile/configure-microsoft-intune-mam.html",
+  "to": "https://docs.okrbest.com/",
+  "class": "admin-doc",
+  "rule": "docs-root",
+  "status": 200,
+  "final": "https://docs.mattermost.com/deployment-guide/mobile/configure-microsoft-intune-mam.html",
+  "files": [
+   "webapp/channels/src/components/admin_console/admin_definition.tsx:2389"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/deployment/admin-roles.html",
+  "to": "https://docs.okrbest.com/collaborate/learn-about-roles.html",
+  "class": "admin-doc",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/deployment/admin-roles.html",
+  "files": [
+   "webapp/channels/src/components/admin_console/feature_discovery/features/system_roles.tsx:26"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/deployment/guest-accounts.html",
+  "to": "https://docs.okrbest.com/onboard/guest-accounts.html",
+  "class": "admin-doc",
+  "rule": "same-basename",
+  "status": 200,
+  "final": "https://docs.mattermost.com/deployment/guest-accounts.html",
+  "files": [
+   "webapp/channels/src/components/admin_console/feature_discovery/features/guest_access.tsx:26"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/deployment/ldap-group-sync.html",
+  "to": "https://docs.okrbest.com/onboard/ad-ldap-groups-synchronization.html",
+  "class": "admin-doc",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/deployment/ldap-group-sync.html",
+  "files": [
+   "webapp/channels/src/components/admin_console/feature_discovery/features/groups.tsx:26"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/deployment/sso-gitlab.html",
+  "to": "https://docs.okrbest.com/onboard/sso-gitlab.html",
+  "class": "admin-doc",
+  "rule": "same-basename",
+  "status": 200,
+  "final": "https://docs.mattermost.com/deployment/sso-gitlab.html",
+  "files": [
+   "webapp/channels/src/components/error_page/error_message.tsx:161"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/deployment/sso-google.html",
+  "to": "https://docs.okrbest.com/onboard/sso-google.html",
+  "class": "admin-doc",
+  "rule": "same-basename",
+  "status": 200,
+  "final": "https://docs.mattermost.com/deployment/sso-google.html",
+  "files": [
+   "webapp/channels/src/components/error_page/error_message.tsx:127"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/deployment/sso-office.html",
+  "to": "https://docs.okrbest.com/onboard/sso-entraid.html",
+  "class": "admin-doc",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/deployment/sso-office.html",
+  "files": [
+   "webapp/channels/src/components/error_page/error_message.tsx:144"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled",
+  "to": "https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled",
+  "files": [
+   "server/i18n/en.json:6754",
+   "server/i18n/ko.json:5202"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://docs.mattermost.com/end-user-guide/collaborate/send-messages.html#send-burn-on-read-messages",
+  "to": "https://docs.okrbest.com/collaborate/send-messages.html#send-burn-on-read-messages",
+  "class": "admin-doc",
+  "rule": "redirect-inverse",
+  "status": 200,
+  "final": "https://docs.mattermost.com/end-user-guide/collaborate/send-messages.html#send-burn-on-read-messages",
+  "files": [
+   "webapp/channels/src/components/admin_console/admin_definition.tsx:3671"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/guides/administration.html",
+  "to": "https://docs.okrbest.com/guides/administration-guide.html",
+  "class": "admin-doc",
+  "rule": "section-index",
+  "status": 200,
+  "final": "https://docs.mattermost.com/guides/administration.html",
+  "files": [
+   "webapp/channels/src/components/admin_console/admin_navbar_dropdown/admin_navbar_dropdown.tsx:72"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/guides/administration.html#cloud-workspace-management",
+  "to": "https://docs.okrbest.com/guides/administration-guide.html",
+  "class": "admin-doc",
+  "rule": "section-index",
+  "status": 200,
+  "final": "https://docs.mattermost.com/guides/administration.html#cloud-workspace-management",
+  "files": [
+   "webapp/channels/src/components/admin_console/admin_navbar_dropdown/admin_navbar_dropdown.tsx:71"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/help/getting-started/creating-teams.html#team-url",
+  "to": "https://docs.okrbest.com/collaborate/organize-using-teams.html",
+  "class": "admin-doc",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/help/getting-started/creating-teams.html#team-url",
+  "files": [
+   "webapp/channels/src/components/create_team/components/create_team_form/create_team_form.tsx:192"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/install/troubleshooting.html#please-check-connection-mattermost-unreachable-if-issue-persists-ask-administrator-to-check-websocket-port",
+  "to": "https://docs.okrbest.com/deploy/server/troubleshooting.html#please-check-connection-mattermost-unreachable-if-issue-persists-ask-administrator-to-check-websocket-port",
+  "class": "admin-doc",
+  "rule": "same-basename",
+  "status": 200,
+  "final": "https://docs.mattermost.com/install/troubleshooting.html#please-check-connection-mattermost-unreachable-if-issue-persists-ask-administrator-to-check-websocket-port",
+  "files": [
+   "webapp/channels/src/i18n/en.json:18131",
+   "webapp/channels/src/utils/constants.tsx:918"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/manage/admin/user-attributes.html",
+  "to": "https://docs.okrbest.com/guides/administration-guide.html",
+  "class": "admin-doc",
+  "rule": "section-index",
+  "status": 200,
+  "final": "https://docs.mattermost.com/manage/admin/user-attributes.html",
+  "files": [
+   "webapp/channels/src/components/admin_console/feature_discovery/features/user_attributes.tsx:26"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/manage/cloud-data-export.html",
+  "to": "https://docs.okrbest.com/manage/cloud-data-export.html",
+  "class": "i18n-link",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/manage/cloud-data-export.html",
+  "files": [
+   "server/i18n/en.json:3018",
+   "server/i18n/ko.json:2238"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/manage/command-line-tools.html#mattermost-ldap-idmigrate",
+  "to": "https://docs.okrbest.com/manage/command-line-tools.html#mattermost-ldap-idmigrate",
+  "class": "admin-doc",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/manage/command-line-tools.html#mattermost-ldap-idmigrate",
+  "files": [
+   "webapp/channels/src/components/admin_console/admin_definition_ldap_wizard.tsx:398"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel",
+  "to": "https://docs.okrbest.com/collaborate/rename-channels.html",
+  "class": "i18n-link",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel",
+  "files": [
+   "server/i18n/en.json:1562",
+   "server/i18n/en.json:1612",
+   "server/i18n/en.json:1845",
+   "server/i18n/en.json:1860",
+   "server/i18n/ko.json:1368",
+   "server/i18n/ko.json:1380"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded",
+  "to": "https://docs.okrbest.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded",
+  "class": "i18n-link",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded",
+  "files": [
+   "server/i18n/en.json:13127",
+   "server/i18n/ko.json:10300"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/product-overview/mattermost-server-releases.html",
+  "to": "https://docs.okrbest.com/about/mattermost-server-releases.html",
+  "class": "i18n-link",
+  "rule": "redirect-inverse",
+  "status": 200,
+  "final": "https://docs.mattermost.com/product-overview/mattermost-server-releases.html",
+  "files": [
+   "server/i18n/en.json:15544",
+   "server/i18n/ko.json:15442"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/welcome/about-user-roles.html#channel-admin",
+  "to": "https://docs.okrbest.com/collaborate/learn-about-roles.html",
+  "class": "admin-doc",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/welcome/about-user-roles.html#channel-admin",
+  "files": [
+   "webapp/channels/src/components/channel_members_rhs/channel_members_rhs.tsx:344"
+  ]
+ },
+ {
+  "from": "https://docs.mattermost.com/welcome/manage-custom-groups.html",
+  "to": "https://docs.okrbest.com/collaborate/organize-using-custom-user-groups.html",
+  "class": "admin-doc",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/welcome/manage-custom-groups.html",
+  "files": [
+   "webapp/channels/src/components/admin_console/system_roles/system_role/system_role_permissions.tsx:217"
+  ]
+ },
+ {
+  "from": "https://docs.okrbest.com/about/cloud-subscriptions.html#failed-or-late-payments",
+  "to": "https://docs.okrbest.com/about/cloud-subscriptions.html#failed-or-late-payments",
+  "class": "admin-doc",
+  "rule": "already-ok",
+  "status": 200,
+  "final": "https://docs.okrbest.com/about/cloud-subscriptions.html#failed-or-late-payments",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1051"
+  ]
+ },
+ {
+  "from": "https://docs.okrbest.com/administration-guide/upgrade/enterprise-install-upgrade.html#upgrade-manually",
+  "to": "https://docs.okrbest.com/upgrade/enterprise-install-upgrade.html#upgrade-manually",
+  "class": "admin-doc",
+  "rule": "redirect-inverse",
+  "status": 200,
+  "final": "https://docs.okrbest.com/administration-guide/upgrade/enterprise-install-upgrade.html#upgrade-manually",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1126"
+  ]
+ },
+ {
+  "from": "https://docs.okrbest.com/deployment-guide/server/containers/fips-stig#multi-factor-authentication-totp",
+  "to": "https://docs.okrbest.com/",
+  "class": "admin-doc",
+  "rule": "docs-root",
+  "status": 200,
+  "final": "https://docs.okrbest.com/deployment-guide/server/containers/fips-stig#multi-factor-authentication-totp",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1080"
+  ]
+ },
+ {
+  "from": "https://docs.okrbest.com/guides/use-mattermost.html",
+  "to": "https://docs.okrbest.com/guides/use-mattermost.html",
+  "class": "admin-doc",
+  "rule": "already-ok",
+  "status": 200,
+  "final": "https://docs.okrbest.com/guides/use-mattermost.html",
+  "files": [
+   "webapp/channels/src/components/global_header/center_controls/user_guide_dropdown/user_guide_dropdown.tsx:19"
+  ]
+ },
+ {
+  "from": "https://docs.okrbest.com/install/requirements.html#pc-web",
+  "to": "https://docs.okrbest.com/deploy/software-hardware-requirements.html",
+  "class": "admin-doc",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.okrbest.com/install/requirements.html#pc-web",
+  "files": [
+   "server/templates/unsupported_browser.html:310"
+  ]
+ },
+ {
+  "from": "https://docs.okrbest.com/install/troubleshooting.html#please-check-connection-mattermost-unreachable-if-issue-persists-ask-administrator-to-check-websocket-port",
+  "to": "https://docs.okrbest.com/deploy/server/troubleshooting.html#please-check-connection-mattermost-unreachable-if-issue-persists-ask-administrator-to-check-websocket-port",
+  "class": "i18n-link",
+  "rule": "same-basename",
+  "status": 200,
+  "final": "https://docs.okrbest.com/install/troubleshooting.html#please-check-connection-mattermost-unreachable-if-issue-persists-ask-administrator-to-check-websocket-port",
+  "files": [
+   "webapp/channels/src/i18n/ko.json:4559"
+  ]
+ },
+ {
+  "from": "https://docs.okrbest.com/messaging/managing-channels.html#naming-a-channel",
+  "to": "https://docs.okrbest.com/collaborate/rename-channels.html",
+  "class": "i18n-link",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.okrbest.com/messaging/managing-channels.html#naming-a-channel",
+  "files": [
+   "server/i18n/ko.json:1190",
+   "server/i18n/ko.json:1230"
+  ]
+ },
+ {
+  "from": "https://docs.okrbest.com/onboard/guest-accounts.html",
+  "to": "https://docs.okrbest.com/onboard/guest-accounts.html",
+  "class": "admin-doc",
+  "rule": "already-ok",
+  "status": 200,
+  "final": "https://docs.okrbest.com/onboard/guest-accounts.html",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1081"
+  ]
+ },
+ {
+  "from": "https://docs.okrbest.com/pl/cloud-billing",
+  "to": "https://docs.okrbest.com/about/cloud-subscriptions.html",
+  "class": "permalink",
+  "rule": "same-basename",
+  "status": 200,
+  "final": "https://docs.mattermost.com/",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1044"
+  ]
+ },
+ {
+  "from": "https://docs.okrbest.com/pl/setup-saml",
+  "to": "https://docs.okrbest.com/onboard/sso-saml.html",
+  "class": "permalink",
+  "rule": "same-basename",
+  "status": 200,
+  "final": "https://docs.mattermost.com/",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1093"
+  ]
+ },
+ {
+  "from": "https://docs.okrbest.com/welcome/about-teams.html#team-url",
+  "to": "https://docs.okrbest.com/collaborate/organize-using-teams.html",
+  "class": "admin-doc",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.okrbest.com/welcome/about-teams.html#team-url",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1066"
+  ]
+ },
+ {
+  "from": "https://eu.push.mattermost.com",
+  "to": "https://eu.push.mattermost.com",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://eu.push.mattermost.com",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:2029"
+  ],
+  "reason": "functional"
+ },
+ {
+  "from": "https://forms.okr.best/UnsubscribePage.html",
+  "to": "https://forms.mattermost.com/UnsubscribePage.html",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://forms.okr.best/UnsubscribePage.html",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1061"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://forum.mattermost.com/c/trouble-shoot",
+  "to": "https://forum.mattermost.com/c/trouble-shoot",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://forum.mattermost.com/c/trouble-shoot",
+  "files": [
+   "webapp/channels/src/components/error_page/error_message.tsx:178"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://forum.mattermost.com/t/deprecating-a-post-dropdown-menu-component-plugin-api-v11/25001",
+  "to": "https://forum.mattermost.com/t/deprecating-a-post-dropdown-menu-component-plugin-api-v11/25001",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://forum.mattermost.com/t/deprecating-a-post-dropdown-menu-component-plugin-api-v11/25001",
+  "files": [
+   "webapp/channels/src/plugins/registry.ts:890"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://forum.mattermost.com/t/how-to-use-the-troubleshooting-forum/150",
+  "to": "https://forum.mattermost.com/t/how-to-use-the-troubleshooting-forum/150",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://forum.mattermost.com/t/how-to-use-the-troubleshooting-forum/150",
+  "files": [
+   "webapp/channels/src/components/admin_console/admin_navbar_dropdown/admin_navbar_dropdown.tsx:142"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://global.push.mattermost.com",
+  "to": "https://global.push.mattermost.com",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://global.push.mattermost.com",
+  "files": [
+   "server/i18n/en.json:15104",
+   "webapp/channels/src/utils/constants.tsx:2027"
+  ],
+  "reason": "functional"
+ },
+ {
+  "from": "https://global.push.mattermost.com으로",
+  "to": "https://global.push.mattermost.com으로",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://global.push.mattermost.com으로",
+  "files": [
+   "server/i18n/ko.json:15086"
+  ],
+  "reason": "functional"
+ },
+ {
+  "from": "https://hpns-de.mattermost.com",
+  "to": "https://hpns-de.mattermost.com",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://hpns-de.mattermost.com",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:2026"
+  ],
+  "reason": "functional"
+ },
+ {
+  "from": "https://integrations.mattermost.com/",
+  "to": "https://integrations.mattermost.com/",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://integrations.mattermost.com/",
+  "files": [
+   "server/channels/app/email/email.go:266"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://marketplace.integrations.mattermost.com",
+  "to": "https://marketplace.integrations.mattermost.com",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://marketplace.integrations.mattermost.com",
+  "files": [
+   "server/public/model/config.go:277"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://mattermost.com/",
+  "to": "https://okr.best/",
+  "class": "user-link",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://mattermost.com/",
+  "files": [
+   "webapp/channels/src/components/about_build_modal/about_build_modal.tsx:145",
+   "webapp/channels/src/components/about_build_modal/about_build_modal.tsx:169"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/contact-sales/",
+  "to": "https://mattermost.com/contact-sales/",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://mattermost.com/contact-sales/",
+  "files": [
+   "server/channels/app/email/email.go:1043",
+   "server/channels/app/email/email.go:1073",
+   "server/i18n/en.json:5299",
+   "server/i18n/ko.json:4274"
+  ],
+  "reason": "license-vendor"
+ },
+ {
+  "from": "https://mattermost.com/contact-us/",
+  "to": "https://mattermost.com/contact-us/",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://mattermost.com/contact-us/",
+  "files": [
+   "server/i18n/en.json:3493",
+   "server/i18n/ko.json:2522"
+  ],
+  "reason": "license-vendor"
+ },
+ {
+  "from": "https://mattermost.com/data-processing-addendum/",
+  "to": "https://mattermost.com/data-processing-addendum/",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://mattermost.com/data-processing-addendum/",
+  "files": [
+   "webapp/channels/src/components/admin_console/push_settings.tsx:316"
+  ],
+  "reason": "license-agreement"
+ },
+ {
+  "from": "https://mattermost.com/download#desktop",
+  "to": "https://okr.best/",
+  "class": "user-link",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://mattermost.com/download#desktop",
+  "files": [
+   "webapp/channels/src/components/onboarding_tasklist/onboarding_tasklist_completed.tsx:228",
+   "webapp/channels/src/components/onboarding_tasks/onboarding_tasks_manager.tsx:270"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/enterprise-edition-terms/",
+  "to": "https://mattermost.com/enterprise-edition-terms/",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://mattermost.com/enterprise-edition-terms/",
+  "files": [
+   "webapp/channels/src/components/admin_console/license_settings/modals/ee_license_modal.tsx:57"
+  ],
+  "reason": "license-agreement"
+ },
+ {
+  "from": "https://mattermost.com/hpns-terms/",
+  "to": "https://mattermost.com/hpns-terms/",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://mattermost.com/hpns-terms/",
+  "files": [
+   "webapp/channels/src/components/admin_console/push_settings.tsx:308"
+  ],
+  "reason": "license-agreement"
+ },
+ {
+  "from": "https://mattermost.com/marketplace",
+  "to": "https://mattermost.com/marketplace",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://mattermost.com/marketplace",
+  "files": [
+   "webapp/channels/src/components/integrations/installed_commands/installed_commands.tsx:135",
+   "webapp/channels/src/components/integrations/installed_incoming_webhooks/installed_incoming_webhooks.tsx:177",
+   "webapp/channels/src/components/integrations/installed_outgoing_webhooks/installed_outgoing_webhooks.tsx:213",
+   "webapp/channels/src/components/integrations/integrations.tsx:228",
+   "webapp/channels/src/components/plugin_marketplace/web_marketplace_banner.tsx:17"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://mattermost.com/marketplace/",
+  "to": "https://mattermost.com/marketplace/",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://mattermost.com/marketplace/",
+  "files": [
+   "webapp/channels/src/components/integrations/installed_oauth_apps/installed_oauth_apps.tsx:166",
+   "webapp/channels/src/components/preparing_workspace/plugins.tsx:154"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://mattermost.com/pl/about-mattermost",
+  "to": "https://docs.okrbest.com/about/product.html",
+  "class": "settings-default",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/about/product",
+  "files": [
+   "server/public/model/config.go:181"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/about-notifications",
+  "to": "https://docs.okrbest.com/preferences/manage-your-notifications.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/preferences/manage-your-notifications",
+  "files": [
+   "webapp/channels/src/components/user_settings/notifications/user_settings_notifications.tsx:1122"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/android-app/",
+  "to": "https://okr.best/",
+  "class": "permalink",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://play.google.com/store/apps/details?id=com.mattermost.rn",
+  "files": [
+   "server/public/model/config.go:227",
+   "webapp/channels/src/components/admin_console/push_settings.tsx:221",
+   "webapp/channels/src/components/admin_console/push_settings.tsx:254"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/cloud-ip-filtering",
+  "to": "https://docs.okrbest.com/manage/cloud-ip-filtering.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/manage/cloud-ip-filtering",
+  "files": [
+   "webapp/channels/src/components/admin_console/ip_filtering/add_edit_ip_filter_modal.tsx:115",
+   "webapp/channels/src/components/admin_console/ip_filtering/enable_section.tsx:32"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/configure-unique-emoji-reaction-limit",
+  "to": "https://docs.okrbest.com/configure/site-configuration-settings.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/configure/site-configuration-settings",
+  "files": [
+   "webapp/channels/src/components/reaction_limit_reached_modal.tsx:21"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/connected-workspaces-destination",
+  "to": "https://docs.okrbest.com/onboard/connected-workspaces.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/onboard/connected-workspaces",
+  "files": [
+   "webapp/channels/src/components/admin_console/secure_connections/secure_connection_detail.tsx:173"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/default-allow-untrusted-internal-connections",
+  "to": "https://docs.okrbest.com/configure/environment-configuration-settings.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/configure/environment-configuration-settings",
+  "files": [
+   "webapp/channels/src/components/admin_console/admin_definition.tsx:2302"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/default-bot-accounts",
+  "to": "https://mattermost.com/pl/default-bot-accounts",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://docs.mattermost.com/developer/bot-accounts",
+  "files": [
+   "webapp/channels/src/components/admin_console/admin_definition.tsx:6051",
+   "webapp/channels/src/components/admin_console/system_users/system_users_list_actions/deactivate_member_modal.tsx:119",
+   "webapp/channels/src/components/integrations/bots/bots.tsx:326",
+   "webapp/channels/src/components/integrations/confirm_integration/confirm_integration.tsx:461",
+   "webapp/channels/src/components/integrations/confirm_integration/confirm_integration.tsx:496"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://mattermost.com/pl/default-ldap-group-constrained-team-channel.html",
+  "to": "https://docs.okrbest.com/onboard/ad-ldap-groups-synchronization.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/onboard/ad-ldap-groups-synchronization",
+  "files": [
+   "webapp/channels/src/components/team_settings/team_access_tab/open_invite.tsx:33"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/default-mattermost-marketplace.html",
+  "to": "https://mattermost.com/pl/default-mattermost-marketplace.html",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://docs.mattermost.com/developers/integrate/plugins/using-and-managing-plugins",
+  "files": [
+   "webapp/channels/src/components/admin_console/plugin_management/plugin_management.tsx:1437"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://mattermost.com/pl/download-apps",
+  "to": "https://okr.best/",
+  "class": "settings-default",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://mattermost.com/apps/",
+  "files": [
+   "server/channels/app/email/email.go:274",
+   "server/public/model/config.go:226"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/environment-configuration-settings",
+  "to": "https://docs.okrbest.com/configure/environment-configuration-settings.html",
+  "class": "i18n-link",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/configure/environment-configuration-settings",
+  "files": [
+   "server/i18n/en.json:5874",
+   "server/i18n/en.json:5884",
+   "server/i18n/en.json:5894",
+   "server/i18n/ko.json:5322",
+   "server/i18n/ko.json:5326",
+   "server/i18n/ko.json:5330"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/error-code-error-safety-limits-exceeded",
+  "to": "https://docs.okrbest.com/manage/admin/error-codes.html",
+  "class": "permalink",
+  "rule": "same-basename",
+  "status": 200,
+  "final": "https://docs.mattermost.com/manage/error-codes",
+  "files": [
+   "webapp/channels/src/components/announcement_bar/users_limits_announcement_bar/index.tsx:28"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/help/",
+  "to": "https://docs.okrbest.com",
+  "class": "settings-default",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://docs.mattermost.com/",
+  "files": [
+   "server/public/model/config.go:182"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/ios-app/",
+  "to": "https://okr.best/",
+  "class": "permalink",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://apps.apple.com/us/app/mattermost/id1257222717",
+  "files": [
+   "server/public/model/config.go:228",
+   "webapp/channels/src/components/admin_console/push_settings.tsx:213",
+   "webapp/channels/src/components/admin_console/push_settings.tsx:246"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/limitations-for-embargoed-countries",
+  "to": "https://docs.okrbest.com/about/faq-general.html",
+  "class": "i18n-link",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/about/faq-general",
+  "files": [
+   "server/i18n/en.json:3503",
+   "server/i18n/ko.json:2530"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/manage-notifications",
+  "to": "https://docs.okrbest.com/preferences/manage-your-notifications.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/preferences/manage-your-notifications",
+  "files": [
+   "webapp/channels/src/components/user_settings/notifications/desktop_and_mobile_notification_setting/notification_permission_section_notice/notification_permission_denied_section_notice.tsx:13",
+   "webapp/channels/src/components/user_settings/notifications/desktop_and_mobile_notification_setting/notification_permission_section_notice/notification_permission_desktop_denied_section_notice.tsx:28"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/mattermost-academy-search-training",
+  "to": "https://docs.okrbest.com/guides/use-mattermost.html",
+  "class": "permalink",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://academy.mattermost.com/courses/mattermost-end-user-onboarding/lectures/45993927",
+  "files": [
+   "webapp/channels/src/components/search_hint/search_hint.tsx:64"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/mattermost-academy-team-training",
+  "to": "https://docs.okrbest.com/guides/use-mattermost.html",
+  "class": "permalink",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://academy.mattermost.com/courses/mattermost-end-user-onboarding/lectures/45993924",
+  "files": [
+   "webapp/channels/src/components/select_team/select_team.tsx:35",
+   "webapp/channels/src/components/sidebar/sidebar_header/sidebar_team_menu.tsx:380"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/message-priority/",
+  "to": "https://docs.okrbest.com/collaborate/message-priority.html",
+  "class": "permalink",
+  "rule": "same-basename",
+  "status": 200,
+  "final": "https://docs.mattermost.com/channels/message-priority",
+  "files": [
+   "webapp/channels/src/components/admin_console/admin_definition.tsx:3539",
+   "webapp/channels/src/components/admin_console/admin_definition.tsx:3557",
+   "webapp/channels/src/components/admin_console/admin_definition.tsx:3576",
+   "webapp/channels/src/components/admin_console/admin_definition.tsx:3598",
+   "webapp/channels/src/components/admin_console/admin_definition.tsx:3621",
+   "webapp/channels/src/components/admin_console/admin_definition.tsx:3643"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/outgoing-oauth-connections",
+  "to": "https://mattermost.com/pl/outgoing-oauth-connections",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://docs.mattermost.com/developers/integrate/slash-commands/outgoing-oauth-connections",
+  "files": [
+   "webapp/channels/src/components/admin_console/admin_definition.tsx:5861",
+   "webapp/channels/src/components/integrations/abstract_command.tsx:548",
+   "webapp/channels/src/components/integrations/outgoing_oauth_connections/abstract_outgoing_oauth_connection.tsx:505"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://mattermost.com/pl/pc-web-requirements",
+  "to": "https://docs.okrbest.com/deploy/software-hardware-requirements.html",
+  "class": "permalink",
+  "rule": "same-basename",
+  "status": 200,
+  "final": "https://docs.mattermost.com/install/software-hardware-requirements",
+  "files": [
+   "webapp/channels/src/components/announcement_bar/notification_permission_bar/notification_permission_unsupported_bar.tsx:17",
+   "webapp/channels/src/components/user_settings/notifications/desktop_and_mobile_notification_setting/notification_permission_section_notice/notification_permission_unsupported_section_notice.tsx:13"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/privacy-policy/",
+  "to": "https://okr.best/privacy-policy",
+  "class": "settings-default",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://mattermost.com/privacy-policy/",
+  "files": [
+   "server/public/model/config.go:180"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/report-a-bug",
+  "to": "https://okr.best/contact",
+  "class": "settings-default",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://support.mattermost.com/hc/en-us",
+  "files": [
+   "server/public/model/config.go:183"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/site-statistics-definitions",
+  "to": "https://docs.okrbest.com/configure/reporting-configuration-settings.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/configure/reporting-configuration-settings",
+  "files": [
+   "webapp/channels/src/components/analytics/activated_users_card/title.tsx:33"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/terms-of-use/",
+  "to": "https://okr.best/terms-of-service",
+  "class": "settings-default",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://mattermost.com/terms-of-use/",
+  "files": [
+   "server/public/model/config.go:179"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pl/troubleshoot-notifications",
+  "to": "https://docs.okrbest.com/preferences/troubleshoot-notifications.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/preferences/troubleshoot-notifications",
+  "files": [
+   "webapp/channels/src/components/user_settings/notifications/send_test_notification_notice.tsx:31"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/pricing",
+  "to": "https://okr.best/pricing",
+  "class": "user-link",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://mattermost.com/pricing",
+  "files": [
+   "webapp/channels/src/components/common/hooks/useOpenPricingModal.ts:16",
+   "webapp/channels/src/plugins/export.ts:58"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/software-evaluation-agreement/",
+  "to": "https://mattermost.com/software-evaluation-agreement/",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://mattermost.com/software-evaluation-agreement/",
+  "files": [
+   "webapp/channels/src/components/start_trial_form_modal/index.tsx:324"
+  ],
+  "reason": "license-agreement"
+ },
+ {
+  "from": "https://mattermost.com/support/",
+  "to": "https://okr.best/contact",
+  "class": "admin-doc",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://mattermost.com/support/",
+  "files": [
+   "webapp/channels/src/components/admin_console/admin_navbar_dropdown/admin_navbar_dropdown.tsx:161"
+  ]
+ },
+ {
+  "from": "https://mattermost.com/trial/",
+  "to": "https://okr.best/pricing",
+  "class": "user-link",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://mattermost.com/trial/",
+  "files": [
+   "webapp/channels/src/components/start_trial_form_modal/air_gapped_modal.tsx:24",
+   "webapp/channels/src/components/start_trial_form_modal/air_gapped_modal.tsx:26"
+  ]
+ },
+ {
+  "from": "https://notices.mattermost.com/",
+  "to": "https://notices.mattermost.com/",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://notices.mattermost.com/",
+  "files": [
+   "server/public/model/config.go:237"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://okr.best/",
+  "to": "https://okr.best/",
+  "class": "user-link",
+  "rule": "already-ok",
+  "status": 200,
+  "final": "https://okr.best/",
+  "files": [
+   "server/templates/invite_body.html:595",
+   "server/templates/invite_body.mjml:35",
+   "webapp/channels/src/utils/constants.tsx:1129"
+  ]
+ },
+ {
+  "from": "https://okr.best/community/",
+  "to": "https://okr.best/faq",
+  "class": "user-link",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://okr.best/community/",
+  "files": [
+   "webapp/channels/src/components/about_build_modal/about_build_modal.tsx:109"
+  ]
+ },
+ {
+  "from": "https://okr.best/contact-sales/",
+  "to": "https://okr.best/contact",
+  "class": "user-link",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://okr.best/contact-sales/",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1119"
+  ]
+ },
+ {
+  "from": "https://okr.best/deploy/",
+  "to": "https://okr.best/",
+  "class": "user-link",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://okr.best/deploy/",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1047",
+   "webapp/channels/src/utils/constants.tsx:1048"
+  ]
+ },
+ {
+  "from": "https://okr.best/download",
+  "to": "https://okr.best/",
+  "class": "user-link",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://okr.best/download",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1060"
+  ]
+ },
+ {
+  "from": "https://okr.best/enterprise-edition-terms/",
+  "to": "https://mattermost.com/enterprise-edition-terms/",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://okr.best/enterprise-edition-terms/",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1058"
+  ],
+  "reason": "license-agreement"
+ },
+ {
+  "from": "https://okr.best/pl/advanced-logging",
+  "to": "https://docs.okrbest.com/comply/embedded-json-audit-log-schema.html",
+  "class": "permalink",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/comply/audit-log",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1067"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/advanced-permissions",
+  "to": "https://docs.okrbest.com/onboard/advanced-permissions.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/onboard/advanced-permissions",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1085"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/compliance-export",
+  "to": "https://docs.okrbest.com/comply/compliance-export.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/comply/compliance-export",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1071"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/compliance-monitoring",
+  "to": "https://docs.okrbest.com/comply/compliance-monitoring.html",
+  "class": "permalink",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/administration/compliance",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1072"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/configure-ad-ldap-query-timeout",
+  "to": "https://docs.okrbest.com/onboard/ad-ldap.html",
+  "class": "permalink",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/deployment/sso-ldap",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1069"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/configure-document-content-search",
+  "to": "https://docs.okrbest.com/configure/environment-configuration-settings.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/configure/environment-configuration-settings",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1068"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/configure-file-storage",
+  "to": "https://docs.okrbest.com/configure/environment-configuration-settings.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/configure/environment-configuration-settings",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1079"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/configure-override-saml-bind-data-with-ldap",
+  "to": "https://docs.okrbest.com/configure/authentication-configuration-settings.html",
+  "class": "permalink",
+  "rule": "redirect-inverse",
+  "status": 200,
+  "final": "https://docs.mattermost.com/administration-guide/configure/authentication-configuration-settings",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1070"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/configure-session-lengths",
+  "to": "https://docs.okrbest.com/configure/environment-configuration-settings.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/configure/environment-configuration-settings",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1088"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/configure-site-url",
+  "to": "https://docs.okrbest.com/configure/environment-configuration-settings.html",
+  "class": "permalink",
+  "rule": "redirect-inverse",
+  "status": 200,
+  "final": "https://docs.mattermost.com/administration-guide/configure/environment-configuration-settings",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1095"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/custom-slash-commands",
+  "to": "https://mattermost.com/pl/custom-slash-commands",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://docs.mattermost.com/developers/integrate/slash-commands/custom",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1103"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://okr.best/pl/data-retention-policy",
+  "to": "https://docs.okrbest.com/comply/data-retention-policy.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/comply/data-retention-policy",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1073"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/default-allow-untrusted-internal-connections",
+  "to": "https://docs.okrbest.com/configure/environment-configuration-settings.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/configure/environment-configuration-settings",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1098"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/default-ask-mattermost-community/",
+  "to": "https://okr.best/faq",
+  "class": "permalink",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://mattermost.com/resources/learn/developer-resources/community/",
+  "files": [
+   "webapp/channels/src/components/global_header/center_controls/user_guide_dropdown/user_guide_dropdown.tsx:21"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/default-ldap-group-sync",
+  "to": "https://docs.okrbest.com/onboard/ad-ldap-groups-synchronization.html",
+  "class": "permalink",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/deployment/ldap-group-sync",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1074"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/desktop-managed-resources",
+  "to": "https://docs.okrbest.com/deploy/desktop/desktop-app-managed-resources.html",
+  "class": "permalink",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/install/desktop-managed-resources",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1075"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/enable-hardened-mode",
+  "to": "https://docs.okrbest.com/configure/configuration-settings.html",
+  "class": "permalink",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/administration/config-settings",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1077"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/enable-oauth",
+  "to": "https://mattermost.com/pl/enable-oauth",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://docs.mattermost.com/developers/integrate/apps/authentication/oauth2",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1104"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://okr.best/pl/format-messages",
+  "to": "https://docs.okrbest.com/collaborate/format-messages.html",
+  "class": "permalink",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/messaging/formatting-text",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1078"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/high-availability-cluster",
+  "to": "https://docs.okrbest.com/scale/high-availability-cluster-based-deployment.html",
+  "class": "permalink",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/scale/high-availability-cluster",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1082"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/how-self-hosted-billing-works",
+  "to": "https://docs.okrbest.com/about/self-hosted-subscriptions.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/about/self-hosted-subscriptions",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1056"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/in-product-notices",
+  "to": "https://docs.okrbest.com/manage/in-product-notices.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/manage/in-product-notices",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1083"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/incoming-webhooks",
+  "to": "https://mattermost.com/pl/incoming-webhooks",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://docs.mattermost.com/developers/integrate/webhooks/incoming",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1105"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://okr.best/pl/interactive-dialogs",
+  "to": "https://mattermost.com/pl/interactive-dialogs",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://docs.mattermost.com/developers/integrate/plugins/interactive-dialogs",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1108"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://okr.best/pl/interactive-messages",
+  "to": "https://mattermost.com/pl/interactive-messages",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://docs.mattermost.com/developers/integrate/plugins/interactive-messages",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1107"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://okr.best/pl/limitations-for-embargoed-countries",
+  "to": "https://docs.okrbest.com/about/faq-general.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/about/faq-general",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1122"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/mattermost-cloud-prorate-documentation",
+  "to": "https://docs.okrbest.com/about/cloud-subscriptions.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/about/cloud-subscriptions",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1046"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/mattermost-entry-limits",
+  "to": "https://docs.okrbest.com/about/editions-and-offerings.html",
+  "class": "permalink",
+  "rule": "redirect-inverse",
+  "status": 200,
+  "final": "https://docs.mattermost.com/product-overview/editions-and-offerings",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1120"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/multi-factor-authentication",
+  "to": "https://docs.okrbest.com/onboard/multi-factor-authentication.html",
+  "class": "permalink",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/deployment/auth",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1084"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/outgoing-webhooks",
+  "to": "https://mattermost.com/pl/outgoing-webhooks",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://docs.mattermost.com/developers/integrate/webhooks/outgoing",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1106"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://okr.best/pl/personal-access-tokens",
+  "to": "https://mattermost.com/pl/personal-access-tokens",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://docs.mattermost.com/developers/integrate/reference/personal-access-token",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1109"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://okr.best/pl/plugins",
+  "to": "https://mattermost.com/pl/plugins",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://docs.mattermost.com/developers/integrate/plugins/using-and-managing-plugins",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1111"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://okr.best/pl/pricing/",
+  "to": "https://okr.best/pricing",
+  "class": "permalink",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://mattermost.com/pricing/",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1045"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/pricing/#self-hosted",
+  "to": "https://okr.best/pricing",
+  "class": "permalink",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://mattermost.com/pricing/",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1052"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/privacy-policy/",
+  "to": "https://okr.best/privacy-policy",
+  "class": "permalink",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://mattermost.com/privacy-policy/",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1040"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/report_a_problem_unlicensed",
+  "to": "https://okr.best/contact",
+  "class": "permalink",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://forum.mattermost.com/c/trouble-shoot/16",
+  "files": [
+   "webapp/channels/src/components/admin_console/admin_definition.tsx:2760",
+   "webapp/channels/src/i18n/en.json:14099",
+   "webapp/channels/src/i18n/ko.json:3533",
+   "webapp/channels/src/packages/mattermost-redux/src/selectors/entities/report_a_problem.ts:32"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/self-hosted-billing",
+  "to": "https://docs.okrbest.com/manage/admin/self-hosted-billing.html",
+  "class": "permalink",
+  "rule": "same-basename",
+  "status": 200,
+  "final": "https://docs.mattermost.com/manage/self-hosted-billing",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1057"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/setup-custom-slash-commands",
+  "to": "https://mattermost.com/pl/setup-custom-slash-commands",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://docs.mattermost.com/developers/integrate/slash-commands",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1112"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://okr.best/pl/setup-elasticsearch",
+  "to": "https://docs.okrbest.com/scale/elasticsearch.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/scale/elasticsearch",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1076"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/setup-image-proxy",
+  "to": "https://docs.okrbest.com/deploy/server/image-proxy.html",
+  "class": "permalink",
+  "rule": "same-basename",
+  "status": 200,
+  "final": "https://docs.mattermost.com/deploy/image-proxy",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1089"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/setup-incoming-webhooks",
+  "to": "https://mattermost.com/pl/setup-incoming-webhooks",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://docs.mattermost.com/developers/integrate/webhooks/incoming",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1113"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://okr.best/pl/setup-ldap",
+  "to": "https://docs.okrbest.com/configure/authentication-configuration-settings.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/configure/authentication-configuration-settings",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1086",
+   "webapp/channels/src/utils/constants.tsx:1090"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/setup-oauth-2.0",
+  "to": "https://mattermost.com/pl/setup-oauth-2.0",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://docs.mattermost.com/developers/integrate/apps/authentication/oauth2",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1114"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://okr.best/pl/setup-outgoing-webhooks",
+  "to": "https://mattermost.com/pl/setup-outgoing-webhooks",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://docs.mattermost.com/developers/integrate/webhooks/outgoing",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1115"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://okr.best/pl/setup-performance-monitoring",
+  "to": "https://docs.okrbest.com/scale/performance-monitoring-metrics.html",
+  "class": "permalink",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/deployment/metrics",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1091"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/setup-push-notifications",
+  "to": "https://docs.okrbest.com/deploy/mobile/host-your-own-push-proxy-service.html",
+  "class": "permalink",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/deploy/mobile-hpns",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1092"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/setup-ssl-client-certificate",
+  "to": "https://docs.okrbest.com/onboard/ssl-client-certificate.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/onboard/ssl-client-certificate",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1096"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/share-links-to-messages",
+  "to": "https://docs.okrbest.com/collaborate/send-messages.html",
+  "class": "permalink",
+  "rule": "same-topic",
+  "status": 200,
+  "final": "https://docs.mattermost.com/messaging/sharing-messages",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1094"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/sign-plugins",
+  "to": "https://mattermost.com/pl/sign-plugins",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://docs.mattermost.com/developers/integrate/plugins/using-and-managing-plugins",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1110"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://okr.best/pl/software-and-services-license-agreement",
+  "to": "https://mattermost.com/pl/software-and-services-license-agreement",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://mattermost.com/terms-of-use/",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1123"
+  ],
+  "reason": "license-agreement"
+ },
+ {
+  "from": "https://okr.best/pl/terms-of-use/",
+  "to": "https://okr.best/terms-of-service",
+  "class": "permalink",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://mattermost.com/terms-of-use/",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1039"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/true-up-documentation",
+  "to": "https://docs.okrbest.com/about/self-hosted-subscriptions.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/about/self-hosted-subscriptions",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1097"
+  ]
+ },
+ {
+  "from": "https://okr.best/pl/upgrade-mattermost",
+  "to": "https://docs.okrbest.com/upgrade/upgrading-mattermost-server.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/upgrade/upgrading-mattermost-server",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1099"
+  ]
+ },
+ {
+  "from": "https://okr.best/pricing/",
+  "to": "https://okr.best/pricing/",
+  "class": "user-link",
+  "rule": "already-ok",
+  "status": 200,
+  "final": "https://okr.best/pricing/",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1125"
+  ]
+ },
+ {
+  "from": "https://okr.best/security-updates/",
+  "to": "https://mattermost.com/security-updates/",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://okr.best/security-updates/",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1059"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://okr.best/sign-up/",
+  "to": "https://okr.best/auth/sign-up",
+  "class": "user-link",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://okr.best/sign-up/",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1049"
+  ]
+ },
+ {
+  "from": "https://okr.best/trial",
+  "to": "https://okr.best/pricing",
+  "class": "user-link",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://okr.best/trial",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:1121"
+  ]
+ },
+ {
+  "from": "https://portal.internal.prod.cloud.mattermost.com",
+  "to": "https://portal.internal.prod.cloud.mattermost.com",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://portal.internal.prod.cloud.mattermost.com",
+  "files": [
+   "server/public/model/config.go:313"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://portal.test.cloud.mattermost.com",
+  "to": "https://portal.test.cloud.mattermost.com",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://portal.test.cloud.mattermost.com",
+  "files": [
+   "server/public/model/config.go:314"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://push-test.mattermost.com",
+  "to": "https://push-test.mattermost.com",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://push-test.mattermost.com",
+  "files": [
+   "server/public/model/config.go:80",
+   "webapp/channels/src/components/admin_console/push_settings.tsx:379",
+   "webapp/channels/src/i18n/en.json:4375",
+   "webapp/channels/src/utils/constants.tsx:2031"
+  ],
+  "reason": "functional"
+ },
+ {
+  "from": "https://push-test.okrbest.com",
+  "to": "https://push-test.mattermost.com",
+  "class": "kept",
+  "rule": "revert-upstream",
+  "status": null,
+  "final": "https://push-test.okrbest.com",
+  "files": [
+   "webapp/channels/src/i18n/ko.json:1102"
+  ],
+  "reason": "functional"
+ },
+ {
+  "from": "https://push.mattermost.com",
+  "to": "https://push.mattermost.com",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://push.mattermost.com",
+  "files": [
+   "server/i18n/en.json:15054",
+   "server/i18n/en.json:15055",
+   "server/i18n/ko.json:15050",
+   "webapp/channels/src/utils/constants.tsx:2025"
+  ],
+  "reason": "functional"
+ },
+ {
+  "from": "https://support.mattermost.com/hc/en-us/articles/4413183568276",
+  "to": "https://support.mattermost.com/hc/en-us/articles/4413183568276",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://support.mattermost.com/hc/en-us/articles/4413183568276",
+  "files": [
+   "webapp/channels/src/components/admin_console/admin_definition.tsx:3465"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://support.mattermost.com/hc/en-us/requests/new",
+  "to": "https://support.mattermost.com/hc/en-us/requests/new",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://support.mattermost.com/hc/en-us/requests/new",
+  "files": [
+   "webapp/channels/src/components/commercial_support_modal/commercial_support_modal.tsx:302",
+   "webapp/channels/src/utils/contact_support_sales.ts:8"
+  ],
+  "reason": "upstream-service"
+ },
+ {
+  "from": "https://us.push.mattermost.com",
+  "to": "https://us.push.mattermost.com",
+  "class": "kept",
+  "rule": "kept",
+  "status": null,
+  "final": "https://us.push.mattermost.com",
+  "files": [
+   "webapp/channels/src/utils/constants.tsx:2028"
+  ],
+  "reason": "functional"
+ },
+ {
+  "from": "https://www.mattermost.com/default-openid-docs",
+  "to": "https://docs.okrbest.com/onboard/sso-openidconnect.html",
+  "class": "admin-doc",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://www.mattermost.com/default-openid-docs",
+  "files": [
+   "webapp/channels/src/components/admin_console/openid_convert/openid_convert.tsx:98"
+  ]
+ },
+ {
+  "from": "https://www.mattermost.com/docs-adldap/?utm_medium=product&utm_source=product-feature-discovery&utm_content=adldap",
+  "to": "https://docs.okrbest.com/onboard/ad-ldap.html",
+  "class": "admin-doc",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://www.mattermost.com/docs-adldap/?utm_medium=product&utm_source=product-feature-discovery&utm_content=adldap",
+  "files": [
+   "webapp/channels/src/components/admin_console/feature_discovery/features/ldap.tsx:26"
+  ]
+ },
+ {
+  "from": "https://www.mattermost.com/docs-saml/?utm_medium=product&utm_source=product-feature-discovery&utm_content=saml",
+  "to": "https://docs.okrbest.com/onboard/sso-saml.html",
+  "class": "admin-doc",
+  "rule": "decided",
+  "status": 200,
+  "final": "https://www.mattermost.com/docs-saml/?utm_medium=product&utm_source=product-feature-discovery&utm_content=saml",
+  "files": [
+   "webapp/channels/src/components/admin_console/feature_discovery/features/saml.tsx:26"
+  ]
+ },
+ {
+  "from": "https://www.mattermost.com/pl/default-ldap-group-constrained-team-channel.html",
+  "to": "https://docs.okrbest.com/onboard/ad-ldap-groups-synchronization.html",
+  "class": "permalink",
+  "rule": "same-path",
+  "status": 200,
+  "final": "https://docs.mattermost.com/onboard/ad-ldap-groups-synchronization",
+  "files": [
+   "webapp/channels/src/components/admin_console/team_channel_settings/channel/details/channel_modes.tsx:51",
+   "webapp/channels/src/components/admin_console/team_channel_settings/team/details/team_modes.tsx:41"
+  ]
+ }
+]
