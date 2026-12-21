@@ -61,7 +61,7 @@ spec을 만들고, spec-kit 파이프라인(plan → tasks → implement)을 따
   - 검사 확장: `check_rebrand.mjs`가 en 제품명과 화면·번역의 mattermost.com 링크까지 보고,
     `node i18n/scripts/check_links.mjs`가 O'talk 링크를 실접속 확인한다(수동, CI 밖)
 
-아직 남은 것:
+아직 남은 것 — 항목별 현재 상태·할 일·결정 주체는 [spec-docs/rebrand-followups.md](spec-docs/rebrand-followups.md)에 있다:
 
 - 한국어·영어 외 언어(ja, zh 등)의 Mattermost 표기 — 업스트림 번역 갱신을 받는 파일이라 따로 판단한다
 - 앱 다운로드 전용 페이지 — 지금은 `https://okr.best/`로 임시 연결한다. 페이지가 생기면 `config.go` 기본값 3개와
