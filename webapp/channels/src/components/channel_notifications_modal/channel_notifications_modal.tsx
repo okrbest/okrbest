@@ -307,7 +307,7 @@ export default function ChannelNotificationsModal(props: Props) {
                 }
                 description={formatMessage({
                     id: 'channel_notifications.desktopNotificationsDesc',
-                    defaultMessage: 'Available on Chrome, Edge, Firefox, and the OKR.BEST Desktop App.',
+                    defaultMessage: "Available on Chrome, Edge, Firefox, and the O'talk Desktop App.",
                 })}
                 content={desktopNotificationsSectionContent}
             />
@@ -327,7 +327,7 @@ export default function ChannelNotificationsModal(props: Props) {
                 }
                 description={formatMessage({
                     id: 'channel_notifications.mobileNotificationsDesc',
-                    defaultMessage: 'Notification alerts are pushed to your mobile device when there is activity in OKR.BEST.',
+                    defaultMessage: "Notification alerts are pushed to your mobile device when there is activity in O'talk.",
                 })}
                 content={mobileNotificationsSectionContent}
             />

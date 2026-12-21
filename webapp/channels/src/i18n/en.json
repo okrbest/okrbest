@@ -60,7 +60,7 @@
     "description": "Field label in the About Mattermost dialog; the license load metric value follows the colon."
   },
   "about.notice": {
-    "defaultMessage": "OKR.BEST is made possible by the open source software used in our <linkServer>server</linkServer>, <linkDesktop>desktop</linkDesktop> and <linkMobile>mobile</linkMobile> apps.",
+    "defaultMessage": "O'talk is made possible by the open source software used in our <linkServer>server</linkServer>, <linkDesktop>desktop</linkDesktop> and <linkMobile>mobile</linkMobile> apps.",
     "description": "Open-source notice in the About Mattermost dialog; the <linkServer>, <linkDesktop> and <linkMobile> tags wrap the words that become links to each project's license page."
   },
   "about.privacy": {
@@ -84,7 +84,7 @@
     "description": "Field label in the About Mattermost dialog; the server version follows the colon."
   },
   "about.teamEditionLearn": {
-    "defaultMessage": "Join the OKR.BEST community at ",
+    "defaultMessage": "Join the O'talk community at ",
     "description": "Sentence in the About Mattermost dialog for Team Edition; a community URL is appended directly after it, so the trailing space matters."
   },
   "about.teamEditionSt": {
@@ -108,7 +108,7 @@
     "description": "Link text in the About Mattermost dialog footer pointing to the terms of use ('Terms of Use')."
   },
   "about.version": {
-    "defaultMessage": "OKR.BEST Version:",
+    "defaultMessage": "O'talk Version:",
     "description": "Field label in the About Mattermost dialog; the Mattermost version number follows the colon."
   },
   "access_history.title": {
@@ -3340,7 +3340,7 @@
     "description": "Dropdown option meaning no transport encryption, in Connection Security dropdowns (Web Server, SMTP, AD/LDAP pages)."
   },
   "admin.connectionSecurityNoneDescription": {
-    "defaultMessage": "OKR.BEST will connect over an insecure connection.",
+    "defaultMessage": "O'talk will connect over an insecure connection.",
     "description": "Description of the 'None' option in the Connection Security dropdown used by System Console settings such as SMTP and LDAP."
   },
   "admin.connectionSecurityStart": {
@@ -3360,7 +3360,7 @@
     "description": "Dropdown option for TLS transport encryption in Connection Security dropdowns; TLS is a protocol acronym."
   },
   "admin.connectionSecurityTlsDescription": {
-    "defaultMessage": "Encrypts the communication between OKR.BEST and your server.",
+    "defaultMessage": "Encrypts the communication between O'talk and your server.",
     "description": "Description of the 'TLS' option in the Connection Security dropdown used by System Console settings such as SMTP and LDAP."
   },
   "admin.connectionSecurityTlsLabel": {
@@ -3568,7 +3568,7 @@
     "description": "Admin console setting label (toggle) on the Announcement Banner page that turns the site-wide banner on."
   },
   "admin.customization.appDownloadLinkDesc": {
-    "defaultMessage": "Add a link to a download page for the OKR.BEST apps. When a link is present, an option to \"Download OKR.BEST Apps\" will be added in the Product Menu so users can find the download page. Leave this field blank to hide the option from the Product Menu.",
+    "defaultMessage": "Add a link to a download page for the O'talk apps. When a link is present, an option to \"Download O'talk Apps\" will be added in the Product Menu so users can find the download page. Leave this field blank to hide the option from the Product Menu.",
     "description": "Admin console help text under the apps download page link field on the Customization page; 'Download Mattermost Apps' is a menu item name shown to users."
   },
   "admin.customization.appDownloadLinkTitle": {
@@ -3640,7 +3640,7 @@
     "description": "Admin console setting label (toggle) on the Emoji page allowing users to create custom emoji."
   },
   "admin.customization.enableDesktopLandingPageDesc": {
-    "defaultMessage": "Whether or not to prompt a user to use the Desktop App when they first use OKR.BEST.",
+    "defaultMessage": "Whether or not to prompt a user to use the Desktop App when they first use O'talk.",
     "description": "Admin console help text for the desktop app landing page toggle on the Customization page."
   },
   "admin.customization.enableDesktopLandingPageTitle": {
@@ -3720,7 +3720,7 @@
     "description": "Label of a true/false toggle in System Console > Site Configuration > Customization. Keep the trailing colon."
   },
   "admin.customization.enableTutorialDesc": {
-    "defaultMessage": "When true, users are prompted with a tutorial when they open OKR.BEST for the first time after account creation. When false, the tutorial is disabled, and users are placed in Town Square when they open OKR.BEST for the first time after account creation.",
+    "defaultMessage": "When true, users are prompted with a tutorial when they open O'talk for the first time after account creation. When false, the tutorial is disabled, and users are placed in Town Square when they open O'talk for the first time after account creation.",
     "description": "Help text under the 'Enable Tutorial' toggle in System Console > Site Configuration > Customization. 'When true'/'When false' refer to the toggle state; 'Town Square' is the default channel name and is a product term."
   },
   "admin.customization.enableTutorialTitle": {
@@ -3728,7 +3728,7 @@
     "description": "Label of a true/false toggle in System Console > Site Configuration > Customization. Keep the trailing colon."
   },
   "admin.customization.frameAncestorDesc": {
-    "defaultMessage": "Allows the OKR.BEST web client to be embedded in other websites. Enter a space-separated list of domains that are allowed to embed the OKR.BEST web client. Leave blank to disallow embedding.",
+    "defaultMessage": "Allows the O'talk web client to be embedded in other websites. Enter a space-separated list of domains that are allowed to embed the O'talk web client. Leave blank to disallow embedding.",
     "description": "Admin console help text for the frame ancestors field on the Integrations > Embedding page; explains the space-separated domain list."
   },
   "admin.customization.frameAncestorTitle": {
@@ -4352,7 +4352,7 @@
     "description": "Radio option on the Push Notification Server admin page; HPNS (Hosted Push Notification Service) and SLA are acronyms to keep."
   },
   "admin.email.mhpnsHelp": {
-    "defaultMessage": "Download <linkIOS>OKR.BEST iOS app</linkIOS> from iTunes. Download <linkAndroid>OKR.BEST Android app</linkAndroid> from Google Play. Learn more about the <linkHPNS>OKR.BEST Hosted Push Notification Service</linkHPNS>.",
+    "defaultMessage": "Download <linkIOS>O'talk iOS app</linkIOS> from iTunes. Download <linkAndroid>O'talk Android app</linkAndroid> from Google Play. Learn more about the <linkHPNS>O'talk Hosted Push Notification Service</linkHPNS>.",
     "description": "Help text under the push notification server setting when using the licensed Mattermost Hosted Push Notification Service; <linkIOS>, <linkAndroid> and <linkHPNS> wrap link texts."
   },
   "admin.email.mtpns": {
@@ -4360,7 +4360,7 @@
     "description": "Radio option on the Push Notification Server admin page; TPNS (Test Push Notification Service) is an acronym to keep."
   },
   "admin.email.mtpnsHelp": {
-    "defaultMessage": "Download <linkIOS>OKR.BEST iOS app</linkIOS> from iTunes. Download <linkAndroid>OKR.BEST Android app</linkAndroid> from Google Play. Learn more about the <linkTPNS>Mattermost Test Push Notification Service</linkTPNS>.",
+    "defaultMessage": "Download <linkIOS>O'talk iOS app</linkIOS> from iTunes. Download <linkAndroid>O'talk Android app</linkAndroid> from Google Play. Learn more about the <linkTPNS>Mattermost Test Push Notification Service</linkTPNS>.",
     "description": "Help text under the push notification server setting when using the Mattermost Test Push Notification Service; <linkIOS>, <linkAndroid> and <linkTPNS> wrap link texts."
   },
   "admin.email.pushOff": {
@@ -4408,7 +4408,7 @@
     "description": "Radio group setting name on the Push Notification Server admin page; trailing space is intentional."
   },
   "admin.email.requireVerificationDescription": {
-    "defaultMessage": "Typically set to true in production. When true, OKR.BEST requires email verification after account creation prior to allowing login. Developers may set this field to false to skip sending verification emails for faster development.",
+    "defaultMessage": "Typically set to true in production. When true, O'talk requires email verification after account creation prior to allowing login. Developers may set this field to false to skip sending verification emails for faster development.",
     "description": "Admin console help text for the email verification toggle on the Authentication > Email page; addressed to system admins."
   },
   "admin.email.requireVerificationTitle": {
@@ -4472,7 +4472,7 @@
     "description": "Example value shown in the email batching interval input in System Console > Site Configuration > Notifications."
   },
   "admin.environment.notifications.enable.help": {
-    "defaultMessage": "Typically set to true in production. When true, OKR.BEST attempts to send email notifications. When false, email invitations and user account setting change emails are still sent as long as the SMTP server is configured. Developers may set this field to false to skip email setup for faster development.",
+    "defaultMessage": "Typically set to true in production. When true, O'talk attempts to send email notifications. When false, email invitations and user account setting change emails are still sent as long as the SMTP server is configured. Developers may set this field to false to skip email setup for faster development.",
     "description": "Help text for the Enable Email Notifications setting on the System Console notifications page, aimed at system admins."
   },
   "admin.environment.notifications.enable.label": {
@@ -4504,7 +4504,7 @@
     "description": "Setting label (ends with a colon) for the Preview Mode Banner toggle on the System Console notifications page."
   },
   "admin.environment.notifications.feedbackEmail.help": {
-    "defaultMessage": "Email address displayed on email account used when sending notification emails from OKR.BEST.",
+    "defaultMessage": "Email address displayed on email account used when sending notification emails from O'talk.",
     "description": "Help text for the Notification From Address setting on the System Console notifications page."
   },
   "admin.environment.notifications.feedbackEmail.label": {
@@ -4520,7 +4520,7 @@
     "description": "Validation error when the Notification From Address field is empty; the quoted text is the setting's display name."
   },
   "admin.environment.notifications.feedbackOrganization.help": {
-    "defaultMessage": "Organization name and address displayed on email notifications from OKR.BEST, such as \"© ABC Corporation, 565 Knight Way, Palo Alto, California, 94305, USA\". If the field is left empty, the organization name and address will not be displayed.",
+    "defaultMessage": "Organization name and address displayed on email notifications from O'talk, such as \"© ABC Corporation, 565 Knight Way, Palo Alto, California, 94305, USA\". If the field is left empty, the organization name and address will not be displayed.",
     "description": "Help text for the Notification Footer Mailing Address setting on the System Console notifications page."
   },
   "admin.environment.notifications.feedbackOrganization.label": {
@@ -4532,7 +4532,7 @@
     "description": "Placeholder example for the Notification Footer Mailing Address input."
   },
   "admin.environment.notifications.notificationDisplay.help": {
-    "defaultMessage": "Display name on email account used when sending notification emails from OKR.BEST.",
+    "defaultMessage": "Display name on email account used when sending notification emails from O'talk.",
     "description": "Help text for the Notification Display Name setting on the System Console notifications page."
   },
   "admin.environment.notifications.notificationDisplay.label": {
@@ -4540,7 +4540,7 @@
     "description": "Setting label (ends with a colon) for the display name used on the email account sending notifications."
   },
   "admin.environment.notifications.notificationDisplay.placeholder": {
-    "defaultMessage": "Ex: \"OKR.BEST Notification\", \"System\", \"No-Reply\"",
+    "defaultMessage": "Ex: \"O'talk Notification\", \"System\", \"No-Reply\"",
     "description": "Placeholder example values for the Notification Display Name input."
   },
   "admin.environment.notifications.notificationDisplay.required": {
@@ -4576,7 +4576,7 @@
     "description": "Help text for the Push Notification Contents setting including the ID-loaded option; bold markdown (**) marks the option names, which should match the dropdown option translations."
   },
   "admin.environment.notifications.replyToAddress.help": {
-    "defaultMessage": "Email address used in the Reply-To header when sending notification emails from OKR.BEST.",
+    "defaultMessage": "Email address used in the Reply-To header when sending notification emails from O'talk.",
     "description": "Help text for the Notification Reply-To Address setting; 'Reply-To' is an email header name."
   },
   "admin.environment.notifications.replyToAddress.label": {
@@ -4640,7 +4640,7 @@
     "description": "Button label on the System Console SMTP page that sends a test email to verify the connection."
   },
   "admin.environment.smtp.skipServerCertificateVerification.description": {
-    "defaultMessage": "When true, OKR.BEST will not verify the email server certificate.",
+    "defaultMessage": "When true, O'talk will not verify the email server certificate.",
     "description": "Help text for the Skip Server Certificate Verification setting on the System Console SMTP page."
   },
   "admin.environment.smtp.skipServerCertificateVerification.title": {
@@ -4788,7 +4788,7 @@
     "description": "Admin console setting label (toggle) on the Experimental Features page that disables the Apps Bar."
   },
   "admin.experimental.disableRefetchingOnBrowserFocus.desc": {
-    "defaultMessage": "When true, OKR.BEST will not refetch channels and channel members when the browser regains focus. This may result in improved performance for users with many channels and channel members.",
+    "defaultMessage": "When true, O'talk will not refetch channels and channel members when the browser regains focus. This may result in improved performance for users with many channels and channel members.",
     "description": "Admin console help text for the browser-refocus refetching toggle on the Experimental Features page."
   },
   "admin.experimental.disableRefetchingOnBrowserFocus.title": {
@@ -4796,7 +4796,7 @@
     "description": "Admin console setting label (toggle) on the Experimental Features page that stops data refetching when the browser regains focus."
   },
   "admin.experimental.disableWakeUpReconnectHandler.desc": {
-    "defaultMessage": "When true, OKR.BEST will not attempt to detect when the computer has woken up and refetch data. This might reduce the amount of regular network traffic the app is sending.",
+    "defaultMessage": "When true, O'talk will not attempt to detect when the computer has woken up and refetch data. This might reduce the amount of regular network traffic the app is sending.",
     "description": "Admin console help text for the wake-up reconnect toggle on the Experimental Features page."
   },
   "admin.experimental.disableWakeUpReconnectHandler.title": {
@@ -4960,7 +4960,7 @@
     "description": "Table column header on the System Console Feature Flags page for the flag's current value; compact space."
   },
   "admin.feature_flags.introBanner": {
-    "defaultMessage": "Feature flag values displayed here show the status of features enabled on this server. The values here are used only for troubleshooting by the OKR.BEST support team.",
+    "defaultMessage": "Feature flag values displayed here show the status of features enabled on this server. The values here are used only for troubleshooting by the O'talk support team.",
     "description": "Introductory banner text at the top of the Feature Flags page in the System Console."
   },
   "admin.feature_flags.title": {
@@ -7724,7 +7724,7 @@
     "description": "Title of the alert banner shown to system admins when 90% of the licensed user seats are in use."
   },
   "admin.licenseSettings.teamEdition.enterpriseEditionDescription": {
-    "defaultMessage": "When using OKR.BEST Enterprise Edition, the software is offered under a commercial license. See ",
+    "defaultMessage": "When using O'talk Enterprise Edition, the software is offered under a commercial license. See ",
     "description": ""
   },
   "admin.licenseSettings.teamEdition.enterpriseEditionEnd": {
@@ -7740,7 +7740,7 @@
     "description": ""
   },
   "admin.licenseSettings.teamEdition.teamEditionDescription": {
-    "defaultMessage": "When using OKR.BEST Team Edition, the software is offered under a OKR.BEST MIT Compiled License. See MIT-COMPILED-LICENSE.md in your root install directory for details.",
+    "defaultMessage": "When using O'talk Team Edition, the software is offered under a O'talk MIT Compiled License. See MIT-COMPILED-LICENSE.md in your root install directory for details.",
     "description": ""
   },
   "admin.licenseSettings.teamEdition.teamEditionRightPanel.learnMore": {
@@ -7788,7 +7788,7 @@
     "description": "Setting label (toggle) in the System Console enabling telemetry/error reporting to Mattermost; ends with a colon."
   },
   "admin.log.enableDiagnosticsDescription": {
-    "defaultMessage": "Enable this feature to improve the quality and performance of OKR.BEST by sending error reporting and diagnostic information to OKR.BEST, Inc. Read our <link>privacy policy</link> to learn more.",
+    "defaultMessage": "Enable this feature to improve the quality and performance of O'talk by sending error reporting and diagnostic information to O'talk, Inc. Read our <link>privacy policy</link> to learn more.",
     "description": "Help text for the error reporting and diagnostics setting in the System Console; <link> wraps 'privacy policy'."
   },
   "admin.log.enableWebhookDebugging": {
@@ -7848,7 +7848,7 @@
     "description": "Setting label for a dropdown on the Logging admin page choosing the verbosity of console logs; ends with a colon."
   },
   "admin.log.locationDescription": {
-    "defaultMessage": "The location of the log files. If blank, they are stored in the ./logs directory. The path that you set must exist and OKR.BEST must have write permissions in it. Changing this setting requires a server restart before taking effect.",
+    "defaultMessage": "The location of the log files. If blank, they are stored in the ./logs directory. The path that you set must exist and O'talk must have write permissions in it. Changing this setting requires a server restart before taking effect.",
     "description": "Admin console help text under the File Log Directory field; ./logs is a literal default path."
   },
   "admin.log.locationPlaceholder": {
@@ -8436,7 +8436,7 @@
     "description": "Page title of the System Console > Membership Policies page (attribute-based access control policies for channel membership)."
   },
   "admin.metrics.enableClientMetricsDescription": {
-    "defaultMessage": "When true, OKR.BEST will enable performance monitoring collection for web and desktop app users. Please see <link>documentation</link> to learn more about configuring performance monitoring for OKR.BEST.",
+    "defaultMessage": "When true, O'talk will enable performance monitoring collection for web and desktop app users. Please see <link>documentation</link> to learn more about configuring performance monitoring for O'talk.",
     "description": "Admin console help text under the Enable Client Performance Monitoring toggle on the Performance Monitoring page; <link> wraps the word documentation."
   },
   "admin.metrics.enableClientMetricsTitle": {
@@ -8444,11 +8444,11 @@
     "description": "Setting label (toggle) on the Environment > Performance Monitoring admin page; client means web and desktop app users. Ends with a colon."
   },
   "admin.metrics.enableDescription": {
-    "defaultMessage": "When true, OKR.BEST will enable performance monitoring collection and profiling. Please see <link>documentation</link> to learn more about configuring performance monitoring for OKR.BEST.",
+    "defaultMessage": "When true, O'talk will enable performance monitoring collection and profiling. Please see <link>documentation</link> to learn more about configuring performance monitoring for O'talk.",
     "description": "Admin console help text under the Enable Performance Monitoring toggle; <link> wraps the word documentation."
   },
   "admin.metrics.enableNotificationMetricsDescription": {
-    "defaultMessage": "When true, OKR.BEST will enable notification data collection for web and Desktop App users.",
+    "defaultMessage": "When true, O'talk will enable notification data collection for web and Desktop App users.",
     "description": "Admin console help text under the Enable Notification Monitoring toggle on the Performance Monitoring page."
   },
   "admin.metrics.enableNotificationMetricsTitle": {
@@ -8708,7 +8708,7 @@
     "description": "Dropdown option label in the OAuth 2.0 provider selector for a generic OpenID Connect provider; OpenID Connect is a protocol name."
   },
   "admin.oauth.providerDescription": {
-    "defaultMessage": "When true, OKR.BEST can act as an OAuth 2.0 service provider allowing OKR.BEST to authorize API requests from external applications. See <link>documentation</link> to learn more.",
+    "defaultMessage": "When true, O'talk can act as an OAuth 2.0 service provider allowing O'talk to authorize API requests from external applications. See <link>documentation</link> to learn more.",
     "description": "Admin console help text under the Enable OAuth 2.0 Service Provider toggle; <link> wraps the word documentation."
   },
   "admin.oauth.providerTitle": {
@@ -9208,7 +9208,7 @@
     "description": ""
   },
   "admin.password.enableForgotLink.description": {
-    "defaultMessage": "When true, “Forgot password” link appears on the OKR.BEST login page, which allows users to reset their password. When false, the link is hidden from users. This link can be customized to redirect to a URL of your choice from <a>Site Configuration > Customization.</a>",
+    "defaultMessage": "When true, “Forgot password” link appears on the O'talk login page, which allows users to reset their password. When false, the link is hidden from users. This link can be customized to redirect to a URL of your choice from <a>Site Configuration > Customization.</a>",
     "description": "Admin console help text for the Enable Forgot Password Link toggle; <a></a> wraps a link to the Site Configuration > Customization page."
   },
   "admin.password.enableForgotLink.title": {
@@ -11212,7 +11212,7 @@
     "description": "Error message shown to the system admin in Plugin Management when the uploaded plugin archive cannot be extracted."
   },
   "admin.plugin.installedDesc": {
-    "defaultMessage": "Installed plugins on your OKR.BEST server.",
+    "defaultMessage": "Installed plugins on your O'talk server.",
     "description": "Help text under the 'Installed Plugins' section in System Console > Plugin Management."
   },
   "admin.plugin.installedTitle": {
@@ -11456,7 +11456,7 @@
     "description": "Setting label in System Console > Plugin Management for the toggle that enables the plugin framework; note the trailing colon and space."
   },
   "admin.plugins.settings.enableDesc": {
-    "defaultMessage": "When true, enables plugins on your OKR.BEST server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your OKR.BEST server. See <link>documentation</link> to learn more.",
+    "defaultMessage": "When true, enables plugins on your O'talk server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your O'talk server. See <link>documentation</link> to learn more.",
     "description": "Help text for the Enable Plugins setting in System Console Plugin Management; <link> wraps a documentation link."
   },
   "admin.plugins.settings.enableMarketplace": {
@@ -11492,7 +11492,7 @@
     "description": "Setting label in System Console > Plugin Management for the toggle requiring plugins to have a valid signature; ends with a colon."
   },
   "admin.plugins.settings.requirePluginSignatureDesc": {
-    "defaultMessage": "When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during OKR.BEST server startup and initialization. See <link>documentation</link> to learn more.",
+    "defaultMessage": "When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during O'talk server startup and initialization. See <link>documentation</link> to learn more.",
     "description": "Help text for the Require Plugin Signature setting in System Console Plugin Management; <link> wraps a documentation link."
   },
   "admin.plugins.settings.restrictUnauthenticatedWebappPlugins": {
@@ -11832,7 +11832,7 @@
     "description": "Button label on the Database admin page that closes and reopens all database connections."
   },
   "admin.recycle.recycleDescription": {
-    "defaultMessage": "Deployments using multiple databases can switch from one master database to another without restarting the OKR.BEST server by updating \"config.json\" to the new desired configuration and using the {reloadConfiguration} feature to load the new settings while the server is running. The administrator should then use {featureName} feature to recycle the database connections based on the new settings.",
+    "defaultMessage": "Deployments using multiple databases can switch from one master database to another without restarting the O'talk server by updating \"config.json\" to the new desired configuration and using the {reloadConfiguration} feature to load the new settings while the server is running. The administrator should then use {featureName} feature to recycle the database connections based on the new settings.",
     "description": "Help text for the Recycle Database Connections button; {reloadConfiguration} and {featureName} are replaced with the localized names of those features, 'config.json' is a filename."
   },
   "admin.recycle.recycleDescription.featureName": {
@@ -11856,7 +11856,7 @@
     "description": "Button label in System Console > Environment > Web Server; reloads the server configuration file from disk without restarting."
   },
   "admin.reload.reloadDescription": {
-    "defaultMessage": "Deployments using multiple databases can switch from one master database to another without restarting the OKR.BEST server by updating \"config.json\" to the new desired configuration and using the {featureName} feature to load the new settings while the server is running. The administrator should then use the {recycleDatabaseConnections} feature to recycle the database connections based on the new settings.",
+    "defaultMessage": "Deployments using multiple databases can switch from one master database to another without restarting the O'talk server by updating \"config.json\" to the new desired configuration and using the {featureName} feature to load the new settings while the server is running. The administrator should then use the {recycleDatabaseConnections} feature to recycle the database connections based on the new settings.",
     "description": "Admin console help text below the 'Reload Configuration From Disk' button; {featureName} is the bolded name of this feature and {recycleDatabaseConnections} is a bolded link to the Recycle Database Connections setting."
   },
   "admin.reload.reloadDescription.featureName": {
@@ -11872,7 +11872,7 @@
     "description": "Error message shown to the admin when reloading the configuration from disk fails; {error} is the server error message."
   },
   "admin.reporting.workspace_optimization.access.description": {
-    "defaultMessage": "Web server configuration may be affecting access to your OKR.BEST workspace.",
+    "defaultMessage": "Web server configuration may be affecting access to your O'talk workspace.",
     "description": "Description of the 'Workspace access' section on the admin console Workspace Optimization dashboard."
   },
   "admin.reporting.workspace_optimization.access.descriptionOk": {
@@ -11948,7 +11948,7 @@
     "description": "Title of the Workspace Optimization check noting session length is still at its default value."
   },
   "admin.reporting.workspace_optimization.configuration.ssl.description": {
-    "defaultMessage": "We strongly recommend securing your OKR.BEST workspace by configuring SSL in production environments.",
+    "defaultMessage": "We strongly recommend securing your O'talk workspace by configuring SSL in production environments.",
     "description": "Description of the Workspace Optimization check recommending SSL be configured in production."
   },
   "admin.reporting.workspace_optimization.configuration.ssl.title": {
@@ -12992,7 +12992,7 @@
     "description": "Admin console label for a true/false setting making MFA mandatory at login; ends with a colon before the radio buttons."
   },
   "admin.service.extendSessionLengthActivity.helpText": {
-    "defaultMessage": "When true, sessions will be automatically extended when the user is active in their OKR.BEST client. User sessions will only expire if they are not active in their OKR.BEST client for the entire duration of the session lengths defined in the fields below. When false, sessions will not extend with activity in OKR.BEST. User sessions will immediately expire at the end of the session length or idle timeouts defined below. ",
+    "defaultMessage": "When true, sessions will be automatically extended when the user is active in their O'talk client. User sessions will only expire if they are not active in their O'talk client for the entire duration of the session lengths defined in the fields below. When false, sessions will not extend with activity in O'talk. User sessions will immediately expire at the end of the session length or idle timeouts defined below. ",
     "description": "Admin console help text for the 'Extend session length with activity' toggle on the Session Lengths page; trailing space is intentional."
   },
   "admin.service.extendSessionLengthActivity.label": {
@@ -13024,7 +13024,7 @@
     "description": "Admin console label for the text input holding a Google API key (used for YouTube video previews); ends with a colon."
   },
   "admin.service.hardenedModeDesc": {
-    "defaultMessage": "Enables a hardened mode for OKR.BEST that makes user experience trade-offs in the interest of security. See <link>documentation</link> to learn more.",
+    "defaultMessage": "Enables a hardened mode for O'talk that makes user experience trade-offs in the interest of security. See <link>documentation</link> to learn more.",
     "description": "Admin console help text under the Enable Hardened Mode toggle on the System Console > Environment > Web Server page; <link> wraps the word documentation and points to Mattermost docs. Markdown is disabled for this string, so ** has no effect. Moved here from the Experimental Features page."
   },
   "admin.service.hardenedModeTitle": {
@@ -13064,7 +13064,7 @@
     "description": "Admin console label for a numeric setting (seconds) for integration request timeouts; ends with a colon and trailing space."
   },
   "admin.service.internalConnectionsDesc": {
-    "defaultMessage": "A whitelist of local network addresses that can be requested by the OKR.BEST server on behalf of a client. Care should be used when configuring this setting to prevent unintended access to your local network. See <link>documentation</link> to learn more. Changing this requires a server restart before taking effect.",
+    "defaultMessage": "A whitelist of local network addresses that can be requested by the O'talk server on behalf of a client. Care should be used when configuring this setting to prevent unintended access to your local network. See <link>documentation</link> to learn more. Changing this requires a server restart before taking effect.",
     "description": "Admin console help text for the untrusted internal connections whitelist setting; <link> wraps 'documentation' as a hyperlink."
   },
   "admin.service.internalConnectionsEx": {
@@ -13100,7 +13100,7 @@
     "description": "Admin console label for a text setting listing URL paths managed by the desktop app (opened within the app rather than a browser); ends with a colon."
   },
   "admin.service.managedResourcePathsDescription": {
-    "defaultMessage": "A comma-separated list of paths on the OKR.BEST server that are managed by another service. See <link>here</link> for more information.",
+    "defaultMessage": "A comma-separated list of paths on the O'talk server that are managed by another service. See <link>here</link> for more information.",
     "description": "Help text for the Managed Resource Paths setting on the System Console Web Server page; <link> wraps a documentation link."
   },
   "admin.service.maximumPayloadSize": {
@@ -13140,7 +13140,7 @@
     "description": "Help text for the mobile session length setting on the System Console Session Lengths page."
   },
   "admin.service.mobileSessionHoursDesc.extendLength": {
-    "defaultMessage": "Set the number of hours from the last activity in OKR.BEST to the expiry of the user's session on mobile. After changing this setting, the new session length will take effect after the next time the user enters their credentials.",
+    "defaultMessage": "Set the number of hours from the last activity in O'talk to the expiry of the user's session on mobile. After changing this setting, the new session length will take effect after the next time the user enters their credentials.",
     "description": "Help text variant for the mobile session length setting, shown when 'extend session length with activity' is enabled."
   },
   "admin.service.outgoingOAuthConnectionsDesc": {
@@ -13264,7 +13264,7 @@
     "description": "Admin console label for the text input holding the server's base URL; ends with a colon."
   },
   "admin.service.siteURLDescription": {
-    "defaultMessage": "The URL that users will use to access OKR.BEST. Standard ports, such as 80 and 443, can be omitted, but non-standard ports are required. For example: http://example.com:8065. This setting is required. OKR.BEST may be hosted at a subpath. For example: http://example.com:8065/company/mattermost. A restart is required before the server will work correctly.",
+    "defaultMessage": "The URL that users will use to access O'talk. Standard ports, such as 80 and 443, can be omitted, but non-standard ports are required. For example: http://example.com:8065. This setting is required. O'talk may be hosted at a subpath. For example: http://example.com:8065/company/mattermost. A restart is required before the server will work correctly.",
     "description": "Help text for the Site URL setting on the System Console Web Server page; multi-paragraph, URLs are examples."
   },
   "admin.service.siteURLExample": {
@@ -13276,11 +13276,11 @@
     "description": "Label of a numeric input in the System Console > Session Lengths page; SSO refers to single sign-on authentication (SAML, GitLab, OAuth)."
   },
   "admin.service.ssoSessionHoursDesc": {
-    "defaultMessage": "The number of hours from the last time a user entered their credentials to the expiry of the user's session. If the authentication method is SAML or GitLab, the user may automatically be logged back in to OKR.BEST if they are already logged in to SAML or GitLab. After changing this setting, the setting will take effect after the next time the user enters their credentials.",
+    "defaultMessage": "The number of hours from the last time a user entered their credentials to the expiry of the user's session. If the authentication method is SAML or GitLab, the user may automatically be logged back in to O'talk if they are already logged in to SAML or GitLab. After changing this setting, the setting will take effect after the next time the user enters their credentials.",
     "description": "Help text for the SSO session length setting on the System Console Session Lengths page; SAML and GitLab are authentication providers."
   },
   "admin.service.ssoSessionHoursDesc.extendLength": {
-    "defaultMessage": "Set the number of hours from the last activity in OKR.BEST to the expiry of the user's session for SSO authentication, such as SAML, GitLab and OAuth 2.0. If the authentication method is SAML or GitLab, the user may automatically be logged back in to Mattermost if they are already logged in to SAML or GitLab. After changing this setting, the setting will take effect after the next time the user enters their credentials.",
+    "defaultMessage": "Set the number of hours from the last activity in O'talk to the expiry of the user's session for SSO authentication, such as SAML, GitLab and OAuth 2.0. If the authentication method is SAML or GitLab, the user may automatically be logged back in to Mattermost if they are already logged in to SAML or GitLab. After changing this setting, the setting will take effect after the next time the user enters their credentials.",
     "description": "Help text variant for the SSO session length setting, shown when 'extend session length with activity' is enabled."
   },
   "admin.service.terminateSessionsOnPasswordChange.helpText": {
@@ -13376,7 +13376,7 @@
     "description": "Help text for the web (email/AD-LDAP) session length setting on the System Console Session Lengths page."
   },
   "admin.service.webSessionHoursDesc.extendLength": {
-    "defaultMessage": "Set the number of hours from the last activity in OKR.BEST to the expiry of the user's session when using email and AD/LDAP authentication. After changing this setting, the new session length will take effect after the next time the user enters their credentials.",
+    "defaultMessage": "Set the number of hours from the last activity in O'talk to the expiry of the user's session when using email and AD/LDAP authentication. After changing this setting, the new session length will take effect after the next time the user enters their credentials.",
     "description": "Help text variant for the web session length setting, shown when 'extend session length with activity' is enabled."
   },
   "admin.service.writeTimeout": {
@@ -13996,7 +13996,7 @@
     "description": "Title on the trial card of the Cloud billing/subscription admin page urging the admin to upgrade before the trial ends."
   },
   "admin.support.aboutDesc": {
-    "defaultMessage": "The URL for the About link on the OKR.BEST login and sign-up pages. If this field is empty, the About link is hidden from users.",
+    "defaultMessage": "The URL for the About link on the O'talk login and sign-up pages. If this field is empty, the About link is hidden from users.",
     "description": "Admin console help text for the About Link customization setting."
   },
   "admin.support.aboutTitle": {
@@ -14004,7 +14004,7 @@
     "description": "Admin console label for the text input holding the URL of the 'About' link shown on login/signup pages; ends with a colon."
   },
   "admin.support.enableAskCommunityDesc": {
-    "defaultMessage": "When true, \"Ask the community\" link appears on the OKR.BEST user interface and Help Menu, which allows users to join the OKR.BEST Community to ask questions and help others troubleshoot issues. When false, the link is hidden from users.",
+    "defaultMessage": "When true, \"Ask the community\" link appears on the O'talk user interface and Help Menu, which allows users to join the O'talk Community to ask questions and help others troubleshoot issues. When false, the link is hidden from users.",
     "description": "Admin console help text for the 'Enable Ask Community Link' toggle; 'Ask the community' is the label of the end-user help menu link it controls."
   },
   "admin.support.enableAskCommunityTitle": {
@@ -14020,7 +14020,7 @@
     "description": "Label of the boolean admin setting that turns the custom terms of service feature on or off (Enterprise feature)."
   },
   "admin.support.forgotPasswordDesc": {
-    "defaultMessage": "The URL for the Forgot Password link on the OKR.BEST login page. If this field is empty the Forgot Password link takes users to the Password Reset page.",
+    "defaultMessage": "The URL for the Forgot Password link on the O'talk login page. If this field is empty the Forgot Password link takes users to the Password Reset page.",
     "description": "Admin console help text for the custom Forgot Password link setting; 'Forgot Password' is the login-page link it replaces."
   },
   "admin.support.forgotPasswordTitle": {
@@ -14028,7 +14028,7 @@
     "description": "Admin console label for the text input holding a custom URL for the login page's Forgot Password link; ends with a colon."
   },
   "admin.support.helpDesc": {
-    "defaultMessage": "The URL for the Help link on the OKR.BEST login page, sign-up pages, and Help Menu. If this field is empty, the Help link is hidden from users.",
+    "defaultMessage": "The URL for the Help link on the O'talk login page, sign-up pages, and Help Menu. If this field is empty, the Help link is hidden from users.",
     "description": "Admin console help text for the Help Link customization setting."
   },
   "admin.support.helpTitle": {
@@ -14092,11 +14092,11 @@
     "description": "Admin console label for the text input holding a custom URL for the Report a Problem help menu option; ends with a colon."
   },
   "admin.support.reportAProblemTypeDescriptionLicensed": {
-    "defaultMessage": "By default, selecting \"Report a Problem\" from the help menu opens a pre-filled email draft to the OKR.BEST technical support team. You may provide a custom URL or email address for end user support by choosing \"Custom link\" or \"Email address\". \"Hide link\" removes the \"Report a Problem\" option from the app.",
+    "defaultMessage": "By default, selecting \"Report a Problem\" from the help menu opens a pre-filled email draft to the O'talk technical support team. You may provide a custom URL or email address for end user support by choosing \"Custom link\" or \"Email address\". \"Hide link\" removes the \"Report a Problem\" option from the app.",
     "description": "Admin console help text for the Report a Problem type dropdown, shown on licensed servers; the quoted phrases are the dropdown option labels defined elsewhere."
   },
   "admin.support.reportAProblemTypeDescriptionUnlicensed": {
-    "defaultMessage": "By default, selecting \"Report a Problem\" from the help menu opens the [OKR.BEST troubleshooting forums](https://okr.best/pl/report_a_problem_unlicensed). You may provide a custom URL or email address for end user support by choosing \"Custom link\" or \"Email address\". \"Hide link\" removes the \"Report a Problem\" option from the app.",
+    "defaultMessage": "By default, selecting \"Report a Problem\" from the help menu opens the [O'talk troubleshooting forums](https://okr.best/pl/report_a_problem_unlicensed). You may provide a custom URL or email address for end user support by choosing \"Custom link\" or \"Email address\". \"Hide link\" removes the \"Report a Problem\" option from the app.",
     "description": "Admin console help text for the Report a Problem type dropdown, shown on unlicensed servers; supports Markdown (link to the Mattermost forums); the quoted phrases are dropdown option labels."
   },
   "admin.support.reportAProblemTypeTitle": {
@@ -14104,7 +14104,7 @@
     "description": "Admin console label for the dropdown choosing how the 'Report a Problem' help menu option behaves; ends with a colon."
   },
   "admin.support.termsDesc": {
-    "defaultMessage": "Link to the terms under which users may use your online service. By default, this includes the \"OKR.BEST Conditions of Use (End Users)\" explaining the terms under which OKR.BEST software is provided to end users. If you change the default link to add your own terms for using the service you provide, your new terms must include a link to the default terms so end users are aware of the OKR.BEST Conditions of Use (End User) for OKR.BEST software.",
+    "defaultMessage": "Link to the terms under which users may use your online service. By default, this includes the \"O'talk Conditions of Use (End Users)\" explaining the terms under which O'talk software is provided to end users. If you change the default link to add your own terms for using the service you provide, your new terms must include a link to the default terms so end users are aware of the O'talk Conditions of Use (End User) for O'talk software.",
     "description": "Admin console help text for the Terms of Use Link customization setting; 'Mattermost Acceptable Use Policy' is the name of the default terms document."
   },
   "admin.support.termsOfServiceReAcceptanceHelp": {
@@ -15424,7 +15424,7 @@
     "description": "Tooltip on the '×' button overlaid on the brand image preview; removes the uploaded image."
   },
   "admin.team.restrict_direct_message_any": {
-    "defaultMessage": "Any user on the OKR.BEST server",
+    "defaultMessage": "Any user on the O'talk server",
     "description": "Dropdown option for the 'Enable users to open Direct Message channels with:' setting; grammatically completes that label."
   },
   "admin.team.restrict_direct_message_team": {
@@ -15440,7 +15440,7 @@
     "description": "Admin console dropdown setting name under Site Configuration > Users and Teams; the options complete the sentence ('Any user on the Mattermost server' / 'Any member of the team')."
   },
   "admin.team.restrictDirectMessageDesc": {
-    "defaultMessage": "\"Any user on the OKR.BEST server\" enables users to open a Direct Message channel with any user on the server, even if they are not on any teams together. \"Any member of the team\" limits the ability in the Direct Messages \"More\" menu to only open Direct Message channels with users who are in the same team.",
+    "defaultMessage": "\"Any user on the O'talk server\" enables users to open a Direct Message channel with any user on the server, even if they are not on any teams together. \"Any member of the team\" limits the ability in the Direct Messages \"More\" menu to only open Direct Message channels with users who are in the same team.",
     "description": "Help text for the System Console setting controlling who users can direct message; the quoted phrases are the dropdown option labels and should match their translations."
   },
   "admin.team.restrictExample": {
@@ -15468,11 +15468,11 @@
     "description": "Default dropdown option for the 'Teammate Name Display' admin setting; displays usernames."
   },
   "admin.team.siteNameDescription": {
-    "defaultMessage": "Name of service shown in login screens and UI. When not specified, it defaults to \"OKR.BEST\".",
+    "defaultMessage": "Name of service shown in login screens and UI. When not specified, it defaults to \"O'talk\".",
     "description": "Admin console help text for the 'Site Name' setting under Site Configuration > Customization."
   },
   "admin.team.siteNameExample": {
-    "defaultMessage": "E.g.: \"OKR.BEST\"",
+    "defaultMessage": "E.g.: \"O'talk\"",
     "description": "Placeholder in the 'Site Name' text input showing an example value."
   },
   "admin.team.siteNameTitle": {
@@ -15952,7 +15952,7 @@
     "description": "Dropdown option and help-table row label for the 'Webserver Mode' admin setting; means the server serves no static files."
   },
   "admin.webserverModeDisabledDescription": {
-    "defaultMessage": "The OKR.BEST server will not serve static files.",
+    "defaultMessage": "The O'talk server will not serve static files.",
     "description": "Description of the 'Disabled' option in the Webserver Mode dropdown on the System Console Web Server page; static files are the web app assets."
   },
   "admin.webserverModeGzip": {
@@ -15960,7 +15960,7 @@
     "description": "Dropdown option and help-table row label for the 'Webserver Mode' admin setting; 'gzip' is the compression format name and is typically left untranslated."
   },
   "admin.webserverModeGzipDescription": {
-    "defaultMessage": "The OKR.BEST server will serve static files compressed with gzip.",
+    "defaultMessage": "The O'talk server will serve static files compressed with gzip.",
     "description": "Description of the 'gzip' option in the Webserver Mode dropdown on the System Console Web Server page; gzip is a compression format (keep name)."
   },
   "admin.webserverModeHelpText": {
@@ -15976,7 +15976,7 @@
     "description": "Dropdown option and help-table row label for the 'Webserver Mode' admin setting; means static files are served without compression."
   },
   "admin.webserverModeUncompressedDescription": {
-    "defaultMessage": "The OKR.BEST server will serve static files uncompressed.",
+    "defaultMessage": "The O'talk server will serve static files uncompressed.",
     "description": "Description of the 'Uncompressed' option in the Webserver Mode dropdown on the System Console Web Server page."
   },
   "adminConsole.list.table.exactTime": {
@@ -18416,7 +18416,7 @@
     "description": "Subsection heading in the channel notification preferences modal for the notification sound options."
   },
   "channel_notifications.desktopNotificationsDesc": {
-    "defaultMessage": "Available on Chrome, Edge, Firefox, and the OKR.BEST Desktop App.",
+    "defaultMessage": "Available on Chrome, Edge, Firefox, and the O'talk Desktop App.",
     "description": "Help text under the Desktop Notifications heading in the channel notification preferences modal, listing supported browsers/apps (product names, do not translate)."
   },
   "channel_notifications.desktopNotificationsTitle": {
@@ -18436,7 +18436,7 @@
     "description": "Value shown on the 'Show' submenu of the Direct Messages category menu when all direct message conversations are displayed (no limit)."
   },
   "channel_notifications.mobileNotificationsDesc": {
-    "defaultMessage": "Notification alerts are pushed to your mobile device when there is activity in OKR.BEST.",
+    "defaultMessage": "Notification alerts are pushed to your mobile device when there is activity in O'talk.",
     "description": "Help text under the Mobile Notifications heading in the channel notification preferences modal."
   },
   "channel_notifications.mobileNotificationsTitle": {
@@ -21748,8 +21748,8 @@
     "description": "Accessibility title for an envelope/mail icon."
   },
   "generic_icons.mattermost": {
-    "defaultMessage": "Mattermost Logo",
-    "description": "Accessibility title for the Mattermost logo; Mattermost is the product name."
+    "defaultMessage": "O'talk Logo",
+    "description": "Accessibility title for the product logo; O'talk is the product name."
   },
   "generic_icons.member": {
     "defaultMessage": "Member Icon",
@@ -22096,7 +22096,7 @@
     "description": "Section heading in the attaching-files help page about pasting files from the clipboard."
   },
   "help.attaching.previewer.description": {
-    "defaultMessage": "OKR.BEST has a built-in file previewer used to view media, download files, and to share public links. Select the thumbnail of an attached file to open it in the file previewer.",
+    "defaultMessage": "O'talk has a built-in file previewer used to view media, download files, and to share public links. Select the thumbnail of an attached file to open it in the file previewer.",
     "description": "Paragraph in the attaching-files help page describing the built-in file preview window."
   },
   "help.attaching.previewer.title": {
@@ -22104,7 +22104,7 @@
     "description": "Section heading in the attaching-files help page about the file preview window."
   },
   "help.attaching.public.description": {
-    "defaultMessage": "Public links enable you to share file attachments with people outside your OKR.BEST team. Open the file previewer by selecting the thumbnail of an attachment, then select <b>Get a public link</b>. Copy the link provided. When the link is shared and opened by another user, the file automatically downloads.",
+    "defaultMessage": "Public links enable you to share file attachments with people outside your O'talk team. Open the file previewer by selecting the thumbnail of an attachment, then select <b>Get a public link</b>. Copy the link provided. When the link is shared and opened by another user, the file automatically downloads.",
     "description": "Paragraph in the attaching-files help page about sharing files via public links; <b> wraps a UI option name."
   },
   "help.attaching.public.note": {
@@ -22116,7 +22116,7 @@
     "description": "Section heading in the attaching-files help page about public file links."
   },
   "help.attaching.size.description": {
-    "defaultMessage": "OKR.BEST supports up to ten files attached per post. The default maximum file size is 100 MB (megabytes), but this can be changed by your System Admin. Image files can be a maximum size of 7680 pixels x 4320 pixels, with a maximum image resolution of 33 MP (mega pixels) or 8K resolution, and a maximum raw image file size of approximately 253 MB.",
+    "defaultMessage": "O'talk supports up to ten files attached per post. The default maximum file size is 100 MB (megabytes), but this can be changed by your System Admin. Image files can be a maximum size of 7680 pixels x 4320 pixels, with a maximum image resolution of 33 MP (mega pixels) or 8K resolution, and a maximum raw image file size of approximately 253 MB.",
     "description": "Paragraph in the attaching-files help page describing file count and size limits; MB, MP, and 8K are technical units."
   },
   "help.attaching.size.title": {
@@ -22128,7 +22128,7 @@
     "description": "Bullet item in the help page listing supported audio file formats; format names are literal."
   },
   "help.attaching.supported.description": {
-    "defaultMessage": "If you are trying to preview a media type that is not supported, the file previewer opens a standard media attachment icon. Supported media formats depend heavily on your browser and operating system. The following formats are supported by OKR.BEST on most browsers:",
+    "defaultMessage": "If you are trying to preview a media type that is not supported, the file previewer opens a standard media attachment icon. Supported media formats depend heavily on your browser and operating system. The following formats are supported by O'talk on most browsers:",
     "description": "Paragraph in the attaching-files help page introducing the list of previewable media formats."
   },
   "help.attaching.supported.documents": {
@@ -22156,7 +22156,7 @@
     "description": "Page title of the in-app help page about attaching files; also used as the browser tab title."
   },
   "help.commands.builtin.description": {
-    "defaultMessage": "Built-in slash commands come with all OKR.BEST installations.",
+    "defaultMessage": "Built-in slash commands come with all O'talk installations.",
     "description": "Paragraph in the slash commands help page; <link> wraps a link to the product documentation."
   },
   "help.commands.builtin.howto": {
@@ -22204,7 +22204,7 @@
     "description": "All-caps column/section header above the example slash commands list in the help page; compact space."
   },
   "help.commands.intro": {
-    "defaultMessage": "You can execute commands, called slash commands, by typing into the text input box to perform operations in OKR.BEST. To run a slash command, type <code>/</code> followed by a command and some arguments to perform actions.",
+    "defaultMessage": "You can execute commands, called slash commands, by typing into the text input box to perform operations in O'talk. To run a slash command, type <code>/</code> followed by a command and some arguments to perform actions.",
     "description": "Opening paragraph of the slash commands help page; <code> wraps the literal '/' character."
   },
   "help.commands.title": {
@@ -22340,7 +22340,7 @@
     "description": "Section heading in the Markdown formatting help page about bold and italic text."
   },
   "help.formatting.syntax.description": {
-    "defaultMessage": "To add syntax highlighting, type the language to be highlighted after the <code>```</code> at the beginning of the code block. OKR.BEST also offers four different code themes (GitHub, Solarized Dark, Solarized Light, Monokai) that can be changed in <b>Settings > Display > Theme > Custom Theme > Center Channel Styles > Code Theme</b>.",
+    "defaultMessage": "To add syntax highlighting, type the language to be highlighted after the <code>```</code> at the beginning of the code block. O'talk also offers four different code themes (GitHub, Solarized Dark, Solarized Light, Monokai) that can be changed in <b>Settings > Display > Theme > Custom Theme > Center Channel Styles > Code Theme</b>.",
     "description": "Paragraph in the formatting help page about code syntax highlighting; <code> wraps literal backticks and <b> wraps a Settings menu path; theme names are proper nouns."
   },
   "help.formatting.syntax.example_label": {
@@ -22448,7 +22448,7 @@
     "description": "Paragraph in the mentions help page about mentioning individual users; <code> wraps the literal '@' character."
   },
   "help.mentioning.username.description2": {
-    "defaultMessage": "Type <code>@</code> to bring up a list of team members who can be mentioned. To filter the list, type the first few letters of any username, first name, last name, or nickname. The Up and Down arrow keys can then be used to scroll through entries in the list, and pressing ENTER will select which user to mention. Once selected, the username will automatically replace the full name or nickname. The following example sends a special mention notification to alice that alerts her of the channel and message where she has been mentioned. If alice is away from OKR.BEST and has email notifications turned on, then she will receive an email alert of her mention along with the message text.",
+    "defaultMessage": "Type <code>@</code> to bring up a list of team members who can be mentioned. To filter the list, type the first few letters of any username, first name, last name, or nickname. The Up and Down arrow keys can then be used to scroll through entries in the list, and pressing ENTER will select which user to mention. Once selected, the username will automatically replace the full name or nickname. The following example sends a special mention notification to alice that alerts her of the channel and message where she has been mentioned. If alice is away from O'talk and has email notifications turned on, then she will receive an email alert of her mention along with the message text.",
     "description": "Paragraph in the in-app help page about @-mentioning teammates; <code>@</code> is HTML markup to keep, and 'alice' is an example username."
   },
   "help.mentioning.username.not_in_channel": {
@@ -22460,7 +22460,7 @@
     "description": "Section heading in the mentions help page; '@Username' is the literal mention pattern."
   },
   "help.messaging.attach.description": {
-    "defaultMessage": "Drag and drop files into OKR.BEST, or select the Attachment icon in the text input box.",
+    "defaultMessage": "Drag and drop files into O'talk, or select the Attachment icon in the text input box.",
     "description": "Short paragraph in the messaging basics help page about attaching files."
   },
   "help.messaging.attach.title": {
@@ -22512,7 +22512,7 @@
     "description": "Page title of the in-app help page covering messaging basics; also used as browser tab title."
   },
   "help.messaging.write.description": {
-    "defaultMessage": "Use the text input box at the bottom of the OKR.BEST interface to write a message. Press <b>ENTER</b> to send the message. Use <b>SHIFT+ENTER</b> to create a new line without sending a message.",
+    "defaultMessage": "Use the text input box at the bottom of the O'talk interface to write a message. Press <b>ENTER</b> to send the message. Use <b>SHIFT+ENTER</b> to create a new line without sending a message.",
     "description": "Paragraph in the messaging basics help page about composing messages; <b> wraps keyboard key names."
   },
   "help.messaging.write.title": {
@@ -22632,7 +22632,7 @@
     "description": "Page header of the Slash Commands list in the team Integrations backstage."
   },
   "installed_commands.help": {
-    "defaultMessage": "Use slash commands to connect external tools to OKR.BEST. {buildYourOwn} or visit the {appDirectory} to find self-hosted, third-party apps and integrations.",
+    "defaultMessage": "Use slash commands to connect external tools to O'talk. {buildYourOwn} or visit the {appDirectory} to find self-hosted, third-party apps and integrations.",
     "description": "Help text at the top of the Slash Commands list; {buildYourOwn} is a 'build your own' documentation link and {appDirectory} is an App Directory link."
   },
   "installed_commands.help.appDirectory": {
@@ -22676,7 +22676,7 @@
     "description": "Page header of the Incoming Webhooks list in the team Integrations backstage."
   },
   "installed_incoming_webhooks.help": {
-    "defaultMessage": "Use incoming webhooks to connect external tools to OKR.BEST. {buildYourOwn} or visit the {appDirectory} to find self-hosted, third-party apps and integrations.",
+    "defaultMessage": "Use incoming webhooks to connect external tools to O'talk. {buildYourOwn} or visit the {appDirectory} to find self-hosted, third-party apps and integrations.",
     "description": "Help text at the top of the Incoming Webhooks list; {buildYourOwn} is a 'build your own' documentation link and {appDirectory} is an App Directory link."
   },
   "installed_incoming_webhooks.help.appDirectory": {
@@ -22964,7 +22964,7 @@
     "description": "Page header of the Outgoing Webhooks list in the team Integrations backstage."
   },
   "installed_outgoing_webhooks.help": {
-    "defaultMessage": "Use outgoing webhooks to connect external tools to OKR.BEST. {buildYourOwn} or visit the {appDirectory} to find self-hosted, third-party apps and integrations.",
+    "defaultMessage": "Use outgoing webhooks to connect external tools to O'talk. {buildYourOwn} or visit the {appDirectory} to find self-hosted, third-party apps and integrations.",
     "description": "Help text at the top of the Outgoing Webhooks list; {buildYourOwn} is a 'build your own' documentation link and {appDirectory} is an App Directory link."
   },
   "installed_outgoing_webhooks.help.appDirectory": {
@@ -23040,7 +23040,7 @@
     "description": "Page header of the team Integrations landing page listing available integration types."
   },
   "integrations.help": {
-    "defaultMessage": "Visit the {appDirectory} to find self-hosted, third-party apps and integrations for OKR.BEST.",
+    "defaultMessage": "Visit the {appDirectory} to find self-hosted, third-party apps and integrations for O'talk.",
     "description": "Help text at the bottom of the Integrations landing page; {appDirectory} is replaced by a link labeled 'App Directory'."
   },
   "integrations.help.appDirectory": {
@@ -25088,7 +25088,7 @@
     "description": ""
   },
   "navbar_dropdown.versionText": {
-    "defaultMessage": "This is the free <link>unsupported</link> edition of OKR.BEST.",
+    "defaultMessage": "This is the free <link>unsupported</link> edition of O'talk.",
     "description": "Text in the main menu describing the free unsupported edition; <link> wraps the word that links to more information."
   },
   "navbar_dropdown.viewMembers": {
@@ -28660,7 +28660,7 @@
     "description": "Link at the top of the signup page taking existing users to the login page; 'Log in' is a verb phrase."
   },
   "signup_user_completed.subtitle": {
-    "defaultMessage": "Create your OKR.BEST account to start collaborating with your team",
+    "defaultMessage": "Create your O'talk account to start collaborating with your team",
     "description": "Subtitle under the signup page heading."
   },
   "signup_user_completed.title": {
@@ -31108,7 +31108,7 @@
     "description": "Screen reader label for the interface language dropdown selector."
   },
   "user.settings.languages.promote1": {
-    "defaultMessage": "Select which language OKR.BEST displays in the user interface.",
+    "defaultMessage": "Select which language O'talk displays in the user interface.",
     "description": "Help text under the language dropdown explaining what the setting does."
   },
   "user.settings.mfa.add": {
@@ -32336,7 +32336,7 @@
     "description": "Menu item in the help menu that opens the keyboard shortcuts reference."
   },
   "userGuideHelp.mattermostUserGuide": {
-    "defaultMessage": "OKR.BEST user guide",
+    "defaultMessage": "O'talk user guide",
     "description": "Menu item in the help menu linking to the official user documentation."
   },
   "userGuideHelp.reportAProblem": {

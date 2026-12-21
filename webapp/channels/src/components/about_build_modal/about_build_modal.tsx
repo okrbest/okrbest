@@ -102,7 +102,7 @@ export default function AboutBuildModal(props: Props) {
         <div>
             <FormattedMessage
                 id='about.teamEditionLearn'
-                defaultMessage='Join the OKR.BEST community at '
+                defaultMessage="Join the O'talk community at "
             />
             <ExternalLink
                 location='about_build_modal'
@@ -383,7 +383,7 @@ export default function AboutBuildModal(props: Props) {
                     <p>
                         <FormattedMessage
                             id='about.notice'
-                            defaultMessage='OKR.BEST is made possible by the open source software used in our <linkServer>server</linkServer>, <linkDesktop>desktop</linkDesktop> and <linkMobile>mobile</linkMobile> apps.'
+                            defaultMessage="O'talk is made possible by the open source software used in our <linkServer>server</linkServer>, <linkDesktop>desktop</linkDesktop> and <linkMobile>mobile</linkMobile> apps."
                             values={{
                                 linkServer: (msg: React.ReactNode) => (
                                     <ExternalLink

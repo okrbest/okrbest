@@ -421,7 +421,7 @@ const Signup = ({onCustomizeHeader}: SignupProps) => {
             <p className='signup-body-message-subtitle'>
                 {formatMessage({
                     id: 'signup_user_completed.subtitle',
-                    defaultMessage: 'Create your OKR.BEST account to start collaborating with your team',
+                    defaultMessage: "Create your O'talk account to start collaborating with your team",
                 })}
             </p>
         );

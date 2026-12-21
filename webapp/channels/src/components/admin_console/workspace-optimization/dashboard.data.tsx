@@ -109,7 +109,7 @@ const getAccessData = async (
     }),
     description: formatMessage({
         id: 'admin.reporting.workspace_optimization.access.description',
-        defaultMessage: 'Web server configuration may be affecting access to your OKR.BEST workspace.',
+        defaultMessage: "Web server configuration may be affecting access to your O'talk workspace.",
     }),
     hide: options.isCloud,
     descriptionOk: formatMessage({

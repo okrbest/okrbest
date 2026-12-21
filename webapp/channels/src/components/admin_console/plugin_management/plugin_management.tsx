@@ -214,10 +214,10 @@ type PluginItemProps = {
 const messages = defineMessages({
     title: {id: 'admin.plugin.management.title', defaultMessage: 'Plugin Management'},
     enable: {id: 'admin.plugins.settings.enable', defaultMessage: 'Enable Plugins: '},
-    enableDesc: {id: 'admin.plugins.settings.enableDesc', defaultMessage: 'When true, enables plugins on your OKR.BEST server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your OKR.BEST server. See <link>documentation</link> to learn more.'},
+    enableDesc: {id: 'admin.plugins.settings.enableDesc', defaultMessage: "When true, enables plugins on your O'talk server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your O'talk server. See <link>documentation</link> to learn more."},
     uploadTitle: {id: 'admin.plugin.uploadTitle', defaultMessage: 'Upload Plugin: '},
     installedTitle: {id: 'admin.plugin.installedTitle', defaultMessage: 'Installed Plugins: '},
-    installedDesc: {id: 'admin.plugin.installedDesc', defaultMessage: 'Installed plugins on your OKR.BEST server.'},
+    installedDesc: {id: 'admin.plugin.installedDesc', defaultMessage: "Installed plugins on your O'talk server."},
     uploadDesc: {id: 'admin.plugin.uploadDesc', defaultMessage: 'Upload a plugin for your Mattermost server. See <link>documentation</link> to learn more.'},
     uploadDisabledDesc: {id: 'admin.plugin.uploadDisabledDesc', defaultMessage: 'Enable plugin uploads in config.json. See <link>documentation</link> to learn more.'},
     enableMarketplace: {id: 'admin.plugins.settings.enableMarketplace', defaultMessage: 'Enable Marketplace:'},
@@ -1327,7 +1327,7 @@ export class PluginManagement extends OLDAdminSettings<Props, State> {
                                     helpText={
                                         <FormattedMessage
                                             id='admin.plugins.settings.requirePluginSignatureDesc'
-                                            defaultMessage='When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during OKR.BEST server startup and initialization. See <link>documentation</link> to learn more.'
+                                            defaultMessage="When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during O'talk server startup and initialization. See <link>documentation</link> to learn more."
                                             values={{
                                                 link: (msg: React.ReactNode) => (
                                                     <ExternalLink
