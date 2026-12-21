@@ -435,6 +435,14 @@ func TestConfigEmptySiteName(t *testing.T) {
 	require.Equal(t, *c1.TeamSettings.SiteName, TeamSettingsDefaultSiteName)
 }
 
+// okrbest: a server with no site name shows the O'talk brand (specs/035-otalk-rebrand-assets).
+func TestTeamSettingsDefaultSiteNameIsOtalk(t *testing.T) {
+	c := Config{}
+	c.SetDefaults()
+
+	require.Equal(t, "O'talk", *c.TeamSettings.SiteName)
+}
+
 func TestServiceSettingsIsValid(t *testing.T) {
 	for name, test := range map[string]struct {
 		ServiceSettings ServiceSettings

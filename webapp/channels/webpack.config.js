@@ -208,11 +208,12 @@ var config = {
 
         // Generate manifest.json, honouring any configured publicPath. This also handles injecting
         // <link rel="apple-touch-icon" ... /> and <meta name="apple-*" ... /> tags into root.html.
+        // okrbest: O'talk brand (specs/035-otalk-rebrand-assets).
         new WebpackPwaManifest({
-            name: 'Mattermost',
-            short_name: 'Mattermost',
+            name: "O'talk",
+            short_name: "O'talk",
             start_url: '..',
-            description: 'Mattermost is an open source, self-hosted Slack-alternative',
+            description: "OKRBEST O'talk is the workplace messenger for OKR-driven teams",
             background_color: '#ffffff',
             inject: true,
             ios: true,

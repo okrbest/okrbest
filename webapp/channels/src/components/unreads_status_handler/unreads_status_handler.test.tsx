@@ -85,7 +85,9 @@ describe('components/UnreadsStatusHandler', () => {
             currentTeammate: {} as Props['currentTeammate'],
         };
         rerender(<UnreadsStatusHandler {...currentProps}/>);
-        expect(document.title).toBe('Mattermost - Join a team');
+
+        // okrbest: the fallback site name is O'talk (specs/035-otalk-rebrand-assets).
+        expect(document.title).toBe("O'talk - Join a team");
 
         currentProps = {
             ...currentProps,

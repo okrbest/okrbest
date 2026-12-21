@@ -99,23 +99,36 @@ description: "O'talk 리브랜딩 1차 구현 과제"
 
 > 먼저 쓰고 실패를 본다
 
-- [ ] T019 [P] [US2] 기본값 테스트 — `server/public/model/config_test.go`에 `TestTeamSettingsDefaultSiteNameIsOtalk`(기본값이 `"O'talk"`)를 추가하고 실패 출력을 남긴다
-- [ ] T020 [P] [US2] 제목 결합 테스트 — `server/channels/web/root_html_title_test.go`에 `TestRootHTMLTitleMatchesDefaultSiteName`을 추가한다. `webapp/channels/src/root.html`을 읽어 `<title>` + `html.EscapeString(model.TeamSettingsDefaultSiteName)` + `</title>`이 정확히 한 번 들어 있는지 검사한다(research R5). T021만 먼저 적용했을 때 실패하는 것을 확인해 출력을 남긴다
-- [ ] T021 [P] [US2] 로그인 헤더 테스트 — `webapp/channels/src/components/header_footer_route/header.test.tsx`를 만들어 (1) `SiteName`이 `"O'talk"`이거나 빈 값이면 워드마크(`Logo`)를 그리고 (2) 라이선스가 없어도 `TEAM EDITION` 배지를 그리지 않으며 (3) 다른 사이트 이름이면 그 이름 글자를 그리는지 검사한다. 실패 출력을 남긴다
+- [X] T019 [P] [US2] 기본값 테스트 — `server/public/model/config_test.go`에 `TestTeamSettingsDefaultSiteNameIsOtalk`(기본값이 `"O'talk"`)를 추가하고 실패 출력을 남긴다
+      - RED(`$S/red-T019.txt`): `expected "O'talk", actual "Mattermost"`
+- [X] T020 [P] [US2] 제목 결합 테스트 — `server/channels/web/root_html_title_test.go`에 `TestRootHTMLTitleMatchesDefaultSiteName`을 추가한다. `webapp/channels/src/root.html`을 읽어 `<title>` + `html.EscapeString(model.TeamSettingsDefaultSiteName)` + `</title>`이 정확히 한 번 들어 있는지 검사한다(research R5). T021만 먼저 적용했을 때 실패하는 것을 확인해 출력을 남긴다
+      - 첫 실행은 단언 전 파일 읽기 오류였다 — `testlib`가 TestMain에서 작업 디렉터리를 옮긴다(helper.go:143). `runtime.Caller` 기준 경로로 고친 뒤, 둘 다 `Mattermost`인 상태에서 통과 → T022만 적용하자 `root.html must contain <title>O&#39;talk</title> exactly once`로 실패(RED, `$S/red-T020.txt`)
+- [X] T021 [P] [US2] 로그인 헤더 테스트 — `webapp/channels/src/components/header_footer_route/header.test.tsx`를 만들어 (1) `SiteName`이 `"O'talk"`이거나 빈 값이면 워드마크(`Logo`)를 그리고 (2) 라이선스가 없어도 `TEAM EDITION` 배지를 그리지 않으며 (3) 다른 사이트 이름이면 그 이름 글자를 그리는지 검사한다. 실패 출력을 남긴다
+      - RED(`$S/red-T021.txt`): 3건 실패 — 기본 사이트 이름에서 워드마크 없음, 빈 이름에서 `TEAM EDITION` 배지, 링크 이름. 첫 작성 때 배지 테스트가 `O'talk`만 봐서 통과해 버린 공백을 찾아 빈 이름까지 넓혔다
 
 ### Implementation for User Story 2
 
-- [ ] T022 [US2] 사이트 이름 기본값 — `server/public/model/config.go`의 `TeamSettingsDefaultSiteName`을 `"O'talk"`으로 바꾸고 `// okrbest:` 마커를 단다. T019 통과를 확인한다
-- [ ] T023 [US2] 탭 제목 — `webapp/channels/src/root.html`의 `<title>`을 `O&#39;talk`으로, `application-name`을 `O'talk`으로 바꾼다. T020 통과를 확인한다
-- [ ] T024 [P] [US2] PWA 매니페스트 — `webapp/channels/webpack.config.js`의 `WebpackPwaManifest` `name`·`short_name`을 `O'talk`, `description`을 정식 명칭(OKRBEST O'talk)을 쓴 한 문장으로 바꾼다
-- [ ] T025 [US2] 웹 로고·파비콘 생성 — `node branding/otalk/build.mjs --only=web,favicon`으로 `webapp/channels/src/images/logo.png`, `logoWhite.png`, `logo.svg`, `favicon/` 26개를 교체한다(contracts/brand-assets.md)
-- [ ] T026 [P] [US2] 워드마크 컴포넌트 — `webapp/channels/src/components/common/svg_images_components/logo_dark_blue_svg.tsx`의 path와 기본 `width`·`height`·`viewBox`를 `branding/otalk/wordmark.svg` 기준으로 바꾼다. export와 prop 이름은 유지한다
-- [ ] T027 [P] [US2] 아이콘 컴포넌트 — `webapp/channels/src/components/widgets/icons/mattermost_logo.tsx`의 `viewBox`·path를 `branding/otalk/icon.svg` 기준으로 바꾼다. `style`로 fill을 덮어쓰는 방식과 export 이름 `MattermostLogo`는 유지한다(시스템 메시지 아바타·About이 쓴다)
-- [ ] T028 [US2] 로그인 헤더 — `webapp/channels/src/components/header_footer_route/header.tsx`에서 사이트 이름이 비었거나 `"O'talk"`이면 워드마크를 그리고 에디션 배지를 그리지 않게 바꾼다(research R6). `// okrbest:` 마커를 단다. T021 통과를 확인한다
-- [ ] T029 [P] [US2] 사이트 이름 대체값 — research R6의 `'Mattermost'` 대체값 15곳(`report_a_problem.ts`, `unreads_status_handler.tsx`, `signup.tsx`, `sidebar_team_menu.tsx`, `password_reset_send_link.tsx`, `password_reset_form.tsx`, `mobile_sidebar_right_items.tsx`, `linking_landing_page.tsx`, `create_team.tsx`, `admin_navbar_dropdown.tsx`, `about_build_modal_cloud.tsx`, `about_build_modal.tsx`)과 `components/common/site_name_and_description.tsx` 기본 인자를 `"O'talk"`으로 바꾼다. 위치는 `grep -rnE "\|\| ?'Mattermost'|= ?'Mattermost'[,)]" webapp/channels/src`로 다시 확인한다
-- [ ] T030 [US2] About 저작권 — `about.copyright`를 en `Copyright {currentYear} OKR Best Inc. All rights reserved`, ko `저작권 {currentYear} OKR Best Inc. 모든 권리 보유`로 바꾸고, `webapp/channels/src/components/about_build_modal/about_build_modal.tsx`·`about_build_modal_cloud/about_build_modal_cloud.tsx`의 `defaultMessage`를 en과 같게 맞춘다(헌법 원칙 V). `about.notice`의 Mattermost 출처 문구는 건드리지 않는다(FR-011)
-- [ ] T031 [US2] 로딩 화면 — `webapp/channels/src/components/initial_loading_screen/initial_loading_screen_template.html`의 나침반 그룹(`LoadingAnimation__compass*`)과 바늘 마스크를 지우고, 회전 링 가운데에 `icon.svg`의 과녁(링+점, `#0866FF`)을 넣는다(research R7). 회전 링은 유지한다
-- [ ] T032 [US2] 웹앱 테스트·스냅샷 정리 — `cd webapp/channels && npm run test -- header_footer_route about_build_modal mattermost_logo logo_dark_blue site_name_and_description unreads_status_handler linking_landing_page signup password_reset select_team admin_navbar_dropdown`를 돌린다. 스냅샷 갱신은 diff가 로고 path·브랜드 문구뿐일 때만 하고, 갱신한 스냅샷 파일 목록을 남긴다
+- [X] T022 [US2] 사이트 이름 기본값 — `server/public/model/config.go`의 `TeamSettingsDefaultSiteName`을 `"O'talk"`으로 바꾸고 `// okrbest:` 마커를 단다. T019 통과를 확인한다
+      - GREEN: `TestTeamSettingsDefaultSiteNameIsOtalk`·`TestConfigEmptySiteName` 통과
+- [X] T023 [US2] 탭 제목 — `webapp/channels/src/root.html`의 `<title>`을 `O&#39;talk`으로, `application-name`을 `O'talk`으로 바꾼다. T020 통과를 확인한다
+      - GREEN: `TestRootHTMLTitleMatchesDefaultSiteName`·`TestStatic*` 통과
+- [X] T024 [P] [US2] PWA 매니페스트 — `webapp/channels/webpack.config.js`의 `WebpackPwaManifest` `name`·`short_name`을 `O'talk`, `description`을 정식 명칭(OKRBEST O'talk)을 쓴 한 문장으로 바꾼다
+- [X] T025 [US2] 웹 로고·파비콘 생성 — `node branding/otalk/build.mjs --only=web,favicon`으로 `webapp/channels/src/images/logo.png`, `logoWhite.png`, `logo.svg`, `favicon/` 26개를 교체한다(contracts/brand-assets.md)
+      - 29개 파일 교체(웹 3 + 파비콘 26). 전체 재생성 뒤 추가 변경 0
+- [X] T026 [P] [US2] 워드마크 컴포넌트 — `webapp/channels/src/components/common/svg_images_components/logo_dark_blue_svg.tsx`의 path와 기본 `width`·`height`·`viewBox`를 `branding/otalk/wordmark.svg` 기준으로 바꾼다. export와 prop 이름은 유지한다
+      - 기본 크기 123×30, path는 `branding/otalk/wordmark.svg`에서 옮김. 처음 넣은 `aria-label`은 번역 안 된 문자열 경고를 새로 만들어 뺐다(감싸는 링크가 이미 `aria-label`을 가진다)
+- [X] T027 [P] [US2] 아이콘 컴포넌트 — `webapp/channels/src/components/widgets/icons/mattermost_logo.tsx`의 `viewBox`·path를 `branding/otalk/icon.svg` 기준으로 바꾼다. `style`로 fill을 덮어쓰는 방식과 export 이름 `MattermostLogo`는 유지한다(시스템 메시지 아바타·About이 쓴다)
+      - fill은 지정하지 않고 CSS(테마 색)를 따르는 기존 방식 유지. viewBox 0 0 120 120
+- [X] T028 [US2] 로그인 헤더 — `webapp/channels/src/components/header_footer_route/header.tsx`에서 사이트 이름이 비었거나 `"O'talk"`이면 워드마크를 그리고 에디션 배지를 그리지 않게 바꾼다(research R6). `// okrbest:` 마커를 단다. T021 통과를 확인한다
+      - GREEN: header.test.tsx 6개 통과. 쓰이지 않게 된 배지 분기·`getLicense`·`LicenseSkus` import 제거
+- [X] T029 [P] [US2] 사이트 이름 대체값 — research R6의 `'Mattermost'` 대체값 15곳(`report_a_problem.ts`, `unreads_status_handler.tsx`, `signup.tsx`, `sidebar_team_menu.tsx`, `password_reset_send_link.tsx`, `password_reset_form.tsx`, `mobile_sidebar_right_items.tsx`, `linking_landing_page.tsx`, `create_team.tsx`, `admin_navbar_dropdown.tsx`, `about_build_modal_cloud.tsx`, `about_build_modal.tsx`)과 `components/common/site_name_and_description.tsx` 기본 인자를 `"O'talk"`으로 바꾼다. 위치는 `grep -rnE "\|\| ?'Mattermost'|= ?'Mattermost'[,)]" webapp/channels/src`로 다시 확인한다
+      - 12곳 + `site_name_and_description.tsx` 기본 인자. 헤더 3곳은 T028에서 처리
+- [X] T030 [US2] About 저작권 — `about.copyright`를 en `Copyright {currentYear} OKR Best Inc. All rights reserved`, ko `저작권 {currentYear} OKR Best Inc. 모든 권리 보유`로 바꾸고, `webapp/channels/src/components/about_build_modal/about_build_modal.tsx`·`about_build_modal_cloud/about_build_modal_cloud.tsx`의 `defaultMessage`를 en과 같게 맞춘다(헌법 원칙 V). `about.notice`의 Mattermost 출처 문구는 건드리지 않는다(FR-011)
+      - `npm run i18n-extract:check` 종료 코드 0(en.json과 코드 일치)
+- [X] T031 [US2] 로딩 화면 — `webapp/channels/src/components/initial_loading_screen/initial_loading_screen_template.html`의 나침반 그룹(`LoadingAnimation__compass*`)과 바늘 마스크를 지우고, 회전 링 가운데에 `icon.svg`의 과녁(링+점, `#0866FF`)을 넣는다(research R7). 회전 링은 유지한다
+      - 바깥 링(반지름 34.32~52)은 기존 base 원과 마스크로, 가운데 점(18.04)은 바늘 자리에. 바늘 회전 기준점이 (54,46)이라 점 그룹에 인라인 `transform-origin: 52px 52px`를 줬다. 애니메이션은 T033 브라우저에서 확인
+- [X] T032 [US2] 웹앱 테스트·스냅샷 정리 — `cd webapp/channels && npm run test -- header_footer_route about_build_modal mattermost_logo logo_dark_blue site_name_and_description unreads_status_handler linking_landing_page signup password_reset select_team admin_navbar_dropdown`를 돌린다. 스냅샷 갱신은 diff가 로고 path·브랜드 문구뿐일 때만 하고, 갱신한 스냅샷 파일 목록을 남긴다
+      - 관련 20개 경로 jest: 367개 중 5개 실패 → About 4개는 기준선과 같은 이름, `UnreadsStatusHandler › set correctly the title`는 의도한 대체값 변경이라 기대값을 `O'talk - Join a team`으로 고침(`// okrbest:`). 스냅샷 갱신 없음
 - [ ] T033 [US2] 화면 캡처 — 로컬 서버(`npm run run`, `make run-server`)를 새 브라우저 프로필로 열어 quickstart.md 4절 표의 7개 화면을 라이트·다크 테마로 캡처한다. 사이트 이름을 비운 경우와 `테스트회사`로 설정한 경우의 `curl -s http://localhost:8065/ | grep -o '<title>[^<]*</title>'` 출력도 남긴다
 
 **Checkpoint**: US1·US2 완료 — 사용자가 보는 로고·탭·메일이 모두 O'talk
