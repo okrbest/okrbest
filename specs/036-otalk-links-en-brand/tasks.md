@@ -21,16 +21,21 @@ description: "O'talk 리브랜딩 2차 구현 과제"
 
 ## Phase 1: Setup (공통 준비)
 
-- [ ] T001 품질 게이트 기준선 — 변경 없는 상태에서 `cd webapp && npm ci`(lockfile 일치) 뒤 `npm run check`, `npm run check-types`, `cd channels && npx jest --silent --ci`, `cd server && make check-style`, `go test ./public/model/ ./channels/app/email/ ./channels/web/ -count=1`(Inbucket 켬), `make -C server i18n-verify` + i18n 나머지(node 테스트·용어집·check_rebrand·eslint·`check_icu`)를 돌려 실패 목록을 `$S/baseline-*.txt`로 저장한다(헌법 원칙 I, 035의 `normalize.sh` 방식)
-- [ ] T002 [P] 시작 수치 — 웹앱 코드의 mattermost.com 주소 수(사용자 화면·관리자 화면 구분), okr.best·okrbest.com 주소 실접속 분포, en 영문 `Mattermost` 키 수(webapp·server), ko 번역 안 mattermost.com 링크 수를 `$S/baseline-counts.txt`에 기록한다
+- [X] T001 품질 게이트 기준선 — 변경 없는 상태에서 `cd webapp && npm ci`(lockfile 일치) 뒤 `npm run check`, `npm run check-types`, `cd channels && npx jest --silent --ci`, `cd server && make check-style`, `go test ./public/model/ ./channels/app/email/ ./channels/web/ -count=1`(Inbucket 켬), `make -C server i18n-verify` + i18n 나머지(node 테스트·용어집·check_rebrand·eslint·`check_icu`)를 돌려 실패 목록을 `$S/baseline-*.txt`로 저장한다(헌법 원칙 I, 035의 `normalize.sh` 방식)
+      - 기준선(5fa8ccdd5a, `npm ci` 뒤): jest 스위트 26·테스트 135, tsc 4, eslint 50, Go 0(Inbucket 켬), vet 1, i18n-verify 3(nl.json), i18n 나머지·`i18n-extract:check` 통과. 035 마감(134)보다 1건 많은 것은 날짜 의존 테스트(`diff: day › … at 11:59pm`)로, 실행 시각에 따라 흔들린다
+- [X] T002 [P] 시작 수치 — 웹앱 코드의 mattermost.com 주소 수(사용자 화면·관리자 화면 구분), okr.best·okrbest.com 주소 실접속 분포, en 영문 `Mattermost` 키 수(webapp·server), ko 번역 안 mattermost.com 링크 수를 `$S/baseline-counts.txt`에 기록한다
+      - 링크 고유 주소 184(설정·메일 코드·번역까지 모음): 이미 정상 5, 나머지는 대응 대상. 영문 `Mattermost` 키 webapp 213(rebrand 188·keep 9·review 16), server 100(rebrand 84·keep 8·review 8). `$S/baseline-counts.txt`
 
 ---
 
 ## Phase 2: Foundational (링크 대응표 — US1·US2를 막는다)
 
-- [ ] T003 링크 해석기 — research R2·R3의 방법을 `specs/036-otalk-links-en-brand/tools/resolve_links.py`로 정리한다. 입력은 저장소에서 다시 모은 대상 주소(코드·번역·템플릿·`config.go`의 mattermost.com 주소와 200이 아닌 okr.best·okrbest.com 주소), `okrbest-docs`의 `origin/master` 페이지 목록과 `origin/feat/ko:source/redirects.py`다. 출력은 `data-model.md` 1절 `링크 대응표`의 `from`·`to`·`class`·`rule`·`status`·`files` 필드를 채운 초안이다
-- [ ] T004 대응표 완성 — 해석기가 못 푼 링크를 research R3의 "대응 실패 처리 규칙"과 "문서가 아닌 링크 분류"로 채워 `specs/036-otalk-links-en-brand/link-map.json`을 만든다. `data-model.md` 1절 `링크 대응표.status` 규칙(바꾼 링크는 200)과 `링크 대응표.rule` 값 목록을 지킨다. 규칙으로 정할 수 없는 링크는 목록으로 모아 사용자에게 한 번에 확인받는다
-- [ ] T005 대응표 실접속 — `link-map.json`의 `to` 전부(유지 `kept` 제외)를 다시 접속해 `status`가 모두 200인지 확인하고 출력을 남긴다
+- [X] T003 링크 해석기 — research R2·R3의 방법을 `specs/036-otalk-links-en-brand/tools/resolve_links.py`로 정리한다. 입력은 저장소에서 다시 모은 대상 주소(코드·번역·템플릿·`config.go`의 mattermost.com 주소와 200이 아닌 okr.best·okrbest.com 주소), `okrbest-docs`의 `origin/master` 페이지 목록과 `origin/feat/ko:source/redirects.py`다. 출력은 `data-model.md` 1절 `링크 대응표`의 `from`·`to`·`class`·`rule`·`status`·`files` 필드를 채운 초안이다
+      - `tools/resolve_links.py`: 184개 중 60개 자동 대응. **구현 중 발견(research R2-1)**: docs.okrbest.com의 예전 경로는 제목 `Redirect`인 빈 페이지로 docs.mattermost.com에 넘긴다 — 200이어도 실패(`stub`)로 판정하게 바꿨다. PR #642에서 넣은 `install/requirements.html`도 이런 페이지였다
+- [X] T004 대응표 완성 — 해석기가 못 푼 링크를 research R3의 "대응 실패 처리 규칙"과 "문서가 아닌 링크 분류"로 채워 `specs/036-otalk-links-en-brand/link-map.json`을 만든다. `data-model.md` 1절 `링크 대응표.status` 규칙(바꾼 링크는 200)과 `링크 대응표.rule` 값 목록을 지킨다. 규칙으로 정할 수 없는 링크는 목록으로 모아 사용자에게 한 번에 확인받는다
+      - `tools/complete_map.py`로 `link-map.json` 완성: 확정 표(DECIDED), 원래 주소로 되돌림(REVERT), 문서 주제 대응(DOC_MAP), 유지(KEPT). 규칙 밖 판단(ABAC·자동 번역·사용자 속성 → 관리자 가이드, Intune·FIPS → 문서 첫 화면, 개발자 문서 → Mattermost 원래 주소)은 마감 보고에 모아 알린다
+- [X] T005 대응표 실접속 — `link-map.json`의 `to` 전부(유지 `kept` 제외)를 다시 접속해 `status`가 모두 200인지 확인하고 출력을 남긴다
+      - 바꾸는 링크 127개 전부 200이고 빈 페이지 아님, 유지 57개. `problems 0`
 
 **Checkpoint**: 대응표 확정 — US1·US2 적용 가능
 

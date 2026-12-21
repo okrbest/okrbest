@@ -34,6 +34,12 @@
 
 **검토한 대안**: `okrbest-docs`를 새 구조로 배포 → 다른 저장소의 큰 변경이라 이번 범위 밖. okr.best에 `/pl/` 리다이렉트를 만든다 → 회사 홈페이지(okrbest-home) 변경이 필요하고, 결국 같은 대응표가 필요하다.
 
+## R2-1. 200이어도 우리 문서가 아닌 페이지가 있다
+
+**발견(구현 T003 중)**: docs.okrbest.com은 예전 경로를 지우지 않고 제목이 `Redirect`인 빈 페이지로 남겨 둔다. 이 페이지는 JavaScript로 **docs.mattermost.com**으로 넘긴다(`fragment_redirects`). 그래서 응답 코드 200만 보면 정상 링크로 오인한다. 예: `install/requirements.html`(PR #642에서 넣은 링크), `install/troubleshooting.html`, `messaging/managing-channels.html`, `welcome/about-teams.html`.
+
+**결정**: 해석기와 링크 실접속 검사는 docs.okrbest.com 페이지의 제목이 `Redirect`이면 실패(`stub`)로 본다. 대응 대상은 `okrbest-docs` `master`의 실제 페이지 목록에서만 고른다.
+
 ## R3. 자동 대응 결과
 
 조사용 해석기(`resolve_links.py`)로 148개를 처리한 결과:
