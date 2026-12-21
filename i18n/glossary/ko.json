@@ -1,7 +1,7 @@
 {
   "Mattermost": {
-    "target": "OKR.BEST",
-    "note": "okrbest 리브랜드: 우리 UI 문장에서 제품명은 OKR.BEST로 쓴다(spec-docs/rebrand.md). 저작권 표기 'Mattermost, Inc.'와 Mattermost 회사·서비스를 직접 가리키는 고유명사는 원문 그대로 둔다."
+    "target": "O'talk",
+    "note": "okrbest 리브랜드: 우리 UI 문장에서 제품명은 O'talk으로 쓴다(spec-docs/rebrand.md). O'talk은 받침으로 끝나므로 은·이·을·과·으로를 붙인다. 오픈 소스 출처 고지, 라이선스 상품·계약명, Mattermost 회사·서비스를 직접 가리키는 고유명사는 원문 그대로 둔다(i18n/rebrand-exceptions.json)."
   },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
@@ -12,7 +12,7 @@
   },
   "Mattermost Cloud": {
     "target": "Mattermost Cloud",
-    "note": "okrbest: Mattermost가 운영하는 클라우드 서비스의 고유명사라 원문 그대로 둔다. 우리 제품 자체를 가리키는 문장이면 OKR.BEST로 쓴다."
+    "note": "okrbest: Mattermost가 운영하는 클라우드 서비스의 고유명사라 원문 그대로 둔다. 우리 제품 자체를 가리키는 문장이면 O'talk으로 쓴다."
   },
   "Mattermost Entry": {
     "target": "Mattermost Entry"

@@ -13,4 +13,4 @@ This file set is the authority for these terms. Notes state guidance directly ra
 
 The translation pipeline in [`i18n/scripts/`](../scripts/) uses it: each worklist item lists the terms its English uses, with this locale's target and note, and a translation that leaves out a `doNotTranslate` name lands only with a stated reason. `node i18n/scripts/check_glossary.mjs` checks these files in CI.
 
-**okrbest:** `ko.json`의 `Mattermost`·`Mattermost Cloud` 항목은 포크 리브랜드 기준으로 바꿨다 — 우리 UI의 제품명은 OKR.BEST다(`spec-docs/rebrand.md`). 다른 언어 파일은 upstream 그대로다.
+**okrbest:** `ko.json`의 `Mattermost`·`Mattermost Cloud` 항목은 포크 리브랜드 기준으로 바꿨다 — 우리 UI의 제품명은 O'talk이다(`spec-docs/rebrand.md`). 남겨도 되는 Mattermost 표기는 `i18n/rebrand-exceptions.json`에 있고 `check_rebrand.mjs`가 검사한다. 다른 언어 파일은 upstream 그대로다.

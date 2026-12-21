@@ -1,0 +1,24 @@
+{
+  "webapp": {
+    "about.enterpriseEditionLearn": "license-product",
+    "about.notice": "oss-notice",
+    "admin.compliance_export_feature_discovery.title": "license-product",
+    "admin.feature_discovery.trial-request.accept-terms": "license-agreement",
+    "admin.intune_feature_discovery.description": "license-product",
+    "admin.notices.enableSecurityFixAlertDescription": "upstream-service",
+    "admin.plugin.addOn.notLicensedWarning": "license-vendor",
+    "feature_restricted_modal.agreement": "license-agreement",
+    "onboardingTask.checklist.disclaimer": "license-agreement",
+    "start_trial_form.disclaimer": "license-agreement"
+  },
+  "server": {
+    "api.license.request-trial.bad-request.terms-not-accepted": "license-agreement",
+    "app.admin.get_latest_version.disabled.app_error": "upstream-service",
+    "health.rule.cluster_not_enabled.message": "upstream-service",
+    "health.rule.cluster_not_enabled_at_scale.message": "upstream-service",
+    "health.rule.push_test_proxy.message": "upstream-service",
+    "health.rule.push_test_proxy.message.hosted": "upstream-service",
+    "health.rule.push_test_proxy.remediation": "upstream-service",
+    "model.config.is_valid.atmos_camo_image_proxy_removed.app_error": "upstream-service"
+  }
+}

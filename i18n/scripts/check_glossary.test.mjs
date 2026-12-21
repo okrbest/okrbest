@@ -72,18 +72,20 @@ describe('check_glossary.mjs', () => {
         }
     });
 
-    // okrbest: ko renders the product name as OKR.BEST (spec-docs/rebrand.md).
+    // okrbest: ko renders the product name as O'talk (spec-docs/rebrand.md, specs/035-otalk-rebrand-assets).
     test('accepts the okrbest rebrand target and nothing else', () => {
         write('webapp/channels/src/i18n/ko.json', json({}));
-        write('i18n/glossary/ko.json', json({Mattermost: {target: 'OKR.BEST'}, channel: {target: '채널'}}));
+        write('i18n/glossary/ko.json', json({Mattermost: {target: "O'talk"}, channel: {target: '채널'}}));
 
         let r = run();
         assert.equal(r.status, 0, r.stderr);
 
-        write('i18n/glossary/ko.json', json({Mattermost: {target: '매터모스트'}, channel: {target: '채널'}}));
-        r = run();
-        assert.equal(r.status, 1);
-        assert.match(r.stderr, /ko\.json: "Mattermost": a doNotTranslate term's target is the term itself/);
+        for (const stale of ['OKR.BEST', '매터모스트']) {
+            write('i18n/glossary/ko.json', json({Mattermost: {target: stale}, channel: {target: '채널'}}));
+            r = run();
+            assert.equal(r.status, 1, `${stale} should be rejected`);
+            assert.match(r.stderr, /ko\.json: "Mattermost": a doNotTranslate term's target is the term itself/);
+        }
     });
 
     test('requires a glossary file for every locale with a catalog', () => {
