@@ -29,6 +29,9 @@ DECIDED = {
     'https://okr.best/contact-sales/': 'https://okr.best/contact',
     'https://mattermost.com/support/': 'https://okr.best/contact',
     'https://mattermost.com/': HOME,
+    # 미지원 브라우저 화면의 데스크톱 설치 안내: 같은 이름 페이지(about/desktop)는 개요라 설치 페이지로 보낸다
+    'https://docs.mattermost.com/install/desktop.html#mac-os-x-10-9': 'https://docs.okrbest.com/collaborate/install-desktop-app.html',
+    'https://docs.mattermost.com/install/desktop.html#windows-10-windows-8-1-windows-7': 'https://docs.okrbest.com/collaborate/install-desktop-app.html',
     'https://mattermost.com/download#desktop': HOME,
     'https://okr.best/download': HOME,
     'https://okr.best/deploy/': HOME,
@@ -105,7 +108,7 @@ KEPT = [
     (r'^https://api\.mattermost\.com/', 'upstream-service'),
     (r'^https://mattermost\.com/marketplace', 'upstream-service'),
     (r'^https://mattermost\.com/(enterprise-edition-terms|software-evaluation-agreement|data-processing-addendum|hpns-terms)/', 'license-agreement'),
-    (r'^https://mattermost\.com/(contact-sales|contact-us)/', 'license-vendor'),
+    (r'^https://mattermost\.com/(contact-sales|contact-us|renew)/', 'license-vendor'),
 ]
 
 

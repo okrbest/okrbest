@@ -26,7 +26,7 @@ func init() {
 
 const (
 	databaseConsolePath = "/admin_console/environment/database"
-	databaseDocsURL     = "https://docs.mattermost.com/administration-guide/configure/environment-configuration-settings.html#database"
+	databaseDocsURL     = "https://docs.okrbest.com/configure/environment-configuration-settings.html#database"
 
 	dataSourceReplicasSubject       = "SqlSettings.DataSourceReplicas"
 	dataSourceSearchReplicasSubject = "SqlSettings.DataSourceSearchReplicas"

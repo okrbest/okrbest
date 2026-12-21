@@ -87,7 +87,7 @@ var ldapQueryTimeoutLow = healthcheck.Rule{
 	Severity:       healthcheck.SeverityInfo,
 	TitleID:        healthcheck.TranslationId("health.rule.ldap_query_timeout_low.title"),
 	RemediationID:  healthcheck.TranslationId("health.rule.ldap_query_timeout_low.remediation"),
-	DocsURL:        "https://mattermost.com/pl/configure-ad-ldap-query-timeout",
+	DocsURL:        "https://docs.okrbest.com/onboard/ad-ldap.html",
 	ConsolePath:    ldapConsolePath,
 	Surface:        healthcheck.SurfaceProduct,
 	Volatility:     healthcheck.VolatilityStable,

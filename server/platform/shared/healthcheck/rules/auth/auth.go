@@ -11,9 +11,9 @@ import (
 
 const (
 	ldapConsolePath = "/admin_console/authentication/ldap"
-	ldapDocsURL     = "https://mattermost.com/pl/setup-ldap"
+	ldapDocsURL     = "https://docs.okrbest.com/configure/authentication-configuration-settings.html"
 	samlConsolePath = "/admin_console/authentication/saml"
-	samlDocsURL     = "https://docs.mattermost.com/administration-guide/onboard/sso-saml.html"
+	samlDocsURL     = "https://docs.okrbest.com/onboard/sso-saml.html"
 )
 
 // ldapRule checks the LDAP license feature before the config gate: the server ignores LDAP settings without it.
