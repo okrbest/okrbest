@@ -324,7 +324,7 @@ export default function AboutBuildModal(props: Props) {
                     <div>
                         <h3 className='about-modal__title'>
                             <strong>
-                                {'OKR.BEST'} {title}
+                                {"O'talk" /* okrbest: O'talk brand */} {title}
                             </strong>
                         </h3>
                         <p className='about-modal__subtitle pb-2'>
