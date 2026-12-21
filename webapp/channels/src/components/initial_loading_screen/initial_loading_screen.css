@@ -360,3 +360,17 @@ body {
         stroke-dashoffset: 0;
     }
 }
+
+/* okrbest: honor reduced motion (specs/035-otalk-rebrand-assets). The screen removes itself on
+   animationend, so the animations still run but finish at once instead of being switched off. */
+@media (prefers-reduced-motion: reduce) {
+    .LoadingScreen,
+    .LoadingScreen *,
+    .LoadingAnimation,
+    .LoadingAnimation * {
+        animation-delay: 0s !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

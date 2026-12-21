@@ -6051,7 +6051,7 @@
   "login.office365": "Entra ID",
   "login.openid": "Open ID",
   "login.or": "또는 다음으로 로그인",
-  "login.pageTitle": "로그인 - 로그인 {siteName}",
+  "login.pageTitle": "로그인 - {siteName}",
   "login.passwordChanged": "비밀번호가 성공적으로 업데이트되었습니다",
   "login.placeholderOr": " 또는 ",
   "login.saml": "SAML",

@@ -16,7 +16,7 @@ export default function MattermostLogo(props: React.HTMLAttributes<HTMLSpanEleme
                 y='0px'
                 viewBox='0 0 120 120'
                 role='img'
-                aria-label={formatMessage({id: 'generic_icons.mattermost', defaultMessage: 'Mattermost Logo'})}
+                aria-label={formatMessage({id: 'generic_icons.mattermost', defaultMessage: "O'talk Logo"})}
             >
                 <path
                     style={style}

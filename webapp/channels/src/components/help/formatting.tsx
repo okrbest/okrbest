@@ -144,7 +144,7 @@ const HelpFormatting = (): JSX.Element => {
                     <p>
                         <FormattedMessage
                             id='help.formatting.syntax.description'
-                            defaultMessage='To add syntax highlighting, type the language to be highlighted after the <code>```</code> at the beginning of the code block. OKR.BEST also offers four different code themes (GitHub, Solarized Dark, Solarized Light, Monokai) that can be changed in <b>Settings > Display > Theme > Custom Theme > Center Channel Styles > Code Theme</b>.'
+                            defaultMessage="To add syntax highlighting, type the language to be highlighted after the <code>```</code> at the beginning of the code block. O'talk also offers four different code themes (GitHub, Solarized Dark, Solarized Light, Monokai) that can be changed in <b>Settings > Display > Theme > Custom Theme > Center Channel Styles > Code Theme</b>."
                             values={{
                                 b: (chunks: React.ReactNode) => <b>{chunks}</b>,
                                 code: (chunks: React.ReactNode) => <code>{chunks}</code>,
@@ -282,8 +282,8 @@ const HelpFormatting = (): JSX.Element => {
                         </thead>
                         <tbody>
                             <tr>
-                                <td><code>{'[Check out OKR.BEST!](https://example.com/)'}</code></td>
-                                <td><a href='https://example.com/'>{'Check out OKR.BEST!'}</a></td>
+                                <td><code>{"[Check out O'talk!](https://example.com/)"}</code></td>
+                                <td><a href='https://example.com/'>{"Check out O'talk!"}</a></td>
                             </tr>
                         </tbody>
                     </table>

@@ -244,7 +244,7 @@ export class ManageLanguage extends React.PureComponent<Props, State> {
                     <br/>
                     <FormattedMessage
                         id='user.settings.languages.promote1'
-                        defaultMessage='Select which language OKR.BEST displays in the user interface.'
+                        defaultMessage="Select which language O'talk displays in the user interface."
                     />
                 </div>
             </div>

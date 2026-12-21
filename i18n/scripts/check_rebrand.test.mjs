@@ -35,6 +35,8 @@ describe('check_rebrand.mjs', () => {
             {id: 'api.templates.email_footer_v2', translation: '© {{ .CurrentYear }} OKR Best Inc.'},
             {id: 'app.post.count', translation: {one: '게시물 {{.Count}}개', other: '게시물 {{.Count}}개'}},
         ]));
+        write('webapp/channels/src/i18n/en.json', json({}));
+        write('server/i18n/en.json', json([]));
         write('server/templates/reset_body.html', '{{define "reset_body"}}<p>O\'talk</p>{{end}}\n');
         write('i18n/rebrand-exceptions.json', json({
             webapp: {'about.notice': 'oss-notice'},
@@ -104,5 +106,21 @@ describe('check_rebrand.mjs', () => {
         assert.equal(r.status, 1);
         assert.match(r.output, /낡은 예외: webapp ko gone\.key/);
         assert.match(r.output, /예외 이유가 잘못됨: about\.notice "because"/);
+    });
+
+    // okrbest: the retired name OKR.BEST must not come back in the English source either.
+    test('reports OKR.BEST in the English catalogs but leaves their Mattermost alone', () => {
+        write('webapp/channels/src/i18n/en.json', json({
+            'about.notice': {defaultMessage: 'O\'talk is made possible by Mattermost.'},
+            'admin.ldap.subtitle': {defaultMessage: 'How OKR.BEST identifies users.'},
+        }));
+        write('server/i18n/en.json', json([
+            {id: 'app.welcome', translation: 'Welcome to OKR.BEST'},
+        ]));
+        const r = run();
+        assert.equal(r.status, 1);
+        assert.match(r.output, /webapp en\s+admin\.ldap\.subtitle: OKR\.BEST/);
+        assert.match(r.output, /server en\s+app\.welcome: OKR\.BEST/);
+        assert.doesNotMatch(r.output, /about\.notice/);
     });
 });

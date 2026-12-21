@@ -49,6 +49,15 @@ describe('components/LinkingLandingPage', () => {
         expect(screen.queryByText(/Mattermost in the desktop app/)).not.toBeInTheDocument();
     });
 
+    // okrbest: the header logo names the product and reserves its box before it loads (specs/035-otalk-rebrand-assets).
+    test('labels and sizes the header logo', () => {
+        renderWithContext(<LinkingLandingPage {...{...baseProps, siteName: "O'talk"}}/>);
+
+        const logo = screen.getByRole('img', {name: "O'talk"});
+        expect(logo).toHaveAttribute('width', '255');
+        expect(logo).toHaveAttribute('height', '62');
+    });
+
     describe('when the desktop landing page is enabled', () => {
         test('should show the landing page instead of redirecting', () => {
             renderWithContext(<LinkingLandingPage {...baseProps}/>);

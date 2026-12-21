@@ -18,9 +18,9 @@ const TeamEdition: React.FC<TeamEditionProps> = ({openEELicenseModal}: TeamEditi
                 <div className='TeamEditionLeftPanel__Title'>{title}</div>
             </div>
             <div className='TeamEditionLeftPanel__LicenseNotices'>
-                <p>{formatMessage({id: 'admin.licenseSettings.teamEdition.teamEditionDescription', defaultMessage: 'When using OKR.BEST Team Edition, the software is offered under a OKR.BEST MIT Compiled License. See MIT-COMPILED-LICENSE.md in your root install directory for details.'})}</p>
+                <p>{formatMessage({id: 'admin.licenseSettings.teamEdition.teamEditionDescription', defaultMessage: "When using O'talk Team Edition, the software is offered under a O'talk MIT Compiled License. See MIT-COMPILED-LICENSE.md in your root install directory for details."})}</p>
                 <p>
-                    {formatMessage({id: 'admin.licenseSettings.teamEdition.enterpriseEditionDescription', defaultMessage: 'When using OKR.BEST Enterprise Edition, the software is offered under a commercial license. See '})}
+                    {formatMessage({id: 'admin.licenseSettings.teamEdition.enterpriseEditionDescription', defaultMessage: "When using O'talk Enterprise Edition, the software is offered under a commercial license. See "})}
                     <a
                         role='button'
                         onClick={openEELicenseModal}

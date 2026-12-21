@@ -7,7 +7,8 @@
 //   node i18n/scripts/check_rebrand.mjs
 //
 // Run from the repository root. Exits 1 when a ko value says Mattermost, 매터모스트 or
-// OKR.BEST, or a template says Mattermost, outside i18n/rebrand-exceptions.json. The
+// OKR.BEST, an English value says OKR.BEST, or a template says Mattermost, outside
+// i18n/rebrand-exceptions.json. The
 // :mattermost: emoji code and HTML comments (source copyright notices) do not count.
 // An exception whose key is gone or no longer names a brand fails too, so the list
 // does not outlive what it excuses.
@@ -20,6 +21,14 @@ const REASONS = new Set(['oss-notice', 'license-product', 'license-agreement', '
 const CATALOGS = {
     webapp: 'webapp/channels/src/i18n/ko.json',
     server: 'server/i18n/ko.json',
+};
+
+// The English source still names Mattermost in many upstream strings, which a later spec
+// sorts out; only the retired OKR.BEST is held back there for now.
+const EN_BRANDS = /OKR\.BEST/;
+const EN_CATALOGS = {
+    webapp: 'webapp/channels/src/i18n/en.json',
+    server: 'server/i18n/en.json',
 };
 const TEMPLATES = 'server/templates';
 const EXCEPTIONS = 'i18n/rebrand-exceptions.json';
@@ -37,8 +46,9 @@ const context = (text) => text.replace(/\s+/g, ' ').slice(0, 100);
 function* entries(surface, body) {
     if (surface === 'webapp') {
         for (const [key, value] of Object.entries(body)) {
-            if (typeof value === 'string') {
-                yield [key, value];
+            const text = typeof value === 'string' ? value : value?.defaultMessage;
+            if (typeof text === 'string') {
+                yield [key, text];
             }
         }
         return;
@@ -88,6 +98,16 @@ for (const [surface, file] of Object.entries(CATALOGS)) {
             excused++;
         } else {
             problems.push(`낡은 예외: ${surface} ko ${key} (브랜드 표기가 없다)`);
+        }
+    }
+}
+
+for (const [surface, file] of Object.entries(EN_CATALOGS)) {
+    for (const [key, text] of entries(surface, JSON.parse(read(file)))) {
+        checked++;
+        const found = text.match(EN_BRANDS);
+        if (found) {
+            violations.push(`${surface} en  ${key}: ${found[0]} — ${context(text)}`);
         }
     }
 }

@@ -238,6 +238,27 @@ description: "O'talk 리브랜딩 1차 구현 과제"
 
 ---
 
+## Phase 8: 범위 조정 — 범위 밖으로 적었던 다섯 항목 정리 (2026-12-21 사용자 요청, PR #641 병합 전)
+
+**Purpose**: spec FR-019~FR-023. 리브랜딩 정책(제품명 O'talk, 옛 이름 OKR.BEST 퇴출, OSS 고지 유지)에 맞춰 남은 항목을 같은 PR에서 닫는다
+
+- [X] T054 [US4] 브랜드 검사를 영문 카탈로그의 `OKR.BEST`까지 넓힌다 — `i18n/scripts/check_rebrand.test.mjs`에 경우 8을 먼저 쓰고 `i18n/scripts/check_rebrand.mjs`에 `EN_CATALOGS` 순회 추가. 영문의 Mattermost는 검사하지 않는다(후속 spec)
+      - RED(`$S/red-T054.txt`): 새 경우 1건 실패 → GREEN 8개 통과. 적용 직후 실제 저장소는 `webapp en … OKR.BEST` 81건 위반으로 실패(T055 대상)
+- [X] T055 [US3] 코드 기본 문구 40개 파일 84개 문자열과 `webapp/channels/src/i18n/en.json` 81줄의 `OKR.BEST`를 O'talk으로 — `$S/rebrand_code.py`(주석 줄 제외, 어포스트로피 때문에 작은따옴표 문자열은 큰따옴표로, 안에 큰따옴표가 있으면 이스케이프·JSX 속성은 `{'…'}`)로 바꾸고 `npm run i18n-extract`로 en.json 재생성
+      - 결과: en.json 정확히 81줄 변경·`OKR.BEST` 0, `i18n-extract:check` exit 0, `check-rebrand: OK (29606개 문구, 예외 18개)`, 바뀐 파일 eslint 오류 0. 옛 문구를 기대하던 `manage_languages.test.tsx` 1건은 기대값을 O'talk으로 고침
+- [X] T056 [US3] 로그인 탭 제목 ko `login.pageTitle` "로그인 - 로그인 {siteName}" → "로그인 - {siteName}"(en "Log in - {siteName}"과 같은 구조)
+      - 확인: 로컬 브라우저 `document.title` = "로그인 - O'talk". 번역 문자열만 바뀌어 단위 테스트는 두지 않았다(미검증 아님 — 브라우저 실측)
+- [X] T057 [US2] 랜딩 머리 로고 `<img>`에 `alt={siteName || "O'talk"}`·`width={255}`·`height={62}`(`linking_landing_page.tsx`), 로고 아이콘 영문 라벨 `generic_icons.mattermost` "Mattermost Logo" → "O'talk Logo"(코드·en.json·번역자 설명)
+      - RED(`$S/red-T057.txt`): 랜딩 로고 테스트·About 로고 라벨 단언 각 1건 실패 → GREEN. 브라우저 실측 alt "O'talk", 255×62. 랜딩 파일 eslint 경고 수 전후 8건 동일
+      - 게이트에서 발견: `cloud_preview_modal/preview_modal_content.test.tsx` 2건이 라벨을 `'Mattermost Logo'`로 하드코딩해 실패 → 기대값을 "O'talk Logo"로(의도한 변경). 저장소 전체에서 이 라벨을 기대하는 테스트는 이 파일뿐
+- [X] T058 [US2] 첫 로딩 화면 `prefers-reduced-motion` 대응 — `initial_loading_screen.css`에 미디어 블록 추가. 화면이 `animationend`를 받아야 스스로 사라지므로 `animation: none`이 아니라 길이 0.01ms·지연 0으로 줄였다(`initial_loading_screen_class.ts` 58–67행)
+      - 확인(Playwright `emulateMedia`): reduce → 계산값 `animation-duration 1e-05s`, `delay 0s` / no-preference → `1s`, `2s`. reduce 상태로 랜딩을 열어 로딩 화면 요소가 제거되는 것 확인. 규칙이 서버 번들(`main.*.js`)에 포함됨. stylelint 통과. jsdom은 미디어 쿼리를 계산하지 못해 Jest 테스트는 두지 않았다
+- [X] T059 [US2] About 테스트 4건의 낡은 기대값 — `Mattermost Entry/Team Edition/Cloud` → O'talk, 커뮤니티 링크 `mattermost.com/community/?utm…` → `okr.best/community/`(`useExternalLink`는 mattermost.com에만 추적 파라미터를 붙인다), 클라우드 `Mattermost Version:` → `O'talk Version:`. OSS 고지 링크(github.com/mattermost/…/NOTICE.txt) 기대는 유지
+      - RED: 기준선부터 4건 실패(`$S/baseline-list-jest-tests.txt`) → GREEN 13개 모두 통과
+- [X] T060 게이트 재확인 — 아래 "범위 조정 뒤 게이트" 표
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies
@@ -352,4 +373,17 @@ Task: "아이콘 컴포넌트 in mattermost_logo.tsx"
 
 - 개발 서버(`develop` 배포) 실메일·실화면 확인 — PR 병합·배포 뒤
 - 범위 밖 발견: `login.pageTitle` ko 어색함, 랜딩 로고 `<img>` alt·크기 없음, 로딩 화면 `prefers-reduced-motion` 없음, About 테스트 4건의 낡은 기대값(기준선 실패), en 문구 `OKR.BEST` 82건(후속 spec)
+
+### 범위 조정 뒤 게이트 (T060)
+
+| 게이트 | 기준선 | Phase 8 뒤 | diff |
+|---|---|---|---|
+| jest 스위트 | 실패 27 | 실패 26 (통과 1,157) | 새 실패 0, 해소 1(`about_build_modal.test.tsx`) |
+| jest 테스트 | 실패 138 | 실패 134 (통과 13,202) | 새 실패 0, 해소 4(About) |
+| tsc | 오류 4 | 오류 4 | 같음 |
+| eslint·stylelint | 오류 50 | 오류 50 | 같음 |
+| i18n | node 테스트 89 통과 | 97 통과, 용어집·`check-rebrand: OK (29606개 문구, 예외 18개)`·i18n eslint·`i18n-extract:check` 통과 | 신규 8 |
+| ICU 검사 | 기준선 목록 | 같은 목록 | diff 0줄 |
+
+서버 코드는 Phase 8에서 바뀌지 않아 Go 게이트는 앞 표 그대로다. 목록: `$S/after2-list-*.txt`, `$S/after3-list-jest-*.txt`.
 

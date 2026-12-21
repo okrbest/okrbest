@@ -445,9 +445,13 @@ export default class LinkingLandingPage extends PureComponent<Props, State> {
     renderHeader = () => {
         let header = (
             <div className='get-app__header'>
+                {/* okrbest: name the product and reserve the 255×62 wordmark box (specs/035-otalk-rebrand-assets). */}
                 <img
                     src={MattermostLogoSvg}
                     className='get-app__logo'
+                    alt={this.props.siteName || "O'talk"}
+                    width={255}
+                    height={62}
                 />
             </div>
         );

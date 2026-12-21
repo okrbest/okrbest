@@ -31,8 +31,8 @@ describe('components/user_settings/display/manage_languages/manage_languages', (
     test('renders the language help text without external links', () => {
         renderWithContext(<ManageLanguage {...requiredProps}/>);
 
-        // okrbest: 리브랜드 문자열(Mattermost → OKR.BEST)
-        expect(screen.getByText('Select which language OKR.BEST displays in the user interface.')).toBeInTheDocument();
+        // okrbest: 리브랜드 문자열(Mattermost → O'talk, specs/035-otalk-rebrand-assets)
+        expect(screen.getByText("Select which language O'talk displays in the user interface.")).toBeInTheDocument();
         expect(screen.queryByRole('link')).not.toBeInTheDocument();
     });
 

@@ -29,7 +29,7 @@ const HelpCommands = (): JSX.Element => {
                 <p>
                     <FormattedMessage
                         id='help.commands.intro'
-                        defaultMessage='You can execute commands, called slash commands, by typing into the text input box to perform operations in OKR.BEST. To run a slash command, type <code>/</code> followed by a command and some arguments to perform actions.'
+                        defaultMessage="You can execute commands, called slash commands, by typing into the text input box to perform operations in O'talk. To run a slash command, type <code>/</code> followed by a command and some arguments to perform actions."
                         values={{
                             code: (chunks: React.ReactNode) => <code>{chunks}</code>,
                         }}
@@ -46,7 +46,7 @@ const HelpCommands = (): JSX.Element => {
                     <p>
                         <FormattedMessage
                             id='help.commands.builtin.description'
-                            defaultMessage='Built-in slash commands come with all OKR.BEST installations.'
+                            defaultMessage="Built-in slash commands come with all O'talk installations."
                         />
                     </p>
                     <p>

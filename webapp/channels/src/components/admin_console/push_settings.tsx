@@ -206,7 +206,7 @@ export class PushSettings extends OLDAdminSettings<Props, State> {
             pushServerHelpText = (
                 <FormattedMessage
                     id='admin.email.mhpnsHelp'
-                    defaultMessage='Download <linkIOS>OKR.BEST iOS app</linkIOS> from iTunes. Download <linkAndroid>OKR.BEST Android app</linkAndroid> from Google Play. Learn more about the <linkHPNS>OKR.BEST Hosted Push Notification Service</linkHPNS>.'
+                    defaultMessage="Download <linkIOS>O'talk iOS app</linkIOS> from iTunes. Download <linkAndroid>O'talk Android app</linkAndroid> from Google Play. Learn more about the <linkHPNS>O'talk Hosted Push Notification Service</linkHPNS>."
                     values={{
                         linkIOS: (msg) => (
                             <ExternalLink
@@ -239,7 +239,7 @@ export class PushSettings extends OLDAdminSettings<Props, State> {
             pushServerHelpText = (
                 <FormattedMessage
                     id='admin.email.mtpnsHelp'
-                    defaultMessage='Download <linkIOS>OKR.BEST iOS app</linkIOS> from iTunes. Download <linkAndroid>OKR.BEST Android app</linkAndroid> from Google Play. Learn more about the <linkTPNS>Mattermost Test Push Notification Service</linkTPNS>.'
+                    defaultMessage="Download <linkIOS>O'talk iOS app</linkIOS> from iTunes. Download <linkAndroid>O'talk Android app</linkAndroid> from Google Play. Learn more about the <linkTPNS>Mattermost Test Push Notification Service</linkTPNS>."
                     values={{
                         linkIOS: (msg) => (
                             <ExternalLink
