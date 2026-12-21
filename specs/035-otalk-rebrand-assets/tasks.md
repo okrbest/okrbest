@@ -65,16 +65,25 @@ description: "O'talk 리브랜딩 1차 구현 과제"
 
 > 먼저 쓰고 실패를 본다
 
-- [ ] T012 [US1] 메일 렌더링 테스트 — `server/channels/app/email/`의 기존 템플릿 테스트 방식으로 비밀번호 재설정 메일 본문을 렌더링해 (1) `Mattermost, Inc.`·`Geng Road`가 없고 (2) `OKR Best Inc`가 있으며 (3) 로고 `<img>`의 `alt`가 `O'talk`인지 검사하는 테스트를 `server/channels/app/email/email_branding_test.go`에 추가한다. 기존 헬퍼가 DB를 요구하면 템플릿 저장소를 직접 불러 렌더링하는 방식으로 바꾼다. 구현 전 실패 출력을 남긴다
+- [X] T012 [US1] 메일 렌더링 테스트 — `server/channels/app/email/`의 기존 템플릿 테스트 방식으로 비밀번호 재설정 메일 본문을 렌더링해 (1) `Mattermost, Inc.`·`Geng Road`가 없고 (2) `OKR Best Inc`가 있으며 (3) 로고 `<img>`의 `alt`가 `O'talk`인지 검사하는 테스트를 `server/channels/app/email/email_branding_test.go`에 추가한다. 기존 헬퍼가 DB를 요구하면 템플릿 저장소를 직접 불러 렌더링하는 방식으로 바꾼다. 구현 전 실패 출력을 남긴다
+      - RED(`$S/red-T012.txt`): 재설정 메일 ko·en이 `footer lacks the O'talk copyright holder`로 실패(PR #640 덕에 `Mattermost, Inc.` 검사는 이미 통과). 푸터만 고친 뒤 다시 돌려 `logo image lacks the O'talk alt text`로 실패하는 것도 확인. 함께 추가한 `TestOtalkSupportAddressInEmailChangeVerifyEmail`은 `feedback@mattermost.com`이 나가서 실패
+      - 참고: 기준선의 email 패키지 실패 2건은 Inbucket 컨테이너가 꺼져 있던 탓이다(`Failed to delete mailbox`). 켜고 Go 코드 변경 없이 다시 재니 통과 → 기준선 Go 실패 0건으로 고침
 
 ### Implementation for User Story 1
 
-- [ ] T013 [US1] 메일 로고 파일 생성 — `node branding/otalk/build.mjs --only=email`로 `webapp/channels/src/images/logo_email_dark.png`, `logo_email_blue.png`, `logo_email_gray.png`, `logo-email.png`를 교체한다(contracts/brand-assets.md 워드마크 표)
-- [ ] T014 [US1] 메일 로고 표시 크기와 대체 텍스트 — `server/templates/partials/style.mjml`의 `<mj-class name="logo">`를 `height="22px"`, `width="(22·R)px"`로 고치고, `server/templates/partials/logo.mjml`의 `<mj-image>`에 `alt="O'talk"`를 더한다
-- [ ] T015 [US1] 메일 템플릿 재컴파일 — research R4대로 `npx -y mjml@4.9.0`으로 `server/templates/*.mjml` 전부를 다시 컴파일해 `server/templates/*.html`을 갱신한다. `git diff --stat server/templates`에서 바뀐 줄이 로고 크기·alt뿐인지 확인한다
-- [ ] T016 [P] [US1] 메일 푸터 저작권 — `server/i18n/*.json` 22개의 `api.templates.email_footer_v2`를 `© {{ .CurrentYear }} OKR Best Inc.`로 바꾼다
-- [ ] T017 [P] [US1] 데스크톱 앱 미지원 페이지 — `server/templates/unsupported_desktop_app.html`의 `© {{.Props.CopyrightYear}} Mattermost Inc.`를 `OKR Best Inc.`로, 본문의 제품명을 O'talk으로 바꾼다. 이 페이지가 쓰는 `logo.svg`는 T022에서 교체된다
-- [ ] T018 [US1] T012 테스트 통과 확인 — `go test ./channels/app/email/ -run Branding -count=1` 출력을 남긴다
+- [X] T013 [US1] 메일 로고 파일 생성 — `node branding/otalk/build.mjs --only=email`로 `webapp/channels/src/images/logo_email_dark.png`, `logo_email_blue.png`, `logo_email_gray.png`, `logo-email.png`를 교체한다(contracts/brand-assets.md 워드마크 표)
+- [X] T014 [US1] 메일 로고 표시 크기와 대체 텍스트 — `server/templates/partials/style.mjml`의 `<mj-class name="logo">`를 `height="22px"`, `width="(22·R)px"`로 고치고, `server/templates/partials/logo.mjml`의 `<mj-image>`에 `alt="O'talk"`를 더한다
+      - 대체 텍스트는 `logo.mjml`이 아니라 `style.mjml`의 `logo` 클래스에 넣었다. 로고를 직접 넣는 `ip_filters_changed`·`license_notification`까지 한 줄로 덮인다. 표시 크기 90×22
+- [X] T015 [US1] 메일 템플릿 재컴파일 — research R4대로 `npx -y mjml@4.9.0`으로 `server/templates/*.mjml` 전부를 다시 컴파일해 `server/templates/*.html`을 갱신한다. `git diff --stat server/templates`에서 바뀐 줄이 로고 크기·alt뿐인지 확인한다
+      - 결과: mjml 7개 재컴파일, html diff는 `width:132px→90px`, `height 21.76→22`, `alt="O'talk"`뿐
+      - 추가 발견: mjml이 없는 손 관리 템플릿 7개도 로고를 쓴다. `email_change_verify_body.html`(옛 132×21), `logo-email.png`를 가로 130px로 쓰는 5개(`deactivate`·`email_change`·`mfa_change`·`password_change`·`signin_change`), `cloud_welcome_email.html`. 같은 90px·`alt="O'talk"`로 맞췄다
+- [X] T016 [P] [US1] 메일 푸터 저작권 — `server/i18n/*.json` 22개의 `api.templates.email_footer_v2`를 `© {{ .CurrentYear }} OKR Best Inc.`로 바꾼다
+      - 22개 언어 모두 `© {{ .CurrentYear }} OKR Best Inc.`, JSON 파싱 정상
+- [X] T017 [P] [US1] 데스크톱 앱 미지원 페이지 — `server/templates/unsupported_desktop_app.html`의 `© {{.Props.CopyrightYear}} Mattermost Inc.`를 `OKR Best Inc.`로, 본문의 제품명을 O'talk으로 바꾼다. 이 페이지가 쓰는 `logo.svg`는 T022에서 교체된다
+- [X] T018 [US1] T012 테스트 통과 확인 — `go test ./channels/app/email/ -run Branding -count=1` 출력을 남긴다
+      - GREEN: `go test ./channels/app/email/ -run TestOtalk -v` → 3개 PASS, 패키지 전체 `ok`(17.9s), `go vet` 통과
+      - 추가 수정: `email.go` `SendEmailChangeVerifyEmail`의 하드코딩 `feedback@mattermost.com`을 설정의 `SupportSettings.SupportEmail`로 바꿨다(`// okrbest:` 마커). 다른 메일(1113행)과 같은 방식
+      - 범위 밖으로 남김: `email.go`의 mattermost.com 링크 4개(앱 다운로드·마켓플레이스·영업 문의). 외부 접점 결정(REBRAND 5단계) 소관
 
 **Checkpoint**: 메일만 배포해도 US1을 단독 검증할 수 있다
 

@@ -7397,7 +7397,7 @@
   },
   {
     "id": "api.templates.email_footer_v2",
-    "translation": "© {{ .CurrentYear }} OKR.BEST"
+    "translation": "© {{ .CurrentYear }} OKR Best Inc."
   },
   {
     "id": "api.templates.invite_team_and_channel_subject",

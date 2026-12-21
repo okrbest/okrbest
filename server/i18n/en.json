@@ -5126,7 +5126,7 @@
   },
   {
     "id": "api.templates.email_footer_v2",
-    "translation": "© {{ .CurrentYear }} OKR.BEST",
+    "translation": "© {{ .CurrentYear }} OKR Best Inc.",
     "description": "Legal footer at the bottom of Mattermost emails; {{.CurrentYear}} is the current year in the copyright range, and the company address should remain unchanged."
   },
   {

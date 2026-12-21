@@ -7079,7 +7079,7 @@
   },
   {
     "id": "api.templates.email_footer_v2",
-    "translation": "© {{ .CurrentYear }} OKR.BEST"
+    "translation": "© {{ .CurrentYear }} OKR Best Inc."
   },
   {
     "id": "api.templates.cloud_welcome_email.title",
