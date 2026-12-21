@@ -103,3 +103,23 @@ func TestOtalkBrandingInInviteEmail(t *testing.T) {
 	require.Contains(t, body, `href="https://okr.best/"`, "the learn-more link should open the O'talk site")
 	require.Regexp(t, versionedLogo, body)
 }
+
+// With no app download link configured, the cloud welcome email falls back to the O'talk
+// default instead of the upstream download page (specs/036-otalk-links-en-brand, US1).
+func TestOtalkAppDownloadFallbackInCloudWelcomeEmail(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	th.ConfigureInbucketMail(t)
+	th.UpdateConfig(t, func(cfg *model.Config) {
+		*cfg.NativeAppSettings.AppDownloadLink = ""
+	})
+
+	to := strings.ToLower(model.NewId()) + "@example.com"
+	require.NoError(t, mail.DeleteMailBox(to))
+
+	require.NoError(t, th.service.SendCloudWelcomeEmail(to, "en", "inviteID", "SomeName", "example.com", "https://example.com"))
+
+	body := receiveOnlyEmail(t, to).Body.HTML
+	require.NotContains(t, body, "mattermost.com/pl/download-apps", "the apps link still opens the upstream download page")
+	require.Contains(t, body, `href="`+model.NativeappSettingsDefaultAppDownloadLink+`"`)
+}

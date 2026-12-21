@@ -29,7 +29,7 @@ export function getReportAProblemLink(state: GlobalState): string {
         if (!isFreeEdition(state)) {
             return getDefaultReportAProblemMailtoLink(state);
         }
-        return 'https://okr.best/pl/report_a_problem_unlicensed';
+        return 'https://okr.best/contact';
     }
     }
     return '';

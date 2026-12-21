@@ -5819,3 +5819,79 @@ func TestElasticsearchSettingsIsValid(t *testing.T) {
 		})
 	}
 }
+
+// okrbest: link defaults point at O'talk, and a stored upstream default is moved over on load
+// while an administrator's own value — including an empty one that hides the link — is kept
+// (specs/036-otalk-links-en-brand, contracts/checks.md §3).
+func TestSupportSettingsLinkDefaults(t *testing.T) {
+	cases := []struct {
+		name     string
+		get      func(*SupportSettings) **string
+		upstream string
+		want     string
+	}{
+		{"terms", func(s *SupportSettings) **string { return &s.TermsOfServiceLink }, "https://mattermost.com/pl/terms-of-use/", "https://okr.best/terms-of-service"},
+		{"privacy", func(s *SupportSettings) **string { return &s.PrivacyPolicyLink }, "https://mattermost.com/pl/privacy-policy/", "https://okr.best/privacy-policy"},
+		{"about", func(s *SupportSettings) **string { return &s.AboutLink }, "https://mattermost.com/pl/about-mattermost", "https://okr.best/"},
+		{"help", func(s *SupportSettings) **string { return &s.HelpLink }, "https://mattermost.com/pl/help/", "https://docs.okrbest.com"},
+		{"report", func(s *SupportSettings) **string { return &s.ReportAProblemLink }, "https://mattermost.com/pl/report-a-bug", "https://okr.best/contact"},
+	}
+	for _, c := range cases {
+		t.Run(c.name+"/unset", func(t *testing.T) {
+			s := SupportSettings{}
+			s.SetDefaults()
+			require.Equal(t, c.want, **c.get(&s))
+		})
+		t.Run(c.name+"/upstream default", func(t *testing.T) {
+			s := SupportSettings{}
+			*c.get(&s) = new(c.upstream)
+			s.SetDefaults()
+			require.Equal(t, c.want, **c.get(&s))
+		})
+		t.Run(c.name+"/admin value", func(t *testing.T) {
+			s := SupportSettings{}
+			*c.get(&s) = new("https://example.com/custom")
+			s.SetDefaults()
+			require.Equal(t, "https://example.com/custom", **c.get(&s))
+		})
+	}
+	for _, c := range cases[1:] {
+		t.Run(c.name+"/empty", func(t *testing.T) {
+			s := SupportSettings{}
+			*c.get(&s) = new("")
+			s.SetDefaults()
+			require.Equal(t, "", **c.get(&s))
+		})
+	}
+}
+
+func TestNativeAppSettingsLinkDefaults(t *testing.T) {
+	cases := []struct {
+		name     string
+		get      func(*NativeAppSettings) **string
+		upstream string
+	}{
+		{"apps", func(s *NativeAppSettings) **string { return &s.AppDownloadLink }, "https://mattermost.com/pl/download-apps"},
+		{"android", func(s *NativeAppSettings) **string { return &s.AndroidAppDownloadLink }, "https://mattermost.com/pl/android-app/"},
+		{"ios", func(s *NativeAppSettings) **string { return &s.IosAppDownloadLink }, "https://mattermost.com/pl/ios-app/"},
+	}
+	for _, c := range cases {
+		t.Run(c.name+"/unset", func(t *testing.T) {
+			s := NativeAppSettings{}
+			s.SetDefaults()
+			require.Equal(t, "https://okr.best/", **c.get(&s))
+		})
+		t.Run(c.name+"/upstream default", func(t *testing.T) {
+			s := NativeAppSettings{}
+			*c.get(&s) = new(c.upstream)
+			s.SetDefaults()
+			require.Equal(t, "https://okr.best/", **c.get(&s))
+		})
+		t.Run(c.name+"/admin value", func(t *testing.T) {
+			s := NativeAppSettings{}
+			*c.get(&s) = new("https://example.com/app")
+			s.SetDefaults()
+			require.Equal(t, "https://example.com/app", **c.get(&s))
+		})
+	}
+}

@@ -176,11 +176,20 @@ const (
 
 	EmailSettingsDefaultFeedbackOrganization = ""
 
-	SupportSettingsDefaultTermsOfServiceLink = "https://mattermost.com/pl/terms-of-use/"
-	SupportSettingsDefaultPrivacyPolicyLink  = "https://mattermost.com/pl/privacy-policy/"
-	SupportSettingsDefaultAboutLink          = "https://mattermost.com/pl/about-mattermost"
-	SupportSettingsDefaultHelpLink           = "https://mattermost.com/pl/help/"
-	SupportSettingsDefaultReportAProblemLink = "https://mattermost.com/pl/report-a-bug"
+	// okrbest: O'talk links (specs/036-otalk-links-en-brand). The upstream values below are
+	// moved over when found in a stored config; see migrateUpstreamLink.
+	SupportSettingsDefaultTermsOfServiceLink = "https://okr.best/terms-of-service"
+	SupportSettingsDefaultPrivacyPolicyLink  = "https://okr.best/privacy-policy"
+	SupportSettingsDefaultAboutLink          = "https://okr.best/"
+	SupportSettingsDefaultHelpLink           = "https://docs.okrbest.com"
+	SupportSettingsDefaultReportAProblemLink = "https://okr.best/contact"
+
+	upstreamSupportSettingsDefaultTermsOfServiceLink = "https://mattermost.com/pl/terms-of-use/"
+	upstreamSupportSettingsDefaultPrivacyPolicyLink  = "https://mattermost.com/pl/privacy-policy/"
+	upstreamSupportSettingsDefaultAboutLink          = "https://mattermost.com/pl/about-mattermost"
+	upstreamSupportSettingsDefaultHelpLink           = "https://mattermost.com/pl/help/"
+	upstreamSupportSettingsDefaultReportAProblemLink = "https://mattermost.com/pl/report-a-bug"
+
 	SupportSettingsDefaultSupportEmail       = ""
 	SupportSettingsDefaultReAcceptancePeriod = 365
 
@@ -223,9 +232,14 @@ const (
 	SamlSettingsCanonicalAlgorithmC14n11  = "Canonical1.1"
 	SamlSettingsDefaultCanonicalAlgorithm = SamlSettingsCanonicalAlgorithmC14n
 
-	NativeappSettingsDefaultAppDownloadLink        = "https://mattermost.com/pl/download-apps"
-	NativeappSettingsDefaultAndroidAppDownloadLink = "https://mattermost.com/pl/android-app/"
-	NativeappSettingsDefaultIosAppDownloadLink     = "https://mattermost.com/pl/ios-app/"
+	// okrbest: no O'talk download page yet, so the apps links open the O'talk site.
+	NativeappSettingsDefaultAppDownloadLink        = "https://okr.best/"
+	NativeappSettingsDefaultAndroidAppDownloadLink = "https://okr.best/"
+	NativeappSettingsDefaultIosAppDownloadLink     = "https://okr.best/"
+
+	upstreamNativeappSettingsDefaultAppDownloadLink        = "https://mattermost.com/pl/download-apps"
+	upstreamNativeappSettingsDefaultAndroidAppDownloadLink = "https://mattermost.com/pl/android-app/"
+	upstreamNativeappSettingsDefaultIosAppDownloadLink     = "https://mattermost.com/pl/ios-app/"
 
 	ExperimentalSettingsDefaultLinkMetadataTimeoutMilliseconds                       = 5000
 	ExperimentalSettingsDefaultUsersStatusAndProfileFetchingPollIntervalMilliseconds = 3000
@@ -2515,6 +2529,13 @@ func (s *SupportSettings) SetDefaults() {
 		s.ReportAProblemLink = new(SupportSettingsDefaultReportAProblemLink)
 	}
 
+	// okrbest: a stored upstream default becomes the O'talk link; an administrator's value stays.
+	migrateUpstreamLink(s.TermsOfServiceLink, upstreamSupportSettingsDefaultTermsOfServiceLink, SupportSettingsDefaultTermsOfServiceLink)
+	migrateUpstreamLink(s.PrivacyPolicyLink, upstreamSupportSettingsDefaultPrivacyPolicyLink, SupportSettingsDefaultPrivacyPolicyLink)
+	migrateUpstreamLink(s.AboutLink, upstreamSupportSettingsDefaultAboutLink, SupportSettingsDefaultAboutLink)
+	migrateUpstreamLink(s.HelpLink, upstreamSupportSettingsDefaultHelpLink, SupportSettingsDefaultHelpLink)
+	migrateUpstreamLink(s.ReportAProblemLink, upstreamSupportSettingsDefaultReportAProblemLink, SupportSettingsDefaultReportAProblemLink)
+
 	if s.ReportAProblemType == nil {
 		s.ReportAProblemType = new(SupportSettingsDefaultReportAProblemType)
 	}
@@ -3302,6 +3323,11 @@ func (s *NativeAppSettings) SetDefaults() {
 	if s.IosAppDownloadLink == nil {
 		s.IosAppDownloadLink = new(NativeappSettingsDefaultIosAppDownloadLink)
 	}
+
+	// okrbest: a stored upstream default becomes the O'talk link; an administrator's value stays.
+	migrateUpstreamLink(s.AppDownloadLink, upstreamNativeappSettingsDefaultAppDownloadLink, NativeappSettingsDefaultAppDownloadLink)
+	migrateUpstreamLink(s.AndroidAppDownloadLink, upstreamNativeappSettingsDefaultAndroidAppDownloadLink, NativeappSettingsDefaultAndroidAppDownloadLink)
+	migrateUpstreamLink(s.IosAppDownloadLink, upstreamNativeappSettingsDefaultIosAppDownloadLink, NativeappSettingsDefaultIosAppDownloadLink)
 
 	if s.AppCustomURLSchemes == nil {
 		s.AppCustomURLSchemes = GetDefaultAppCustomURLSchemes()
@@ -6195,4 +6221,13 @@ func isSafeLink(link *string) bool {
 	}
 
 	return true
+}
+
+// okrbest: replace a link that still holds the upstream (Mattermost) default with the O'talk one.
+// Servers keep the defaults they were installed with in their stored config, so without this an
+// existing server would go on linking to mattermost.com (specs/036-otalk-links-en-brand, R4).
+func migrateUpstreamLink(link *string, upstream, current string) {
+	if link != nil && *link == upstream {
+		*link = current
+	}
 }

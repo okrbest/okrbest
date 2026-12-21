@@ -132,7 +132,7 @@ def doc_path(final):
 out = []
 for e in json.load(open(draft)):
     url, final = e['from'], e['final']
-    if e['status'] == 200 and e['rule'] != 'already-ok':
+    if e['status'] == 200 and e['rule'] != 'already-ok' and url not in DECIDED:
         out.append(e)
         continue
     if e['rule'] == 'already-ok':
@@ -169,6 +169,10 @@ for e in json.load(open(draft)):
         e['class'] = 'kept'
     out.append(e)
 
+# push_settings는 Mattermost 공식 앱(호스팅 푸시는 공식 앱에서만 동작)을 가리켜야 한다
+for e in out:
+    if e['from'] in ('https://mattermost.com/pl/ios-app/', 'https://mattermost.com/pl/android-app/'):
+        e['keep_in'] = ['webapp/channels/src/components/admin_console/push_settings.tsx']
 json.dump(out, open(out_path, 'w'), indent=1, ensure_ascii=False)
 bad = [e for e in out if e['class'] != 'kept' and e['status'] != 200]
 print(f'links {len(out)}, kept {sum(e["class"] == "kept" for e in out)}, changed-ok {sum(e["class"] != "kept" and e["status"] == 200 for e in out)}, problems {len(bad)}')
