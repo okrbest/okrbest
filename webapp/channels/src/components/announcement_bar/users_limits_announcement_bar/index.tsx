@@ -25,7 +25,7 @@ type Props = {
     userIsAdmin: boolean;
 };
 
-const learnMoreExternalLink = 'https://mattermost.com/pl/error-code-error-safety-limits-exceeded';
+const learnMoreExternalLink = 'https://docs.okrbest.com/manage/admin/error-codes.html';
 
 function UsersLimitsAnnouncementBar(props: Props) {
     const dispatch = useDispatch();

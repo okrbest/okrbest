@@ -30,7 +30,7 @@ const Title = ({guestAccountsEnabled}: TitleProps) => {
             <span>
                 <ExternalLink
                     location='activated_users_card.title'
-                    href='https://mattermost.com/pl/site-statistics-definitions'
+                    href='https://docs.okrbest.com/configure/reporting-configuration-settings.html'
                 >
                     {intl.formatMessage(messages.totalUsers)}
                     <InformationOutlineIcon size='16'/>

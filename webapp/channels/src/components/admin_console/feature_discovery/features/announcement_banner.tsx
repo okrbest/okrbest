@@ -23,7 +23,7 @@ const AnnouncementBannerFeatureDiscovery: React.FC = () => {
                 id: 'admin.announcement_banner_feature_discovery.copy',
                 defaultMessage: 'Create announcement banners to notify all members of important information.',
             })}
-            learnMoreURL='https://docs.mattermost.com/administration/announcement-banner.html'
+            learnMoreURL='https://docs.okrbest.com/configure/site-configuration-settings.html'
             featureDiscoveryImage={
                 <AnnouncementBannerSVG
                     width={294}

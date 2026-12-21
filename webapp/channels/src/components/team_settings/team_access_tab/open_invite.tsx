@@ -30,7 +30,7 @@ const OpenInvite = ({isPublic, isGroupConstrained, onChange}: Props) => {
                 }, {
                     link: (msg: React.ReactNode) => (
                         <ExternalLink
-                            href='https://mattermost.com/pl/default-ldap-group-constrained-team-channel.html'
+                            href='https://docs.okrbest.com/onboard/ad-ldap-groups-synchronization.html'
                             location='open_invite'
                         >
                             {msg}

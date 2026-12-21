@@ -276,7 +276,7 @@ export class PushSettings extends OLDAdminSettings<Props, State> {
                     values={{
                         link: (msg) => (
                             <ExternalLink
-                                href='https://docs.mattermost.com/'
+                                href='https://docs.okrbest.com/'
                                 location='push_settings'
                             >
                                 {msg}

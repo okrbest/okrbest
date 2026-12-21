@@ -1119,7 +1119,7 @@ class NotificationsTab extends React.PureComponent<Props, State> {
                                     a: (chunks) => ((
                                         <ExternalLink
                                             location='user_settings_notifications'
-                                            href='https://mattermost.com/pl/about-notifications'
+                                            href='https://docs.okrbest.com/preferences/manage-your-notifications.html'
                                             className='btn btn-link'
                                         >
                                             <LightbulbOutlineIcon className='circular-border'/>

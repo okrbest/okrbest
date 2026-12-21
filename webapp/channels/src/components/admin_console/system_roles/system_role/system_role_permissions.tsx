@@ -214,7 +214,7 @@ export default class SystemRolePermissions extends React.PureComponent<Props, St
                             values={{
                                 a: (chunks) => (
                                     <ExternalLink
-                                        href='https://docs.mattermost.com/welcome/manage-custom-groups.html'
+                                        href='https://docs.okrbest.com/collaborate/organize-using-custom-user-groups.html'
                                         location='adminConsoleSystemRoles'
                                     >
                                         {chunks}
@@ -253,7 +253,7 @@ export default class SystemRolePermissions extends React.PureComponent<Props, St
                             values={{
                                 a: (chunks) => (
                                     <ExternalLink
-                                        href='https://docs.mattermost.com/administration-guide/onboard/connected-workspaces.html'
+                                        href='https://docs.okrbest.com/onboard/connected-workspaces.html'
                                         location='adminConsoleSystemRoles'
                                     >
                                         {chunks}

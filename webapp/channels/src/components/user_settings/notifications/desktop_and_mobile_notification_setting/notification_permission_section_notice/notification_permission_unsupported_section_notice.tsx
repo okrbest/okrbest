@@ -10,7 +10,7 @@ export default function NotificationPermissionUnsupportedSectionNotice() {
     const intl = useIntl();
 
     const handleClick = useCallback(async () => {
-        window.open('https://mattermost.com/pl/pc-web-requirements', '_blank', 'noopener,noreferrer');
+        window.open('https://docs.okrbest.com/deploy/software-hardware-requirements.html', '_blank', 'noopener,noreferrer');
     }, []);
 
     return (
