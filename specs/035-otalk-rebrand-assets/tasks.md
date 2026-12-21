@@ -129,7 +129,14 @@ description: "O'talk 리브랜딩 1차 구현 과제"
       - 바깥 링(반지름 34.32~52)은 기존 base 원과 마스크로, 가운데 점(18.04)은 바늘 자리에. 바늘 회전 기준점이 (54,46)이라 점 그룹에 인라인 `transform-origin: 52px 52px`를 줬다. 애니메이션은 T033 브라우저에서 확인
 - [X] T032 [US2] 웹앱 테스트·스냅샷 정리 — `cd webapp/channels && npm run test -- header_footer_route about_build_modal mattermost_logo logo_dark_blue site_name_and_description unreads_status_handler linking_landing_page signup password_reset select_team admin_navbar_dropdown`를 돌린다. 스냅샷 갱신은 diff가 로고 path·브랜드 문구뿐일 때만 하고, 갱신한 스냅샷 파일 목록을 남긴다
       - 관련 20개 경로 jest: 367개 중 5개 실패 → About 4개는 기준선과 같은 이름, `UnreadsStatusHandler › set correctly the title`는 의도한 대체값 변경이라 기대값을 `O'talk - Join a team`으로 고침(`// okrbest:`). 스냅샷 갱신 없음
-- [ ] T033 [US2] 화면 캡처 — 로컬 서버(`npm run run`, `make run-server`)를 새 브라우저 프로필로 열어 quickstart.md 4절 표의 7개 화면을 라이트·다크 테마로 캡처한다. 사이트 이름을 비운 경우와 `테스트회사`로 설정한 경우의 `curl -s http://localhost:8065/ | grep -o '<title>[^<]*</title>'` 출력도 남긴다
+- [X] T033 [US2] 화면 캡처 — 로컬 서버(`npm run run`, `make run-server`)를 새 브라우저 프로필로 열어 quickstart.md 4절 표의 7개 화면을 라이트·다크 테마로 캡처한다. 사이트 이름을 비운 경우와 `테스트회사`로 설정한 경우의 `curl -s http://localhost:8065/ | grep -o '<title>[^<]*</title>'` 출력도 남긴다
+      - 실행 환경: `npm run run`(감시 빌드) + `go run -ldflags BuildNumber=dev ./cmd/mattermost`(DB `mattermost_test`), Playwright 1280×800. 캡처는 `.playwright-mcp/035-*.png`(git 무시 대상)
+      - 환경 문제 둘(우리 코드와 무관, systematic-debugging으로 원인 확인): ① ldflags 없이 띄우면 `BuildNumber`가 `dev`가 아니라 CSP 헤더에 `unsafe-eval`이 없다(`handlers.go:99`) ② 서버가 시작할 때 `utils/subpath.go`의 `updateRootFile`이 `root.html` CSP meta에서 웹팩 개발 모드의 `unsafe-eval`을 지운다 → 서버 기동 뒤 `root.html`을 touch해 감시 빌드가 다시 내보내게 했다(내용 변화 없음)
+      - 탭 제목: 사이트 이름 `O'talk`→`<title>O&#39;talk</title>`, `테스트회사`→`<title>테스트회사</title>`, 빈 값→`<title>O&#39;talk</title>`(`$S/quickstart-3.txt`, 끝나고 원래 값 복원). 빌드 결과 `dist/root.html`도 `O&#39;talk` 유지
+      - 화면: 첫 로딩(과녁 + 회전 링, 링 지우기·점 축소 단계까지 확인) ✓, 랜딩(왼쪽 위 워드마크, "O'talk을(를) 보거나") ✓, 로그인(워드마크, 배지 없음, 하단 `© 2026 OKR Best Inc.`) ✓, 시스템 메시지 아바타(과녁) ✓, 환영 패널 "O'talk에 오신 것을 환영합니다" ✓, 도움말 메뉴 "O'talk 사용자 가이드" ✓, About(라이트·다크: 과녁 로고, "O'talk 팀 에디션", 저작권 OKR Best Inc., OSS 고지 유지) ✓
+      - 파비콘: 읽지 않은 채널이 있는 상태에서 `link[rel=icon]` 5개가 `favicon-unread-*` 생성 파일과 바이트 일치. 기본 파비콘·메일 로고도 서버 응답 = 저장소 파일. 멘션(빨간 점) 변형은 멘션 상황을 만들지 않아 미검증
+      - 검증 계정 `otalk-check@example.com`을 로컬 DB에 만들어 썼고 끝난 뒤 비활성화(`delete_at` 설정)
+      - 범위 밖 발견: 로그인 탭 제목 ko 번역 `login.pageTitle` = "로그인 - 로그인 {siteName}"이 어색하다(기존 문구)
 
 - [X] T033a [US2] (T033 중 추가 발견) 대체값 패턴(`|| 'Mattermost'`)에 걸리지 않던 화면 문구 하드코딩 3곳 — `linking_landing_page.tsx`의 `' Mattermost'`(데스크톱 앱 안내, 2곳), `header_footer_template.tsx` 푸터 `{'Mattermost'}`, `about_build_modal_cloud.tsx` 제목 `{'Mattermost'} {title}`
       - 발견: 로컬 랜딩 화면이 "데스크톱 앱에서 Mattermost을(를) 보거나"로 나왔다. 넓힌 검색 ``['"`] ?Mattermost ?['"`]``에서 UA 판별(`browser_info.ts`)·테마 ID(`preferences.ts`)는 기능 식별자라 제외
@@ -207,19 +214,27 @@ description: "O'talk 리브랜딩 1차 구현 과제"
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T049 `web-design-guidelines` 검토 — 스킬을 호출해 바꾼 파일(`header.tsx`, `about_build_modal.tsx`, `mattermost_logo.tsx`, `logo_dark_blue_svg.tsx`, `initial_loading_screen_template.html`, `server/templates/partials/logo.mjml`)과 관련 공통 컴포넌트를 검토한다. 대체 텍스트·`aria-label`·다크 테마 대비를 본다. 결과와 미검증 항목을 이 과제 옆에 적는다
-- [ ] T050 [P] 브랜드 원본 README 보강 — `branding/otalk/README.md`에 확정 시안 캡처와 파생 파일 목록을 연결한다
+- [X] T049 `web-design-guidelines` 검토 — 스킬을 호출해 바꾼 파일(`header.tsx`, `about_build_modal.tsx`, `mattermost_logo.tsx`, `logo_dark_blue_svg.tsx`, `initial_loading_screen_template.html`, `server/templates/partials/logo.mjml`)과 관련 공통 컴포넌트를 검토한다. 대체 텍스트·`aria-label`·다크 테마 대비를 본다. 결과와 미검증 항목을 이 과제 옆에 적는다
+      - 읽은 규칙: 스킬 동봉 `references/command.md`(upstream 434b7f91). 대상: `header.tsx`, `about_build_modal.tsx`, `mattermost_logo.tsx`, `logo_dark_blue_svg.tsx`, `linking_landing_page.tsx`, `help/formatting.tsx`, `initial_loading_screen_template.html`, `partials/style.mjml`
+      - 이번 변경이 만든 위반 0. 통과: 헤더 링크 `aria-label` = 사이트 이름/O'talk, `MattermostLogo`는 `role=img` + 번역된 라벨("O'talk 로고"), 메일 로고 `<img>`는 `alt="O'talk"`·width/height 명시, 서식 도움말 예시 `alt="O'talk Logo"`
+      - 기존부터 있던 항목(이번에 고치지 않음): ① `linking_landing_page.tsx:447` 랜딩 머리 로고 `<img>`에 `alt`·width/height 없음 ② `initial_loading_screen.css`에 `prefers-reduced-motion` 없음 ③ `logo_dark_blue_svg.tsx` 워드마크가 라벨 있는 링크 안에서 `aria-hidden` 없이 읽힘 ④ 브랜드 이름에 `translate="no"` 없음
+      - 미검증: 스크린 리더 실제 낭독, 고대비 모드
+- [X] T050 [P] 브랜드 원본 README 보강 — `branding/otalk/README.md`에 확정 시안 캡처와 파생 파일 목록을 연결한다
+      - `branding/otalk/README.md`에 "확정 이력" 절(시안 B · Black, 흰색 판, 비율 4.086, 메일 90×22) 추가. 비교판 이미지는 스크래치에만 두고 저장소에 넣지 않았다
 
 ### 완료 검증 (고정 — 지우지 않는다)
 
 증거를 남기는 과제다. 셋 다 없으면 게이트를 통과해도 결함이 남는다
 (근거: WORKFLOW_PORTING_GUIDE.md 4-3·4-4절).
 
-- [ ] T051 품질 게이트 — 접촉 패키지 게이트를 돌리고, 실패 목록이 구현 전 기준선과
+- [X] T051 품질 게이트 — 접촉 패키지 게이트를 돌리고, 실패 목록이 구현 전 기준선과
+      - 결과는 아래 "완료 검증 기록" 표
       같은지 **diff로 보인다**. 개수 비교로 대신하지 않는다
-- [ ] T052 종단 검증 — 빌드·배포 후 quickstart.md 시나리오를 **실제 환경에서** 훑고
+- [X] T052 종단 검증 — 빌드·배포 후 quickstart.md 시나리오를 **실제 환경에서** 훑고
+      - 결과는 아래 "완료 검증 기록" 표. 개발 서버(`*.okrbest.com`) 배포 확인은 미실행
       절별 통과·실패를 기록한다. 환경이 없어 못 돌리면 `미실행`으로 적는다
-- [ ] T053 SC 검증 — spec.md의 SC-### 각각을 **실측값**으로 확인한다 (추정 금지)
+- [X] T053 SC 검증 — spec.md의 SC-### 각각을 **실측값**으로 확인한다 (추정 금지)
+      - 결과는 아래 "완료 검증 기록" 표
 
 ---
 
@@ -287,3 +302,54 @@ Task: "아이콘 컴포넌트 in mattermost_logo.tsx"
 - 커밋은 과제 묶음 단위로 Conventional Commits(`feat(035):`, `fix(035):`, `docs(035):`)를 쓴다
 - 업스트림 파일을 고친 곳에는 `// okrbest:` 마커를 남긴다(JSON·이미지 제외)
 - 스크래치(`$S`) 결과물은 커밋하지 않는다. 확정 원본만 `branding/otalk/`에 넣는다
+
+---
+
+## 완료 검증 기록 (2026-12-21)
+
+`$S` = `/tmp/claude-1000/s/213535514799/scratchpad/035`. 기준선은 `fc139b344d`(작업 시작 직전), `npm ci`로 lockfile과 맞춘 뒤 측정했다.
+
+### 품질 게이트 — 기준선 대비 실패 목록 diff (T051)
+
+| 게이트 | 명령 | 기준선 | 구현 후 | diff |
+|---|---|---|---|---|
+| jest 스위트 | `cd webapp/channels && npx jest --silent --ci` | 실패 27 | 실패 27 (통과 1,154 → 1,156) | 새 실패 0, 해소 0 |
+| jest 테스트 | 같음 | 실패 138 | 실패 138 (통과 13,185 → 13,197) | 새 실패 0, 해소 0 |
+| tsc | `npm run check-types` | 오류 4 | 오류 4 | 같음 |
+| eslint·stylelint | `npm run check` | 오류 50 | 오류 50 | 같음 |
+| Go 테스트 | `go test ./channels/web/ ./public/model/ ./config/ ./channels/app/email/` | 실패 0(Inbucket 켠 재측정) | 실패 0 | 같음 |
+| go vet(check-style) | `make check-style` | 1(로컬 전용 `plugins/mattermost-ai` 헤더) | 1 | 같음 |
+| i18n-verify | `make i18n-verify` | nl.json 중복 3 | 같음 | 같음 |
+| i18n 나머지 | node 테스트·용어집·check_rebrand·eslint·i18n-extract:check | 통과(89) | 통과(96) | 신규 7 |
+| ICU 검사 | `node scripts/check_icu.mjs` | 실패(키 불일치 경고) | 같은 목록 | diff 0줄 |
+
+목록 파일: `$S/baseline-list-*.txt`, `$S/after-list-*.txt`.
+
+### 종단 검증 — quickstart.md (T052)
+
+| 절 | 결과 | 증거 |
+|---|---|---|
+| 1. 자산 생성 재현성 | 통과 | `--out`으로 두 번 실행, 33개 파일 `diff -r` 동일 |
+| 2. 브랜드 검사 | 통과 | `check-rebrand: OK (17584개 문구, 예외 18개)`, 주입 시 exit 1(`$S/T048-*.txt`) |
+| 3. 기본값·탭 제목 결합 | 통과 | Go 테스트 통과, 실서버 `<title>` 치환 3경우(`$S/quickstart-3.txt`) |
+| 4. 웹앱 화면 | 통과(일부 미검증) | `.playwright-mcp/035-*.png`. 멘션 파비콘 변형·스크린 리더 미검증 |
+| 5. 알림 메일 | 로컬 통과 / 개발 서버 미실행 | Inbucket 4종(`$S/sc001.txt`, `.playwright-mcp/035-mail-reset.png`). 개발 서버는 이 브랜치를 배포하지 않아 미실행 |
+| 6. 게이트 diff | 통과 | 위 표 |
+
+### SC 실측 (T053)
+
+| SC | 실측값 | 판정 |
+|---|---|---|
+| SC-001 메일 로고·푸터 | 가입 환영·비밀번호 재설정·이메일 인증·초대 4종 모두 로고 `alt="O'talk"`(90×22), 푸터 `© 2026 OKR Best Inc.`, `Mattermost` 0회, `Geng Road` 0회 | 통과(로컬). 개발 서버 메일은 배포 후 확인 필요 |
+| SC-002 탭·파비콘·로그인·About | 탭 `O'talk`, 서버가 내려 준 파비콘 = 생성 파일(기본·읽지 않음 5종 바이트 일치), 로그인 헤더 워드마크, About 과녁 로고 | 통과 |
+| SC-003 ko 제품명 | 시작 386줄(Mattermost 35 + OKR.BEST 351, 출현 수로는 OKR.BEST 396) → 예외 밖 0. 남은 표기 20회는 모두 예외 18키 안 | 통과 |
+| SC-004 템플릿 하드코딩 | 1개 파일 → 0 | 통과 |
+| SC-005 검사 통과·실패 | 현재 통과, 주입 시 실패 | 통과 |
+| SC-006 OSS·라이선스 고지 | About의 "O'talk은 Mattermost에서 제공하는 오픈 소스 소프트웨어(서버, 데스크톱 및 모바일 앱)로 가능해졌습니다." 유지(제품명만 바뀜), 소스 저작권 헤더·NOTICE.txt 변경 없음 | 통과 |
+| SC-007 게이트 회귀 | 새 실패 0 | 통과 |
+
+### 남은 일
+
+- 개발 서버(`develop` 배포) 실메일·실화면 확인 — PR 병합·배포 뒤
+- 범위 밖 발견: `login.pageTitle` ko 어색함, 랜딩 로고 `<img>` alt·크기 없음, 로딩 화면 `prefers-reduced-motion` 없음, About 테스트 4건의 낡은 기대값(기준선 실패), en 문구 `OKR.BEST` 82건(후속 spec)
+

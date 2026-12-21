@@ -21,6 +21,12 @@
 글자는 Metropolis Black(`webapp/channels/src/fonts/Metropolis-Black.woff`)의
 윤곽선이다. SVG에 `<text>` 요소가 없으므로 글꼴이 없는 환경에서도 같게 그려진다.
 
+## 확정 이력
+
+2026-12-21 사용자가 시안 네 벌(나란히 놓기 A / 과녁이 O 자리 B × Metropolis SemiBold·Black) 가운데
+**B · Black**을, 어두운 배경판은 **전부 흰색**을 골랐다. 워드마크 비율은 4.086(427.51 × 104.62)이다.
+메일에서는 90×22로 보인다. 결정 기록은 `specs/035-otalk-rebrand-assets/tasks.md`의 T008에 있다.
+
 ## 색
 
 | 이름 | 값 | 쓰는 곳 |
