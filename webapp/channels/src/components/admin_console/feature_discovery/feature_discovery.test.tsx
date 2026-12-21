@@ -69,9 +69,9 @@ describe('components/feature_discovery', () => {
             expect(featureLink).toHaveAttribute('href', 'https://test.mattermost.com/secondary/?utm_source=mattermost&utm_medium=in-product&utm_content=feature_discovery&uid=&sid=&edition=team&server_version=');
             expect(featureLink).toHaveTextContent('Learn more');
 
-            // No tracking parameters on these two: useExternalLink only tracks mattermost.com, and both links are on
-            // our own domain. learnMoreURL above is a mattermost.com test fixture, so it does get them.
-            expect(screen.getByText('Mattermost Software and Services License Agreement')).toHaveAttribute('href', LicenseLinks.SOFTWARE_SERVICES_LICENSE_AGREEMENT);
+            // useExternalLink adds tracking parameters to mattermost.com links only. The license agreement is
+            // Mattermost's own document (specs/036), so it gets them; the privacy policy is on our domain and does not.
+            expect(screen.getByText('Mattermost Software and Services License Agreement')).toHaveAttribute('href', expect.stringMatching(new RegExp(`^${LicenseLinks.SOFTWARE_SERVICES_LICENSE_AGREEMENT}\\?utm_source=`)));
             expect(screen.getByText('Privacy Policy')).toHaveAttribute('href', AboutLinks.PRIVACY_POLICY);
 
             expect(getPrevTrialLicense).toHaveBeenCalled();

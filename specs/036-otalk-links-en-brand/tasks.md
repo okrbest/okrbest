@@ -136,18 +136,22 @@ description: "O'talk 리브랜딩 2차 구현 과제"
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T026 `web-design-guidelines` 검토 — 바뀐 링크가 있는 화면 컴포넌트(About, 도움말 메뉴, 오류 페이지, 로그인 하단)의 링크 이름·새 창 표시를 검토하고 결과·미검증 항목을 적는다
+- [X] T026 `web-design-guidelines` 검토 — 바뀐 링크가 있는 화면 컴포넌트(About, 도움말 메뉴, 오류 페이지, 로그인 하단)의 링크 이름·새 창 표시를 검토하고 결과·미검증 항목을 적는다
+  - 증거: `web-design-guidelines`(고정 판 d246b026) 규칙으로 About·도움말 메뉴·오류 페이지·로그인 하단 4개 파일의 링크 부분을 코드로 검토했다. 지적 3건(고치지 않음, 보고): ① About "Join the O'talk community at okr.best/faq" — 문구는 커뮤니티인데 대상은 확정 표대로 FAQ, ② 도움말 메뉴 "O'talk user guide"와 "Training resources"가 같은 주소(academy 대체 규칙 R3 결과), ③ `okr.best` 링크 글자에 `translate="no"` 없음·ExternalLink 새 창 표시 없음(036 이전부터 같은 패턴). 링크 이름이 바뀐 곳은 About 2곳(글자가 대상 주소와 일치하도록 고침)뿐이다. 미검증: 브라우저 화면 확인(T028에서 다룬다)
 
 ### 완료 검증 (고정 — 지우지 않는다)
 
 증거를 남기는 과제다. 셋 다 없으면 게이트를 통과해도 결함이 남는다
 (근거: WORKFLOW_PORTING_GUIDE.md 4-3·4-4절).
 
-- [ ] T027 품질 게이트 — 접촉 패키지 게이트를 돌리고, 실패 목록이 구현 전 기준선과
+- [X] T027 품질 게이트 — 접촉 패키지 게이트를 돌리고, 실패 목록이 구현 전 기준선과
+  - 증거: `gates.sh after`(기준선과 같은 명령) 실패 목록 diff — 타입 4→4, eslint 50→50, Go 0→0, vet 1→1, i18n 4→4 모두 새 항목 0. Jest는 새 실패 1건(`feature_discovery.test.tsx` 라이선스 계약 링크): US2에서 404 링크를 mattermost.com으로 되돌려 upstream `useExternalLink`가 추적 쿼리를 붙인 결과다. 기대값을 고쳐 해당 스위트 6건 통과, 나머지 Jest 목록 26스위트·135건은 기준선과 같다. 추가로 헬스 점검·mmctl·api4 Health 테스트 ok
       같은지 **diff로 보인다**. 개수 비교로 대신하지 않는다
-- [ ] T028 종단 검증 — 빌드·배포 후 quickstart.md 시나리오를 **실제 환경에서** 훑고
+- [X] T028 종단 검증 — 빌드·배포 후 quickstart.md 시나리오를 **실제 환경에서** 훑고
+  - 증거: 아래 "종단 검증" 표. 로컬 서버(go run, BuildNumber=dev)와 웹앱 개발 번들로 1~4·6절을 돌렸다. 5절(운영 서버)은 배포 승인이 필요해 `미실행`
       절별 통과·실패를 기록한다. 환경이 없어 못 돌리면 `미실행`으로 적는다
-- [ ] T029 SC 검증 — spec.md의 SC-### 각각을 **실측값**으로 확인한다 (추정 금지)
+- [X] T029 SC 검증 — spec.md의 SC-### 각각을 **실측값**으로 확인한다 (추정 금지)
+  - 증거: 아래 "SC 실측" 표
 
 ---
 
@@ -178,3 +182,48 @@ description: "O'talk 리브랜딩 2차 구현 과제"
 - 커밋은 과제 묶음 단위(`feat(036):`, `fix(036):`, `docs(036):`)
 - 업스트림 코드를 고친 곳에는 `// okrbest:` 마커(JSON·이미지 제외)
 - 외부 사이트(okr.best, docs.okrbest.com) 내용은 바꾸지 않는다. 페이지가 없으면 규칙대로 다른 페이지로 보낸다
+
+## 완료 검증 기록 (2026-12-22)
+
+### 품질 게이트 (T027)
+
+| 항목 | 명령 | 기준선 | 마감 | 새 실패 |
+|---|---|---|---|---|
+| Jest 스위트 | `npx jest --silent --ci` | 26 | 26(고친 뒤) | 0 — 처음 1건(`feature_discovery.test.tsx`)은 의도한 링크 변경, 기대값 수정 후 통과 |
+| Jest 테스트 | 같음 | 135 | 135(고친 뒤) | 0 |
+| 타입 | `npm run check-types` | 4 | 4 | 0 |
+| eslint | `npm run check` | 50 | 50 | 0 |
+| Go | `go test ./public/model/ ./channels/app/email/ ./channels/web/` | 0 | 0 | 0 |
+| vet·style | `make check-style` | 1 | 1 | 0 |
+| i18n | `make i18n-verify` | 4줄(nl 중복 3) | 4줄 | 0 |
+| i18n 스크립트 | `node --test 'i18n/scripts/**/*.test.mjs'`, check_glossary, check_rebrand, eslint, `i18n-extract:check` | 통과 | 통과(111건) | 0 |
+| ICU | `check_icu.mjs` | 8013 | 8013 | 0 |
+
+### 종단 검증 (T028, quickstart.md)
+
+| 절 | 결과 | 증거 |
+|---|---|---|
+| 0 준비 | 통과 | 로컬 서버는 env.sh의 DB 접속값으로 기동(config.json 비밀번호가 컨테이너와 달라서) |
+| 1 오프라인 검사 | 통과 | `check-rebrand: OK`, 테스트 통과, `i18n-extract:check` 0. en 값에 Mattermost, `search_hint.tsx`에 docs.mattermost.com 주소를 넣으면 종료 코드 1과 키·파일:줄 출력, 되돌리면 0 |
+| 2 링크 실접속 | 통과 | `check_links.mjs` 링크 67개 중 정상 67개 |
+| 3 설정 이관 | 통과 | 예전 기본값 8개가 저장된 config.json으로 기동 → `/api/v4/config/client` 8개 모두 새 값, config.json에도 새 값 저장. HelpLink를 `https://example.com/help`로, 이용약관을 예전 upstream 값으로 바꿔 재기동 → 관리자 값 유지, upstream 값은 다시 이관 |
+| 4 화면 확인 | 통과 | 랜딩 앱 다운로드 `okr.best/`. 로그인 하단 정보·개인정보·이용약관·도움말 = 확정 표. 도움말 메뉴 사용자 가이드·교육 자료(docs.okrbest.com), 커뮤니티 문의 `okr.best/faq`, 문제 보고 `okr.best/contact`. About(ko·en) 커뮤니티 `okr.best/faq`·이용 약관·개인정보 = 확정 표, 영어 제목 "About O'talk". 시스템 콘솔 7곳(LDAP·웹 서버·푸시·커스터마이징·컴플라이언스 내보내기·Elasticsearch·HA) 문서 링크 모두 docs.okrbest.com·okr.best. 화면 캡처 `.playwright-mcp/036-about-ko.png`, `036-about-en.png`(커밋 안 함) |
+| 5 운영 서버 | 미실행 | 배포는 사용자 승인 뒤. 필요한 것: 036 이미지 배포 후 `ops-switch.md` 1절 확인 명령 |
+| 6 게이트 diff | 통과 | 위 표 |
+
+화면 확인 중 본 콘솔 오류: react-redux `pure` 경고, 플레이북 초기화 실패, 평가판 라이선스 403, 브랜드 이미지 404, React key 경고 — 모두 이번 변경과 무관한 기존 오류다. "A JavaScript error has occurred" 배너는 검증 스크립트가 `document`에 합성 키 이벤트를 보낼 때만 재현되고(대상에 `tagName`이 없음), 새로 연 페이지에서 20초 동안 나타나지 않았다.
+
+### SC 실측 (T029)
+
+| SC | 실측 | 판정 |
+|---|---|---|
+| SC-001 | 설정 기본값 8개 새 값(로컬 서버 API), About 커뮤니티 `okr.best/faq`. 9개 주소 실접속 모두 200(check_links 67/67에 포함) | 충족 |
+| SC-002 | 개발(로컬) 서버 로그인 하단·About 링크 확정 표 확인. 운영 서버 `team.okrbest.com`은 배포 전 | 일부 — 운영 확인 미실행 |
+| SC-003 | 웹앱 화면 코드의 mattermost.com 주소 63개, 예외 목록 밖 0개(시작 116개) | 충족 |
+| SC-004 | O'talk 링크 67개 중 정상 67개, stub 0 | 충족 |
+| SC-005 | 예외 밖 en Mattermost — webapp 0키(시작 213키), server 0키(시작 100키). ko 안 mattermost.com 주소 예외 밖 0개(webapp 1·server 6개는 모두 `links` 예외) | 충족 |
+| SC-006 | 저장소 통과, 위반 주입 시 실패·되돌리면 통과 | 충족 |
+| SC-007 | 게이트 실패 목록 새 항목 0 | 충족 |
+
+미검증: e2e 스펙(Cypress·Playwright) 13개 파일에 남은 예전 영문 문구 — 이 저장소 게이트에 e2e가 없어 돌리지 않았다. 서버 Go 테스트 전체(`make test-server`)는 기준선 범위(3개 패키지)와 영향 패키지(헬스 점검·mmctl·api4 Health)만 돌렸다.
+
