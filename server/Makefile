@@ -364,6 +364,7 @@ i18n-verify-all: i18n-verify ## Run every translation check: both surfaces' cata
 	cd $(BUILD_WEBAPP_DIR)/channels && npm run i18n-verify-translations -- --warn-missing-keys
 	cd .. && node --test 'i18n/scripts/**/*.test.mjs'
 	cd .. && node i18n/scripts/check_glossary.mjs
+	cd .. && node i18n/scripts/check_rebrand.mjs # okrbest: brand check (specs/035-otalk-rebrand-assets)
 	cd ../i18n && $(abspath $(BUILD_WEBAPP_DIR))/node_modules/.bin/eslint .
 
 .PHONY: i18n-check

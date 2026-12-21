@@ -10,11 +10,15 @@ spec을 만들고, spec-kit 파이프라인(plan → tasks → implement)을 따
 |---|---|
 | 정식 명칭 | OKRBEST O'talk |
 | 짧은 표기 (UI 타이틀, 탭 제목) | O'talk |
-| `SiteName` 설정값 | `OKRBEST O'talk` (14자 — `SitenameMaxLength` 30자 제한 통과) |
+| `SiteName` 기본값 | `O'talk` (코드 기본값. 운영 설정에서 바꿀 수 있다. 정식 명칭도 30자 제한 안이다) |
+| 저작권 표기 | `Copyright {연도} OKR Best Inc. All rights reserved` / ko `저작권 {연도} OKR Best Inc. 모든 권리 보유` |
+| 한국어 조사 | O'talk(오톡)은 받침으로 끝난다 — 은·이·을·과·으로 |
 | 도메인 | okrbest.com (docs.okrbest.com은 이미 코드에 반영됨) |
 
 어포스트로피(`'`)가 들어가므로 JSON 문자열·Go 문자열에서는 문제없지만,
-셸 스크립트·SQL 시드·단일 인용 YAML에 넣을 때는 이스케이프를 확인한다.
+셸 스크립트·SQL 시드·단일 인용 YAML에 넣을 때는 이스케이프를 확인한다. HTML로
+이스케이프하면 `O&#39;talk`이 된다 — `root.html`의 `<title>`은 이 값이어야 서버가
+사이트 이름으로 바꿔 넣는다(`TestRootHTMLTitleMatchesDefaultSiteName`).
 
 ## 전략 — upstream sync와 충돌을 최소화한다
 
@@ -37,14 +41,20 @@ spec을 만들고, spec-kit 파이프라인(plan → tasks → implement)을 따
 - 문서 링크 전면 치환 — [constants.tsx](webapp/channels/src/utils/constants.tsx)의
   `DocLinks`가 docs.okrbest.com을 가리킨다.
 - `okrbest:` 분기 마커 관례와 분기 ledger가 자리 잡았다.
+- **1차 리브랜딩(2026-12, [specs/035-otalk-rebrand-assets](specs/035-otalk-rebrand-assets/))**:
+  - 브랜드 원본 [branding/otalk/](branding/otalk/)(과녁 아이콘·워드마크)과 생성 스크립트
+  - 로고·메일 로고·파비콘 33개, 워드마크·아이콘 컴포넌트, 첫 로딩 화면
+  - 사이트 이름 기본값 `O'talk`, 탭 제목, PWA 매니페스트, 로그인 헤더
+  - 메일 푸터·About·데스크톱 앱 안내 페이지 저작권 `OKR Best Inc.`
+  - ko 문구 제품명 통일(웹앱·서버), 번역 용어집
+  - 재발 방지 검사 `node i18n/scripts/check_rebrand.mjs`(`make -C server i18n-verify-all`에 포함)와
+    예외 목록 [i18n/rebrand-exceptions.json](i18n/rebrand-exceptions.json)
 
-아직 Mattermost로 남은 것:
+아직 남은 것:
 
-- 제품명 기본값: [config.go:144](server/public/model/config.go#L144)
-  `TeamSettingsDefaultSiteName = "Mattermost"`
-- 브라우저 탭: [root.html:10](webapp/channels/src/root.html#L10) `<title>Mattermost</title>`,
-  13행 `application-name`
-- 로고·파비콘 자산 일체, About 모달, i18n 문자열, 지원 링크 기본값
+- en 문구(웹앱 `OKR.BEST` 82건, `Mattermost` 다수)와 한국어·영어 외 언어 — 후속 spec
+- 메일의 mattermost.com 링크(앱 다운로드·마켓플레이스·영업 문의)와 지원 링크 기본값 — 5단계
+- 푸시 프록시 주소(`GenericNotificationServer`) — 5단계
 
 ## 0단계 — 브랜드 자산을 준비한다
 

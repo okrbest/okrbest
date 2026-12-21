@@ -4,11 +4,11 @@ globs: ["**/*"]
 alwaysApply: true
 ---
 
-# OKR.BEST 프로젝트
+# OKRBEST O'talk 프로젝트
 
 ## 프로젝트 개요
 
-- **프로젝트명**: OKR.BEST (Mattermost 기반 협업 플랫폼)
+- **프로젝트명**: OKRBEST O'talk (Mattermost 기반 협업 플랫폼, 제품명 O'talk)
 - **목적**: Mattermost 기반 실시간 채팅 및 협업 플랫폼
 - **기술 기반**: Mattermost 오픈 코어
 

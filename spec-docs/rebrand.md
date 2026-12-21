@@ -27,6 +27,8 @@
 
 ### 1. 시각적 요소 (로고/이미지)
 
+표기와 색은 [branding/otalk/README.md](../branding/otalk/README.md)를 따른다. 제품명은 O'talk, 저작권은 OKR Best Inc다.
+
 | 파일 | 설명 |
 |-----|------|
 | `webapp/channels/src/images/logo.svg` | 메인 로고 |
@@ -102,10 +104,10 @@
 
 | 작업 | 파일/폴더 | 상태 |
 |-----|---------|------|
-| 로고 이미지 교체 | `webapp/channels/src/images/` | ⬜ |
-| 로고 컴포넌트 수정 | `webapp/.../logo_*.tsx` | ⬜ |
-| 이메일 템플릿 로고 | `server/templates/` | ⬜ |
-| 사이트명 기본값 변경 | `server/config/config.json` | ⬜ |
+| 로고 이미지 교체 | `webapp/channels/src/images/` (원본 `branding/otalk/`, `node branding/otalk/build.mjs`) | ✅ 035 |
+| 로고 컴포넌트 수정 | `logo_dark_blue_svg.tsx`, `mattermost_logo.tsx`, 첫 로딩 화면 | ✅ 035 |
+| 이메일 템플릿 로고 | `server/templates/` (mjml 재컴파일 + 손 관리 HTML 7개) | ✅ 035 |
+| 사이트명 기본값 변경 | `server/public/model/config.go` `TeamSettingsDefaultSiteName = "O'talk"` | ✅ 035 |
 | README 수정 | `README.md` | ✅ 완료 |
 
 ### Phase 2: UI 텍스트
@@ -113,7 +115,7 @@
 | 작업 | 파일/폴더 | 상태 |
 |-----|---------|------|
 | 영문 텍스트 변경 | `webapp/channels/src/i18n/en.json` | ⬜ |
-| 한국어 텍스트 변경 | `webapp/channels/src/i18n/ko.json` | ⬜ |
+| 한국어 텍스트 변경 | webapp·server `ko.json` (검사: `node i18n/scripts/check_rebrand.mjs`) | ✅ 035 |
 | 기타 언어 텍스트 | `webapp/channels/src/i18n/*.json` | ⬜ |
 
 ### Phase 3: 외부 서비스 연동 제거/교체
