@@ -84,4 +84,11 @@ describe('components/HeaderFooterTemplate', () => {
         unmount();
         expect(document.body.classList.contains('sticky')).toBe(false);
     });
+
+    // okrbest: the footer names O'talk (specs/035-otalk-rebrand-assets).
+    test('names O\'talk in the footer', () => {
+        const {container} = renderWithContext(<HeaderFooterNotLoggedIn/>, initialState);
+
+        expect(container.querySelector('#company_name')).toHaveTextContent("O'talk");
+    });
 });

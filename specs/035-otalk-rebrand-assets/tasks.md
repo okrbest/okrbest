@@ -131,6 +131,10 @@ description: "O'talk 리브랜딩 1차 구현 과제"
       - 관련 20개 경로 jest: 367개 중 5개 실패 → About 4개는 기준선과 같은 이름, `UnreadsStatusHandler › set correctly the title`는 의도한 대체값 변경이라 기대값을 `O'talk - Join a team`으로 고침(`// okrbest:`). 스냅샷 갱신 없음
 - [ ] T033 [US2] 화면 캡처 — 로컬 서버(`npm run run`, `make run-server`)를 새 브라우저 프로필로 열어 quickstart.md 4절 표의 7개 화면을 라이트·다크 테마로 캡처한다. 사이트 이름을 비운 경우와 `테스트회사`로 설정한 경우의 `curl -s http://localhost:8065/ | grep -o '<title>[^<]*</title>'` 출력도 남긴다
 
+- [X] T033a [US2] (T033 중 추가 발견) 대체값 패턴(`|| 'Mattermost'`)에 걸리지 않던 화면 문구 하드코딩 3곳 — `linking_landing_page.tsx`의 `' Mattermost'`(데스크톱 앱 안내, 2곳), `header_footer_template.tsx` 푸터 `{'Mattermost'}`, `about_build_modal_cloud.tsx` 제목 `{'Mattermost'} {title}`
+      - 발견: 로컬 랜딩 화면이 "데스크톱 앱에서 Mattermost을(를) 보거나"로 나왔다. 넓힌 검색 ``['"`] ?Mattermost ?['"`]``에서 UA 판별(`browser_info.ts`)·테마 ID(`preferences.ts`)는 기능 식별자라 제외
+      - RED(`$S/red-extra.txt`): 4건 실패(랜딩 2·푸터 1·클라우드 About 1, 클라우드 About은 `Received: Mattermost Cloud`) → GREEN 14개 통과. eslint 경고 수 수정 전후 21건 동일
+
 **Checkpoint**: US1·US2 완료 — 사용자가 보는 로고·탭·메일이 모두 O'talk
 
 ---
