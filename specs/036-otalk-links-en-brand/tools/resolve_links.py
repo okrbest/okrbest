@@ -18,6 +18,8 @@ from urllib.parse import urlparse
 ap = argparse.ArgumentParser()
 ap.add_argument('--docs', required=True)
 ap.add_argument('--out', required=True)
+# 구현 중 추가 감사(T010 뒤): 서버 Go 코드의 사용자·관리자 화면 링크만 따로 해석할 때 쓴다
+ap.add_argument('--files', nargs='*', help='scan only these files')
 args = ap.parse_args()
 
 URL = re.compile(r"""https?://[A-Za-z0-9.-]*(?:mattermost\.com|okr\.best|okrbest\.com)[^\s'"`)<>\]\\]*""")
@@ -37,6 +39,14 @@ def scan():
         url = url.rstrip('.,;:')
         hits.setdefault(url, []).append(where)
 
+    if args.files:
+        for f in args.files:
+            for i, line in enumerate(open(f, encoding='utf-8'), 1):
+                if line.strip().startswith(('//', '*', '/*')):
+                    continue
+                for m in URL.finditer(line):
+                    add(m.group(0), f'{f}:{i}')
+        return hits
     files = sh('git', 'ls-files', *CODE_GLOBS).split()
     files = [f for f in files if f.endswith(('.ts', '.tsx', '.js')) and '.test.' not in f and '/tests/' not in f and '__snapshots__' not in f]
     files += ['server/public/model/config.go', 'server/channels/app/email/email.go']
@@ -74,7 +84,9 @@ def classify(url, files):
         return 'i18n-link'
     if re.search(r'/pl/', url):
         return 'permalink'
-    if 'admin_console' in f0 or 'docs.' in url:
+    if 'unsupported_browser' in f0:
+        return 'user-link'
+    if 'admin_console' in f0 or 'healthcheck' in f0 or 'docs.' in url:
         return 'admin-doc'
     return 'user-link'
 

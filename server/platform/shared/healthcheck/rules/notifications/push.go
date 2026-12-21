@@ -20,7 +20,7 @@ func init() {
 const (
 	pushSubject     = "EmailSettings.PushNotificationServer"
 	pushConsolePath = "/admin_console/environment/push_notification_server"
-	pushDocsURL     = "https://mattermost.com/pl/setup-push-notifications"
+	pushDocsURL     = "https://docs.okrbest.com/deploy/mobile/host-your-own-push-proxy-service.html"
 )
 
 var pushEmptyURL = healthcheck.Rule{
