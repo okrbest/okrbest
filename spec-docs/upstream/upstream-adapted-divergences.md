@@ -7180,3 +7180,27 @@ adapt 커밋은 아니지만, 업스트림 파일을 영구히 다르게 두므�
 
 **검증(2026-12-21).** `TestOtalk*`(메일 3), `TestTeamSettingsDefaultSiteNameIsOtalk`, `TestRootHTMLTitleMatchesDefaultSiteName`,
 `header.test.tsx`(6), `check_rebrand.test.mjs`(7), `check_glossary.test.mjs`(4)를 실패 확인 뒤 통과시켰다.
+
+## O'talk 리브랜딩 2차 — 외부 링크·영문 제품명·설정 기본값을 바꿨다
+
+**upstream**: 해당 없음(포크 자체 변경). [specs/036-otalk-links-en-brand](../../specs/036-otalk-links-en-brand/), 2026-12-22
+
+1차와 같이 파일 이름·경로·키는 그대로 두고 값만 바꿨다. 링크 대응은 [link-map.json](../../specs/036-otalk-links-en-brand/link-map.json)(201개),
+영문 판정은 [en-decisions.json](../../specs/036-otalk-links-en-brand/en-decisions.json)(313키)에 남았다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 충돌 예상과 재적용 |
+|---|---|---|---|
+| `server/public/model/config.go` 지원·앱 다운로드 링크 기본값 8개, `migrateUpstreamLink` | mattermost.com/pl/* | okr.best·docs.okrbest.com, 저장값이 예전 upstream 기본값과 같을 때만 이관 | 기본값 줄 충돌. `upstream*` 상수가 예전 값을 들고 있다. `TestSupportSettingsLinkDefaults`·`TestNativeAppSettingsLinkDefaults`가 잡는다. 운영 전환은 [ops-switch.md](../../specs/036-otalk-links-en-brand/ops-switch.md) |
+| 웹앱 코드 링크(`utils/constants.tsx` 등 55개 파일)와 서버 헬스 점검 규칙·`web/unsupported_browser.go`·`email.go` 대체값 | docs.mattermost.com, mattermost.com/pl/* | docs.okrbest.com 같은 경로 또는 대응 페이지, 확정 표 주소 | 줄 단위 충돌. upstream이 새 링크를 들이면 `check_rebrand.mjs`가 잡는다. 대응은 `tools/resolve_links.py`(`--files`로 일부만) → `complete_map.py` → `apply_links.py` |
+| 예전 포크가 도메인만 바꾼 `okr.best/pl/*` 개발자 문서·라이선스 계약 링크 | mattermost.com | mattermost.com으로 되돌림(`rule: revert-upstream`) | upstream 값과 같아져 충돌이 줄었다 |
+| webapp 코드 기본 문구·`en.json`, `server/i18n/en.json`의 제품명 | Mattermost | O'talk(관사 a → an 포함). 라이선스 계약·HPNS·TPNS·고객 포털·보안 공지·GitLab Mattermost는 유지 | **문구 충돌이 가장 잦다.** sync 뒤 `node i18n/scripts/check_rebrand.mjs`가 en의 Mattermost를 잡는다. 고치는 방법은 `tools/en_finalize.py`의 `rebrand()` 규칙과 같다. 남길 이유가 있으면 `rebrand-exceptions.json`의 `webapp_en`·`server_en`에 올린다 |
+| 카탈로그 안 문서 링크(server en·ko, webapp ko) | docs.mattermost.com | docs.okrbest.com | 번역 갱신 커밋에서 키 단위로 지킨다 |
+| `i18n/rebrand-exceptions.json` `links` | 없음 | 남기는 upstream 주소 접두사 39개(이유 포함) | 쓰이지 않는 패턴은 검사가 실패시킨다 |
+| `i18n/scripts/check_rebrand.mjs` | 없음(포크 검사) | en 제품명, ko·en·웹앱 코드의 mattermost.com 링크까지 검사 | — |
+| `i18n/scripts/check_links.mjs` | 없음 | okr.best·docs.okrbest.com 링크 실접속(docs `Redirect` stub은 실패) | sync 마감에서 수동 실행. CI에는 넣지 않는다 |
+
+**검증(2026-12-22).** `TestSupportSettingsLinkDefaults`·`TestNativeAppSettingsLinkDefaults`(16 하위 테스트),
+`TestOtalkAppDownloadFallbackInCloudWelcomeEmail`, About 테스트 4건, `check_rebrand.test.mjs` 새 경우 6건,
+`check_links.test.mjs` 5건을 실패 확인 뒤 통과시켰다. `node i18n/scripts/check_links.mjs` 링크 67개 모두 200.

@@ -109,9 +109,8 @@ describe('check_rebrand.mjs', () => {
     });
 
     // okrbest: the retired name OKR.BEST must not come back in the English source either.
-    test('reports OKR.BEST in the English catalogs but leaves their Mattermost alone', () => {
+    test('reports OKR.BEST in the English catalogs', () => {
         write('webapp/channels/src/i18n/en.json', json({
-            'about.notice': {defaultMessage: 'O\'talk is made possible by Mattermost.'},
             'admin.ldap.subtitle': {defaultMessage: 'How OKR.BEST identifies users.'},
         }));
         write('server/i18n/en.json', json([
@@ -121,7 +120,6 @@ describe('check_rebrand.mjs', () => {
         assert.equal(r.status, 1);
         assert.match(r.output, /webapp en\s+admin\.ldap\.subtitle: OKR\.BEST/);
         assert.match(r.output, /server en\s+app\.welcome: OKR\.BEST/);
-        assert.doesNotMatch(r.output, /about\.notice/);
     });
 
     // okrbest: a link to the upstream site is as visible as the name (invite email "Learn more").
@@ -131,5 +129,96 @@ describe('check_rebrand.mjs', () => {
         assert.equal(r.status, 1);
         assert.match(r.output, /server\/templates\/invite_body\.html\s+1: mattermost\.com/);
         assert.match(r.output, /server\/templates\/invite_body\.html\s+2: mattermost\.com/);
+    });
+
+    // okrbest 036 (specs/036-otalk-links-en-brand/contracts/checks.md 1절): English names the
+    // product O'talk too, and no screen or catalog links to the upstream site outside the list.
+    describe('English product name and upstream links', () => {
+        beforeEach(() => {
+            write('i18n/rebrand-exceptions.json', json({
+                webapp: {'about.notice': 'oss-notice'},
+                server: {},
+                webapp_en: {'start_trial.disclaimer': 'license-agreement'},
+                server_en: {},
+                links: {
+                    'https://mattermost.com/software-evaluation-agreement/': 'license-agreement',
+                    'https://*.push.mattermost.com': 'functional',
+                },
+            }));
+            write('webapp/channels/src/i18n/en.json', json({
+                'start_trial.disclaimer': {defaultMessage: 'I agree to the Mattermost Software Evaluation Agreement at https://mattermost.com/software-evaluation-agreement/.'},
+            }));
+            write('webapp/channels/src/utils/constants.tsx', "export const PUSH = 'https://us.push.mattermost.com';\n");
+        });
+
+        test('1. reports Mattermost in an English value with its key', () => {
+            write('server/i18n/en.json', json([
+                {id: 'api.welcome', translation: 'Welcome to Mattermost'},
+                {id: 'api.emoji', translation: 'Send :mattermost: now'},
+            ]));
+            const r = run();
+            assert.equal(r.status, 1);
+            assert.match(r.output, /server en\s+api\.welcome: Mattermost/);
+            assert.doesNotMatch(r.output, /api\.emoji/);
+        });
+
+        test('2. passes Mattermost in a webapp_en exception key', () => {
+            const r = run();
+            assert.equal(r.status, 0, r.output);
+        });
+
+        test('3. reports a docs.mattermost.com link in a code string with its file and line', () => {
+            write('webapp/channels/src/components/help.tsx', "const a = 1;\nconst url = 'https://docs.mattermost.com/configure/x.html';\n");
+            const r = run();
+            assert.equal(r.status, 1);
+            assert.match(r.output, /webapp\/channels\/src\/components\/help\.tsx\s+2: https:\/\/docs\.mattermost\.com\/configure\/x\.html/);
+        });
+
+        test('4. ignores mattermost.com inside code comments and test files', () => {
+            write('webapp/channels/src/components/help.tsx', [
+                '// see https://docs.mattermost.com/a.html',
+                '/* https://docs.mattermost.com/b.html',
+                ' * https://docs.mattermost.com/c.html */',
+                'const x = 1; // https://docs.mattermost.com/d.html',
+                '{/* https://docs.mattermost.com/e.html */}',
+                '',
+            ].join('\n'));
+            write('webapp/channels/src/components/help.test.tsx', "const url = 'https://docs.mattermost.com/f.html';\n");
+            const r = run();
+            assert.equal(r.status, 0, r.output);
+        });
+
+        test('5. passes an address that matches a links pattern, a * matching one subdomain', () => {
+            write('webapp/channels/src/utils/constants.tsx', "export const PUSH = 'https://us.push.mattermost.com';\nexport const BAD = 'https://a.b.push.mattermost.com';\n");
+            const r = run();
+            assert.equal(r.status, 1);
+            assert.match(r.output, /constants\.tsx\s+2: https:\/\/a\.b\.push\.mattermost\.com/);
+            assert.doesNotMatch(r.output, /constants\.tsx\s+1:/);
+        });
+
+        test('6. rejects a links pattern used nowhere', () => {
+            write('webapp/channels/src/utils/constants.tsx', 'export const A = 1;\n');
+            const r = run();
+            assert.equal(r.status, 1);
+            assert.match(r.output, /낡은 예외 링크: https:\/\/\*\.push\.mattermost\.com/);
+        });
+
+        test('7. reports a docs.mattermost.com link in a ko value', () => {
+            write('server/i18n/ko.json', json([
+                {id: 'api.help', translation: '<a href="https://docs.mattermost.com/deploy.html">문서</a>를 보세요'},
+            ]));
+            const r = run();
+            assert.equal(r.status, 1);
+            assert.match(r.output, /server ko\s+api\.help: https:\/\/docs\.mattermost\.com\/deploy\.html/);
+        });
+
+        test('rejects a webapp_en exception whose value no longer names Mattermost', () => {
+            write('webapp/channels/src/i18n/en.json', json({
+                'start_trial.disclaimer': {defaultMessage: "I agree to the O'talk terms at https://mattermost.com/software-evaluation-agreement/."},
+            }));
+            const r = run();
+            assert.equal(r.status, 1);
+            assert.match(r.output, /낡은 예외: webapp en start_trial\.disclaimer/);
+        });
     });
 });

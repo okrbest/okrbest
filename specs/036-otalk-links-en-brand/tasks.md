@@ -118,14 +118,19 @@ description: "O'talk 리브랜딩 2차 구현 과제"
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T021 [P] [US4] `check_rebrand` 테스트 — `i18n/scripts/check_rebrand.test.mjs`에 contracts/checks.md 1절 테스트 7경우를 더하고 실패 출력을 남긴다
-- [ ] T022 [P] [US4] `check_links` 테스트 — `i18n/scripts/check_links.test.mjs`를 contracts/checks.md 2절 테스트대로(주입한 조회 함수) 작성하고 실패 출력을 남긴다
+- [X] T021 [P] [US4] `check_rebrand` 테스트 — `i18n/scripts/check_rebrand.test.mjs`에 contracts/checks.md 1절 테스트 7경우를 더하고 실패 출력을 남긴다
+  - 증거: 계약 7경우 + en 예외가 낡으면 실패하는 경우를 더했다. 구현 전 6건 실패(1·3·5·6·7번, 낡은 en 예외). 2번(예외 키 통과)·4번(주석·테스트 파일 무시)은 통과해야 하는 경우라 구현 전에도 통과 — 구현 뒤에도 통과를 유지하는지로 확인했다. 기존 테스트 "en의 Mattermost는 그냥 둔다"는 계약과 반대라 OKR.BEST만 확인하도록 고쳤다
+- [X] T022 [P] [US4] `check_links` 테스트 — `i18n/scripts/check_links.test.mjs`를 contracts/checks.md 2절 테스트대로(주입한 조회 함수) 작성하고 실패 출력을 남긴다
+  - 증거: 5경우(모두 200이면 0, 404면 1과 위치 출력, Redirect stub 실패, 주석 안 주소 제외, 같은 주소 한 번 조회). 구현 전 모듈이 없어 실패(`ERR_MODULE_NOT_FOUND`)
 
 ### Implementation for User Story 4
 
-- [ ] T023 [US4] `i18n/scripts/check_rebrand.mjs` 확장 — contracts/checks.md 1절 대상·예외·추가 실패 조건을 구현한다. `data-model.md` 2절 `예외 목록 확장.links` 패턴 규칙(`*`는 하위 도메인 한 단계)을 따른다. T021 통과와 실제 저장소 통과를 확인한다
-- [ ] T024 [US4] `i18n/scripts/check_links.mjs` 신규 — contracts/checks.md 2절대로 구현한다. T022 통과 뒤 실제 실행 출력을 남긴다(종료 코드 0)
-- [ ] T025 [P] [US4] 문서 — `spec-docs/upstream/upstream-adapted-divergences.md`에 이번 링크·영문·설정 이관 분기와 재적용 방법(해석기·`check_links`·`check_rebrand`)을, `REBRAND.md` "현재 상태"에 2차 결과와 남은 일을 적는다. `.claude|.cursor|.agents/skills/speckit-sync/SKILL.md`의 sync 마감 확인에 `check_links.mjs`를 더한다
+- [X] T023 [US4] `i18n/scripts/check_rebrand.mjs` 확장 — contracts/checks.md 1절 대상·예외·추가 실패 조건을 구현한다. `data-model.md` 2절 `예외 목록 확장.links` 패턴 규칙(`*`는 하위 도메인 한 단계)을 따른다. T021 통과와 실제 저장소 통과를 확인한다
+  - 증거: `check_rebrand.test.mjs` 17건 통과. 실제 저장소 `check-rebrand: OK (440673개 문구, 예외 47개)`, 쓰이지 않는 `links` 패턴 0. i18n eslint 통과
+- [X] T024 [US4] `i18n/scripts/check_links.mjs` 신규 — contracts/checks.md 2절대로 구현한다. T022 통과 뒤 실제 실행 출력을 남긴다(종료 코드 0)
+  - 증거: `check_links.test.mjs` 5건 통과. 계약 입력에 서버 메일·미지원 브라우저·헬스 점검 Go 코드를 더했다(이번에 바꾼 링크가 있는 곳). 실제 실행 `링크 67개 중 정상 67개`, 종료 코드 0. i18n 스크립트 테스트 전체 111건 통과
+- [X] T025 [P] [US4] 문서 — `spec-docs/upstream/upstream-adapted-divergences.md`에 이번 링크·영문·설정 이관 분기와 재적용 방법(해석기·`check_links`·`check_rebrand`)을, `REBRAND.md` "현재 상태"에 2차 결과와 남은 일을 적는다. `.claude|.cursor|.agents/skills/speckit-sync/SKILL.md`의 sync 마감 확인에 `check_links.mjs`를 더한다
+  - 증거: 분기 기록에 "O'talk 리브랜딩 2차" 절(8행 표, 재적용 도구 경로), `REBRAND.md` 현재 상태에 2차 결과와 남은 일 4개, speckit-sync 사본 3개의 세션 마감 품질 게이트에 `check_rebrand`·`check_links` 줄을 더했다
 
 ---
 
