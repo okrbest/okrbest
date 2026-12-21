@@ -321,7 +321,7 @@ sync 세션 중에는 반영 커밋마다 커밋이 만들어집니다(워크플
 - 오래된 순서를 건너뛰고 최신 커밋을 먼저 반영하지 않습니다 (의존성 붕괴).
 - Translations(Weblate) 커밋은 우리 `ko.json` 변경과 상시 충돌 — adapt 시
   우리 문자열 보존.
-- 리브랜드(OKR.BEST) 문자열과 Mattermost copyright 헤더는 보존
+- 리브랜드(O'talk) 문자열과 Mattermost copyright 헤더는 보존. 반영 뒤 `node i18n/scripts/check_rebrand.mjs`로 확인
   (constitution 원칙 IV).
 
 ---

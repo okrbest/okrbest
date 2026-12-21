@@ -7148,3 +7148,33 @@ fetch와 무관하다. 포크 커밋 `e0db4deb19`가 `defaultMessage`를 영문�
 
 **검증(2026-12-15).** golden JSON을 HEAD 판으로 둔 채 `TestSupportPacketMarshalGolden`이 `SamlResponseXMLLimits` 줄 차이로 실패하는 것을 확인한 뒤
 JSON을 넣어 통과시켰다. `go build ./...`·`go vet ./public/model/`·`public/model` FeatureFlag 테스트 통과.
+
+## O'talk 리브랜딩 1차 — 로고·파비콘·탭 제목·사이트 이름·ko 제품명을 바꿨다
+
+**upstream**: 해당 없음(포크 자체 변경). [specs/035-otalk-rebrand-assets](../../specs/035-otalk-rebrand-assets/), 2026-12-21
+
+adapt 커밋은 아니지만, 업스트림 파일을 영구히 다르게 두므로 이후 sync에서 충돌·되돌림이 생길 자리를 여기 적는다.
+파일 이름과 경로는 바꾸지 않았다. 내용만 바꿔 충돌 면을 줄였다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 충돌 예상과 재적용 |
+|---|---|---|---|
+| `webapp/channels/src/images/logo*.png·logo.svg·logo_email_*.png·logo-email.png`, `favicon/` 26개 | Mattermost 로고 | O'talk 로고 | upstream이 이 파일을 바꾸면 바이너리 충돌 → 우리 것을 지키고 `node branding/otalk/build.mjs` |
+| `server/templates/partials/style.mjml` `logo` 클래스 | 132×21.76, alt 없음 | 90×22, `alt="O'talk"` | mjml을 바꾸는 커밋이 오면 `npx -y mjml@4.9.0`으로 `*.html` 재컴파일(`server/templates/Makefile`의 `build`와 같은 래퍼) |
+| `server/templates/*.html` 손 관리 7개(`email_change_verify_body` 등) | 로고 132·130px, alt 비어 있음 | 90px·`alt="O'talk"` | upstream이 손대면 같은 값으로 다시 맞춘다 |
+| `server/templates/unsupported_desktop_app.html` 저작권 | Mattermost Inc. | OKR Best Inc. | `check_rebrand.mjs`가 되돌림을 잡는다 |
+| `server/public/model/config.go` `TeamSettingsDefaultSiteName` | `"Mattermost"` | `"O'talk"` | **`webapp/channels/src/root.html`의 `<title>O&#39;talk</title>`과 한 쌍.** 어느 한쪽만 upstream 값으로 돌아가면 `TestRootHTMLTitleMatchesDefaultSiteName`이 실패한다 |
+| `webapp/channels/src/root.html` `<title>`·`application-name` | Mattermost | `O&#39;talk`·`O'talk` | 위와 한 쌍 |
+| `webapp/channels/webpack.config.js` PWA `name`·`short_name`·`description` | Mattermost | O'talk | 주변 줄을 바꾸는 커밋이 오면 손 병합 |
+| `components/header_footer_route/header.tsx` | 사이트 이름이 `Mattermost`일 때 로고 + TEAM/ENTRY EDITION 배지 | 비었거나 `O'talk`이면 워드마크, 배지 없음(`getLicense`·`LicenseSkus` 제거) | 함수 본문 충돌 가능. `header.test.tsx`가 기대 동작을 고정한다 |
+| `components/common/svg_images_components/logo_dark_blue_svg.tsx`, `components/widgets/icons/mattermost_logo.tsx` | Mattermost path | O'talk path(`branding/otalk/*.svg`에서 옮김) | export·prop 이름은 같다 |
+| `components/initial_loading_screen/initial_loading_screen_template.html` | 나침반·바늘 마스크 | 과녁(바깥 링 마스크 + 가운데 점), 점 그룹에 `transform-origin: 52px 52px` | upstream이 로딩 애니메이션을 바꾸면 손 병합. CSS 규칙은 그대로라 바늘 마스크 클래스 규칙이 대상 없이 남는다 |
+| 사이트 이름 대체값 `\|\| 'Mattermost'` 13곳(research R6 목록) | `'Mattermost'` | `"O'talk"` | 한 줄 충돌. `grep -rnE "\|\| ?'Mattermost'" webapp/channels/src`로 되돌림을 찾는다 |
+| `server/channels/app/email/email.go` `SendEmailChangeVerifyEmail` | `SupportEmail = "feedback@mattermost.com"` | 설정의 `SupportSettings.SupportEmail` | 한 줄 충돌 |
+| `about.copyright`(en·ko·코드 기본 문구), `api.templates.email_footer_v2`(22개 언어) | Mattermost, Inc. | OKR Best Inc. | 번역 일괄 갱신 커밋에서 키 단위로 지킨다 |
+| webapp·server `ko.json`의 제품명 | Mattermost·매터모스트(우리 기존 값은 OKR.BEST) | O'talk(받침 조사 은·이·을·과·으로) | **sync 뒤 `node i18n/scripts/check_rebrand.mjs`를 돌린다.** 위반은 O'talk으로 고치고, 남길 이유가 있으면 `i18n/rebrand-exceptions.json`에 이유와 함께 올린다 |
+| `i18n/glossary/ko.json`·`i18n/scripts/check_glossary.mjs` `REBRANDED_TARGETS` | Mattermost 그대로 | O'talk | 번역 파이프라인이 새 ko 번역에 O'talk을 쓴다 |
+
+**검증(2026-12-21).** `TestOtalk*`(메일 3), `TestTeamSettingsDefaultSiteNameIsOtalk`, `TestRootHTMLTitleMatchesDefaultSiteName`,
+`header.test.tsx`(6), `check_rebrand.test.mjs`(7), `check_glossary.test.mjs`(4)를 실패 확인 뒤 통과시켰다.

@@ -1,27 +1,27 @@
 <!--
 Sync Impact Report
-- Version change: 1.5.0 → 1.5.1 (PATCH — 원칙 VII 운영 사실 추가: 배선 원본 위치)
+- Version change: 1.5.1 → 1.5.2 (PATCH — 리브랜드 이름 명확화)
 - Modified principles:
-  - VII. Spec 주도 개발 워크플로 — spec-kit 스캐폴딩을 0.11.1에서 1.4.5로 올리면서
-    구현 배선을 생성된 스킬 파일에서 preset `.specify/okrbest-preset/`으로 옮겼다.
-    생성된 스킬을 직접 고치지 않는다는 문장과 확인 방법(`specify integration status`
-    수정 0건)을 적는다. 규율 내용은 바뀌지 않는다.
-- Modified sections: 없음
+  - IV. 라이선스·리브랜드 충실성 — 리브랜드 이름을 OKR.BEST에서 O'talk(저작권 OKR Best Inc)으로
+    고쳤다. okrbest-mobile 저장소의 표기 규칙과 맞추는 사용자 결정(2026-12-21,
+    specs/035-otalk-rebrand-assets)이다. 저작권 헤더·NOTICE 유지 요건은 바뀌지 않는다.
+    준수 확인 방법으로 `node i18n/scripts/check_rebrand.mjs`를 적었다.
+- Modified sections: 제목, 서문
 - Added sections: 없음
 - Removed sections: 없음
 - Templates requiring updates:
-  - ✅ .specify/okrbest-preset/templates/tasks-template.md (기존 검증 과제 그대로 이관)
-  - ✅ .specify/templates/* (1.4.5 core로 갱신, 직접 수정하지 않는다)
-  - ✅ CLAUDE.md, AGENTS.md, .cursor/rules/okrbest-workflow.mdc
-  - ✅ SPEC_KIT_GUIDE.md, WORKFLOW_PORTING_GUIDE.md
+  - ✅ SPEC_KIT_GUIDE.md (리브랜드 문자열 O'talk)
+  - ✅ .claude|.cursor|.agents/skills/speckit-sync/SKILL.md (의미 충돌 검토의 리브랜드 문자열)
+  - ✅ REBRAND.md, spec-docs/rebrand.md, i18n/glossary/
+  - ✅ .specify/templates/* 변경 없음
 - Follow-up TODOs:
-  - /speckit-implement 3-bis 실주행 확인(다음 기능 구현 때)
+  - en 문구 리브랜딩 후속 spec에서 check_rebrand 검사 범위를 en까지 넓힐지 정한다
 - 배선 검사: bash .specify/scripts/bash/check-workflow-wiring.sh
 -->
 
-# OKR.BEST (okrbest) Constitution
+# O'talk (okrbest) Constitution
 
-이 constitution은 okrbest 저장소(Mattermost 포크, OKR.BEST 리브랜드)의 개발 규칙을
+이 constitution은 okrbest 저장소(Mattermost 포크, O'talk 리브랜드)의 개발 규칙을
 규정한다. 기존 관례(`server/Makefile`, `webapp/package.json`, `.github/workflows/`,
 `spec-docs/rebrand.md`, CODEOWNERS)에서 도출했으며, Spec Kit으로 생산되는 모든
 spec 주도 작업에 적용된다. 문서 언어는 한국어, 코드 식별자·명령·경로는 원형 유지.
@@ -84,7 +84,9 @@ npm이 유일한 패키지 매니저다 (`webapp/package.json` workspaces: `chan
   `server/enterprise/`(별도 제한 라이선스 — 임의 수정·재배포 주의).
 - AGPL 소스 공개 의무를 준수한다. 상표(Mattermost) 사용에 주의한다.
 
-리브랜드(OKR.BEST) 변경은 위 제약 안에서만 수행한다.
+리브랜드(제품명 O'talk, 저작권 OKR Best Inc) 변경은 위 제약 안에서만 수행한다.
+준수 여부는 `node i18n/scripts/check_rebrand.mjs`로 확인한다 — ko 카탈로그와 메일 템플릿에서
+예외 목록(`i18n/rebrand-exceptions.json`) 밖의 Mattermost·OKR.BEST 표기가 0건이어야 한다.
 
 ### V. i18n 동기화
 
@@ -231,4 +233,4 @@ PATCH: 문구 명확화). 모든 PR·리뷰는 원칙 준수를 확인해야 하
 위반이 아니게 되어 지켜지지 않는다. 원칙을 쓰거나 고칠 때 스스로 묻는다 — 이 원칙을
 어겼는지 무엇으로 확인하나? 답이 없으면 그 원칙은 장식이다.
 
-**Version**: 1.5.1 | **Ratified**: 2026-07-23 | **Last Amended**: 2026-11-26
+**Version**: 1.5.2 | **Ratified**: 2026-07-23 | **Last Amended**: 2026-12-21

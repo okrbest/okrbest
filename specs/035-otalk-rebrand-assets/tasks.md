@@ -175,16 +175,22 @@ description: "O'talk 리브랜딩 1차 구현 과제"
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T042 [US4] 검사 테스트 — `i18n/scripts/check_rebrand.test.mjs`를 `i18n/scripts/lib/fixture.mjs` 방식으로 작성해 [contracts/check-rebrand-cli.md](contracts/check-rebrand-cli.md) 테스트 절의 7경우를 검증한다. 스크립트가 없는 상태에서 실패 출력을 남긴다
+- [X] T042 [US4] 검사 테스트 — `i18n/scripts/check_rebrand.test.mjs`를 `i18n/scripts/lib/fixture.mjs` 방식으로 작성해 [contracts/check-rebrand-cli.md](contracts/check-rebrand-cli.md) 테스트 절의 7경우를 검증한다. 스크립트가 없는 상태에서 실패 출력을 남긴다
+      - RED(`$S/red-T042.txt`): 스크립트가 없어 7개 모두 실패(pass 0, fail 7)
 
 ### Implementation for User Story 4
 
-- [ ] T043 [US4] 검사 스크립트 — `i18n/scripts/check_rebrand.mjs`를 contracts/check-rebrand-cli.md대로 구현한다. 예외 목록 검증은 `data-model.md` 3절 `브랜드 예외 목록.이유`·`브랜드 예외 목록.키` 규칙(허용 이유 다섯 값, ko 파일에 없는 키는 실패)을 따른다. 출력 형식은 `data-model.md` 4절 `검사 결과.위치`·`검사 결과.키`·`검사 결과.발견`·`검사 결과.문맥`을 따른다. T042 통과를 확인한다
-- [ ] T044 [US4] 검증 진입점 — `server/Makefile`의 `i18n-verify-all`에 `cd .. && node i18n/scripts/check_rebrand.mjs` 한 줄을 `check_glossary.mjs` 다음에 더한다. CI 워크플로 파일은 고치지 않는다
-- [ ] T045 [P] [US4] 표기 규칙 문서 — research R10 표대로 `.claude/skills/speckit-sync/SKILL.md`·`.cursor/skills/speckit-sync/SKILL.md`·`.agents/skills/speckit-sync/SKILL.md`(세 사본 같은 내용), `SPEC_KIT_GUIDE.md`, `REBRAND.md`, `spec-docs/rebrand.md`를 O'talk·OKR Best Inc 규칙과 `branding/otalk/`·`check_rebrand.mjs` 위치로 고친다
-- [ ] T046 [P] [US4] 헌법 PATCH 개정 — `.specify/memory/constitution.md`의 제목·서문·원칙 IV의 리브랜드 이름을 O'talk으로 바꾸고 버전을 1.5.2, Last Amended를 작업일로 올린다. Sync Impact Report에 변경 사유와 영향 문서를 적는다. 원칙 IV의 저작권 헤더·NOTICE 요건은 바꾸지 않는다
-- [ ] T047 [US4] 분기 기록 — `spec-docs/upstream/upstream-adapted-divergences.md`에 `data-model.md` 5절 `업스트림 분기 기록 항목.바꾼 업스트림 파일`·`.재적용 방법`·`.충돌 예상 지점`을 채운 절을 더한다
-- [ ] T048 [US4] 현재 저장소 검사 — `node i18n/scripts/check_rebrand.mjs`가 위반 0건으로 통과하는지, ko 값 하나에 `Mattermost`를 넣으면 그 키를 보이며 실패하는지 두 출력을 남기고 되돌린다(SC-005)
+- [X] T043 [US4] 검사 스크립트 — `i18n/scripts/check_rebrand.mjs`를 contracts/check-rebrand-cli.md대로 구현한다. 예외 목록 검증은 `data-model.md` 3절 `브랜드 예외 목록.이유`·`브랜드 예외 목록.키` 규칙(허용 이유 다섯 값, ko 파일에 없는 키는 실패)을 따른다. 출력 형식은 `data-model.md` 4절 `검사 결과.위치`·`검사 결과.키`·`검사 결과.발견`·`검사 결과.문맥`을 따른다. T042 통과를 확인한다
+      - GREEN: 7개 통과. 실제 저장소 `check-rebrand: OK (17584개 문구, 예외 18개)`. eslint의 `no-loop-func` 오류(템플릿 줄 순회 클로저)를 for 문으로 고쳐 i18n 전체 eslint 통과. 계약보다 한 가지를 더 막는다 — 예외 키가 남아 있어도 브랜드 표기가 사라졌으면 "낡은 예외"로 실패
+- [X] T044 [US4] 검증 진입점 — `server/Makefile`의 `i18n-verify-all`에 `cd .. && node i18n/scripts/check_rebrand.mjs` 한 줄을 `check_glossary.mjs` 다음에 더한다. CI 워크플로 파일은 고치지 않는다
+      - `check_glossary.mjs` 다음 줄. CI 워크플로 파일은 그대로(`i18n-verify-all`이 이미 CI 진입점)
+- [X] T045 [P] [US4] 표기 규칙 문서 — research R10 표대로 `.claude/skills/speckit-sync/SKILL.md`·`.cursor/skills/speckit-sync/SKILL.md`·`.agents/skills/speckit-sync/SKILL.md`(세 사본 같은 내용), `SPEC_KIT_GUIDE.md`, `REBRAND.md`, `spec-docs/rebrand.md`를 O'talk·OKR Best Inc 규칙과 `branding/otalk/`·`check_rebrand.mjs` 위치로 고친다
+      - speckit-sync 세 사본은 원래 도구별로 내용이 달라 해당 문장만 고침(각 1곳). 추가로 `.cursor/rules/project.mdc` 프로젝트명도 정식 명칭으로
+- [X] T046 [P] [US4] 헌법 PATCH 개정 — `.specify/memory/constitution.md`의 제목·서문·원칙 IV의 리브랜드 이름을 O'talk으로 바꾸고 버전을 1.5.2, Last Amended를 작업일로 올린다. Sync Impact Report에 변경 사유와 영향 문서를 적는다. 원칙 IV의 저작권 헤더·NOTICE 요건은 바꾸지 않는다
+      - 1.5.1 → 1.5.2, 원칙 IV에 확인 방법(`check_rebrand.mjs`) 한 문장 추가. `check-workflow-wiring.sh` 통과 51 / 실패 0
+- [X] T047 [US4] 분기 기록 — `spec-docs/upstream/upstream-adapted-divergences.md`에 `data-model.md` 5절 `업스트림 분기 기록 항목.바꾼 업스트림 파일`·`.재적용 방법`·`.충돌 예상 지점`을 채운 절을 더한다
+- [X] T048 [US4] 현재 저장소 검사 — `node i18n/scripts/check_rebrand.mjs`가 위반 0건으로 통과하는지, ko 값 하나에 `Mattermost`를 넣으면 그 키를 보이며 실패하는지 두 출력을 남기고 되돌린다(SC-005)
+      - `$S/T048-fail.txt`: `admin.oauth.dcrDescription`에 `Mattermost`를 넣자 키·문맥을 보이며 exit 1. 되돌린 뒤 `check-rebrand: OK`(`$S/T048-pass.txt`), ko.json diff 없음
 
 **Checkpoint**: 모든 사용자 스토리 완료
 
