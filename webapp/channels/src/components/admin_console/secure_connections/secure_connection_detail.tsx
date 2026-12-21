@@ -170,7 +170,7 @@ export default function SecureConnectionDetail(props: Props) {
                                             values={{
                                                 link: (
                                                     <ExternalLink
-                                                        href='https://mattermost.com/pl/connected-workspaces-destination'
+                                                        href='https://docs.okrbest.com/onboard/connected-workspaces.html'
                                                         location='secure_connection_detail'
                                                     >
                                                         <FormattedMessage

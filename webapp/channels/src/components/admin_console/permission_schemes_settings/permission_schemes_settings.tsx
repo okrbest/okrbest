@@ -148,7 +148,7 @@ export default class PermissionSchemesSettings extends React.PureComponent<Props
                         values={{
                             link: (chunks) => (
                                 <ExternalLink
-                                    href='https://docs.mattermost.com/administration/config-settings.html#jobs'
+                                    href='https://docs.okrbest.com/configure/configuration-settings.html'
                                     location='permission_scheme_settings'
                                 >
                                     {chunks}

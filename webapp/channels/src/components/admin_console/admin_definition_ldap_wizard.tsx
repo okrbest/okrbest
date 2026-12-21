@@ -395,7 +395,7 @@ export const ldapWizardAdminDefinition: LDAPAdminDefinitionConfigSchemaSettings 
                     link: (msg: string) => (
                         <ExternalLink
                             location='admin_console'
-                            href='https://docs.mattermost.com/manage/command-line-tools.html#mattermost-ldap-idmigrate'
+                            href='https://docs.okrbest.com/manage/command-line-tools.html#mattermost-ldap-idmigrate'
                         >
                             {msg}
                         </ExternalLink>

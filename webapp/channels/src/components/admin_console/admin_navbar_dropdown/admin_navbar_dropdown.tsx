@@ -68,8 +68,8 @@ const AdminNavbarDropdown = (firstItemFocusProps: Menu.FirstMenuItemProps) => {
     }, [dispatch]);
 
     const adminGuideLink = isCloud ?
-        'https://docs.mattermost.com/guides/administration.html#cloud-workspace-management' :
-        'https://docs.mattermost.com/guides/administration.html';
+        'https://docs.okrbest.com/guides/administration-guide.html' :
+        'https://docs.okrbest.com/guides/administration-guide.html';
 
     const commercialSupportLabels = (
         <FormattedMessage
