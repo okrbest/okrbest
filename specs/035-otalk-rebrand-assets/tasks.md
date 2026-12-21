@@ -24,9 +24,11 @@ description: "O'talk 리브랜딩 1차 구현 과제"
 
 **Purpose**: 회귀 판정 기준선과 일회성 도구를 마련한다
 
-- [ ] T001 품질 게이트 기준선 저장 — 변경 없는 상태에서 `cd webapp && npm run check`, `npm run check-types`, `npm run test -- --silent`, `cd server && make check-style`, `go test ./channels/web/ ./public/model/ ./config/ ./channels/app/email/ -count=1`, `make -C server i18n-verify-all`을 돌려 각 실패 목록을 `$S/baseline-*.txt`에 저장한다(헌법 원칙 I)
-- [ ] T002 [P] 시작 수치 기록 — quickstart.md 2절의 `grep -c` 세 줄 결과(ko Mattermost 27·8, OKR.BEST 264·87, 템플릿 1개 파일)를 `$S/baseline-brand-counts.txt`에 저장한다
-- [ ] T003 [P] 스크래치 도구 준비 — `$S/tools`에서 `npm i opentype.js`를 실행한다. 저장소 `package.json`·lockfile은 건드리지 않는다(헌법 원칙 II, research R2)
+- [X] T001 품질 게이트 기준선 저장 — 변경 없는 상태에서 `cd webapp && npm run check`, `npm run check-types`, `npm run test -- --silent`, `cd server && make check-style`, `go test ./channels/web/ ./public/model/ ./config/ ./channels/app/email/ -count=1`, `make -C server i18n-verify-all`을 돌려 각 실패 목록을 `$S/baseline-*.txt`에 저장한다(헌법 원칙 I)
+      - 증거: `npm ci`로 lockfile과 맞춘 뒤 측정(설치본이 12-02판이라 jest가 `@mswjs/interceptors` 없음으로 시작조차 못 했다). 기준선 실패 — jest 스위트 27·테스트 138, tsc 4, eslint 50, Go 3(`channels/app/email`의 `TestSendInviteEmails`·`TestSendCloudWelcomeEmail`), vet 1(로컬 전용 `plugins/mattermost-ai/assets/embed.go` 헤더), i18n-verify 3(nl.json 중복 id). i18n 나머지(node 테스트 89, 용어집, eslint)는 통과. 목록: `$S/baseline-list-*.txt`
+- [X] T002 [P] 시작 수치 기록 — quickstart.md 2절의 `grep -c` 세 줄 결과(ko Mattermost 27·8, OKR.BEST 264·87, 템플릿 1개 파일)를 `$S/baseline-brand-counts.txt`에 저장한다
+      - 증거: webapp ko Mattermost 27줄·OKR.BEST 264줄, server ko 8줄·87줄, 템플릿 `unsupported_desktop_app.html` 1개(줄 수 기준. 출현 수는 OKR.BEST webapp 301·server 95)
+- [X] T003 [P] 스크래치 도구 준비 — `$S/tools`에서 `npm i opentype.js`를 실행한다. 저장소 `package.json`·lockfile은 건드리지 않는다(헌법 원칙 II, research R2)
 
 ---
 
@@ -36,14 +38,18 @@ description: "O'talk 리브랜딩 1차 구현 과제"
 
 **⚠️ CRITICAL**: T008(사용자 확정) 전에는 `webapp/`·`server/`의 어떤 이미지도 교체하지 않는다(FR-002)
 
-- [ ] T004 아이콘 원본 작성 — research R1 측정값(R=1, 링 안쪽 0.66, 점 0.347, `#0866FF`)으로 `branding/otalk/icon.svg`(투명 배경)와 `branding/otalk/app-icon.svg`(파란 라운드 사각형, 모서리 0.22×변, 흰 링·흰 점)를 만든다. `data-model.md` 1절 `브랜드 원본.검증 규칙`(텍스트 요소 없음, 토큰 색만)을 지킨다
-- [ ] T005 아이콘 대조 — `sharp`로 `icon.svg`·`app-icon.svg`를 667px·152px로 렌더링해 okrbest-mobile의 `assets/base/images/logo.png`·`icon.png`와 나란히 놓은 비교 이미지를 `$S/icon-compare.png`로 만들고 육안 확인한다
-- [ ] T006 글자 윤곽선 추출 — `$S/tools`에서 `opentype.js`로 `webapp/channels/src/fonts/Metropolis-SemiBold.woff`와 `Metropolis-Black.woff`의 `O'talk`(시안 A)·`'talk`(시안 B) 윤곽선 path를 뽑아 `$S/glyphs-*.json`에 저장한다
-- [ ] T007 워드마크 시안 렌더링 — research R11의 시안 A·B × SemiBold·Black 네 벌을 SVG로 조립하고, 각각을 메일 실제 크기(높이 22px, 2배 렌더), 로그인 헤더 크기(높이 30px), 흰 배경·다크 배경(`#1F1F1F` 계열)에서 렌더링한 비교판 `$S/wordmark-proposals.png`를 만든다
-- [ ] T008 **사용자 확정 (FR-002)** — `$S/wordmark-proposals.png`를 사용자에게 보여 시안·굵기를 고르게 한다. 결정과 가로세로 비율 `R`을 이 과제 옆에 적는다. 확정 전에는 다음 과제로 가지 않는다
-- [ ] T009 확정 원본 커밋 — 고른 시안을 `branding/otalk/wordmark.svg`(글자 `#333D9D`)와 `branding/otalk/wordmark-white.svg`(전부 `#FFFFFF`)로 정리한다. `branding/otalk/README.md`에 색 토큰, 글꼴(Metropolis, 굵기), 기준 원본 출처(okrbest-mobile 경로), 재생성 명령을 적는다
-- [ ] T010 생성 스크립트 — `branding/otalk/build.mjs`를 만든다. `webapp/node_modules/sharp`를 `createRequire`로 불러 [contracts/brand-assets.md](contracts/brand-assets.md)의 모든 파생 파일(워드마크 7개, 파비콘 26개)을 기존 경로에 쓴다. `--only=email|web|favicon` 인자로 묶음별 생성을 지원한다. `data-model.md` 1절 `브랜드 원본.검증 규칙`의 재현성(두 번 실행해도 같은 바이트)을 지킨다
-- [ ] T011 생성 스크립트 재현성 확인 — 스크래치 출력 디렉터리로 `build.mjs`를 두 번 돌려 `cmp`로 모든 파일이 같은지 확인하고 출력을 남긴다
+- [X] T004 아이콘 원본 작성 — research R1 측정값(R=1, 링 안쪽 0.66, 점 0.347, `#0866FF`)으로 `branding/otalk/icon.svg`(투명 배경)와 `branding/otalk/app-icon.svg`(파란 라운드 사각형, 모서리 0.22×변, 흰 링·흰 점)를 만든다. `data-model.md` 1절 `브랜드 원본.검증 규칙`(텍스트 요소 없음, 토큰 색만)을 지킨다
+- [X] T005 아이콘 대조 — `sharp`로 `icon.svg`·`app-icon.svg`를 667px·152px로 렌더링해 okrbest-mobile의 `assets/base/images/logo.png`·`icon.png`와 나란히 놓은 비교 이미지를 `$S/icon-compare.png`로 만들고 육안 확인한다
+      - 증거: `$S/icon-compare.png` — 새 SVG와 모바일 원본의 링·점 비율이 일치
+- [X] T006 글자 윤곽선 추출 — `$S/tools`에서 `opentype.js`로 `webapp/channels/src/fonts/Metropolis-SemiBold.woff`와 `Metropolis-Black.woff`의 `O'talk`(시안 A)·`'talk`(시안 B) 윤곽선 path를 뽑아 `$S/glyphs-*.json`에 저장한다
+- [X] T007 워드마크 시안 렌더링 — research R11의 시안 A·B × SemiBold·Black 네 벌을 SVG로 조립하고, 각각을 메일 실제 크기(높이 22px, 2배 렌더), 로그인 헤더 크기(높이 30px), 흰 배경·다크 배경(`#1F1F1F` 계열)에서 렌더링한 비교판 `$S/wordmark-proposals.png`를 만든다
+      - 증거: `$S/wordmark-proposals.png`. 첫 렌더에서 SemiBold의 `talk`가 사라졌다 — 원인은 내 소수점 반올림 정규식이 opentype.js의 압축 좌표(`318.85 0`)를 합친 것. 글자 경로 후처리를 빼고 다시 렌더
+- [X] T008 **사용자 확정 (FR-002)** — `$S/wordmark-proposals.png`를 사용자에게 보여 시안·굵기를 고르게 한다. 결정과 가로세로 비율 `R`을 이 과제 옆에 적는다. 확정 전에는 다음 과제로 가지 않는다
+      - 결정(2026-12-21 사용자): **시안 B · Black**(과녁이 O 자리), 어두운 배경판은 **전부 흰색**. 비율 R = 427.51 / 104.62 ≈ 4.086
+- [X] T009 확정 원본 커밋 — 고른 시안을 `branding/otalk/wordmark.svg`(글자 `#333D9D`)와 `branding/otalk/wordmark-white.svg`(전부 `#FFFFFF`)로 정리한다. `branding/otalk/README.md`에 색 토큰, 글꼴(Metropolis, 굵기), 기준 원본 출처(okrbest-mobile 경로), 재생성 명령을 적는다
+- [X] T010 생성 스크립트 — `branding/otalk/build.mjs`를 만든다. `webapp/node_modules/sharp`를 `createRequire`로 불러 [contracts/brand-assets.md](contracts/brand-assets.md)의 모든 파생 파일(워드마크 7개, 파비콘 26개)을 기존 경로에 쓴다. `--only=email|web|favicon` 인자로 묶음별 생성을 지원한다. `data-model.md` 1절 `브랜드 원본.검증 규칙`의 재현성(두 번 실행해도 같은 바이트)을 지킨다
+- [X] T011 생성 스크립트 재현성 확인 — 스크래치 출력 디렉터리로 `build.mjs`를 두 번 돌려 `cmp`로 모든 파일이 같은지 확인하고 출력을 남긴다
+      - 증거: `--out`으로 두 번 실행해 `diff -r` 차이 없음, 33개 파일
 
 **Checkpoint**: 브랜드 원본 확정 — US1·US2 시작 가능
 

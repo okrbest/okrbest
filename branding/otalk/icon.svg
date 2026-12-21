@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <title>O'talk</title>
+  <path fill="#0866FF" fill-rule="evenodd" d="M60 0a60 60 0 1 0 0 120a60 60 0 1 0 0-120ZM60 20.4a39.6 39.6 0 1 1 0 79.2a39.6 39.6 0 1 1 0-79.2Z"/>
+  <circle fill="#0866FF" cx="60" cy="60" r="20.82"/>
+</svg>
