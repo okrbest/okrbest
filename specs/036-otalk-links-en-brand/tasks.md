@@ -1,0 +1,154 @@
+---
+description: "O'talk 리브랜딩 2차 구현 과제"
+---
+
+# Tasks: O'talk 리브랜딩 2차 — 외부 링크와 영문 제품명
+
+**Input**: `specs/036-otalk-links-en-brand/`의 설계 문서
+
+**Prerequisites**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [contracts/checks.md](contracts/checks.md), [quickstart.md](quickstart.md)
+
+**Tests**: 헌법 원칙 III에 따라 동작이 바뀌는 지점(설정 이관, 검사 스크립트, About 링크)은 테스트를 먼저 쓰고 **구현 전 실패 출력**을 남긴다. 링크 문자열 교체는 확장한 검사와 실접속 검사로 증명한다.
+
+**Organization**: spec.md 사용자 스토리별. Phase 2의 링크 대응표가 US1·US2를 막는다. US3·US4는 Phase 1 뒤 바로 시작할 수 있다.
+
+## Format: `[ID] [P?] [Story] Description`
+
+- **[P]**: 다른 파일을 다루고 미완료 과제에 의존하지 않는다
+- 스크래치 경로 `$S` = `/tmp/claude-1000/s/213535514799/scratchpad/036`(세션이 바뀌면 그 세션의 스크래치)
+
+---
+
+## Phase 1: Setup (공통 준비)
+
+- [ ] T001 품질 게이트 기준선 — 변경 없는 상태에서 `cd webapp && npm ci`(lockfile 일치) 뒤 `npm run check`, `npm run check-types`, `cd channels && npx jest --silent --ci`, `cd server && make check-style`, `go test ./public/model/ ./channels/app/email/ ./channels/web/ -count=1`(Inbucket 켬), `make -C server i18n-verify` + i18n 나머지(node 테스트·용어집·check_rebrand·eslint·`check_icu`)를 돌려 실패 목록을 `$S/baseline-*.txt`로 저장한다(헌법 원칙 I, 035의 `normalize.sh` 방식)
+- [ ] T002 [P] 시작 수치 — 웹앱 코드의 mattermost.com 주소 수(사용자 화면·관리자 화면 구분), okr.best·okrbest.com 주소 실접속 분포, en 영문 `Mattermost` 키 수(webapp·server), ko 번역 안 mattermost.com 링크 수를 `$S/baseline-counts.txt`에 기록한다
+
+---
+
+## Phase 2: Foundational (링크 대응표 — US1·US2를 막는다)
+
+- [ ] T003 링크 해석기 — research R2·R3의 방법을 `specs/036-otalk-links-en-brand/tools/resolve_links.py`로 정리한다. 입력은 저장소에서 다시 모은 대상 주소(코드·번역·템플릿·`config.go`의 mattermost.com 주소와 200이 아닌 okr.best·okrbest.com 주소), `okrbest-docs`의 `origin/master` 페이지 목록과 `origin/feat/ko:source/redirects.py`다. 출력은 `data-model.md` 1절 `링크 대응표`의 `from`·`to`·`class`·`rule`·`status`·`files` 필드를 채운 초안이다
+- [ ] T004 대응표 완성 — 해석기가 못 푼 링크를 research R3의 "대응 실패 처리 규칙"과 "문서가 아닌 링크 분류"로 채워 `specs/036-otalk-links-en-brand/link-map.json`을 만든다. `data-model.md` 1절 `링크 대응표.status` 규칙(바꾼 링크는 200)과 `링크 대응표.rule` 값 목록을 지킨다. 규칙으로 정할 수 없는 링크는 목록으로 모아 사용자에게 한 번에 확인받는다
+- [ ] T005 대응표 실접속 — `link-map.json`의 `to` 전부(유지 `kept` 제외)를 다시 접속해 `status`가 모두 200인지 확인하고 출력을 남긴다
+
+**Checkpoint**: 대응표 확정 — US1·US2 적용 가능
+
+---
+
+## Phase 3: User Story 1 - 일반 사용자가 누르는 링크가 O'talk 쪽으로 간다 (Priority: P1) 🎯 MVP
+
+**Goal**: 로그인·About·도움말 메뉴·오류 화면·앱 다운로드 링크가 okr.best·docs.okrbest.com으로 열리고, 운영 서버는 배포만으로 전환된다
+
+**Independent Test**: quickstart.md 3·4절
+
+### Tests for User Story 1 ⚠️
+
+- [ ] T006 [P] [US1] 설정 이관 테스트 — `server/public/model/config_test.go`에 `TestSupportSettingsLinkDefaults`·`TestNativeAppSettingsLinkDefaults`를 contracts/checks.md 3절 표(값 없음·예전 업스트림 값·관리자 값·빈 문자열) × 8개 설정으로 작성하고 실패 출력을 남긴다. 기대값은 `data-model.md` 3절 `서버 설정 기본값과 이관`의 새 기본값과 상태 전이를 따른다
+- [ ] T007 [P] [US1] About 링크 테스트 — `webapp/channels/src/components/about_build_modal/about_build_modal.test.tsx`의 이용약관·개인정보·커뮤니티 링크 단언을 확정 표 주소(`okr.best/terms-of-service`, `okr.best/privacy-policy`, `okr.best/faq`)로 바꾸고 실패 출력을 남긴다
+
+### Implementation for User Story 1
+
+- [ ] T008 [US1] 설정 기본값과 이관 — `server/public/model/config.go`의 8개 기본값 상수를 바꾸고, `SupportSettings.SetDefaults()`·`NativeAppSettings.SetDefaults()`에 예전 업스트림 기본값과 정확히 같은 값만 새 값으로 바꾸는 조건을 더한다(`// okrbest:` 마커). 예전 값은 이름 있는 상수로 둔다. T006 통과를 확인한다
+- [ ] T009 [US1] 사용자 화면 링크 상수 — `webapp/channels/src/utils/constants.tsx`의 `AboutLinks`와 사용자 화면이 쓰는 링크(About 커뮤니티, 도움말 메뉴 교육 자료 `academy.okr.best`, 앱 다운로드·데스크톱 다운로드 등)를 `link-map.json`의 `user-link` 항목대로 바꾼다. T007 통과를 확인한다
+- [ ] T010 [US1] 사용자 화면 하드코딩 링크 — `link-map.json`에서 `class`가 `user-link`인 나머지 항목(오류 페이지 `error_page/error_message.tsx`, 개인 토큰 `user_access_token_section.tsx`, 통합 확인 `confirm_integration.tsx`, 상업 지원 `commercial_support_modal.tsx` 등)을 적용하고 관련 Jest 테스트를 돌린다. 옛 주소를 기대하던 테스트는 바뀐 주소로 고친다
+- [ ] T011 [US1] 서버 메일 링크 — `server/channels/app/email/email.go`의 앱 다운로드 대체값(`https://mattermost.com/pl/download-apps`)을 새 설정 기본값 상수로 바꾼다. 영업 문의·마켓플레이스 링크는 `link-map.json`의 `kept`로 둔다. `go test ./channels/app/email/` 통과를 확인한다
+- [ ] T012 [US1] 운영 전환 절차 — `specs/036-otalk-links-en-brand/ops-switch.md`에 (1) 새 이미지 배포만으로 이관되는 원리와 확인 명령(`mmctl config get`, `/api/v4/config/client`), (2) 배포 환경 변수 `MM_SUPPORTSETTINGS_*`·`MM_NATIVEAPPSETTINGS_*`로 링크를 덮어쓰는 서버의 확인·수정 단계, (3) 시스템 콘솔에서 확인할 화면, (4) 되돌리는 방법을 적는다
+
+**Checkpoint**: 사용자 화면 링크 정리 완료
+
+---
+
+## Phase 4: User Story 2 - 관리자가 보는 문서 링크가 O'talk 문서로 간다 (Priority: P2)
+
+**Goal**: 시스템 콘솔 문서 링크가 docs.okrbest.com으로 열린다
+
+**Independent Test**: `link-map.json`의 `admin-doc`·`permalink` 항목 실접속 + 시스템 콘솔 표본 5곳 확인
+
+### Implementation for User Story 2
+
+- [ ] T013 [US2] 문서 링크 상수 — `webapp/channels/src/utils/constants.tsx`의 `DocLinks`·`LicenseLinks`·`HostedCustomerLinks` 등 나머지 상수를 `link-map.json`의 `admin-doc`·`permalink`·`kept` 항목대로 적용한다. Mattermost 라이선스 계약·서비스 링크는 원래 mattermost.com 주소로 되돌린다(`rule: revert-upstream`)
+- [ ] T014 [P] [US2] 시스템 콘솔 하드코딩 링크 — `components/admin_console/admin_definition.tsx`, `admin_navbar_dropdown.tsx`, `system_roles/…`, `start_trial_form_modal/air_gapped_modal.tsx` 등의 링크를 `link-map.json`대로 적용한다. 푸시 설정(`push_settings.tsx`) 링크는 `kept`
+- [ ] T015 [US2] 관련 Jest 실행 — 바뀐 컴포넌트의 테스트와 스냅샷을 돌려, 옛 주소를 기대하던 단언만 바뀐 주소로 고친다. 고친 파일 목록을 남긴다
+
+**Checkpoint**: 관리자 문서 링크 정리 완료
+
+---
+
+## Phase 5: User Story 3 - 영어로 쓰는 사용자도 제품명을 O'talk으로 본다 (Priority: P2)
+
+**Goal**: 영문 제품명 O'talk, 한국어 번역 안의 문서 링크 정리
+
+**Independent Test**: 확장한 `check_rebrand.mjs`의 영문·링크 검사 통과, 영어 환경 화면 표본
+
+### Implementation for User Story 3
+
+- [ ] T016 [US3] 영문 판정표 — research R5 방법으로 `specs/036-otalk-links-en-brand/en-decisions.json`을 만든다. `data-model.md` 4절 `영문 문구 판정 기록.decision` 값을 쓰고, 직접 판단 24키는 `영문 문구 판정 기록.reason`을 채운다. 직접 판단 결과를 사용자에게 보고한다
+- [ ] T017 [US3] 서버 영문 — `server/i18n/en.json`의 `rebrand`·`manual-rebrand` 키를 바꾼다. 같은 문장의 라이선스 상품·회사명은 같은 키의 ko 처리와 맞춘다
+- [ ] T018 [US3] 웹앱 영문과 코드 기본 문구 — `webapp/channels/src/i18n/en.json`의 해당 키와 그 키를 정의하는 코드의 `defaultMessage` 리터럴을 같은 값으로 바꾼다(035 T055 방식, 어포스트로피 따옴표 처리). `npm run i18n-extract` 뒤 `i18n-extract:check` 종료 코드 0을 확인한다
+- [ ] T019 [P] [US3] ko 번역 안 링크 — `server/i18n/ko.json`(17), `webapp/channels/src/i18n/ko.json`(3)의 mattermost.com 링크를 `link-map.json`의 `i18n-link` 항목대로 바꾼다. 같은 키의 en도 같은 주소로 맞춘다(웹앱은 코드 기본 문구까지)
+- [ ] T020 [US3] 예외 목록 — `i18n/rebrand-exceptions.json`에 `webapp_en`·`server_en`(유지 17키 + `manual-keep`)과 `links`(유지 주소 패턴)를 더한다. `data-model.md` 2절 `예외 목록 확장`의 절·이유 값 규칙을 지킨다
+
+**Checkpoint**: 영문 제품명과 번역 안 링크 정리 완료
+
+---
+
+## Phase 6: User Story 4 - 링크·영문 제품명 회귀를 자동으로 잡는다 (Priority: P3)
+
+### Tests for User Story 4 ⚠️
+
+- [ ] T021 [P] [US4] `check_rebrand` 테스트 — `i18n/scripts/check_rebrand.test.mjs`에 contracts/checks.md 1절 테스트 7경우를 더하고 실패 출력을 남긴다
+- [ ] T022 [P] [US4] `check_links` 테스트 — `i18n/scripts/check_links.test.mjs`를 contracts/checks.md 2절 테스트대로(주입한 조회 함수) 작성하고 실패 출력을 남긴다
+
+### Implementation for User Story 4
+
+- [ ] T023 [US4] `i18n/scripts/check_rebrand.mjs` 확장 — contracts/checks.md 1절 대상·예외·추가 실패 조건을 구현한다. `data-model.md` 2절 `예외 목록 확장.links` 패턴 규칙(`*`는 하위 도메인 한 단계)을 따른다. T021 통과와 실제 저장소 통과를 확인한다
+- [ ] T024 [US4] `i18n/scripts/check_links.mjs` 신규 — contracts/checks.md 2절대로 구현한다. T022 통과 뒤 실제 실행 출력을 남긴다(종료 코드 0)
+- [ ] T025 [P] [US4] 문서 — `spec-docs/upstream/upstream-adapted-divergences.md`에 이번 링크·영문·설정 이관 분기와 재적용 방법(해석기·`check_links`·`check_rebrand`)을, `REBRAND.md` "현재 상태"에 2차 결과와 남은 일을 적는다. `.claude|.cursor|.agents/skills/speckit-sync/SKILL.md`의 sync 마감 확인에 `check_links.mjs`를 더한다
+
+---
+
+## Phase 7: Polish & Cross-Cutting Concerns
+
+- [ ] T026 `web-design-guidelines` 검토 — 바뀐 링크가 있는 화면 컴포넌트(About, 도움말 메뉴, 오류 페이지, 로그인 하단)의 링크 이름·새 창 표시를 검토하고 결과·미검증 항목을 적는다
+
+### 완료 검증 (고정 — 지우지 않는다)
+
+증거를 남기는 과제다. 셋 다 없으면 게이트를 통과해도 결함이 남는다
+(근거: WORKFLOW_PORTING_GUIDE.md 4-3·4-4절).
+
+- [ ] T027 품질 게이트 — 접촉 패키지 게이트를 돌리고, 실패 목록이 구현 전 기준선과
+      같은지 **diff로 보인다**. 개수 비교로 대신하지 않는다
+- [ ] T028 종단 검증 — 빌드·배포 후 quickstart.md 시나리오를 **실제 환경에서** 훑고
+      절별 통과·실패를 기록한다. 환경이 없어 못 돌리면 `미실행`으로 적는다
+- [ ] T029 SC 검증 — spec.md의 SC-### 각각을 **실측값**으로 확인한다 (추정 금지)
+
+---
+
+## Dependencies & Execution Order
+
+- **Phase 1** → **Phase 2**(대응표) → **US1**·**US2**
+- **US3**: Phase 1 뒤 언제든. 단 T019(번역 안 링크)는 Phase 2 대응표가 필요하다
+- **US4**: T021·T022는 언제든. T023의 실제 저장소 통과는 US1~US3 완료 뒤
+- `constants.tsx`를 고치는 T009·T013, `en.json`·`ko.json`을 고치는 T018·T019는 동시에 하지 않는다
+- **Polish**: 모든 스토리 뒤
+
+### Parallel Opportunities
+
+- Phase 1: T002
+- US1 테스트 T006·T007
+- US2 T014(T013과 다른 파일)
+- US3 T019(T017·T018과 파일 겹침 주의 — ko만 다룰 때)
+- US4 T021·T022·T025
+
+## Implementation Strategy
+
+1. **MVP**: Phase 1·2 → US1(설정 이관 포함). 배포만으로 운영 서버의 이용약관·개인정보·도움말 링크가 바뀐다
+2. US2 관리자 문서 → US3 영문 → US4 재발 방지
+3. 운영 배포(`ops-switch.md`)는 사용자 승인 뒤
+
+## Notes
+
+- 커밋은 과제 묶음 단위(`feat(036):`, `fix(036):`, `docs(036):`)
+- 업스트림 코드를 고친 곳에는 `// okrbest:` 마커(JSON·이미지 제외)
+- 외부 사이트(okr.best, docs.okrbest.com) 내용은 바꾸지 않는다. 페이지가 없으면 규칙대로 다른 페이지로 보낸다
