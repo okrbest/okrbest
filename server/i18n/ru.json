@@ -10650,7 +10650,7 @@
   },
   {
     "id": "api.templates.email_footer_v2",
-    "translation": "© {{ .CurrentYear }} OKR.BEST"
+    "translation": "© {{ .CurrentYear }} OKR Best Inc."
   },
   {
     "id": "api.templates.license_need_help.info",
