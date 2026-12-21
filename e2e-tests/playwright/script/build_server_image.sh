@@ -5,9 +5,9 @@
 # okrbest 서버 이미지를 로컬에서 만든다. testcontainers 모드가 SERVER_IMAGE로 받는 그 이미지다.
 #
 # 왜 스크립트인가 — 절차에 함정이 넷 있어 손으로 반복하면 틀린다.
-#   1. server/build/Dockerfile(39-48행, okrbest 자체 수정)이 빌드 컨텍스트의
-#      dist/server/{mattermost,mmctl}·dist/client/*를 요구하는데 저장소가 그 디렉터리를
-#      만들어 주지 않는다.
+#   1. server/build/Dockerfile(okrbest 자체 수정)이 빌드 컨텍스트의
+#      dist/server/{mattermost,mmctl}·dist/client·dist/i18n·dist/templates를 요구하는데
+#      저장소가 그 디렉터리를 만들어 주지 않는다.
 #   2. MM_PACKAGE의 curl은 빌드 컨테이너 안에서 돈다 → file:// 로는 호스트 파일이 안 보인다.
 #   3. macOS BSD tar가 AppleDouble(._*)과 LIBARCHIVE.xattr 헤더를 넣고, Makefile이 멤버로
 #      ../mattermost를 넘겨서 컨테이너의 GNU tar가 거부한다(exit 2).
@@ -89,6 +89,9 @@ mkdir -p "$SERVER_DIR/build/dist/server" "$SERVER_DIR/build/dist/client"
 cp "$SERVER_DIR/bin/linux_$ARCH/mattermost" "$SERVER_DIR/bin/linux_$ARCH/mmctl" "$SERVER_DIR/build/dist/server/"
 cp -R "$REPO_ROOT/webapp/channels/dist/." "$SERVER_DIR/build/dist/client/"
 [ -f "$SERVER_DIR/build/dist/client/root.html" ] || { echo "웹앱 번들에 root.html이 없다" >&2; exit 1; }
+# Dockerfile은 패키지의 i18n·templates를 지우고 이 두 폴더로 다시 채운다. package-prep 산출물을 쓴다.
+cp -R "$SERVER_DIR/dist/mattermost/i18n" "$SERVER_DIR/build/dist/i18n"
+cp -R "$SERVER_DIR/dist/mattermost/templates" "$SERVER_DIR/build/dist/templates"
 
 # (4) tarball을 HTTP로 서빙한다 (함정 2)
 echo "==> [4/5] tarball HTTP 서빙"
