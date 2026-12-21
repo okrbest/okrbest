@@ -7175,6 +7175,8 @@ adapt 커밋은 아니지만, 업스트림 파일을 영구히 다르게 두므�
 | `about.copyright`(en·ko·코드 기본 문구), `api.templates.email_footer_v2`(22개 언어) | Mattermost, Inc. | OKR Best Inc. | 번역 일괄 갱신 커밋에서 키 단위로 지킨다 |
 | webapp·server `ko.json`의 제품명 | Mattermost·매터모스트(우리 기존 값은 OKR.BEST) | O'talk(받침 조사 은·이·을·과·으로) | **sync 뒤 `node i18n/scripts/check_rebrand.mjs`를 돌린다.** 위반은 O'talk으로 고치고, 남길 이유가 있으면 `i18n/rebrand-exceptions.json`에 이유와 함께 올린다 |
 | `i18n/glossary/ko.json`·`i18n/scripts/check_glossary.mjs` `REBRANDED_TARGETS` | Mattermost 그대로 | O'talk | 번역 파이프라인이 새 ko 번역에 O'talk을 쓴다 |
+| 메일 템플릿 로고 `src`, `root.html` 기본 파비콘 `href` | 고정 경로 | 끝에 `?v=otalk`(캐시 우회) | upstream이 이 줄을 바꾸면 버전 표시를 다시 붙인다. 파비콘은 `TestRootHTMLFaviconsAreVersioned`가 잡는다 |
+| `invite_body.mjml` "Learn more" `href`, `unsupported_browser.html` 문서 링크, `cloud_welcome_email.html` 지원 주소 | mattermost.com | `https://okr.best/`, `docs.okrbest.com`, `help@okr.best` | `check_rebrand.mjs`가 템플릿의 `mattermost.com`을 잡는다 |
 
 **검증(2026-12-21).** `TestOtalk*`(메일 3), `TestTeamSettingsDefaultSiteNameIsOtalk`, `TestRootHTMLTitleMatchesDefaultSiteName`,
 `header.test.tsx`(6), `check_rebrand.test.mjs`(7), `check_glossary.test.mjs`(4)를 실패 확인 뒤 통과시켰다.
