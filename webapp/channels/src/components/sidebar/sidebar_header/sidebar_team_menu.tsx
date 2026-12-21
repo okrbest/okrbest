@@ -444,7 +444,7 @@ function AdminToolsSection({currentTeam}: {currentTeam: Team}) {
     const dispatch = useDispatch();
     const config = useSelector(getConfig);
 
-    const siteName = config.SiteName || 'Mattermost';
+    const siteName = config.SiteName || "O'talk";
     const enableCommands = config.EnableCommands === 'true';
     const enableIncomingWebhooks = config.EnableIncomingWebhooks === 'true';
     const enableOAuthServiceProvider = config.EnableOAuthServiceProvider === 'true';

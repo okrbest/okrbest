@@ -145,7 +145,7 @@ const (
 	ServiceSettingsDefaultMaxEmailInvitationsPerUserPerHour    = 20
 	ServiceSettingsMaxEmailInvitationsPerUserPerHourUpperLimit = 1000
 
-	TeamSettingsDefaultSiteName              = "Mattermost"
+	TeamSettingsDefaultSiteName              = "O'talk" // okrbest: O'talk brand (specs/035-otalk-rebrand-assets)
 	TeamSettingsDefaultMaxUsersPerTeam       = 0
 	TeamSettingsDefaultMaxChannelsPerTeam    = 0
 	TeamSettingsDefaultCustomBrandText       = ""

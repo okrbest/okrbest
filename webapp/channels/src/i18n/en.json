@@ -8,7 +8,7 @@
     "description": "Edition name displayed in the About Mattermost dialog for Mattermost Cloud instances."
   },
   "about.copyright": {
-    "defaultMessage": "Copyright 2015 - {currentYear} OKR.BEST, Inc. All rights reserved",
+    "defaultMessage": "Copyright {currentYear} OKR Best Inc. All rights reserved",
     "description": "Copyright line in the About Mattermost dialog; {currentYear} is the current year."
   },
   "about.database": {

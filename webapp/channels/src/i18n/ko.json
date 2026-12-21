@@ -9,7 +9,7 @@
   "TWO_THOUSAND_FIVE_HUNDRED_AND_UP": "2501-5000",
   "about.buildnumber": "빌드 번호:",
   "about.cloudEdition": "클라우드",
-  "about.copyright": "저작권 2015 - {currentYear} OKR.BEST, Inc. 모든 권리 보유",
+  "about.copyright": "저작권 {currentYear} OKR Best Inc. 모든 권리 보유",
   "about.database": "데이터베이스:",
   "about.date": "빌드 날짜:",
   "about.dbversion": "데이터베이스 스키마 버전:",
