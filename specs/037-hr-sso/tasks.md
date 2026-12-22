@@ -4,7 +4,7 @@ description: "메신저 → 인사 자동 로그인 (okrbest 쪽) 과제 목록"
 
 # Tasks: 메신저 → 인사 자동 로그인 (okrbest 쪽)
 
-**Input**: `specs/035-hr-sso/` 의 plan.md · spec.md · research.md · data-model.md · contracts/hr-api.md
+**Input**: `specs/037-hr-sso/` 의 plan.md · spec.md · research.md · data-model.md · contracts/hr-api.md
 
 **Tests**: 원칙 III 과 오케스트레이터 지시에 따라 모든 단위가 실패 시험을 먼저 쓴다. 실패 출력은 `evidence/` 에 남긴다.
 
@@ -17,8 +17,8 @@ description: "메신저 → 인사 자동 로그인 (okrbest 쪽) 과제 목록"
 
 ## Phase 1: Setup — 기준선
 
-- [X] T001 서버 기준선 저장: `cd server && make check-style` 와 대상 패키지 시험(`./public/model/ ./config/ ./channels/api4/ -run 'TestConfig|TestGetClientConfig|TestHR'`) 출력을 `specs/035-hr-sso/evidence/baseline-server.txt` 에
-- [X] T002 [P] 웹앱 기준선 저장: `cd webapp && npm run check` · `npm run check-types` 출력을 `specs/035-hr-sso/evidence/baseline-webapp.txt` 에
+- [X] T001 서버 기준선 저장: `cd server && make check-style` 와 대상 패키지 시험(`./public/model/ ./config/ ./channels/api4/ -run 'TestConfig|TestGetClientConfig|TestHR'`) 출력을 `specs/037-hr-sso/evidence/baseline-server.txt` 에
+- [X] T002 [P] 웹앱 기준선 저장: `cd webapp && npm run check` · `npm run check-types` 출력을 `specs/037-hr-sso/evidence/baseline-webapp.txt` 에
 
 ---
 

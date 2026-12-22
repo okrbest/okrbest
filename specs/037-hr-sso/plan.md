@@ -2,7 +2,7 @@
 
 **Branch**: `feature/hr-sso` | **Date**: 2026-12-21 | **Spec**: [spec.md](spec.md)
 
-**Input**: `specs/035-hr-sso/spec.md`, 구현 계획 `MESSENGER-SSO-PLAN.md`(newhr 저장소 `docs/00-context/`, 읽기 전용) 4절 O1~O8
+**Input**: `specs/037-hr-sso/spec.md`, 구현 계획 `MESSENGER-SSO-PLAN.md`(newhr 저장소 `docs/00-context/`, 읽기 전용) 4절 O1~O8
 
 ## Summary
 
@@ -53,7 +53,7 @@
 ### Documentation (this feature)
 
 ```text
-specs/035-hr-sso/
+specs/037-hr-sso/
 ├── plan.md
 ├── research.md
 ├── data-model.md
