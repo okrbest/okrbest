@@ -7342,3 +7342,49 @@ upstream 그대로 받았다. 코드 차이는 없다.
 **검증(2026-12-22).** 그대로 적용하면 `channels/app` 빌드가 위 심볼 미정의로 실패하는 것을 확인했다. 분기와 테스트를 손본 뒤
 `go build ./...`, `go vet ./channels/app/ ./public/plugin/...` 통과, app `TestPluginAPIHasPermissionToChannelAction`·
 `TestPluginAPIHasPermissionToFileAction`·Session 테스트, public plugin `TestHasPermissionToChannelActionRPC` 통과.
+
+## 2026-12-07 주간 번역 실행 — 선례 조건으로 키 단위 반영, ko는 우리 번역을 지켰다
+
+**upstream**: [`b675b9c2`](https://github.com/mattermost/mattermost/commit/b675b9c2ec3e0ccf1ade04b7e1f1fa67cb3b8d6a)
+(Translations (2026-12-07): weekly run for master, #40695) — 86파일 +13776/-14049, 2026-12-22 sync 반영(사용자 결정 adapt)
+
+위 "10월 이후 문구 일괄 번역"(`c1bc93ad`) 절과 같은 조건으로 받았다. 카탈로그 41개(server 21·webapp 20, en 제외 — webapp ko는 변경 0)를
+3-way로 풀지 않고 포크 파일에서 출발해 키 단위로 반영했다.
+
+- **추가**: upstream 새 키 중 우리 en에 있고, 우리 로캘에 없고, en 원문이 같은 것. server는 upstream 순서에서 앞 키 뒤에 넣고, webapp은 키 정렬을 유지했다.
+- **수정**: 우리 값 = upstream 옛 값이고 en 원문이 같은 것.
+- **삭제**: upstream이 지운 키 중 우리 en에 없는 것.
+
+server 수정 141건은 대부분 `76bbbec2`가 en 설정 이름에 씌운 백틱을 번역문에도 맞춘 것이다.
+
+**반영 수.**
+
+| 범위 | 추가 | 수정 | 삭제 | 받지 않음 |
+|---|---|---|---|---|
+| server 로캘 20개(ko 제외) | 각 20 | 각 141 | 각 9~65(nl 49·pl 57·zh-CN 65, 나머지 9~17) | 우리 en에 없는 키 추가 35·수정 2(제외 계보), en 원문 다름 추가 4·수정 30, 삭제했지만 우리 en에 남은 `app.channel.save_member.app_error` 1 |
+| server ko | 9 | 50 | 5 | **우리 값 유지 91**, 이미 있는 키 11, 그 밖은 위와 같음 |
+| webapp 로캘 20개(ko 제외) | 각 4(`admin.plugin.disabled_by_feature_flag`·`apps_form.header.scrollHint`·`.scrollableTable`·`copy.failed.message`) | en-AU·es·it·vi만 1(`advanced_create_post.outOfOfficeWarning`) | 0 | 우리 en에 없는 키 추가 44·수정 4~5, 삭제했지만 우리 en에 남은 키 9(`accessibility.button.attachment`·`.formatting`·`file_upload.menuAriaLabel`·`generic_icons.format_letter_case`·`yourcomputer` 등 — upstream이 spec 전환한 f8fa9df9(작성창 + 메뉴)·제외한 da6f83e3(compass-ui SectionNotice)과 bd8154dc(포크가 en 키를 남겼다)에서 지운 키) |
+| webapp ko | 0 | 0 | 0 | 추가 4건은 우리 번역이 이미 있다 |
+
+**ko 처리.**
+
+| 처리 | 키 |
+|---|---|
+| 추가(9) | `health.rule.cluster_no_name.{message,remediation,title}`, `health.rule.cluster_not_licensed.{message,title}`, `health.rule.es_cjk_plugins_missing.{message,message.unavailable,title}`, `model.channel_bookmark.is_valid.display_name.too_long.app_error`. Mattermost 표기 없음 |
+| 삭제(5) | `api.channel.bookmark.board.readonly.app_error`, `model.channel_bookmark.is_valid.board.{file_id,image_url,link_url,target_id}.app_error` — bd8154dc 반영으로 en에서 사라진 orphaned 키 5개라 i18n 후속 목록에서 빠진다 |
+| 수정 받음(50, 우리 = 옛 값) | 대부분 백틱 추가. `health.rule.push_test_proxy.{message,remediation,message.hosted}`의 "Mattermost"는 Mattermost사 테스트 푸시 서비스·Mattermost Push Proxy 소프트웨어를 가리켜 선례대로 그대로 뒀다 |
+| 우리 값 유지(91, 우리 ≠ 옛 값) | 포크가 직접 번역한 Site Health 문구(`health.rule.cluster_*`·`audit_log_off.remediation` 등)와 `api.admin.test_email.reenter_password` 등. upstream 백틱·문구 갱신을 받지 않았으므로 i18n 후속 "changed"로 남는다 |
+
+용어집 `en.json`의 새 용어 3개("app node"·"Entry Edition"·"message options")와 포크에 있는 로캘 21개의 대상어는 `git apply --3way`로 그대로 받았다(ko: 앱 노드·Entry Edition·메시지 옵션).
+
+**버린 것.**
+
+| 위치 | upstream | okrbest | 되살릴 조건 |
+|---|---|---|---|
+| `server/i18n`·`webapp/channels/src/i18n`·`i18n/glossary`의 `{cs,da,fi,hr,lt,nb-NO,pt}.json` 21파일 | 번역·용어 갱신 | 버렸다. 포크가 지운 로캘이다(modify/delete) | 해당 없음 |
+| `i18n/baseline.json` | 로캘별 기준 커밋 이동 | 포크 값 유지 | 포크에서 translation run을 돌릴 때 포크 커밋으로 다시 잡는다(`c1bc93ad` 절과 같은 이유 — 옮기면 `check_changes`가 이 PR을 translation run으로 판정해 실패) |
+| 위 "받지 않음" 열의 키 | 추가·수정·삭제 | 반영하지 않음 | 해당 계보를 받거나, en 원문이 upstream과 같아질 때 다음 번역 실행에서 들어온다 |
+
+**검증(2026-12-22).** 반영 로그(ADD/MOD/REM) 밖의 키 변경 0건, ADD·MOD 값은 upstream 새 값과 일치(41파일 전수 비교).
+`check_glossary` 146 terms·21 locales 통과, `node --test i18n/scripts/*.test.mjs` 69/69, webapp `i18n-check-empty` exit 0, server `make i18n-check` 통과,
+`check_changes --upstream origin/master` 0 error·84 warning(upstream 번역에 남은 영어 단어 경고 — vacuum·autovacuum·goroutine 등), `public/shared/i18n`·app `TestHealth*` 통과.
