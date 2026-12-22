@@ -7467,3 +7467,26 @@ app `TestHealth*` 통과, `node i18n/scripts/check_rebrand.mjs` OK.
 `check_rebrand.test.mjs` 17/17, `go build ./...`, `go vet`(healthcheck·mmctl), healthcheck 18개 패키지 테스트, public model Config 테스트,
 app `TestHealth*`, api4 헬스 테스트 통과. mmctl 단위 테스트 `TestHealthCheckPacket`의 3건은 기대 문구가 "Mattermost"라 실패하는데 HEAD에서도
 같은 목록으로 실패한다(리브랜딩 후속 — `spec-docs/rebrand-followups.md`).
+
+## 코드 테마 되돌아감 수정 — import 문맥 충돌만 풀었다
+
+**upstream**: [`1e4efec3`](https://github.com/mattermost/mattermost/commit/1e4efec3f7ddde43889b45a37850c5b39263d813)
+(Fix code theme reverting to GitHub after reload in Firefox, #40592) — 2파일 +147/-4, 2026-12-22 sync 반영(사용자 결정 adapt)
+
+`updateCodeTheme`의 수정 본문(진행 중 요청을 `pendingCodeThemeRequest`로 기억해 뒤처진 응답 무시, `link.getAttribute('href')` 비교,
+`onerror`에서 코드 블록 다시 표시, 적용된 테마로 되돌아갈 때 정리)과 새 테스트 6건은 upstream 그대로 받았다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 되돌릴 조건 |
+|---|---|---|---|
+| `webapp/channels/src/utils/utils.test.tsx` 상단 | `Constants`·`FileTypes`·`applyTheme` 등 import만 있다 | 포크의 `Utils.localizeMessage` 테스트 3건과 `selectors/i18n` import를 그대로 두고 `Constants` import만 더했다 | 해당 없음(포크 테스트) |
+
+**버린 것.**
+
+| 버린 것 | upstream 동작 | 버린 이유 | 다시 받을 조건 |
+|---|---|---|---|
+| `utils.tsx` 충돌 hunk의 `import type {MessageDescriptor} from 'react-intl';` | 이 커밋의 변경이 아니라 `LinkHTMLAttributes` import 삭제의 문맥으로 따라왔다 | 포크 `utils.tsx`는 `MessageDescriptor`를 쓰지 않는다. 넣으면 미사용 import로 eslint가 실패한다. `LinkHTMLAttributes` import 삭제는 받았다 | 포크가 `MessageDescriptor`를 쓰는 upstream 변경을 받을 때 |
+
+**검증(2026-12-22).** 새 테스트 6건(`Utils.applyTheme code theme`)이 HEAD 구현에서 실패하고 수정 뒤 통과하는 것을 확인했다.
+jest `utils.test.tsx` 34/34, 두 파일 eslint 오류 0, `tsc -b`에서 두 파일 오류 없음.
