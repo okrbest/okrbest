@@ -7236,3 +7236,37 @@ adapt 커밋은 아니지만, 업스트림 파일을 영구히 다르게 두므�
 (`TestNotifyReviewersOfReportGeneration` 포함) 통과, api4 content flagging·report 테스트 통과, `TestSessionStoreErrorClassification`·
 `TestPostAcknowledgementStoreErrorClassification` 통과. webapp data spillage 보고서·제거 확인 모달 jest 2스위트 33건, `platform/client` client4
 32건 통과, 변경 파일 eslint 오류 0. app 패키지 전체를 한 번에 돌린 실행은 go test 기본 10분 제한에 걸려 중단됐다.
+
+## 자동완성 서버 요청 지연 — 채널 멘션 매칭은 포크 필터를 쓴다
+
+**upstream**: [`a99f2d50`](https://github.com/mattermost/mattermost/commit/a99f2d503bffb257c23ed677e2fd9fb084514dda)
+([MM-60565] Reduce autocomplete requests sent while typing, #40643) — 34파일 +1363/-200, 2026-12-22 sync 반영(사용자 결정 adapt)
+
+검색 대기 상수 통일·상향(`Constants.SEARCH_TIMEOUT_MILLISECONDS` 100→300ms, redux `General` 사본·browse_channels 로컬 사본 삭제),
+SuggestionBox가 키마다 provider를 부르고 provider가 `Provider.debounceServerRequest`로 서버 요청만 미루는 구조, 대기·지난 요청 취소,
+새 검색을 기다리는 동안 직전 서버 결과 유지(채널 전환기·`~` 멘션·검색창 `from:`/`in:`), 새 검색창 hooks의 취소, provider별 테스트,
+Cypress·Playwright E2E 스펙은 upstream 그대로 받았다. 포크 메시지 작성창(Lexical)의 멘션 플러그인은 SuggestionBox·provider를 쓰지 않고
+자체 200ms 타이머를 써서 이 커밋의 영향을 받지 않는다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 되돌릴 조건 |
+|---|---|---|---|
+| `suggestion/channel_mention_provider.tsx` 직전 서버 결과(`lastMoreChannels`) 필터 | `channelMatchesWords(channel, words)` — 입력 단어마다 채널 이름 단어의 접두어인지 본다 | `channelMatchesMentionPrefix(channel, prefix)` — 내 채널 목록과 같은 포크 필터(`utils/channel_mention_filter`, a1267c5784 #205)를 쓴다. 그대로 받으면 포크에 없는 `words` 변수 때문에 `ReferenceError`가 난다 | 포크가 채널 멘션 필터를 upstream 단어 매칭으로 되돌릴 때 |
+| `channel_mention_provider.tsx` `channelMatchesWords` 함수 | 이 커밋이 추가한다 | 넣지 않았다(사용처 없음) | 같음 |
+| `channel_mention_provider.test.tsx` import | `React`·`renderWithContext`·`ChannelMentionSuggestion` 포함 | 셋을 뺐다. 그것을 쓰는 렌더링 테스트가 포크 테스트 파일에 없다 | 해당 없음 |
+
+**버린 것.**
+
+| 버린 것 | upstream 동작 | 버린 이유 | 다시 받을 조건 |
+|---|---|---|---|
+| `advanced_text_editor/wysiwyg_editor/wysiwyg_suggestion_list.tsx`·`.test.tsx` | TipTap 제안 목록이 교체된 provider의 대기 요청을 취소하고, 언마운트 때 정리한다 | 제외한 TipTap 작성기 계보(0fa2713b)라 파일이 포크에 없다 | TipTap 작성기를 들일 때 |
+| `platform/shared/src/types/global/editor.ts`의 `cancelServerRequest?()` | 플러그인 공개 provider 타입에 선택 메서드를 더한다 | 379959ba adapt에서 뺀 플러그인 공개 에디터 타입이라 파일이 없다(b9cea257 제외 계보) | 플러그인 에디터 공개 API를 들일 때 |
+| `plugins/published_editor.test.tsx` 1줄 | 위 타입 변경에 맞춘 테스트 | 같음 | 같음 |
+| `advanced_text_editor.test.tsx` "staged post attributes" describe의 `beforeAll`/`afterAll`(`Range.prototype.getClientRects` 목) 9줄 | slash command 목록 위치 계산용 jsdom 목 | 해당 describe가 포크에 없다(게시물 속성 계보 제외) | 게시물 속성 계보를 받을 때 |
+| `browse_channels.tsx` 충돌 hunk의 `kindMessages`(board 문구) | 충돌 문맥으로 따라온다 | 이 커밋의 변경이 아니고, board 종류는 포크에 없다 | board 계보를 받을 때 |
+
+**검증(2026-12-22).** 충돌 해결 직후 upstream 새 테스트 `should keep showing the other channels the last search found while the next search waits`가
+`ReferenceError: words is not defined`로 실패하는 것을 확인하고 필터를 바꿨다. suggestion·new_search·browse_channels jest 24스위트 중 23 통과
+(394/395) — 남은 `AtMentionProvider › should suggest for "@h"`는 HEAD에서도 실패한다. at_mention·advanced_text_editor 실패 16건은 HEAD 실패 목록과
+diff해 동일했다. 변경 파일 eslint 오류 0, webapp `tsc -b` 오류 7건(기준선과 같은 파일).
