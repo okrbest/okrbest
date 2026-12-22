@@ -7313,3 +7313,32 @@ upstream 그대로 받았다. 코드 차이는 없다.
 
 **검증(2026-12-22).** `go build ./...`, `go vet`(api4·app·store) 통과. api4 `TestChannelGroupConstrainedMember`(신규)·`TestPatchChannel`·
 `TestUpdateChannel`·`TestGetGroupsByChannel`, app Group 테스트, sqlstore `TestGroupStore` 통과. Playwright 스펙은 실행하지 않았다(브라우저 스펙 기준선 red).
+
+## 플러그인 API HasPermissionToChannelAction — 채널 접근 액션 분기를 뺐다
+
+**upstream**: [`0694f66c`](https://github.com/mattermost/mattermost/commit/0694f66c1f80ede1ea70e8355a8bd8a013557f34)
+(Add HasPermissionToChannelAction to server plugin API, #40618) — 9파일 +803/-33, 2026-12-22 sync 반영(사용자 결정 adapt, private-module 태그)
+
+새 플러그인 API `HasPermissionToChannelAction(sessionID, channelID, action)`의 인터페이스·RPC 생성 코드·timer 레이어·plugintest mock,
+`HasPermissionToFileAction`과 공유하는 `resolveValidSession`(형식·만료·빈 토큰·유휴 시간 초과·비활성 사용자 거부), soft delete 파일 거부,
+`App.isSessionIdleTimedOut` 추출(GetSession 동작 동일), docs 문서는 upstream 그대로 받았다. 포크에는 ABAC 판정 엔진이 없어
+(`ch.AccessControl` nil) 올바른 세션·채널·액션이면 true를 돌려준다 — 기존 `HasPermissionToFileAction`과 같은 동작이다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 되돌릴 조건 |
+|---|---|---|---|
+| `app/plugin_api.go` `hasPermissionToChannelAction` | `switch action`으로 `channel_read_access`→`HasChannelReadAccess`, `channel_write_access`→`channelWriteAccessDecision`, `channel_management_access`→`channelManagementAccessDecision`(모두 `WithChannelAccessMemo`), 그 밖의 채널 권한 액션은 `IsChannelPermissionAction`이면 false, 나머지는 `App.HasPermissionToChannelAction` | 곧바로 `App.HasPermissionToChannelAction`을 부른다. 채널 접근 액션 이름은 포크 `IsPermissionAction`(upload·download file, burn-on-read 3개)에서 걸러져 false(fail closed) | a0850b9b를 받을 때 upstream 분기로 바꾼다 |
+
+**버린 것.**
+
+| 버린 것 | upstream 동작 | 버린 이유 | 다시 받을 조건 |
+|---|---|---|---|
+| 위 채널 접근 3종 분기 | 코어 채널 접근 판정(DM/GM 면제, 시스템 관리자 management 면제)을 플러그인에 그대로 노출 | 쓰는 심볼(`model.AccessControlPolicyActionChannel*Access`·`HasChannelReadAccess`·`channelWriteAccessDecision`·`channelManagementAccessDecision`·`WithChannelAccessMemo`·`IsChannelPermissionAction`)이 모두 제외한 a0850b9b(#39570, 판정 엔진이 비공개 `mattermost/enterprise/access_control`)에만 있어 빌드가 깨진다 | a0850b9b를 받을 때 |
+| `TestPluginAPIHasPermissionToChannelAction`의 "channel permission actions follow core channel-access enforcement" 서브테스트 전체(약 100줄) | 채널 접근 3종의 DM/GM 면제·정책 판정·관리자 면제를 mock으로 검증 | 같음(`ChannelPermissionActions` 플래그·`ActionHasPermissionPolicy` mock도 a0850b9b 소산) | 같음 |
+| 같은 테스트의 표 경우 "channel_read_access allowed when ChannelPermissionActions flag is off", 파일 API 서브테스트의 channel_read_access 단언 1줄, `cfg.FeatureFlags.ChannelPermissionActions = false` | 플래그가 꺼졌을 때 채널 접근 액션 허용 | 같음 | 같음 |
+| 같은 테스트의 `enableSessionAttributesCollection`·`enableSessionAttributeFields` 호출, `SessionAttribute().Refresh` 시드, 첫 matcher의 `req.Subject.Session[...]` 조건 3줄(network_interface_type 전달, tls_device_id·ip_address 미전달) | 요청 밖 평가에서 캐시된 클라이언트 세션 속성만 전달되는지 검증 | 제외한 Session Attributes MVF(684ddb32 #36934) 계보라 store·헬퍼·상수가 포크에 없다. 표 경우 이름 "upload policy allow with cached client session attribute only"는 "upload policy allow"로 바꿨다 | Session Attributes 계보를 받을 때 |
+
+**검증(2026-12-22).** 그대로 적용하면 `channels/app` 빌드가 위 심볼 미정의로 실패하는 것을 확인했다. 분기와 테스트를 손본 뒤
+`go build ./...`, `go vet ./channels/app/ ./public/plugin/...` 통과, app `TestPluginAPIHasPermissionToChannelAction`·
+`TestPluginAPIHasPermissionToFileAction`·Session 테스트, public plugin `TestHasPermissionToChannelActionRPC` 통과.
