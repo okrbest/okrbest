@@ -484,10 +484,6 @@
     "translation": "사용자에 대한 액세스 제어 주체를 생성하지 못했습니다."
   },
   {
-    "id": "api.channel.bookmark.board.readonly.app_error",
-    "translation": "보드 북마크는 보드 기능에서 관리되며 북마크 API를 통해 생성, 업데이트 또는 삭제할 수 없습니다."
-  },
-  {
     "id": "api.channel.discoverable_join_request.already_member.app_error",
     "translation": "이미 이 채널의 구성원입니다."
   },
@@ -12660,22 +12656,6 @@
     "translation": "그룹 제한은 공개 채널과 비공개 채널에만 설정할 수 있습니다."
   },
   {
-    "id": "model.channel_bookmark.is_valid.board.file_id.app_error",
-    "translation": "보드 북마크는 파일을 참조할 수 없습니다."
-  },
-  {
-    "id": "model.channel_bookmark.is_valid.board.image_url.app_error",
-    "translation": "보드 북마크에는 이미지 URL을 설정할 수 없습니다."
-  },
-  {
-    "id": "model.channel_bookmark.is_valid.board.link_url.app_error",
-    "translation": "보드 북마크 링크 URL은 /로 시작하는 사이트 상대 경로여야 하며, ://를 포함할 수 없고, 최대 길이를 초과할 수 없습니다."
-  },
-  {
-    "id": "model.channel_bookmark.is_valid.board.target_id.app_error",
-    "translation": "보드 북마크에는 유효한 대상 ID가 필요합니다."
-  },
-  {
     "id": "model.channel_bookmark.is_valid.target_id.app_error",
     "translation": "대상 ID는 다른 항목을 참조하는 북마크 유형에만 허용됩니다."
   },
@@ -13723,7 +13703,7 @@
   },
   {
     "id": "model.config.is_valid.message_export.global_relay.custom_smtp_port.app_error",
-    "translation": "메시지 내보내기 작업의 GlobalRelaySettings.CustomSMTPPort 값은 유효한 포트 번호여야 합니다."
+    "translation": "메시지 내보내기의 GlobalRelaySettings.CustomSMTPPort 값은 유효한 포트 번호여야 합니다."
   },
   {
     "id": "model.config.is_valid.message_export.global_relay.sender_address.app_error",
@@ -13847,11 +13827,11 @@
   },
   {
     "id": "health.reason.collected_at_unknown",
-    "translation": "수집 시간을 알 수 없습니다."
+    "translation": "이 데이터가 수집된 시간을 알 수 없어 경과 시간과 기간을 측정할 수 없습니다. 지원 패킷의 경우 새로 생성하세요. 실행 중인 서버에서는 서버 로그에서 오류를 확인하세요."
   },
   {
     "id": "health.reason.config_unavailable",
-    "translation": "구성 섹션을 사용할 수 없습니다."
+    "translation": "이 서버가 이 점검에 필요한 구성을 보고하지 않았습니다. 이전 버전의 지원 패킷에는 포함되지 않았을 수 있습니다. 실행 중인 서버에서는 해당 시점의 서버 로그를 확인하세요."
   },
   {
     "id": "health.reason.diagnostics_failed",
@@ -13859,7 +13839,7 @@
   },
   {
     "id": "health.reason.diagnostics_unavailable",
-    "translation": "서버 진단 정보를 사용할 수 없습니다."
+    "translation": "이 서버가 이 점검에 필요한 진단 정보를 보고하지 않았습니다. 이전 버전의 지원 패킷에는 포함되지 않았을 수 있습니다. 실행 중인 서버에서는 해당 시점의 서버 로그를 확인하세요."
   },
   {
     "id": "health.reason.job_runs_unfinished",
@@ -14035,15 +14015,15 @@
   },
   {
     "id": "health.reason.jobs_unavailable",
-    "translation": "작업 기록을 사용할 수 없습니다."
+    "translation": "이 서버가 이 점검에 필요한 백그라운드 작업 기록을 보고하지 않았습니다. 이전 버전의 지원 패킷에는 포함되지 않았을 수 있습니다. 실행 중인 서버에서는 해당 시점의 서버 로그를 확인하세요."
   },
   {
     "id": "health.reason.license_unavailable",
-    "translation": "라이선스 세부 정보를 사용할 수 없습니다."
+    "translation": "이 서버가 이 점검에 필요한 라이선스 세부 정보를 보고하지 않았습니다. 이전 버전의 지원 패킷에는 포함되지 않았을 수 있습니다. 실행 중인 서버에서는 해당 시점의 서버 로그를 확인하세요."
   },
   {
     "id": "health.reason.plugins_unavailable",
-    "translation": "플러그인 목록을 사용할 수 없습니다."
+    "translation": "이 서버가 이 점검에 필요한 플러그인 목록을 보고하지 않았습니다. 이전 버전의 지원 패킷에는 포함되지 않았을 수 있습니다. 실행 중인 서버에서는 해당 시점의 서버 로그를 확인하세요."
   },
   {
     "id": "health.reason.rule_panicked",
@@ -14051,7 +14031,7 @@
   },
   {
     "id": "health.reason.stats_unavailable",
-    "translation": "사용 통계를 사용할 수 없습니다."
+    "translation": "이 서버가 이 점검에 필요한 사용 통계를 보고하지 않았습니다. 이전 버전의 지원 패킷에는 포함되지 않았을 수 있습니다. 실행 중인 서버에서는 해당 시점의 서버 로그를 확인하세요."
   },
   {
     "id": "health.rule.audit_log_off.message",
@@ -14114,6 +14094,38 @@
     "translation": "클러스터 노드가 서로 다른 구성으로 실행 중입니다"
   },
   {
+    "id": "health.rule.cluster_no_name.message",
+    "translation": "`ClusterSettings.Enable`이 true이지만 `ClusterSettings.ClusterName`이 비어 있으므로 서버가 고가용성을 시작하지 않으며 각 노드가 단독으로 실행됩니다."
+  },
+  {
+    "id": "health.rule.cluster_no_name.remediation",
+    "translation": "모든 앱 노드에서 `ClusterSettings.ClusterName`을 같은 값으로 설정한 다음 노드를 다시 시작하세요."
+  },
+  {
+    "id": "health.rule.cluster_no_name.title",
+    "translation": "고가용성이 활성화되어 있지만 ClusterSettings.ClusterName이 비어 있습니다"
+  },
+  {
+    "id": "health.rule.cluster_not_licensed.message",
+    "translation": "`ClusterSettings.Enable`이 true이지만 현재 라이선스에 고가용성이 포함되어 있지 않으므로 서버가 고가용성을 시작하지 않으며 각 노드가 단독으로 실행됩니다."
+  },
+  {
+    "id": "health.rule.cluster_not_licensed.title",
+    "translation": "고가용성이 활성화되어 있지만 라이선스에 포함되어 있지 않습니다"
+  },
+  {
+    "id": "health.rule.es_cjk_plugins_missing.message",
+    "translation": "`EnableCJKAnalyzers`가 켜져 있지만 서버가 검색 클러스터에서 CJK 분석 플러그인(`analysis-nori`, `analysis-kuromoji`, `analysis-smartcn`)을 하나도 찾지 못해 CJK 분석기 없이 게시물 인덱스 템플릿을 만들었습니다. 한국어, 일본어, 중국어 검색이 이 설정을 끈 경우보다 나아지지 않습니다. 서버가 플러그인 목록을 읽지 못한 경우에도 똑같이 표시됩니다."
+  },
+  {
+    "id": "health.rule.es_cjk_plugins_missing.message.unavailable",
+    "translation": "서버가 검색 클러스터 버전을 읽을 수 없어 플러그인 목록을 수집하지 못했습니다."
+  },
+  {
+    "id": "health.rule.es_cjk_plugins_missing.title",
+    "translation": "CJK 분석 플러그인 없이 CJK 분석기가 활성화되어 있습니다"
+  },
+  {
     "id": "health.rule.cluster_config_writable.message",
     "translation": "구성은 각 노드의 파일에 저장되며 시스템 콘솔에서 변경할 수 있습니다. 변경 사항은 한 노드에 저장된 뒤 다른 노드로 최선 노력(best-effort) 방식으로 전파됩니다. 전파를 놓친 노드는 자기 파일을 그대로 유지하므로 노드 간 구성이 서로 달라질 수 있습니다."
   },
@@ -14127,7 +14139,7 @@
   },
   {
     "id": "health.rule.cluster_gossip_unencrypted.message",
-    "translation": "ClusterSettings.EnableGossipEncryption이 false이므로 클러스터 노드 간 트래픽이 암호화되지 않습니다."
+    "translation": "`ClusterSettings.EnableGossipEncryption`이 false이므로 클러스터 노드 간 트래픽이 암호화되지 않습니다."
   },
   {
     "id": "health.rule.cluster_gossip_unencrypted.remediation",
@@ -14155,7 +14167,7 @@
   },
   {
     "id": "health.rule.cluster_not_enabled.remediation",
-    "translation": "로드 밸런서 뒤에서 공유 데이터베이스와 공유 파일 저장소를 사용하는 앱 노드를 2개 이상 실행한 다음, 모든 노드에서 동일한 ClusterName으로 ClusterSettings.Enable을 활성화하세요."
+    "translation": "로드 밸런서 뒤에서 공유 데이터베이스와 공유 파일 저장소를 사용하는 앱 노드를 2개 이상 실행한 다음, 모든 노드에서 동일한 `ClusterName`으로 `ClusterSettings.Enable`을 활성화하세요."
   },
   {
     "id": "health.rule.cluster_not_enabled.title",
@@ -14167,7 +14179,7 @@
   },
   {
     "id": "health.rule.cluster_not_enabled_at_scale.remediation",
-    "translation": "로드 밸런서 뒤에서 공유 데이터베이스와 공유 파일 저장소를 사용하는 앱 노드를 2개 이상 실행한 다음, 모든 노드에서 동일한 ClusterName으로 ClusterSettings.Enable을 활성화하세요."
+    "translation": "로드 밸런서 뒤에서 공유 데이터베이스와 공유 파일 저장소를 사용하는 앱 노드를 2개 이상 실행한 다음, 모든 노드에서 동일한 `ClusterName`으로 `ClusterSettings.Enable`을 활성화하세요."
   },
   {
     "id": "health.rule.cluster_not_enabled_at_scale.title",
@@ -14271,7 +14283,7 @@
   },
   {
     "id": "health.rule.db_no_search_replica.message.elasticsearch",
-    "translation": "게시물이 {{.posts}}개이고 데이터베이스 검색을 사용하므로 프라이머리와 복제본이 전체 텍스트 스캔을 떠안습니다. 이 규모에서는 CPU 부하와 검색 시간 초과가 발생합니다. 현재 라이선스에 Elasticsearch가 포함되어 있으며, 이를 사용하면 검색 부하를 데이터베이스에서 완전히 덜어낼 수 있습니다."
+    "translation": "게시물이 약 {{.posts}}개이고 데이터베이스 검색을 사용하므로 프라이머리와 복제본이 전체 텍스트 스캔을 떠안습니다. 이 규모에서는 CPU 부하와 검색 시간 초과가 발생합니다. 현재 라이선스에 Elasticsearch가 포함되어 있으며, 이를 사용하면 검색 부하를 데이터베이스에서 완전히 덜어낼 수 있습니다."
   },
   {
     "id": "health.rule.db_no_search_replica.remediation",
@@ -14307,23 +14319,23 @@
   },
   {
     "id": "health.rule.db_posts_dead_tuples.in_progress",
-    "translation": "PostgreSQL이 현재 Posts 테이블에 vacuum을 실행하고 있습니다. 추가 vacuum이 필요한지 판단하기 전에 현재 vacuum이 끝날 때까지 기다리세요."
+    "translation": "PostgreSQL이 현재 `Posts` 테이블에 vacuum을 실행하고 있습니다. 추가 vacuum이 필요한지 판단하기 전에 현재 vacuum이 끝날 때까지 기다리세요."
   },
   {
     "id": "health.rule.db_posts_dead_tuples.message.blocked",
-    "translation": "Posts 테이블에 dead tuple이 약 {{.dead_tuples}}개 있습니다(추정 행 {{.estimated_rows}}개 중 {{.dead_percent}}%). 마지막 vacuum은 {{.last_vacuum}}에 실행되었습니다. vacuum이 실행되고 있지만, 오래 실행되거나 idle-in-transaction 상태인 세션, 비활성 replication slot, 방치된 prepared transaction 등이 정리를 막고 있어 dead tuple을 제거하지 못하는 것으로 보입니다. 테이블과 인덱스가 비대해지면 쿼리 성능이 저하되고 디스크 사용량이 늘어날 수 있습니다."
+    "translation": "`Posts` 테이블에 dead tuple이 약 {{.dead_tuples}}개 있습니다(추정 행 {{.estimated_rows}}개 중 {{.dead_percent}}%). 마지막 vacuum은 {{.last_vacuum}}에 실행되었습니다. vacuum이 실행되고 있지만, 오래 실행되거나 idle-in-transaction 상태인 세션, 비활성 replication slot, 방치된 prepared transaction 등이 정리를 막고 있어 dead tuple을 제거하지 못하는 것으로 보입니다. 테이블과 인덱스가 비대해지면 쿼리 성능이 저하되고 디스크 사용량이 늘어날 수 있습니다."
   },
   {
     "id": "health.rule.db_posts_dead_tuples.message.never",
-    "translation": "Posts 테이블에 dead tuple이 약 {{.dead_tuples}}개 있으며(추정 행 {{.estimated_rows}}개 중 {{.dead_percent}}%), 통계가 마지막으로 초기화된 이후 PostgreSQL에 이 테이블의 vacuum 기록이 없습니다. Autovacuum이 이 테이블을 따라잡지 못하는 것으로 보입니다. 테이블과 인덱스가 비대해지면 쿼리 성능이 저하되고 디스크 사용량이 늘어날 수 있습니다."
+    "translation": "`Posts` 테이블에 dead tuple이 약 {{.dead_tuples}}개 있으며(추정 행 {{.estimated_rows}}개 중 {{.dead_percent}}%), 통계가 마지막으로 초기화된 이후 PostgreSQL에 이 테이블의 vacuum 기록이 없습니다. Autovacuum이 이 테이블을 따라잡지 못하는 것으로 보입니다. 테이블과 인덱스가 비대해지면 쿼리 성능이 저하되고 디스크 사용량이 늘어날 수 있습니다."
   },
   {
     "id": "health.rule.db_posts_dead_tuples.message.stale",
-    "translation": "Posts 테이블에 dead tuple이 약 {{.dead_tuples}}개 있으며(추정 행 {{.estimated_rows}}개 중 {{.dead_percent}}%), 가장 최근 vacuum은 {{.age_days}}일 전인 {{.last_vacuum}}에 실행되었습니다. Autovacuum이 이 테이블을 따라잡지 못하는 것으로 보입니다. 테이블과 인덱스가 비대해지면 쿼리 성능이 저하되고 디스크 사용량이 늘어날 수 있습니다."
+    "translation": "`Posts` 테이블에 dead tuple이 약 {{.dead_tuples}}개 있으며(추정 행 {{.estimated_rows}}개 중 {{.dead_percent}}%), 가장 최근 vacuum은 {{.age_days}}일 전인 {{.last_vacuum}}에 실행되었습니다. Autovacuum이 이 테이블을 따라잡지 못하는 것으로 보입니다. 테이블과 인덱스가 비대해지면 쿼리 성능이 저하되고 디스크 사용량이 늘어날 수 있습니다."
   },
   {
     "id": "health.rule.db_posts_dead_tuples.remediation",
-    "translation": "pg_stat_progress_vacuum에 Posts에서 실행 중인 vacuum이 표시되면 끝날 때까지 기다리세요. 수동으로 VACUUM을 시작하면 실행 중인 vacuum이 취소됩니다. Posts에 최근 vacuum이 실행되었다면 정리를 막고 있는 원인을 찾아 종료하거나 제거하세요. pg_stat_activity에서 오래 실행되거나 idle-in-transaction 상태인 세션, pg_replication_slots에서 비활성 replication slot, pg_prepared_xacts에서 오래된 prepared transaction을 확인하세요. 그러면 다음 vacuum이 dead tuple을 제거할 수 있습니다. Posts에 최근 vacuum이 실행되지 않았다면 autovacuum이 전역 및 Posts에 대해 활성화되어 있는지 확인하고 PostgreSQL 로그에서 취소된 autovacuum 작업을 확인하세요. autovacuum이 따라잡지 못하면 Posts의 autovacuum_vacuum_scale_factor를 낮추고 용량이 허용하는 만큼 autovacuum_vacuum_cost_limit와 autovacuum_work_mem을 늘린 다음, 트래픽이 적은 시간에 Posts에 대한 VACUUM (ANALYZE)를 예약하세요. 배타적 잠금과 추가 디스크 공간에 대비하지 않았다면 VACUUM FULL은 피하세요. 사용할 수 있다면 pg_repack이 잠금 부담이 적은 대안입니다."
+    "translation": "`pg_stat_progress_vacuum`에 `Posts`에서 실행 중인 vacuum이 표시되면 끝날 때까지 기다리세요. 수동으로 `VACUUM`을 시작하면 실행 중인 vacuum이 취소됩니다. `Posts`에 최근 vacuum이 실행되었다면 정리를 막고 있는 원인을 찾아 종료하거나 제거하세요. `pg_stat_activity`에서 오래 실행되거나 idle-in-transaction 상태인 세션, `pg_replication_slots`에서 비활성 replication slot, `pg_prepared_xacts`에서 오래된 prepared transaction을 확인하세요. 그러면 다음 vacuum이 dead tuple을 제거할 수 있습니다. `Posts`에 최근 vacuum이 실행되지 않았다면 `autovacuum`이 전역 및 `Posts`에 대해 활성화되어 있는지 확인하고 PostgreSQL 로그에서 취소된 autovacuum 작업을 확인하세요. autovacuum이 따라잡지 못하면 `Posts`의 `autovacuum_vacuum_scale_factor`를 낮추고 용량이 허용하는 만큼 `autovacuum_vacuum_cost_limit`와 `autovacuum_work_mem`을 늘린 다음, 트래픽이 적은 시간에 `Posts`에 대한 `VACUUM (ANALYZE)`를 예약하세요. 배타적 잠금과 추가 디스크 공간에 대비하지 않았다면 `VACUUM FULL`은 피하세요. 사용할 수 있다면 `pg_repack`이 잠금 부담이 적은 대안입니다."
   },
   {
     "id": "health.rule.db_posts_dead_tuples.title",
@@ -14367,11 +14379,11 @@
   },
   {
     "id": "health.rule.developer_mode_on.message",
-    "translation": "ServiceSettings.EnableDeveloper가 true이므로 자세한 오류 정보가 사용자와 클라이언트에 표시됩니다. 이 설정은 개발 전용입니다."
+    "translation": "`ServiceSettings.EnableDeveloper`가 true이므로 자세한 오류 정보가 사용자와 클라이언트에 표시됩니다. 이 설정은 개발 전용입니다."
   },
   {
     "id": "health.rule.developer_mode_on.remediation",
-    "translation": "ServiceSettings.EnableDeveloper를 false로 설정하세요."
+    "translation": "`ServiceSettings.EnableDeveloper`를 `false`로 설정하세요."
   },
   {
     "id": "health.rule.developer_mode_on.title",
@@ -14451,7 +14463,7 @@
   },
   {
     "id": "health.rule.es_server_error.message.partial",
-    "translation": "다른 노드는 검색 엔진에 연결되지만 다음 노드에서는 연결 테스트에 실패했으므로 해당 노드에서 검색과 색인이 실패할 수 있습니다: {{.nodes}}. 해당 노드의 네트워크, 방화벽, 프록시 및 DNS 설정을 확인하세요. 오류: {{.error}}"
+    "translation": "다른 노드는 검색 엔진에 연결되지만 다음 노드에서는 연결 테스트에 실패했으므로 해당 노드에서 검색과 색인이 실패할 수 있습니다: {{.nodes}}. 해당 노드의 네트워크, 방화벽, 프록시 및 DNS 설정을 확인하세요. 오류: `{{.error}}`"
   },
   {
     "id": "health.rule.es_server_error.remediation",
@@ -14511,7 +14523,7 @@
   },
   {
     "id": "health.rule.filestore_disk_full.message",
-    "translation": "FileSettings.Directory가 있는 볼륨의 전체 {{.total_gib}} GiB 중 {{.available_gib}} GiB({{.percent}}%)를 사용할 수 있습니다. 볼륨이 가득 차면 파일 업로드 및 기타 파일 작업이 실패할 수 있습니다."
+    "translation": "`FileSettings.Directory`가 있는 볼륨의 전체 {{.total_gib}} GiB 중 {{.available_gib}} GiB({{.percent}}%)를 사용할 수 있습니다. 볼륨이 가득 차면 파일 업로드 및 기타 파일 작업이 실패할 수 있습니다."
   },
   {
     "id": "health.rule.filestore_disk_full.remediation",
@@ -14523,7 +14535,7 @@
   },
   {
     "id": "health.rule.filestore_disk_low.message",
-    "translation": "FileSettings.Directory가 있는 볼륨의 전체 {{.total_gib}} GiB 중 {{.available_gib}} GiB({{.percent}}%)를 사용할 수 있습니다."
+    "translation": "`FileSettings.Directory`가 있는 볼륨의 전체 {{.total_gib}} GiB 중 {{.available_gib}} GiB({{.percent}}%)를 사용할 수 있습니다."
   },
   {
     "id": "health.rule.filestore_disk_low.remediation",
@@ -14547,7 +14559,7 @@
   },
   {
     "id": "health.rule.filestore_s3_no_bucket.message",
-    "translation": "FileSettings.AmazonS3Bucket이 비어 있어 파일 업로드가 실패합니다."
+    "translation": "`FileSettings.AmazonS3Bucket`이 비어 있어 파일 업로드가 실패합니다."
   },
   {
     "id": "health.rule.filestore_s3_no_bucket.remediation",
@@ -14575,7 +14587,7 @@
   },
   {
     "id": "health.rule.filestore_unreachable.message.partial",
-    "translation": "다른 노드는 파일 저장소에 연결되지만 다음 노드에서는 연결 테스트에 실패했으므로 해당 노드를 통한 파일 업로드 및 다운로드가 실패할 수 있습니다: {{.nodes}}. 해당 노드의 네트워크, 방화벽, 프록시 및 DNS 설정을 확인하세요. 로컬 저장소의 경우 공유 디렉터리가 해당 노드에 마운트되어 있는지도 확인하세요. 오류: {{.error}}"
+    "translation": "다른 노드는 파일 저장소에 연결되지만 다음 노드에서는 연결 테스트에 실패했으므로 해당 노드를 통한 파일 업로드 및 다운로드가 실패할 수 있습니다: {{.nodes}}. 해당 노드의 네트워크, 방화벽, 프록시 및 DNS 설정을 확인하세요. 로컬 저장소의 경우 공유 디렉터리가 해당 노드에 마운트되어 있는지도 확인하세요. 오류: `{{.error}}`"
   },
   {
     "id": "health.rule.filestore_unreachable.remediation",
@@ -14607,7 +14619,7 @@
   },
   {
     "id": "health.rule.job_stuck.message.days",
-    "translation": "{{.job_type}} 작업 {{.job_id}}이(가) 진행 중이지만 {{.days}}일 동안 기록된 활동이 없습니다. 대개 워커가 실행 도중 종료되었거나 스케줄러가 멈췄음을 의미합니다."
+    "translation": "`{{.job_type}}` 작업 `{{.job_id}}`이(가) 진행 중이지만 {{.days}}일 동안 기록된 활동이 없습니다. 대개 워커가 실행 도중 종료되었거나 스케줄러가 멈췄음을 의미합니다."
   },
   {
     "id": "health.rule.job_stuck.remediation",
@@ -14739,7 +14751,7 @@
   },
   {
     "id": "health.rule.ldap_sync_no_basedn.remediation",
-    "translation": "LdapSettings.BaseDN을 동기화할 디렉터리 루트로 설정하세요."
+    "translation": "`LdapSettings.BaseDN`을 동기화할 디렉터리 루트로 설정하세요."
   },
   {
     "id": "health.rule.ldap_sync_no_basedn.title",
@@ -14803,11 +14815,11 @@
   },
   {
     "id": "health.rule.log_webhook_payloads.message",
-    "translation": "LogSettings.EnableWebhookDebugging이 true이므로 실패한 들어오는 웹훅 요청이 페이로드와 함께 로그에 기록되며, 페이로드에는 메시지 텍스트가 포함될 수 있습니다."
+    "translation": "`LogSettings.EnableWebhookDebugging`이 `true`이므로 실패한 들어오는 웹훅 요청이 페이로드와 함께 로그에 기록되며, 페이로드에는 메시지 텍스트가 포함될 수 있습니다."
   },
   {
     "id": "health.rule.log_webhook_payloads.remediation",
-    "translation": "웹훅 문제를 해결하는 중이 아니라면 LogSettings.EnableWebhookDebugging을 false로 설정하세요."
+    "translation": "웹훅 문제를 해결하는 중이 아니라면 `LogSettings.EnableWebhookDebugging`을 `false`로 설정하세요."
   },
   {
     "id": "health.rule.log_webhook_payloads.title",
@@ -14891,7 +14903,7 @@
   },
   {
     "id": "health.rule.node_go_memory_limit_above_container.remediation",
-    "translation": "Go 힙 외부의 메모리와 플러그인 프로세스를 위한 여유 공간을 남기도록 GOMEMLIMIT을 컨테이너 메모리 한도의 약 80–90%로 설정하세요."
+    "translation": "Go 힙 외부의 메모리와 플러그인 프로세스를 위한 여유 공간을 남기도록 `GOMEMLIMIT`을 컨테이너 메모리 한도의 약 80–90%로 설정하세요."
   },
   {
     "id": "health.rule.node_go_memory_limit_above_container.title",
@@ -14899,11 +14911,11 @@
   },
   {
     "id": "health.rule.node_gomaxprocs_above_cpu_limit.message",
-    "translation": "GOMAXPROCS가 {{.go_max_procs}}로, 컨테이너 CPU 한도인 CPU {{.cpu_limit}}개보다 큽니다. 실행 가능한 추가 스레드로 인해 CPU 스로틀링이 늘어날 수 있습니다."
+    "translation": "`GOMAXPROCS`가 {{.go_max_procs}}로, 컨테이너 CPU 한도인 CPU {{.cpu_limit}}개보다 큽니다. 실행 가능한 추가 스레드로 인해 CPU 스로틀링이 늘어날 수 있습니다."
   },
   {
     "id": "health.rule.node_gomaxprocs_above_cpu_limit.remediation",
-    "translation": "Go 런타임이 컨테이너 CPU 한도에 맞게 값을 정하도록 GOMAXPROCS 설정을 해제한 다음 서버를 다시 시작하세요."
+    "translation": "Go 런타임이 컨테이너 CPU 한도에 맞게 값을 정하도록 `GOMAXPROCS` 설정을 해제한 다음 서버를 다시 시작하세요."
   },
   {
     "id": "health.rule.node_gomaxprocs_above_cpu_limit.title",
@@ -14971,7 +14983,7 @@
   },
   {
     "id": "health.rule.open_signup_unverified.remediation",
-    "translation": "EmailSettings.RequireEmailVerification을 true로 설정하세요. 먼저 SMTP가 동작하는지 확인하세요. 이메일 주소를 확인한 적이 없는 기존 사용자는 다음 로그인 시 이메일 주소를 확인해야 합니다. 공개 가입을 원하지 않는다면 TeamSettings.EnableOpenServer를 false로 설정하세요. 사용자는 여전히 팀 초대 링크로 가입할 수 있으므로 이메일 확인은 계속 권장됩니다. 가입을 조직으로 제한하려면 이메일 확인과 함께 TeamSettings.RestrictCreationToDomains를 설정하세요. 이메일 확인이 없으면 이 제한을 우회할 수 있습니다."
+    "translation": "`EmailSettings.RequireEmailVerification`을 `true`로 설정하세요. 먼저 SMTP가 동작하는지 확인하세요. 이메일 주소를 확인한 적이 없는 기존 사용자는 다음 로그인 시 이메일 주소를 확인해야 합니다. 공개 가입을 원하지 않는다면 `TeamSettings.EnableOpenServer`를 `false`로 설정하세요. 사용자는 여전히 팀 초대 링크로 가입할 수 있으므로 이메일 확인은 계속 권장됩니다. 가입을 조직으로 제한하려면 이메일 확인과 함께 `TeamSettings.RestrictCreationToDomains`를 설정하세요. 이메일 확인이 없으면 이 제한을 우회할 수 있습니다."
   },
   {
     "id": "health.rule.open_signup_unverified.title",
@@ -15026,16 +15038,20 @@
     "translation": "서버가 root로 실행 중입니다"
   },
   {
+    "id": "model.channel_bookmark.is_valid.display_name.too_long.app_error",
+    "translation": "표시 이름은 {{.MaxLength}}자 이하여야 합니다."
+  },
+  {
     "id": "health.rule.push_bad_scheme.message.http",
-    "translation": "PushNotificationServer {{.url}} 주소가 http:// 프로토콜을 사용하므로 푸시 알림이 암호화되지 않은 평문으로 전송됩니다."
+    "translation": "`PushNotificationServer` `{{.url}}` 주소가 `http://` 프로토콜을 사용하므로 푸시 알림이 암호화되지 않은 평문으로 전송됩니다."
   },
   {
     "id": "health.rule.push_bad_scheme.message.missing",
-    "translation": "PushNotificationServer {{.url}} 주소의 URL 스킴이 유효하지 않습니다. 모바일 사용자가 알림을 받지 못합니다."
+    "translation": "`PushNotificationServer` `{{.url}}` 주소의 URL 스킴이 유효하지 않습니다. 모바일 사용자가 알림을 받지 못합니다."
   },
   {
     "id": "health.rule.push_bad_scheme.remediation",
-    "translation": "PushNotificationServer 값 앞에 https:// 접두사를 붙이고 앱 노드에서 접근 가능한지 확인하세요."
+    "translation": "`PushNotificationServer` 값 앞에 `https://` 접두사를 붙이고 앱 노드에서 접근 가능한지 확인하세요."
   },
   {
     "id": "health.rule.push_bad_scheme.title",
@@ -15047,7 +15063,7 @@
   },
   {
     "id": "health.rule.push_empty_url.remediation",
-    "translation": "PushNotificationServer 값을 https://push.mattermost.com 또는 자체 호스팅 푸시 프록시 주소로 설정하세요."
+    "translation": "`PushNotificationServer` 값을 `https://push.mattermost.com` 또는 자체 호스팅 푸시 프록시 주소로 설정하세요."
   },
   {
     "id": "health.rule.push_empty_url.title",
@@ -15067,11 +15083,11 @@
   },
   {
     "id": "health.rule.push_proxy_unreachable.message",
-    "translation": "푸시 알림 서버 연결 테스트에 실패했습니다: {{.error}}. 모바일 사용자가 푸시 알림을 받지 못할 수 있습니다."
+    "translation": "푸시 알림 서버 연결 테스트에 실패했습니다: `{{.error}}`. 모바일 사용자가 푸시 알림을 받지 못할 수 있습니다."
   },
   {
     "id": "health.rule.push_proxy_unreachable.message.partial",
-    "translation": "푸시 알림 서버 연결 테스트가 {{.nodes}}에서 실패했으며, 다른 노드는 서버에 연결할 수 있습니다. 해당 노드에서 보낸 푸시 알림은 실패할 수 있습니다. 해당 노드의 네트워크, 방화벽, 프록시 및 DNS 설정을 확인하세요. 오류: {{.error}}"
+    "translation": "푸시 알림 서버 연결 테스트가 {{.nodes}}에서 실패했으며, 다른 노드는 서버에 연결할 수 있습니다. 해당 노드에서 보낸 푸시 알림은 실패할 수 있습니다. 해당 노드의 네트워크, 방화벽, 프록시 및 DNS 설정을 확인하세요. 오류: `{{.error}}`"
   },
   {
     "id": "health.rule.push_proxy_unreachable.remediation",
@@ -15083,15 +15099,15 @@
   },
   {
     "id": "health.rule.push_test_proxy.message.hosted",
-    "translation": "push-test.mattermost.com은 Mattermost의 테스트용 푸시 프록시입니다. SLA가 없고 처리량이 제한되어 있으며 프로덕션 용도로 설계되지 않았습니다. 라이선스에 Mattermost Hosted Push Notification Service가 포함되어 있으므로 PushNotificationServer 설정을 https://global.push.mattermost.com으로 설정하세요."
+    "translation": "`push-test.mattermost.com`은 Mattermost의 테스트용 푸시 프록시입니다. SLA가 없고 처리량이 제한되어 있으며 프로덕션 용도로 설계되지 않았습니다. 라이선스에 Mattermost Hosted Push Notification Service가 포함되어 있으므로 `PushNotificationServer` 설정을 `https://global.push.mattermost.com`으로 설정하세요."
   },
   {
     "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com 주소는 Mattermost의 테스트용 푸시 프록시입니다. SLA가 없고 처리량이 제한되며 프로덕션용으로 설계되지 않았습니다. 소규모 테스트 이외의 용도에서는 모바일 푸시 전송을 신뢰할 수 없습니다."
+    "translation": "`push-test.mattermost.com` 주소는 Mattermost의 테스트용 푸시 프록시입니다. SLA가 없고 처리량이 제한되며 프로덕션용으로 설계되지 않았습니다. 소규모 테스트 이외의 용도에서는 모바일 푸시 전송을 신뢰할 수 없습니다."
   },
   {
     "id": "health.rule.push_test_proxy.remediation",
-    "translation": "PushNotificationServer 설정이 프로덕션용 푸시 프록시, 즉 직접 빌드한 모바일 앱을 지원하는 자체 호스팅 Mattermost Push Proxy를 가리키도록 설정하세요."
+    "translation": "`PushNotificationServer` 설정이 프로덕션용 푸시 프록시, 즉 직접 빌드한 모바일 앱을 지원하는 자체 호스팅 Mattermost Push Proxy를 가리키도록 설정하세요."
   },
   {
     "id": "health.rule.push_test_proxy.title",
@@ -15303,7 +15319,7 @@
   },
   {
     "id": "health.rule.smtp_not_configured.message.partial",
-    "translation": "{{.nodes}}에서 기본 SMTP 주소 localhost:10025에 응답하는 메일 서버가 없으므로, 해당 노드가 보내는 비밀번호 재설정, 알림 등의 이메일이 전달되지 않습니다. 다른 노드는 이 주소에서 메일 서버에 연결됩니다. 오류: {{.error}}"
+    "translation": "{{.nodes}}에서 기본 SMTP 주소 `localhost:10025`에 응답하는 메일 서버가 없으므로, 해당 노드가 보내는 비밀번호 재설정, 알림 등의 이메일이 전달되지 않습니다. 다른 노드는 이 주소에서 메일 서버에 연결됩니다. 오류: `{{.error}}`"
   },
   {
     "id": "health.rule.smtp_not_configured.remediation",
@@ -15315,11 +15331,11 @@
   },
   {
     "id": "health.rule.site_url_empty.message",
-    "translation": "SiteURL 설정은 웹훅 URL, OAuth 콜백, 모바일 푸시 페이로드, 이메일 링크에 필요합니다. 이 값이 비어 있는 동안에는 통합이 작동하지 않습니다."
+    "translation": "`SiteURL` 설정은 웹훅 URL, OAuth 콜백, 모바일 푸시 페이로드, 이메일 링크에 필요합니다. 이 값이 비어 있는 동안에는 통합이 작동하지 않습니다."
   },
   {
     "id": "health.rule.site_url_empty.remediation",
-    "translation": "SiteURL 설정을 서버의 공개 HTTPS URL로 지정하세요."
+    "translation": "`SiteURL` 설정을 서버의 공개 HTTPS URL로 지정하세요."
   },
   {
     "id": "health.rule.site_url_empty.title",
@@ -15327,7 +15343,7 @@
   },
   {
     "id": "health.rule.site_url_http.message",
-    "translation": "사이트 URL 설정 값: {{.url}}. 세션 쿠키와 인증 토큰이 암호화되지 않은 상태로 네트워크를 통해 전송됩니다."
+    "translation": "사이트 URL 설정 값: `{{.url}}`. 세션 쿠키와 인증 토큰이 암호화되지 않은 상태로 네트워크를 통해 전송됩니다."
   },
   {
     "id": "health.rule.site_url_http.remediation",
@@ -15339,11 +15355,11 @@
   },
   {
     "id": "health.rule.smtp_unreachable.message",
-    "translation": "SMTP 서버 연결 테스트에 실패했습니다: {{.error}}"
+    "translation": "SMTP 서버 연결 테스트에 실패했습니다: `{{.error}}`"
   },
   {
     "id": "health.rule.smtp_unreachable.message.partial",
-    "translation": "SMTP 서버 연결 테스트가 {{.nodes}}에서 실패했으며, 다른 노드는 서버에 연결할 수 있습니다. 해당 노드의 네트워크, 방화벽, 프록시 및 DNS 설정을 확인하세요. 오류: {{.error}}"
+    "translation": "SMTP 서버 연결 테스트가 {{.nodes}}에서 실패했으며, 다른 노드는 서버에 연결할 수 있습니다. 해당 노드의 네트워크, 방화벽, 프록시 및 DNS 설정을 확인하세요. 오류: `{{.error}}`"
   },
   {
     "id": "health.rule.smtp_unreachable.remediation",
@@ -15355,11 +15371,11 @@
   },
   {
     "id": "health.rule.testing_mode_on.message",
-    "translation": "ServiceSettings.EnableTesting이 true이므로 테스트 모드가 개발 전용인 테스트 명령과 엔드포인트를 노출합니다."
+    "translation": "`ServiceSettings.EnableTesting`이 `true`이므로 테스트 모드가 개발 전용인 테스트 명령과 엔드포인트를 노출합니다."
   },
   {
     "id": "health.rule.testing_mode_on.remediation",
-    "translation": "ServiceSettings.EnableTesting을 false로 설정한 다음 서버를 재시작하세요. 일부 테스트 엔드포인트는 재시작해야만 제거됩니다."
+    "translation": "`ServiceSettings.EnableTesting`을 `false`로 설정한 다음 서버를 재시작하세요. 일부 테스트 엔드포인트는 재시작해야만 제거됩니다."
   },
   {
     "id": "health.rule.testing_mode_on.title",
@@ -15367,7 +15383,7 @@
   },
   {
     "id": "health.rule.tls_verify_outgoing_off.message",
-    "translation": "ServiceSettings.EnableInsecureOutgoingConnections가 true이므로 서버가 나가는 웹훅, 슬래시 명령어, OAuth 토큰 교환, 링크 미리 보기, 플러그인 다운로드 등 나가는 HTTPS 연결에서 TLS 인증서를 검증하지 않습니다. 네트워크 경로상의 누구나 OAuth 토큰을 포함한 해당 트래픽을 읽거나 변경할 수 있습니다."
+    "translation": "`ServiceSettings.EnableInsecureOutgoingConnections`가 `true`이므로 서버가 나가는 웹훅, 슬래시 명령어, OAuth 토큰 교환, 링크 미리 보기, 플러그인 다운로드 등 나가는 HTTPS 연결에서 TLS 인증서를 검증하지 않습니다. 네트워크 경로상의 누구나 OAuth 토큰을 포함한 해당 트래픽을 읽거나 변경할 수 있습니다."
   },
   {
     "id": "health.rule.tls_verify_outgoing_off.remediation",
