@@ -7590,3 +7590,32 @@ Cypress 삭제 중 25개는 modify/delete 충돌이었다. 포크 판이 달랐�
 **검증(2026-12-22).** 치환 뒤 웹앱 `package.json`·lockfile에 `"12.2.0"`이 남지 않는다. CI `check-lockfile`과 같은 명령
 (`npm install --package-lock-only --ignore-scripts --no-audit --no-fund`, npm 11.6.2)을 돌려 lockfile이 바뀌지 않음을 확인했다.
 public model `Version` 테스트 통과.
+
+## 봇 계정 목록의 봇 수 표시 — 받지 않은 커밋의 문맥을 뺐다
+
+**upstream**: [`a767c311`](https://github.com/mattermost/mattermost/commit/a767c3114f9de5cb73ed6ea488df665e94c7b913)
+([MM-70904] Show bot account counts on the Bot Accounts list, #40807) — 6파일 +274/-29, 2026-12-22 sync 반영(사용자 결정 adapt)
+
+봇 수 요약 줄(`renderSummary`, 검색 중이면 "N of M"), "Enabled (n)"·"Disabled (n)" 구역 제목, `BackstageList`의 `hideFooter` prop과
+봇 계정 화면에서의 사용, `_backstage.scss` 변경, en 키 4개 추가(`bots.manage.count`·`count_filtered`·`enabled_count`·`disabled_count`)와
+`bots.disabled` 삭제는 upstream 그대로 받았다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 되돌릴 조건 |
+|---|---|---|---|
+| `components/backstage/components/backstage_list.tsx` footer | 이전·다음 버튼이 `PaginationButtons` 컴포넌트다 | 포크의 `<button>` 두 개를 그대로 두고 `{!remainingProps.hideFooter && (…)}`로 감쌌다. `PaginationButtons`를 넣은 upstream 커밋을 받지 않았다 | 그 커밋을 받을 때 |
+| `components/integrations/bots/bots.tsx` `BackstageList`의 `error` prop | `this.renderBanners()`(봇 생성 경고 배너 + 로드 오류) | `this.renderLoadError()`를 두고 `hideFooter={true}`만 더했다 | 봇 생성 경고 배너(`bot_create_warnings`) 커밋을 받을 때 |
+| `components/backstage/components/backstage_list.test.tsx` | 기존 파일에 footer 테스트 2건을 더한다 | 포크에 없던 파일이라 footer 테스트 2건만 담아 새로 만들었다. 버튼 이름 기대값은 포크의 "Next"다(upstream은 `PaginationButtons`의 "Next page") | 위 두 커밋을 받을 때 upstream 파일로 바꾼다 |
+
+**버린 것.** 모두 이 커밋의 변경이 아니라 충돌 구간의 문맥이다.
+
+| 버린 것 | upstream 동작 | 버린 이유 | 다시 받을 조건 |
+|---|---|---|---|
+| `bots.test.tsx`의 `describe('create warnings')` 묶음과 `TITLE`·`TOKEN`·`ATTRS` 상수, `bot_create_warnings`·`getHistory` import | 봇 생성 경고 배너 테스트 | 포크에 그 배너가 없다. 이 커밋의 "counts"·"counts on the connected page" 묶음과 필요한 import(`Client4`·`userEvent`·`within`·`ConnectedBots`)만 받았다 | 봇 생성 경고 배너 커밋을 받을 때 |
+| `backstage_list.test.tsx`의 빈 상태 일러스트 테스트 3건 | `emptyIllustration` prop 검사 | 포크 `BackstageList`에 그 prop이 없다 | 해당 커밋을 받을 때 |
+| `en.json` 충돌 구간의 `bots.attributes.*` 8개·`bots.create_warnings.*` 5개 | 봇 속성·생성 경고 문구 | 포크 코드가 쓰지 않는 키다. 넣으면 `i18n-extract:check`가 어긋난다. HEAD 판에서 `bots.disabled`만 지우고 새 키 4개만 넣었다 | 해당 커밋을 받을 때 |
+
+**i18n 후속.** `bots.disabled`가 en에서 빠져 ko에 고아 키로 남는다(`i18n-check-empty`가 CI에서 실패한다 — PR 전에 정리). 새 키 4개는 ko 번역이 필요하다.
+
+**검증(2026-12-22).** jest backstage·bots 6스위트 78건 통과, 변경 파일 eslint 오류 0, `i18n-extract:check` exit 0, `check_rebrand` OK, 해당 파일 tsc 오류 없음.
