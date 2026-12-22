@@ -7204,3 +7204,35 @@ adapt 커밋은 아니지만, 업스트림 파일을 영구히 다르게 두므�
 **검증(2026-12-22).** `TestSupportSettingsLinkDefaults`·`TestNativeAppSettingsLinkDefaults`(16 하위 테스트),
 `TestOtalkAppDownloadFallbackInCloudWelcomeEmail`, About 테스트 4건, `check_rebrand.test.mjs` 새 경우 6건,
 `check_links.test.mjs` 5건을 실패 확인 뒤 통과시켰다. `node i18n/scripts/check_links.mjs` 링크 67개 모두 200.
+
+## 신고 보고서 SHA-256 알림 — "flagged" 용어와 포크 시그니처를 유지했다
+
+**upstream**: [`aa33c01e`](https://github.com/mattermost/mattermost/commit/aa33c01e1f87cd546b1fb48196b672c7b7f44c88)
+(MM-72154: Let reviewers verify downloaded data spillage reports have not been tampered with, #40237) — 16파일 +570/-128, 2026-12-22 sync 반영(사용자 결정 adapt)
+
+보고서·노출 보고서 내려받기 때 서버가 보낸 바이트의 SHA-256과 파일 이름을 모든 검토자 스레드에 게시하는 기능, `X-Report-SHA256` 헤더,
+감사 기록의 해시, 검토자 배정·유지·제거 봇 메시지의 i18n화(`postReviewerMessage`가 렌더 함수를 받음), webapp이 서버가 보낸 파일 이름으로
+저장하는 변경, OpenAPI·docs 변경은 upstream 그대로 받았다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 되돌릴 조건 |
+|---|---|---|---|
+| server `en.json` 새 문구 4개(`app.data_spillage.report.checksum_notification`·`exposure.checksum_notification`·`reviewer_message.removed`·`reviewer_message.retained`) | "the quarantined message" | "the flagged message" | 포크가 f1b9aa05(#35407, Quarantine for Review 개명)를 받기로 할 때 |
+| `content_flagging.go` `postReviewerMessage`의 `GetContentFlaggingMappedFields` 호출 | `(rctx, groupId)` | `(groupId)` — rctx를 더한 upstream 커밋을 아직 받지 않았다 | 그 커밋을 받을 때 |
+| `content_flagging_report_test.go` `TestNotifyReviewersOfReportGeneration` | 기대 문구가 "quarantined message", 시그니처에 `th.Context` | 기대 문구를 "flagged message"로, `GetContentFlaggingMappedFields`·`getReviewerPostsForFlaggedPost`는 포크 시그니처로 바꿨다. 포크의 quarantine 문구 재발 방지 테스트를 해시 알림 두 종류에 맞춰 서브테스트로 남겼다 | f1b9aa05를 받을 때 |
+| `content_flagging_test.go` 유지·제거 메시지 기대값 | "The quarantined message was …" | "The flagged message was …" | 같음 |
+| `api4/content_flagging_report_test.go` | `GetContentFlaggingMappedFields(th.Context, groupID)` | `(groupID)` | rctx 커밋을 받을 때 |
+| `platform/client/src/client4.test.ts` 포크 전용 테스트(58f16731d3, spec 011) "should send the reviewer decision when an action is given" | 해당 테스트가 없다 | `result.type`을 `result.blob.type`으로 바꿨다. `generateFlaggedPostReport`가 `{blob, filename}`을 돌려주게 됐기 때문이다 | 해당 없음 |
+
+**버린 것.**
+
+| 버린 것 | upstream 동작 | 버린 이유 | 다시 받을 조건 |
+|---|---|---|---|
+| `en.json` 충돌 블록의 그 밖의 키(`app.data_spillage.assign_reviewer.*`·`can_flag_post.*`·`create_property_values` 등) | 충돌 문맥으로 따라온다 | 이 커밋이 추가한 키가 아니다. 포크에 없는 키는 제외한 f1b9aa05 계보의 이름 체계다 | f1b9aa05 계보를 받을 때 |
+
+**검증(2026-12-22).** 포크 구현(HEAD 판 `content_flagging.go`·`content_flagging_report.go`)으로 되돌린 채 새 테스트가 시그니처 불일치로
+빌드 실패하는 것을 확인한 뒤 구현을 넣었다. `go build ./...`·`go vet ./channels/app/ ./channels/api4/` 통과. app content flagging 관련 테스트
+(`TestNotifyReviewersOfReportGeneration` 포함) 통과, api4 content flagging·report 테스트 통과, `TestSessionStoreErrorClassification`·
+`TestPostAcknowledgementStoreErrorClassification` 통과. webapp data spillage 보고서·제거 확인 모달 jest 2스위트 33건, `platform/client` client4
+32건 통과, 변경 파일 eslint 오류 0. app 패키지 전체를 한 번에 돌린 실행은 go test 기본 10분 제한에 걸려 중단됐다.
