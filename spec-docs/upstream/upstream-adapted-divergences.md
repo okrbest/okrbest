@@ -7529,3 +7529,42 @@ Docker 빌드 이미지는 만들어 보지 않았다.
 **검증(2026-12-22).** `go build ./...`, `go vet`(api4·web) 통과. api4 `TestUploadPlugin*`·`TestURLLength*`·`TestCreateUpload`·`TestSetProfileImage`,
 web `TestBodyLimitMaxBytes`·`TestHandler*` 통과, `check_rebrand` OK. 사전 시험의 넓은 묶음 실행에서 `TestPluginWebSocketSession`이 한 번 실패했으나
 단독 실행과 같은 묶음 재실행 2회에서 통과했고 HEAD에서도 단독 통과한다(이 커밋이 건드리지 않는 테스트). web `TestStaticFilesRequest`는 HEAD에서도 실패한다.
+
+## Cypress 채널 스펙 1차 Playwright 이관 — 타입 검사를 넘지 못하는 스펙 26개를 뺐다
+
+**upstream**: [`249a11f6`](https://github.com/mattermost/mattermost/commit/249a11f66cfbede088f96537844e4cc971b222e8)
+(Migrate batch 1 Cypress channel specs to Playwright, #40686) — 379파일 +21528/-24514, 2026-12-22 sync 반영(사용자 결정 adapt)
+
+E2E만 바꾸는 이관이다. Cypress 스펙 182개 삭제, Playwright 스펙·헬퍼·자산 158개 추가, Playwright lib(POM) 13개 수정을 받았다.
+받은 이유는 "Playwright 이관 스펙 — 받았지만 우리 포크에서 돌지 않는다" 절과 같다 — POM과 스펙 트리가 뒤따르는 이관·수정 커밋의 토대다.
+브라우저 스펙은 Lexical 입력창에 `data-testid`가 없어 포크에서 여전히 돌지 않는다.
+
+Cypress 삭제 중 25개는 modify/delete 충돌이었다. 포크 판이 달랐던 것은 포크 고유 수정이 아니라 그 스펙을 고친 upstream 커밋 일부를
+받지 않아서였다(마지막 변경 커밋이 모두 upstream). 삭제를 그대로 받았다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 되돌릴 조건 |
+|---|---|---|---|
+| `e2e-tests/playwright/lib/src/ui/components/channels/post.ts` | `getId(attempts)`가 쓰는 `import {duration, wait} from '@/util'`와 `SUFFIXED_POST_ID_RE`는 앞선 `fe9a36e8`(rolling upgrade tests)가 넣었다 | 충돌한 `getId`를 upstream 쪽으로 풀고, 포크에 없던 그 import와 상수를 이 커밋에서 함께 넣었다. 넣지 않으면 lib 빌드 오류 4건(TS2304)이 난다 | `fe9a36e8`을 받으면 중복 없이 같아진다 |
+
+**버린 것.** 새 Playwright 스펙 26개(`e2e-tests/playwright/specs/functional/channels/` 아래). 포크 lib에 없는 헬퍼를 써서 타입 검사를 넘지 못한다.
+넣으면 스펙 tsc 오류가 11건에서 49건으로 는다. 대응하는 Cypress 스펙은 삭제를 받았으므로 이 테스트들은 포크 트리에 남지 않는다.
+
+| 빠진 헬퍼 | 스펙 |
+|---|---|
+| `AdminConfig.restore` (16개) | `channel/leave_channel`, `channel/restrict_dm`, `channel/rhs_system_console`(`openChannelInfo`도 씀), `messaging/automatic_replies`, `messaging/bot_dm_header`, `messaging/channel_header_menu`, `messaging/delete_parent_message`, `messaging/focus_move`, `messaging/message_reply`, `messaging/message_reply_bot_post`, `messaging/message_reply_gm`, `messaging/message_reply_part2`, `messaging/message_with_gif`, `messaging/pasted_image_url_preview`, `messaging/quick_reactions`, `messaging/remove_gif` |
+| `ChannelsPage.openChannelInfo` (3개) | `channel/channel_info_rhs`, `channel/channel_members_rhs`, `messaging/pinned_posts_2` |
+| `ChannelsPage.openConvertGmModal` (1개) | `channel/convert_gm` |
+| lib export `assetPath` (5개) | `keyboard_shortcuts/up_arrow_edit`, `messaging/image_attachment_preview`, `messaging/long_post_attachments`, `messaging/mention_autocomplete_overlap`, `messaging/message_draft_with_attachment` |
+| `ThreadsPage.selectThread` (1개) | `message_forwarding/forward_public_channel_more` |
+
+다시 받을 조건: 해당 헬퍼를 넣은 upstream 커밋(채널 속성 `75a266320e`, GM 변환 `32f0945b95`, 스레드 헤더 `f1cf534107` 등)을 받거나, 포크 E2E 재가동 과제에서 POM을 정렬할 때.
+그때 `git show 249a11f6:<경로>`로 스펙을 꺼내 넣는다.
+
+**함께 고친 것(별도 커밋 `fix(e2e)`).** `6b04ca5b` adapt가 `lib/src/test_fixture.ts`에 `createLdapGroup` import를 두 번 넣어 TS2300이 났다.
+이 이관을 시험하다 찾았고 한 줄을 지웠다.
+
+**검증(2026-12-22).** 같은 방법(worktree에서 lib을 빌드하고 `tsc -b`)으로 기준선과 비교했다. 기준선은 lib 빌드 오류 6건·스펙 tsc 오류 11건(7파일),
+반영 뒤에도 6건·11건이고 파일 목록이 같다. 26개를 빼기 전에는 10건·49건(33파일)이었다. 추가·수정한 Playwright 파일 164개 eslint 오류 0, prettier 통과.
+스펙은 실행하지 않았다.
