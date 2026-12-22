@@ -7443,3 +7443,27 @@ Site Health 인증 영역의 새 규칙 3개(`INTUNE_SAML_NO_ID_ATTRIBUTE`·`INT
 **검증(2026-12-22).** 링크를 바꾸기 전 `TestBuiltinRuleDocsURLsOpenOtalkDocs`가 새 규칙 3개에서 실패하는 것을 확인했다. 바꾼 뒤
 `go build ./...`, `go vet ./platform/shared/healthcheck/...`, `healthcheck` 전 패키지 테스트, public model `SupportPacket` 테스트,
 app `TestHealth*` 통과, `node i18n/scripts/check_rebrand.mjs` OK.
+
+## Support Packet 읽기·DB 버전 판정 — MySQL 규칙의 링크와 제목 문구를 포크 것으로 바꿨다
+
+**upstream**: [`617a3a98`](https://github.com/mattermost/mattermost/commit/617a3a9840b205563e62522f5e97a15077ec72dc)
+([MM-72763] Read re-zipped and unzipped Support Packets, and judge the database by the packet's version, #40760) — 19파일 +487/-160, 2026-12-22 sync 반영(사용자 결정 adapt)
+
+최상위 폴더로 감싸진 zip(Finder 압축, `__MACOSX` 무시)과 압축을 푼 디렉터리 읽기(`os.Root`), `mmctl health check/export --packet`의 디렉터리 입력,
+`DB_POSTGRES_UNSUPPORTED`를 패킷 서버 버전의 최소 PostgreSQL로 판정하는 릴리스별 표, 새 규칙 `DB_MYSQL_UNSUPPORTED`, 릴리스 라인 파서의
+`rules/internal/versions` 이동, mmctl 문서·docs 2개는 upstream 그대로 받았다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 되돌릴 조건 |
+|---|---|---|---|
+| `server/platform/shared/healthcheck/rules/database/server.go` `postgresMigrationDocsURL`(`DB_MYSQL_UNSUPPORTED`의 `DocsURL`) | `https://docs.mattermost.com/administration-guide/manage/admin/postgres-migration.html` | `https://docs.okrbest.com/deploy/postgres-migration.html`(같은 주제 페이지, 200 확인). upstream 주소를 두면 포크 가드 테스트 `TestBuiltinRuleDocsURLsOpenOtalkDocs`가 실패한다 | okrbest-docs가 새 구조를 배포해 경로가 바뀔 때 다시 맞춘다 |
+| server `en.json` `health.rule.db_mysql_unsupported.title` | "Database runs on MySQL, which Mattermost no longer supports" | "… which O'talk no longer supports"(spec 035 제품명 규칙) | 해당 없음 |
+| `i18n/rebrand-exceptions.json` `server_en` | 없음(포크 파일) | `health.rule.db_mysql_unsupported.message`를 `upstream-service`로 올렸다. 문구의 "Mattermost v11 and later run only on PostgreSQL"은 upstream 버전 번호를 가리킨다 — `model.config.is_valid.atmos_camo_image_proxy_removed.app_error`("removed in Mattermost v12.0")와 같은 처리 | 포크가 자체 버전 표기를 정하면 문구를 다시 쓴다 |
+
+버린 것은 없다.
+
+**검증(2026-12-22).** 그대로 적용하면 `check_rebrand`가 위 두 문구를 위반 2건으로 잡는 것을 확인했다. 고친 뒤 `check_rebrand` OK(예외 48개),
+`check_rebrand.test.mjs` 17/17, `go build ./...`, `go vet`(healthcheck·mmctl), healthcheck 18개 패키지 테스트, public model Config 테스트,
+app `TestHealth*`, api4 헬스 테스트 통과. mmctl 단위 테스트 `TestHealthCheckPacket`의 3건은 기대 문구가 "Mattermost"라 실패하는데 HEAD에서도
+같은 목록으로 실패한다(리브랜딩 후속 — `spec-docs/rebrand-followups.md`).
