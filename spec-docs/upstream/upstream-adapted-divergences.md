@@ -7490,3 +7490,24 @@ app `TestHealth*`, api4 헬스 테스트 통과. mmctl 단위 테스트 `TestHea
 
 **검증(2026-12-22).** 새 테스트 6건(`Utils.applyTheme code theme`)이 HEAD 구현에서 실패하고 수정 뒤 통과하는 것을 확인했다.
 jest `utils.test.tsx` 34/34, 두 파일 eslint 오류 0, `tsc -b`에서 두 파일 오류 없음.
+
+## Go 1.27.4 범프 — `.cursor/Dockerfile`만 뺐다
+
+**upstream**: [`a6f4fcf2`](https://github.com/mattermost/mattermost/commit/a6f4fcf28351d39fcf3fcad2066e7c7d53df5015)
+(Bump Go version to v1.27.4, #40741) — 11파일 +13/-11, 2026-12-22 sync 반영(사용자 결정 adapt)
+
+`server/.go-version`, `go.mod` 6개(server·server/public·api/server·tools 3개)의 `go` 줄, `Dockerfile.buildenv`(golang:1.27.4-bookworm),
+`Dockerfile.buildenv-fips`(go-openssl-fips 1.27.4와 `OPENSSL_CONF_INCLUDE=/etc/ssl`), `buildenv-tag.sh` 주석은 upstream 그대로 받았다.
+
+**버린 것.**
+
+| 버린 것 | upstream 동작 | 버린 이유 | 다시 받을 조건 |
+|---|---|---|---|
+| `.cursor/Dockerfile`의 `ARG GO_VERSION=1.27.4` | Cursor 에이전트 이미지의 Go 버전을 올린다 | 포크에 없는 파일이다(modify/delete). `03aee2e347`(Go 1.27.3 범프)에서도 `.cursor/` 파일을 뺐다 | 포크가 `.cursor/` 구성을 들일 때 |
+
+**함께 한 일(커밋 밖).** 로컬 `server/go.work`는 gitignore 대상이라 커밋에 없다. `go 1.27.3` → `go 1.27.4`로 손으로 올렸다.
+올리지 않으면 `module public listed in go.work file requires go >= 1.27.4`로 빌드가 거부된다. 각 개발자 체크아웃에서도 같은 작업이 필요하다.
+
+**검증(2026-12-22).** `go.work`를 올리기 전 빌드가 위 메시지로 거부되는 것을 확인했다. 올린 뒤 Go 1.27.4 툴체인으로 `go build ./...`,
+`go vet`(app/platform·public/model), `tools/mmgotool`·`tools/mattermost-govet` 빌드, public `model`·`app/platform` 테스트 통과.
+Docker 빌드 이미지는 만들어 보지 않았다.
