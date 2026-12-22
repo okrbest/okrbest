@@ -7270,3 +7270,25 @@ Cypress·Playwright E2E 스펙은 upstream 그대로 받았다. 포크 메시지
 `ReferenceError: words is not defined`로 실패하는 것을 확인하고 필터를 바꿨다. suggestion·new_search·browse_channels jest 24스위트 중 23 통과
 (394/395) — 남은 `AtMentionProvider › should suggest for "@h"`는 HEAD에서도 실패한다. at_mention·advanced_text_editor 실패 16건은 HEAD 실패 목록과
 diff해 동일했다. 변경 파일 eslint 오류 0, webapp `tsc -b` 오류 7건(기준선과 같은 파일).
+
+## 요청 URL 길이 미들웨어 — 포크에 없는 번들 문서 라우트 테스트를 뺐다
+
+**upstream**: [`c2f2f897`](https://github.com/mattermost/mattermost/commit/c2f2f897f112b1f49f6cf33246a8e687333ae97c)
+(Update request URL length handling, #40672) — 6파일 +423/-157, 2026-12-22 sync 반영(사용자 결정 adapt)
+
+`web.Handler`의 `basicSecurityChecks`를 지우고 라우터 전체를 감싸는 `limitURLLength` 미들웨어(`app/server.go`)로 옮긴 변경,
+Host 헤더 길이 검사, `/api/` JSON·웹앱 오류 페이지 분기, CORS 헤더 유지, Let's Encrypt 포워더·HTTP 리다이렉트 서버 적용,
+local mode 소켓 예외, `web/handlers_test.go` 테스트를 `api4/url_length_test.go`·`app/server_test.go`·`api4/cors_test.go`로 옮긴 것은
+upstream 그대로 받았다. 코드 차이는 없다.
+
+**버린 것.**
+
+| 버린 것 | upstream 동작 | 버린 이유 | 다시 받을 조건 |
+|---|---|---|---|
+| `api4/url_length_test.go` `TestURLLength`의 "documentation trailing-slash redirect" 경우 | `/_documentation` → `/_documentation/?q=abc` 302 리다이렉트도 긴 URL이면 414가 되는지 본다 | `/_documentation` 라우트는 제외한 번들 오프라인 문서 계보(f434bd9d #38957·d2b72e47 #39314, 문서 사이트 리브랜드 불가 — 원칙 IV)라 포크에 없다. 그대로 받으면 404가 나와 실패한다. 경로 정리 리다이렉트는 같은 테이블의 "unclean path redirect"·"static index redirect" 경우가 계속 검증한다 | 번들 문서 계보를 들일 때 |
+| `TestURLLengthLeavesSessionAlone`의 `HEAD /_documentation` 경우 | 세션·CSRF 처리를 거치지 않던 리다이렉트 경로가 세션 쿠키를 지우지 않는지 본다 | 같음. `POST /api/v4/unknown_route` 경우는 남겼다 | 같음 |
+
+**검증(2026-12-22).** 그대로 적용하면 위 두 경우만 실패하는 것을 확인했다(`TestURLLength/documentation_trailing-slash_redirect`·
+`TestURLLengthLeavesSessionAlone/HEAD_/_documentation`). 두 경우를 뺀 뒤 `go vet`(api4·app·web) 통과, api4 `TestCORS*`·`TestURLLength*`·
+`TestLocalModeURLLengthUnrestricted`·`TestHostHeaderLength`·`TestSubpathURLLength`, app `TestHTTPRedirectURLLength`·
+`TestURLTooLongErrorPageDoesNotRedirectLoop` 통과. web 패키지 `TestStaticFilesRequest`는 HEAD에서도 실패한다.
