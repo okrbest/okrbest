@@ -7568,3 +7568,25 @@ Cypress 삭제 중 25개는 modify/delete 충돌이었다. 포크 판이 달랐�
 **검증(2026-12-22).** 같은 방법(worktree에서 lib을 빌드하고 `tsc -b`)으로 기준선과 비교했다. 기준선은 lib 빌드 오류 6건·스펙 tsc 오류 11건(7파일),
 반영 뒤에도 6건·11건이고 파일 목록이 같다. 26개를 빼기 전에는 10건·49건(33파일)이었다. 추가·수정한 Playwright 파일 164개 eslint 오류 0, prettier 통과.
 스펙은 실행하지 않았다.
+
+## 최신 마이너 버전 12.3.0 — Compass와 앞선 의존성 문맥을 뺐다
+
+**upstream**: [`5bff7c42`](https://github.com/mattermost/mattermost/commit/5bff7c4213d8971b4e7911a91d445bfe058ed6c3)
+(Update latest minor version to 12.3.0, #40805) — 8파일 +29/-28, 2026-12-22 sync 반영(사용자 결정 adapt)
+
+**우리 맞춤.** 위 "최신 마이너 버전 12.2.0" 절과 같은 처리다. `version.go`의 버전 목록 맨 앞에 `"12.3.0"`을 넣고, `package.json` 6개와
+`package-lock.json`에서 워크스페이스 `version`과 `@mattermost/{client,shared,types}` 줄만 12.2.0 → 12.3.0으로 고쳤다.
+파일별 변경 줄 수는 upstream과 같다. lockfile은 재생성하지 않았다.
+
+**버린 것.** 모두 이 커밋의 변경이 아니라 충돌 구간의 문맥이다.
+
+| 위치 | upstream 값 | 포크 값 | 되살릴 조건 |
+|---|---|---|---|
+| `webapp/channels/package.json`·lock | `@mattermost/compass-ui` 0.1.0-alpha.37 | 없음(라이선스 문제로 제외) | Compass 제외를 풀 때 |
+| `webapp/channels/package.json`·lock | `@atlaskit/pragmatic-drag-and-drop` 4.0.0, `@giphy/react-components` 10.2.0, `@mattermost/desktop-api` 6.3.0-2 | 1.8.1, 10.1.2, 6.2.0-1 | 해당 의존성 커밋을 들일 때 |
+| `webapp/platform/components/package.json`·lock | `@mattermost/compass-icons` 0.1.67, `compass-ui` | 0.1.61, 없음 | `4ca793bd` 등 의존성 갱신을 들일 때 |
+| `webapp/platform/mattermost-redux/package.json`·lock | `@redux-devtools/extension` 4.0.1, `lodash` ^4.18.1 | 3.3.0, ^4.17.21 | 같음 |
+
+**검증(2026-12-22).** 치환 뒤 웹앱 `package.json`·lockfile에 `"12.2.0"`이 남지 않는다. CI `check-lockfile`과 같은 명령
+(`npm install --package-lock-only --ignore-scripts --no-audit --no-fund`, npm 11.6.2)을 돌려 lockfile이 바뀌지 않음을 확인했다.
+public model `Version` 테스트 통과.
