@@ -7619,3 +7619,22 @@ public model `Version` 테스트 통과.
 **i18n 후속.** `bots.disabled`가 en에서 빠져 ko에 고아 키로 남는다(`i18n-check-empty`가 CI에서 실패한다 — PR 전에 정리). 새 키 4개는 ko 번역이 필요하다.
 
 **검증(2026-12-22).** jest backstage·bots 6스위트 78건 통과, 변경 파일 eslint 오류 0, `i18n-extract:check` exit 0, `check_rebrand` OK, 해당 파일 tsc 오류 없음.
+
+## api4 테스트의 승격 필드 리터럴 — 포크에 없는 테스트 3파일을 뺐다
+
+**upstream**: [`f289fa9b`](https://github.com/mattermost/mattermost/commit/f289fa9bb8025a91a86d96de0c77f44842d111aa)
+(drip: go 1.27: promoted struct literal fields in api4 tests (MM-70633), #40761) — 8파일 +42/-58, 2026-12-22 sync 반영(사용자 결정 adapt)
+
+Go 1.27의 승격 필드 구조체 리터럴(`model.ScheduledPost{UserId: …}`처럼 내장 구조체 필드를 바로 쓰기)로 테스트를 줄이는 리팩터다. 동작 변화는 없다.
+`abac_file_metadata_test.go`·`ip_filtering_test.go`·`post_burn_on_read_abac_test.go`·`report_test.go`·`team_test.go` 5파일은 upstream 그대로 받았다.
+
+**버린 것.**
+
+| 버린 것 | upstream 동작 | 버린 이유 | 다시 받을 조건 |
+|---|---|---|---|
+| `server/channels/api4/delivery_tracking_test.go` | 같은 리터럴 정리 | 게시물 전달 추적 계보를 받지 않아 파일이 없다(modify/delete) | 그 계보를 받을 때 |
+| `server/channels/api4/post_property_values_create_test.go` | 같음 | 제외한 property 시스템 v2 계보(48f2fd08)의 테스트라 파일이 없다 | property v2 계보를 받을 때 |
+| `server/channels/api4/properties_global_attributes_test.go` | 같음 | 제외한 Global Attributes 계보(38b66d22)의 테스트라 파일이 없다 | 그 계보를 받을 때 |
+
+**검증(2026-12-22).** `go vet ./channels/api4/` 통과, gofmt 차이 없음. 바뀐 5파일의 테스트(ABAC 파일 메타데이터·IP 필터링·burn-on-read ABAC·
+사용자 보고서·팀) 통과.
