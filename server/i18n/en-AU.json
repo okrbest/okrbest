@@ -2108,10 +2108,6 @@
     "translation": "Invalid post formatting setting for User"
   },
   {
-    "id": "app.import.validate_user_import_data.advanced_props_feature_markdown_preview.error",
-    "translation": "Invalid markdown preview setting for User"
-  },
-  {
     "id": "app.import.validate_user_import_data.advanced_props_email_interval.error",
     "translation": "Invalid email batching interval setting for User"
   },
@@ -4186,10 +4182,6 @@
   {
     "id": "app.admin.test_site_url.failure",
     "translation": "This is not a valid live URL"
-  },
-  {
-    "id": "app.admin.test_email.failure",
-    "translation": "Connection unsuccessful: {{.Error}}"
   },
   {
     "id": "app.admin.saml.invalid_response_from_idp.app_error",
@@ -7531,7 +7523,7 @@
   },
   {
     "id": "api.admin.test_email.reenter_password",
-    "translation": "The SMTP server, port, or username has changed. Please re-enter the SMTP password to test connection."
+    "translation": "The SMTP server, port, username, or certificate verification setting has changed. Please re-enter the SMTP password to test connection."
   },
   {
     "id": "api.admin.test_email.missing_server",
@@ -11252,10 +11244,6 @@
     "translation": "Failed to build access control subject for user."
   },
   {
-    "id": "api.channel.board_channel.app_error",
-    "translation": "Board channels cannot be accessed via /channels endpoints. Use the /boards API instead."
-  },
-  {
     "id": "api.channel.discoverable_join_request.already_member.app_error",
     "translation": "You are already a member of this channel."
   },
@@ -11370,10 +11358,6 @@
   {
     "id": "api.plugin.install.directory_conflict.app_error",
     "translation": "Cannot install plugin: PluginSettings.Directory conflicts with ImportSettings.Directory."
-  },
-  {
-    "id": "api.post.create_post.card_type_disabled.app_error",
-    "translation": "Card posts are not enabled on this server."
   },
   {
     "id": "api.post.do_action.query.app_error",
@@ -11544,10 +11528,6 @@
     "translation": "Session attribute fields cannot be created or deleted and only their enabled, ttl_seconds and grace_period_seconds may be changed."
   },
   {
-    "id": "model.channel_bookmark.is_valid.board.link_url.app_error",
-    "translation": "Board bookmark link URL must be a site-relative path starting with /, must not contain :// and must not exceed the maximum length."
-  },
-  {
     "id": "api.file.test_connection_unsupported_driver.app_error",
     "translation": "Unsupported file storage driver '{{.Driver}}'. Supported values are 'local', 'amazons3' and 'azureblob'."
   },
@@ -11574,10 +11554,6 @@
   {
     "id": "api.admin.test_azure.missing_azure_field",
     "translation": "An Azure Blob Storage setting is missing or invalid."
-  },
-  {
-    "id": "api.channel.bookmark.board.readonly.app_error",
-    "translation": "Board bookmarks are managed by the boards feature and cannot be created, updated, or deleted through the bookmarks API."
   },
   {
     "id": "api.channel.patch_update_channel.group_constrained_not_allowed.app_error",
@@ -12290,10 +12266,6 @@
     "translation": "Failed to get single-channel guest count."
   },
   {
-    "id": "app.notify_expiring_access_tokens.dm",
-    "translation": "Your personal access token \"{{.Description}}\" will expire in {{.Days}} days or less. Open **Profile > Security** to regenerate it before it stops working."
-  },
-  {
     "id": "app.notify_expiring_access_tokens.dm_final",
     "translation": "Your personal access token \"{{.Description}}\" will expire within 24 hours. Open **Profile > Security** to regenerate it before it stops working."
   },
@@ -12690,18 +12662,6 @@
     "translation": "Only public and private channels can be group constrained."
   },
   {
-    "id": "model.channel_bookmark.is_valid.board.file_id.app_error",
-    "translation": "Board bookmarks cannot reference a file."
-  },
-  {
-    "id": "model.channel_bookmark.is_valid.board.image_url.app_error",
-    "translation": "Board bookmarks cannot set an image URL."
-  },
-  {
-    "id": "model.channel_bookmark.is_valid.board.target_id.app_error",
-    "translation": "Board bookmarks require a valid target id."
-  },
-  {
     "id": "model.channel_bookmark.is_valid.target_id.app_error",
     "translation": "Target id is only allowed for bookmark types that reference another entity."
   },
@@ -13046,10 +13006,6 @@
     "translation": "Invalid mention_keys Notify Prop for user: exceeds the limit of {{.MaxCount}} keys or {{.MaxLength}} bytes."
   },
   {
-    "id": "app.notify_expiring_access_tokens.bot_dm",
-    "translation": "The personal access token \"{{.Description}}\" for bot account @{{.BotUsername}} will expire in {{.Days}} days or less. Open **Integrations > Bot Accounts** to regenerate it before it stops working."
-  },
-  {
     "id": "app.notify_expiring_access_tokens.bot_dm_final",
     "translation": "The personal access token \"{{.Description}}\" for bot account @{{.BotUsername}} will expire within 24 hours. Open **Integrations > Bot Accounts** to regenerate it before it stops working."
   },
@@ -13143,7 +13099,7 @@
   },
   {
     "id": "model.config.is_valid.message_export.global_relay.custom_smtp_port.app_error",
-    "translation": "Message export job GlobalRelaySettings.CustomSMTPPort must be a valid port number."
+    "translation": "Message export GlobalRelaySettings.CustomSMTPPort must be a valid port number."
   },
   {
     "id": "model.config.is_valid.message_export.global_relay.sender_address.app_error",
@@ -13255,27 +13211,27 @@
   },
   {
     "id": "health.reason.collected_at_unknown",
-    "translation": "Collection time unknown."
+    "translation": "The time this data was collected is unknown, so ages and durations can't be measured. For a Support Packet, generate a new one. On a running server, check the server logs for errors."
   },
   {
     "id": "health.reason.config_unavailable",
-    "translation": "Config section unavailable."
+    "translation": "This server didn't report its configuration for this check. A Support Packet from an older version may not include it. On a running server, check the server logs from that time."
   },
   {
     "id": "health.reason.diagnostics_unavailable",
-    "translation": "Server diagnostics unavailable."
+    "translation": "This server didn't report the diagnostics this check needs. A Support Packet from an older version may not include them. On a running server, check the server logs from that time."
   },
   {
     "id": "health.reason.jobs_unavailable",
-    "translation": "Job history unavailable."
+    "translation": "This server didn't report its background job history for this check. A Support Packet from an older version may not include it. On a running server, check the server logs from that time."
   },
   {
     "id": "health.reason.license_unavailable",
-    "translation": "Licence details unavailable."
+    "translation": "This server didn't report its licence details for this check. A Support Packet from an older version may not include them. On a running server, check the server logs from that time."
   },
   {
     "id": "health.reason.plugins_unavailable",
-    "translation": "Plugin list unavailable."
+    "translation": "This server didn't report its plugin list for this check. A Support Packet from an older version may not include it. On a running server, check the server logs from that time."
   },
   {
     "id": "health.reason.rule_panicked",
@@ -13283,19 +13239,19 @@
   },
   {
     "id": "health.reason.stats_unavailable",
-    "translation": "Usage statistics unavailable."
+    "translation": "This server didn't report its usage statistics for this check. A Support Packet from an older version may not include them. On a running server, check the server logs from that time."
   },
   {
     "id": "health.rule.push_bad_scheme.message.http",
-    "translation": "PushNotificationServer {{.url}} uses http://, so push notifications are sent in cleartext."
+    "translation": "`PushNotificationServer` `{{.url}}` uses `http://`, so push notifications are sent in cleartext."
   },
   {
     "id": "health.rule.push_bad_scheme.message.missing",
-    "translation": "PushNotificationServer {{.url}} has an invalid scheme. Mobile users will not receive notifications."
+    "translation": "`PushNotificationServer` `{{.url}}` has an invalid scheme. Mobile users will not receive notifications."
   },
   {
     "id": "health.rule.push_bad_scheme.remediation",
-    "translation": "Prefix PushNotificationServer with https:// and verify reachability from the app node."
+    "translation": "Prefix `PushNotificationServer` with `https://` and verify reachability from the app node."
   },
   {
     "id": "health.rule.push_bad_scheme.title",
@@ -13307,7 +13263,7 @@
   },
   {
     "id": "health.rule.push_empty_url.remediation",
-    "translation": "Point PushNotificationServer to https://push.mattermost.com or a self-hosted push proxy."
+    "translation": "Point `PushNotificationServer` to `https://push.mattermost.com` or a self-hosted push proxy."
   },
   {
     "id": "health.rule.push_empty_url.title",
@@ -13315,11 +13271,11 @@
   },
   {
     "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com is the Mattermost test push proxy. It has no SLA, limited throughput, and is not intended for production use. Mobile push delivery will be unreliable for anything beyond small-scale testing."
+    "translation": "`push-test.mattermost.com` is the Mattermost test push proxy. It has no SLA, limited throughput, and is not intended for production use. Mobile push delivery will be unreliable for anything beyond small-scale testing."
   },
   {
     "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Point PushNotificationServer at a production push proxy: a self-hosted Mattermost Push Proxy serving your own builds of the mobile apps."
+    "translation": "Point `PushNotificationServer` at a production push proxy: a self-hosted Mattermost Push Proxy serving your own builds of the mobile apps."
   },
   {
     "id": "health.rule.push_test_proxy.title",
@@ -13327,11 +13283,11 @@
   },
   {
     "id": "health.rule.site_url_empty.message",
-    "translation": "SiteURL is required for webhook URLs, OAuth callbacks, mobile push payloads, and email links. Integrations are broken while it is empty."
+    "translation": "`SiteURL` is required for webhook URLs, OAuth callbacks, mobile push payloads, and email links. Integrations are broken while it is empty."
   },
   {
     "id": "health.rule.site_url_empty.remediation",
-    "translation": "Set SiteURL to the public HTTPS URL of the server."
+    "translation": "Set `SiteURL` to the public HTTPS URL of the server."
   },
   {
     "id": "health.rule.site_url_empty.title",
@@ -13339,7 +13295,7 @@
   },
   {
     "id": "health.rule.site_url_http.message",
-    "translation": "Site URL is {{.url}}. Session cookies and auth tokens travel over the network unencrypted."
+    "translation": "Site URL is `{{.url}}`. Session cookies and auth tokens travel over the network unencrypted."
   },
   {
     "id": "health.rule.site_url_http.remediation",
@@ -13743,7 +13699,7 @@
   },
   {
     "id": "health.rule.audit_log_off.remediation",
-    "translation": "If your organisation has audit requirements (financial services, healthcare, defence, regulated public sector), enable audit logging in System Console > Compliance > Audit Logging, or add a target for the audit levels to ExperimentalAuditSettings.AdvancedLoggingJSON, and configure rotation. Otherwise this can be ignored."
+    "translation": "If your organisation has audit requirements (financial services, healthcare, defence, regulated public sector), enable audit logging in System Console > Compliance > Audit Logging, or add a target for the audit levels to `ExperimentalAuditSettings.AdvancedLoggingJSON`, and configure rotation. Otherwise this can be ignored."
   },
   {
     "id": "health.rule.audit_log_off.title",
@@ -13763,11 +13719,11 @@
   },
   {
     "id": "health.rule.cluster_bad_advertise.message",
-    "translation": "The leader advertises {{.address}}. Other nodes cannot reach it at that address, so gossip forms a one-node cluster and split brains are hidden."
+    "translation": "The leader advertises `{{.address}}`. Other nodes cannot reach it at that address, so gossip forms a one-node cluster and split brains are hidden."
   },
   {
     "id": "health.rule.cluster_bad_advertise.remediation",
-    "translation": "Set ClusterSettings.AdvertiseAddress to the node's reachable IP address or DNS name, or leave it empty to use the network interface address. This check reads the leader's configuration, so review the setting on every node."
+    "translation": "Set `ClusterSettings.AdvertiseAddress` to the node's reachable IP address or DNS name, or leave it empty to use the network interface address. This check reads the leader's configuration, so review the setting on every node."
   },
   {
     "id": "health.rule.cluster_bad_advertise.title",
@@ -13779,7 +13735,7 @@
   },
   {
     "id": "health.rule.cluster_config_writable.remediation",
-    "translation": "Set ClusterSettings.ReadOnlyConfig to true and manage the configuration through the config file or environment variables on every node, or move the configuration into the database."
+    "translation": "Set `ClusterSettings.ReadOnlyConfig` to `true` and manage the configuration through the config file or environment variables on every node, or move the configuration into the database."
   },
   {
     "id": "health.rule.cluster_config_writable.title",
@@ -13787,7 +13743,7 @@
   },
   {
     "id": "health.rule.cluster_gossip_unencrypted.message",
-    "translation": "ClusterSettings.EnableGossipEncryption is false, so traffic between cluster nodes is not encrypted."
+    "translation": "`ClusterSettings.EnableGossipEncryption` is false, so traffic between cluster nodes is not encrypted."
   },
   {
     "id": "health.rule.cluster_gossip_unencrypted.remediation",
@@ -13803,7 +13759,7 @@
   },
   {
     "id": "health.rule.cluster_lru_cache.remediation",
-    "translation": "Evaluate setting CacheSettings.CacheType to redis with CacheSettings.RedisAddress configured. Redis requires a licence with the Cluster feature."
+    "translation": "Evaluate setting `CacheSettings.CacheType` to `redis` with `CacheSettings.RedisAddress` configured. Redis requires a licence with the Cluster feature."
   },
   {
     "id": "health.rule.cluster_lru_cache.title",
@@ -13815,7 +13771,7 @@
   },
   {
     "id": "health.rule.cluster_not_enabled.remediation",
-    "translation": "Run at least two app nodes behind a load balancer, with a shared database and shared file storage, then enable ClusterSettings.Enable with the same ClusterName on every node."
+    "translation": "Run at least two app nodes behind a load balancer, with a shared database and shared file storage, then enable `ClusterSettings.Enable` with the same `ClusterName` on every node."
   },
   {
     "id": "health.rule.cluster_not_enabled.title",
@@ -13827,7 +13783,7 @@
   },
   {
     "id": "health.rule.cluster_not_enabled_at_scale.remediation",
-    "translation": "Run at least two app nodes behind a load balancer, with a shared database and shared file storage, then enable ClusterSettings.Enable with the same ClusterName on every node."
+    "translation": "Run at least two app nodes behind a load balancer, with a shared database and shared file storage, then enable `ClusterSettings.Enable` with the same `ClusterName` on every node."
   },
   {
     "id": "health.rule.cluster_not_enabled_at_scale.title",
@@ -13839,7 +13795,7 @@
   },
   {
     "id": "health.rule.cluster_single_node.remediation",
-    "translation": "Check gossip connectivity (ClusterSettings.GossipPort), firewall rules, and that all app nodes share the same ClusterName. An empty ClusterName also keeps the node on its own: the server then logs that high availability has been disabled."
+    "translation": "Check gossip connectivity (`ClusterSettings.GossipPort`), firewall rules, and that all app nodes share the same `ClusterName`."
   },
   {
     "id": "health.rule.cluster_single_node.title",
@@ -13855,7 +13811,7 @@
   },
   {
     "id": "health.rule.cluster_version_skew.message.node",
-    "translation": "This node runs {{.version}}, while most nodes run {{.majority}}."
+    "translation": "This node runs `{{.version}}`, while most nodes run `{{.majority}}`."
   },
   {
     "id": "health.rule.cluster_version_skew.remediation",
@@ -13867,11 +13823,11 @@
   },
   {
     "id": "health.rule.compliance_no_dir.message",
-    "translation": "ComplianceSettings.Directory is empty, so compliance reports are written to a compliance folder under the server's working directory. They are lost when the server is upgraded or its container is rebuilt."
+    "translation": "`ComplianceSettings.Directory` is empty, so compliance reports are written to a compliance folder under the server's working directory. They are lost when the server is upgraded or its container is rebuilt."
   },
   {
     "id": "health.rule.compliance_no_dir.remediation",
-    "translation": "Set Compliance Report Directory in System Console > Compliance > Compliance Monitoring (ComplianceSettings.Directory) to a persistent, writable path."
+    "translation": "Set Compliance Report Directory in System Console > Compliance > Compliance Monitoring (`ComplianceSettings.Directory`) to a persistent, writable path."
   },
   {
     "id": "health.rule.compliance_no_dir.title",
@@ -13879,11 +13835,11 @@
   },
   {
     "id": "health.rule.db_ha_failover_storm_risk.message",
-    "translation": "Each node keeps a pool of up to MaxOpenConns connections to the primary. With {{.nodes}} nodes and MaxOpenConns={{.max_open}}, a database failover can produce up to {{.burst}} simultaneous connection attempts to the newly promoted primary, and the DataSource host does not look like a connection pooler. If that exceeds the database's max_connections, it rejects connections ('sorry, too many clients already') and recovery takes longer."
+    "translation": "Each node keeps a pool of up to `MaxOpenConns` connections to the primary. With {{.nodes}} nodes and `MaxOpenConns={{.max_open}}`, a database failover can produce up to {{.burst}} simultaneous connection attempts to the newly promoted primary, and the `DataSource` host does not look like a connection pooler. If that exceeds the database's `max_connections`, it rejects connections ('sorry, too many clients already') and recovery takes longer."
   },
   {
     "id": "health.rule.db_ha_failover_storm_risk.remediation",
-    "translation": "Size every layer against this burst. The most durable fix is to lower SqlSettings.MaxOpenConns per node and/or put PgBouncer (transaction mode) in front of the database to absorb reconnection bursts, rather than only raising max_connections: each connection costs database memory, so a high ceiling risks running out of memory. If max_connections is raised, keep headroom above the burst for replication, monitoring, and admin sessions. Staggering node startup during a failover also keeps the burst below the ceiling."
+    "translation": "Size every layer against this burst. The most durable fix is to lower `SqlSettings.MaxOpenConns` per node and/or put PgBouncer (transaction mode) in front of the database to absorb reconnection bursts, rather than only raising `max_connections`: each connection costs database memory, so a high ceiling risks running out of memory. If `max_connections` is raised, keep headroom above the burst for replication, monitoring, and admin sessions. Staggering node startup during a failover also keeps the burst below the ceiling."
   },
   {
     "id": "health.rule.db_ha_failover_storm_risk.title",
@@ -13891,11 +13847,11 @@
   },
   {
     "id": "health.rule.db_idle_exceeds_open.message",
-    "translation": "SqlSettings.MaxIdleConns ({{.max_idle}}) is set higher than MaxOpenConns ({{.max_open}}). Go's database/sql layer silently caps the idle pool at MaxOpenConns, so the extra idle capacity has no effect. Nothing is broken, but the value is misleading and usually indicates the pool was tuned without knowing that idle can never exceed open."
+    "translation": "`SqlSettings.MaxIdleConns` ({{.max_idle}}) is set higher than `MaxOpenConns` ({{.max_open}}). Go's `database/sql` layer silently caps the idle pool at `MaxOpenConns`, so the extra idle capacity has no effect. Nothing is broken, but the value is misleading and usually indicates the pool was tuned without knowing that idle can never exceed open."
   },
   {
     "id": "health.rule.db_idle_exceeds_open.remediation",
-    "translation": "Set MaxIdleConns to a value at or below MaxOpenConns (a common guideline is 25-50% of MaxOpenConns)."
+    "translation": "Set `MaxIdleConns` to a value at or below `MaxOpenConns` (a common guideline is 25-50% of `MaxOpenConns`)."
   },
   {
     "id": "health.rule.db_idle_exceeds_open.title",
@@ -13903,11 +13859,11 @@
   },
   {
     "id": "health.rule.db_max_open_conns_low.message",
-    "translation": "With {{.users}} users and MaxOpenConns={{.max_open}}, request queueing on the app side is possible under burst load. The current default is 100 (MaxIdleConns 50, a 2:1 ratio)."
+    "translation": "With {{.users}} users and `MaxOpenConns={{.max_open}}`, request queueing on the app side is possible under burst load. The current default is 100 (`MaxIdleConns` 50, a 2:1 ratio)."
   },
   {
     "id": "health.rule.db_max_open_conns_low.remediation",
-    "translation": "If app-side request queueing is observed, raise SqlSettings.MaxOpenConns based on monitored need (the 100/50 defaults are the baseline). The real database ceiling is MaxOpenConns x nodes x data sources, so confirm the database's max_connections covers that total before raising it."
+    "translation": "If app-side request queueing is observed, raise `SqlSettings.MaxOpenConns` based on monitored need (the 100/50 defaults are the baseline). The real database ceiling is `MaxOpenConns` x nodes x data sources, so confirm the database's `max_connections` covers that total before raising it."
   },
   {
     "id": "health.rule.db_max_open_conns_low.title",
@@ -13915,11 +13871,11 @@
   },
   {
     "id": "health.rule.db_no_read_replica.message",
-    "translation": "SqlSettings.DataSourceReplicas is empty. With {{.users}} users, all reads hit the primary. Read replicas are recommended for larger deployments."
+    "translation": "`SqlSettings.DataSourceReplicas` is empty. With {{.users}} users, all reads hit the primary. Read replicas are recommended for larger deployments."
   },
   {
     "id": "health.rule.db_no_read_replica.remediation",
-    "translation": "Consider provisioning a read replica and adding it to SqlSettings.DataSourceReplicas."
+    "translation": "Consider provisioning a read replica and adding it to `SqlSettings.DataSourceReplicas`."
   },
   {
     "id": "health.rule.db_no_read_replica.title",
@@ -13927,15 +13883,15 @@
   },
   {
     "id": "health.rule.db_no_search_replica.message",
-    "translation": "With {{.posts}} posts and database search, the primary and replicas absorb full-text scans. This causes CPU pressure and search timeouts at this scale."
+    "translation": "With about {{.posts}} posts and database search, the primary and replicas absorb full-text scans. This causes CPU pressure and search timeouts at this scale."
   },
   {
     "id": "health.rule.db_no_search_replica.message.elasticsearch",
-    "translation": "With {{.posts}} posts and database search, the primary and replicas absorb full-text scans. This causes CPU pressure and search timeouts at this scale. Your licence includes Elasticsearch, which takes search off the database entirely."
+    "translation": "With about {{.posts}} posts and database search, the primary and replicas absorb full-text scans. This causes CPU pressure and search timeouts at this scale. Your licence includes Elasticsearch, which takes search off the database entirely."
   },
   {
     "id": "health.rule.db_no_search_replica.remediation",
-    "translation": "Configure SqlSettings.DataSourceSearchReplicas."
+    "translation": "Configure `SqlSettings.DataSourceSearchReplicas`."
   },
   {
     "id": "health.rule.db_no_search_replica.title",
@@ -13943,11 +13899,11 @@
   },
   {
     "id": "health.rule.db_pool_saturated.message",
-    "translation": "{{.in_use}} of {{.max_open}} primary database connections are in use ({{.percent}}%), at or above 90% of MaxOpenConns. New queries will queue and HTTP latency rises."
+    "translation": "{{.in_use}} of {{.max_open}} primary database connections are in use ({{.percent}}%), at or above 90% of `MaxOpenConns`. New queries will queue and HTTP latency rises."
   },
   {
     "id": "health.rule.db_pool_saturated.remediation",
-    "translation": "Raise SqlSettings.MaxOpenConns and the database's max_connections. Also investigate long-running queries."
+    "translation": "Raise `SqlSettings.MaxOpenConns` and the database's `max_connections`. Also investigate long-running queries."
   },
   {
     "id": "health.rule.db_pool_saturated.title",
@@ -13967,23 +13923,23 @@
   },
   {
     "id": "health.rule.db_posts_dead_tuples.in_progress",
-    "translation": "PostgreSQL is currently vacuuming the Posts table. Let that vacuum finish before evaluating whether another vacuum is needed."
+    "translation": "PostgreSQL is currently vacuuming the `Posts` table. Let that vacuum finish before evaluating whether another vacuum is needed."
   },
   {
     "id": "health.rule.db_posts_dead_tuples.message.blocked",
-    "translation": "The Posts table has {{.dead_tuples}} estimated dead tuples ({{.dead_percent}}% of an estimated {{.estimated_rows}} rows), even though it was last vacuumed at {{.last_vacuum}}. Vacuum is running but most likely cannot remove them because something is holding back cleanup, such as a long-running or idle-in-transaction session, an inactive replication slot, or an abandoned prepared transaction. Table and index bloat can degrade query performance and increase disk use."
+    "translation": "The `Posts` table has {{.dead_tuples}} estimated dead tuples ({{.dead_percent}}% of an estimated {{.estimated_rows}} rows), even though it was last vacuumed at {{.last_vacuum}}. Vacuum is running but most likely cannot remove them because something is holding back cleanup, such as a long-running or idle-in-transaction session, an inactive replication slot, or an abandoned prepared transaction. Table and index bloat can degrade query performance and increase disk use."
   },
   {
     "id": "health.rule.db_posts_dead_tuples.message.never",
-    "translation": "The Posts table has {{.dead_tuples}} estimated dead tuples ({{.dead_percent}}% of an estimated {{.estimated_rows}} rows), and PostgreSQL has no record of it being vacuumed since its statistics were last reset. Autovacuum does not appear to be keeping up with this table. Table and index bloat can degrade query performance and increase disk use."
+    "translation": "The `Posts` table has {{.dead_tuples}} estimated dead tuples ({{.dead_percent}}% of an estimated {{.estimated_rows}} rows), and PostgreSQL has no record of it being vacuumed since its statistics were last reset. Autovacuum does not appear to be keeping up with this table. Table and index bloat can degrade query performance and increase disk use."
   },
   {
     "id": "health.rule.db_posts_dead_tuples.message.stale",
-    "translation": "The Posts table has {{.dead_tuples}} estimated dead tuples ({{.dead_percent}}% of an estimated {{.estimated_rows}} rows), and its most recent vacuum was {{.age_days}} days ago at {{.last_vacuum}}. Autovacuum does not appear to be keeping up with this table. Table and index bloat can degrade query performance and increase disk use."
+    "translation": "The `Posts` table has {{.dead_tuples}} estimated dead tuples ({{.dead_percent}}% of an estimated {{.estimated_rows}} rows), and its most recent vacuum was {{.age_days}} days ago at {{.last_vacuum}}. Autovacuum does not appear to be keeping up with this table. Table and index bloat can degrade query performance and increase disk use."
   },
   {
     "id": "health.rule.db_posts_dead_tuples.remediation",
-    "translation": "If pg_stat_progress_vacuum shows a vacuum running on Posts, let it finish, since starting a manual VACUUM cancels it. If Posts was vacuumed recently, find what is holding back cleanup and end or remove it: long-running or idle-in-transaction sessions in pg_stat_activity, inactive replication slots in pg_replication_slots, and old prepared transactions in pg_prepared_xacts. The next vacuum can then remove the dead tuples. If Posts has not been vacuumed recently, verify autovacuum is enabled globally and for Posts, and check PostgreSQL logs for cancelled autovacuum jobs. If autovacuum cannot keep up, lower autovacuum_vacuum_scale_factor for Posts and raise autovacuum_vacuum_cost_limit and autovacuum_work_mem as capacity allows, then schedule a targeted VACUUM (ANALYZE) on Posts during low traffic. Avoid VACUUM FULL unless you plan for its exclusive lock and extra disk space; if available, pg_repack is a lower-lock alternative."
+    "translation": "If `pg_stat_progress_vacuum` shows a vacuum running on `Posts`, let it finish, since starting a manual `VACUUM` cancels it. If `Posts` was vacuumed recently, find what is holding back cleanup and end or remove it: long-running or idle-in-transaction sessions in `pg_stat_activity`, inactive replication slots in `pg_replication_slots`, and old prepared transactions in `pg_prepared_xacts`. The next vacuum can then remove the dead tuples. If `Posts` has not been vacuumed recently, verify `autovacuum` is enabled globally and for `Posts`, and check PostgreSQL logs for cancelled autovacuum jobs. If autovacuum cannot keep up, lower `autovacuum_vacuum_scale_factor` for `Posts` and raise `autovacuum_vacuum_cost_limit` and `autovacuum_work_mem` as capacity allows, then schedule a targeted `VACUUM (ANALYZE)` on `Posts` during low traffic. Avoid `VACUUM FULL` unless you plan for its exclusive lock and extra disk space; if available, `pg_repack` is a lower-lock alternative."
   },
   {
     "id": "health.rule.db_posts_dead_tuples.title",
@@ -13991,11 +13947,11 @@
   },
   {
     "id": "health.rule.db_query_timeout_high.message",
-    "translation": "QueryTimeout is set to {{.timeout}} seconds. Long timeouts let runaway queries hold locks for the full duration, blocking autovacuum, schema migrations, and writers behind the same row. This compounds risk on busy databases without read replicas."
+    "translation": "`QueryTimeout` is set to {{.timeout}} seconds. Long timeouts let runaway queries hold locks for the full duration, blocking autovacuum, schema migrations, and writers behind the same row. This compounds risk on busy databases without read replicas."
   },
   {
     "id": "health.rule.db_query_timeout_high.remediation",
-    "translation": "Reduce SqlSettings.QueryTimeout to 30. Investigate any specific slow queries separately rather than raising the global ceiling."
+    "translation": "Reduce `SqlSettings.QueryTimeout` to `30`. Investigate any specific slow queries separately rather than raising the global ceiling."
   },
   {
     "id": "health.rule.db_query_timeout_high.title",
@@ -14003,7 +13959,7 @@
   },
   {
     "id": "health.rule.db_replica_unused.message",
-    "translation": "DataSourceReplicas is set but no replica is reachable, so reads are falling back to the primary."
+    "translation": "`DataSourceReplicas` is set but no replica is reachable, so reads are falling back to the primary."
   },
   {
     "id": "health.rule.db_replica_unused.remediation",
@@ -14019,7 +13975,7 @@
   },
   {
     "id": "health.rule.db_trace_on.remediation",
-    "translation": "Set SqlSettings.Trace to false unless actively debugging."
+    "translation": "Set `SqlSettings.Trace` to `false` unless actively debugging."
   },
   {
     "id": "health.rule.db_trace_on.title",
@@ -14027,11 +13983,11 @@
   },
   {
     "id": "health.rule.developer_mode_on.message",
-    "translation": "ServiceSettings.EnableDeveloper is true, so detailed error information is shown to users and clients. This setting is intended for development only."
+    "translation": "`ServiceSettings.EnableDeveloper` is true, so detailed error information is shown to users and clients. This setting is intended for development only."
   },
   {
     "id": "health.rule.developer_mode_on.remediation",
-    "translation": "Set ServiceSettings.EnableDeveloper to false."
+    "translation": "Set `ServiceSettings.EnableDeveloper` to `false`."
   },
   {
     "id": "health.rule.developer_mode_on.title",
@@ -14055,7 +14011,7 @@
   },
   {
     "id": "health.rule.es_live_batch_sync.remediation",
-    "translation": "Raise LiveIndexingBatchSize to between 10 and 20, and tune within that range based on the observed post rate."
+    "translation": "Raise `LiveIndexingBatchSize` to between 10 and 20, and tune within that range based on the observed post rate."
   },
   {
     "id": "health.rule.es_live_batch_sync.title",
@@ -14063,11 +14019,11 @@
   },
   {
     "id": "health.rule.es_live_batch_too_high.message",
-    "translation": "LiveIndexingBatchSize is {{.size}}. Large _bulk requests can exceed the search cluster's http.max_content_length and fail with 413 errors, causing retries and indexing lag."
+    "translation": "`LiveIndexingBatchSize` is `{{.size}}`. Large `_bulk` requests can exceed the search cluster's `http.max_content_length` and fail with 413 errors, causing retries and indexing lag."
   },
   {
     "id": "health.rule.es_live_batch_too_high.remediation",
-    "translation": "Lower LiveIndexingBatchSize to between 10 and 20, or raise http.max_content_length on the search cluster if very large batches are intentional."
+    "translation": "Lower `LiveIndexingBatchSize` to between 10 and 20, or raise `http.max_content_length` on the search cluster if very large batches are intentional."
   },
   {
     "id": "health.rule.es_live_batch_too_high.title",
@@ -14075,11 +14031,11 @@
   },
   {
     "id": "health.rule.es_localhost_url.message",
-    "translation": "ConnectionURL points to {{.host}}, which each app node resolves to itself. Nodes without a local search engine cannot index or search."
+    "translation": "`ConnectionURL` points to `{{.host}}`, which each app node resolves to itself. Nodes without a local search engine cannot index or search."
   },
   {
     "id": "health.rule.es_localhost_url.remediation",
-    "translation": "Set ConnectionURL to a hostname or service DNS name that every app node can reach."
+    "translation": "Set `ConnectionURL` to a hostname or service DNS name that every app node can reach."
   },
   {
     "id": "health.rule.es_localhost_url.title",
@@ -14087,7 +14043,7 @@
   },
   {
     "id": "health.rule.es_missing_icu.message",
-    "translation": "The search cluster does not report the analysis-icu plugin. The post index template uses the ICU tokenizer and normalizer, so post indexing may fail without it."
+    "translation": "The search cluster does not report the `analysis-icu` plugin. The post index template uses the ICU tokenizer and normalizer, so post indexing may fail without it."
   },
   {
     "id": "health.rule.es_missing_icu.message.unavailable",
@@ -14095,7 +14051,7 @@
   },
   {
     "id": "health.rule.es_missing_icu.remediation",
-    "translation": "Install the analysis-icu plugin on every search node (elasticsearch-plugin install analysis-icu, or opensearch-plugin install analysis-icu), then restart the nodes. Post indexing requires it, not only multilingual search."
+    "translation": "Install the `analysis-icu` plugin on every search node (`elasticsearch-plugin install analysis-icu`, or `opensearch-plugin install analysis-icu`), then restart the nodes. Post indexing requires it, not only multilingual search."
   },
   {
     "id": "health.rule.es_missing_icu.title",
@@ -14103,19 +14059,19 @@
   },
   {
     "id": "health.rule.es_server_error.message",
-    "translation": "The connection test to the search engine failed: {{.error}}"
+    "translation": "The connection test to the search engine failed: `{{.error}}`"
   },
   {
     "id": "health.rule.es_server_error.message.no_fallback",
-    "translation": "The connection test to the search engine failed and database search is disabled, so search returns no results: {{.error}}"
+    "translation": "The connection test to the search engine failed and database search is disabled, so search returns no results: `{{.error}}`"
   },
   {
     "id": "health.rule.es_server_error.message.partial",
-    "translation": "The connection test to the search engine failed on {{.nodes}}, while the other nodes reach it, so search and indexing on those nodes may fail. Check the network, firewall, proxy and DNS settings on those nodes. Error: {{.error}}"
+    "translation": "The connection test to the search engine failed on {{.nodes}}, while the other nodes reach it, so search and indexing on those nodes may fail. Check the network, firewall, proxy and DNS settings on those nodes. Error: `{{.error}}`"
   },
   {
     "id": "health.rule.es_server_error.remediation",
-    "translation": "Verify ElasticsearchSettings.ConnectionURL reachability, TLS, and credentials. Check the search cluster health (GET /_cluster/health)."
+    "translation": "Verify `ElasticsearchSettings.ConnectionURL` reachability, TLS, and credentials. Check the search cluster health (`GET /_cluster/health`)."
   },
   {
     "id": "health.rule.es_server_error.title",
@@ -14123,11 +14079,11 @@
   },
   {
     "id": "health.rule.es_skip_tls_verify.message",
-    "translation": "SkipTLSVerification is true on an https connection, so the server does not validate the search engine's certificate. This is acceptable on a trusted internal network, but removes protection against a man-in-the-middle elsewhere."
+    "translation": "`SkipTLSVerification` is `true` on an https connection, so the server does not validate the search engine's certificate. This is acceptable on a trusted internal network, but removes protection against a man-in-the-middle elsewhere."
   },
   {
     "id": "health.rule.es_skip_tls_verify.remediation",
-    "translation": "If the search endpoint is on an untrusted path, install its CA so the certificate validates and set SkipTLSVerification to false. On a trusted internal network, confirm the setting is intentional."
+    "translation": "If the search endpoint is on an untrusted path, install its CA so the certificate validates and set `SkipTLSVerification` to `false`. On a trusted internal network, confirm the setting is intentional."
   },
   {
     "id": "health.rule.es_skip_tls_verify.title",
@@ -14139,7 +14095,7 @@
   },
   {
     "id": "health.rule.es_version_unsupported.message.too_old",
-    "translation": "{{.backend}} {{.version}} is older than the supported major versions ({{.min}} to {{.max}}). Upgrade the search cluster to a supported version."
+    "translation": "{{.backend}} `{{.version}}` is older than the supported major versions ({{.min}} to {{.max}}). Upgrade the search cluster to a supported version."
   },
   {
     "id": "health.rule.es_version_unsupported.message.unavailable",
@@ -14159,11 +14115,11 @@
   },
   {
     "id": "health.rule.export_gr_timeout_low.message",
-    "translation": "GlobalRelaySettings.SMTPServerTimeout is {{.value}} seconds. It limits how long the export waits to connect to the Global Relay SMTP server, and under 30 seconds a slow connection fails the delivery."
+    "translation": "`GlobalRelaySettings.SMTPServerTimeout` is {{.value}} seconds. It limits how long the export waits to connect to the Global Relay SMTP server, and under 30 seconds a slow connection fails the delivery."
   },
   {
     "id": "health.rule.export_gr_timeout_low.remediation",
-    "translation": "Raise MessageExportSettings.GlobalRelaySettings.SMTPServerTimeout to at least 30 seconds. The default is 1800."
+    "translation": "Raise `MessageExportSettings.GlobalRelaySettings.SMTPServerTimeout` to at least 30 seconds. The default is `1800`."
   },
   {
     "id": "health.rule.export_gr_timeout_low.title",
@@ -14171,7 +14127,7 @@
   },
   {
     "id": "health.rule.filestore_disk_full.message",
-    "translation": "The volume containing FileSettings.Directory has {{.available_gib}} GiB ({{.percent}}%) available of {{.total_gib}} GiB. File uploads and other file operations can fail when the volume fills."
+    "translation": "The volume containing `FileSettings.Directory` has {{.available_gib}} GiB ({{.percent}}%) available of {{.total_gib}} GiB. File uploads and other file operations can fail when the volume fills."
   },
   {
     "id": "health.rule.filestore_disk_full.remediation",
@@ -14183,7 +14139,7 @@
   },
   {
     "id": "health.rule.filestore_disk_low.message",
-    "translation": "The volume containing FileSettings.Directory has {{.available_gib}} GiB ({{.percent}}%) available of {{.total_gib}} GiB."
+    "translation": "The volume containing `FileSettings.Directory` has {{.available_gib}} GiB ({{.percent}}%) available of {{.total_gib}} GiB."
   },
   {
     "id": "health.rule.filestore_disk_low.remediation",
@@ -14195,7 +14151,7 @@
   },
   {
     "id": "health.rule.filestore_local_in_cluster.message",
-    "translation": "FileSettings.DriverName is local with ClusterSettings.Enable on, and FileSettings.Directory is {{.directory}}. In a cluster this directory must be a shared mount (NFS, EFS, GlusterFS, CephFS) mounted identically on every node, or files uploaded to one node are not visible on the others. The configuration cannot show whether the directory is shared, and a node can pass the file storage connection test while writing to its own local disk."
+    "translation": "`FileSettings.DriverName` is `local` with `ClusterSettings.Enable` on, and `FileSettings.Directory` is `{{.directory}}`. In a cluster this directory must be a shared mount (NFS, EFS, GlusterFS, CephFS) mounted identically on every node, or files uploaded to one node are not visible on the others. The configuration cannot show whether the directory is shared, and a node can pass the file storage connection test while writing to its own local disk."
   },
   {
     "id": "health.rule.filestore_local_in_cluster.remediation",
@@ -14207,11 +14163,11 @@
   },
   {
     "id": "health.rule.filestore_s3_no_bucket.message",
-    "translation": "FileSettings.AmazonS3Bucket is empty, so file uploads fail."
+    "translation": "`FileSettings.AmazonS3Bucket` is empty, so file uploads fail."
   },
   {
     "id": "health.rule.filestore_s3_no_bucket.remediation",
-    "translation": "Set FileSettings.AmazonS3Bucket, along with the region and endpoint."
+    "translation": "Set `FileSettings.AmazonS3Bucket`, along with the region and endpoint."
   },
   {
     "id": "health.rule.filestore_s3_no_bucket.title",
@@ -14219,11 +14175,11 @@
   },
   {
     "id": "health.rule.filestore_s3_ssl_off.message",
-    "translation": "FileSettings.AmazonS3SSL is false, so files travel between the server and the S3 endpoint unencrypted."
+    "translation": "`FileSettings.AmazonS3SSL` is `false`, so files travel between the server and the S3 endpoint unencrypted."
   },
   {
     "id": "health.rule.filestore_s3_ssl_off.remediation",
-    "translation": "Set FileSettings.AmazonS3SSL to true, unless the endpoint only supports plain HTTP."
+    "translation": "Set `FileSettings.AmazonS3SSL` to `true`, unless the endpoint only supports plain HTTP."
   },
   {
     "id": "health.rule.filestore_s3_ssl_off.title",
@@ -14231,11 +14187,11 @@
   },
   {
     "id": "health.rule.filestore_unreachable.message",
-    "translation": "The server could not connect to its file storage: {{.error}}. File uploads and downloads may fail."
+    "translation": "The server could not connect to its file storage: `{{.error}}`. File uploads and downloads may fail."
   },
   {
     "id": "health.rule.filestore_unreachable.message.partial",
-    "translation": "The connection test to file storage failed on {{.nodes}}, while the other nodes reach it, so file uploads and downloads through those nodes may fail. Check the network, firewall, proxy and DNS settings on those nodes. For local storage, also check that the shared directory is mounted on them. Error: {{.error}}"
+    "translation": "The connection test to file storage failed on {{.nodes}}, while the other nodes reach it, so file uploads and downloads through those nodes may fail. Check the network, firewall, proxy and DNS settings on those nodes. For local storage, also check that the shared directory is mounted on them. Error: `{{.error}}`"
   },
   {
     "id": "health.rule.filestore_unreachable.remediation",
@@ -14247,11 +14203,11 @@
   },
   {
     "id": "health.rule.job_failed.message",
-    "translation": "The latest finished {{.job_type}} run ({{.job_id}}) ended in error: {{.error}}"
+    "translation": "The latest finished `{{.job_type}}` run (`{{.job_id}}`) ended in error: `{{.error}}`"
   },
   {
     "id": "health.rule.job_failed.message.no_error",
-    "translation": "The latest finished {{.job_type}} run ({{.job_id}}) ended in error without recording an error message."
+    "translation": "The latest finished `{{.job_type}}` run (`{{.job_id}}`) ended in error without recording an error message."
   },
   {
     "id": "health.rule.job_failed.remediation",
@@ -14263,15 +14219,15 @@
   },
   {
     "id": "health.rule.job_stuck.message",
-    "translation": "The {{.job_type}} job {{.job_id}} is in progress but has recorded no activity for {{.hours}} hours. This usually means the worker died mid-run or the scheduler is wedged."
+    "translation": "The `{{.job_type}}` job `{{.job_id}}` is in progress but has recorded no activity for {{.hours}} hours. This usually means the worker died mid-run or the scheduler is wedged."
   },
   {
     "id": "health.rule.job_stuck.message.days",
-    "translation": "The {{.job_type}} job {{.job_id}} is in progress but has recorded no activity for {{.days}} days. This usually means the worker died mid-run or the scheduler is wedged."
+    "translation": "The `{{.job_type}}` job `{{.job_id}}` is in progress but has recorded no activity for {{.days}} days. This usually means the worker died mid-run or the scheduler is wedged."
   },
   {
     "id": "health.rule.job_stuck.remediation",
-    "translation": "Cancel the stuck job from its System Console page, with mmctl job cancel, or through the API. Check the server logs around the job's last activity, then run it again."
+    "translation": "Cancel the stuck job from its System Console page, with `mmctl job cancel`, or through the API. Check the server logs around the job's last activity, then run it again."
   },
   {
     "id": "health.rule.job_stuck.title",
@@ -14279,11 +14235,11 @@
   },
   {
     "id": "health.rule.job_wedged_at_zero.message",
-    "translation": "The {{.job_type}} job {{.job_id}} has reported no progress and has recorded no activity for more than an hour. This usually means the worker died, deadlocked, or lost its database connection before the first batch."
+    "translation": "The `{{.job_type}}` job `{{.job_id}}` has reported no progress and has recorded no activity for more than an hour. This usually means the worker died, deadlocked, or lost its database connection before the first batch."
   },
   {
     "id": "health.rule.job_wedged_at_zero.remediation",
-    "translation": "Cancel the job from its System Console page, with mmctl job cancel, or through the API. Check the server logs from the job's start time for panics or connection errors, then run it again. If it recurs, capture a goroutine profile from /debug/pprof/goroutine on the metrics server while the job is stuck."
+    "translation": "Cancel the job from its System Console page, with `mmctl job cancel`, or through the API. Check the server logs from the job's start time for panics or connection errors, then run it again. If it recurs, capture a goroutine profile from `/debug/pprof/goroutine` on the metrics server while the job is stuck."
   },
   {
     "id": "health.rule.job_wedged_at_zero.title",
@@ -14295,7 +14251,7 @@
   },
   {
     "id": "health.rule.ldap_id_is_email.remediation",
-    "translation": "Switch IdAttribute to a stable attribute such as objectGUID (AD) or entryUUID (OpenLDAP), then migrate existing accounts with mmctl ldap idmigrate."
+    "translation": "Switch `IdAttribute` to a stable attribute such as `objectGUID` (AD) or `entryUUID` (OpenLDAP), then migrate existing accounts with `mmctl ldap idmigrate`."
   },
   {
     "id": "health.rule.ldap_id_is_email.title",
@@ -14303,11 +14259,11 @@
   },
   {
     "id": "health.rule.ldap_port_plain_mismatch.message",
-    "translation": "Port 636 conventionally expects implicit TLS (LDAPS), but ConnectionSecurity is None or STARTTLS. This combination is usually a misconfiguration, but it can be valid behind a TLS-terminating proxy. Verify that LDAP sign-in and sync are succeeding."
+    "translation": "Port 636 conventionally expects implicit TLS (LDAPS), but `ConnectionSecurity` is `None` or `STARTTLS`. This combination is usually a misconfiguration, but it can be valid behind a TLS-terminating proxy. Verify that LDAP sign-in and sync are succeeding."
   },
   {
     "id": "health.rule.ldap_port_plain_mismatch.remediation",
-    "translation": "If LDAP sign-in or sync is failing, set ConnectionSecurity to TLS for port 636. If they are working, no change is needed."
+    "translation": "If LDAP sign-in or sync is failing, set `ConnectionSecurity` to `TLS` for port 636. If they are working, no change is needed."
   },
   {
     "id": "health.rule.ldap_port_plain_mismatch.title",
@@ -14319,7 +14275,7 @@
   },
   {
     "id": "health.rule.ldap_port_tls_mismatch.remediation",
-    "translation": "If LDAP sign-in or sync is failing, use port 636 for TLS or switch ConnectionSecurity to STARTTLS for port 389. If they are working, no change is needed."
+    "translation": "If LDAP sign-in or sync is failing, use port 636 for TLS or switch `ConnectionSecurity` to `STARTTLS` for port 389. If they are working, no change is needed."
   },
   {
     "id": "health.rule.ldap_port_tls_mismatch.title",
@@ -14343,11 +14299,11 @@
   },
   {
     "id": "health.rule.ldap_query_timeout_low.message",
-    "translation": "QueryTimeout is {{.timeout}} seconds. Tight timeouts cause spurious LDAP sign-in and sync failures on slow directories."
+    "translation": "`QueryTimeout` is {{.timeout}} seconds. Tight timeouts cause spurious LDAP sign-in and sync failures on slow directories."
   },
   {
     "id": "health.rule.ldap_query_timeout_low.remediation",
-    "translation": "Raise LdapSettings.QueryTimeout to 60 seconds (the default)."
+    "translation": "Raise `LdapSettings.QueryTimeout` to 60 seconds (the default)."
   },
   {
     "id": "health.rule.ldap_query_timeout_low.title",
@@ -14379,7 +14335,7 @@
   },
   {
     "id": "health.rule.ldap_sync_duty_cycle.message",
-    "translation": "SyncIntervalMinutes is {{.interval_minutes}}, and recent LDAP sync runs averaged {{.avg_run_seconds}} seconds, {{.duty_pct}}% of the interval. Long runs on a short interval keep database load elevated and can add replica lag."
+    "translation": "`SyncIntervalMinutes` is `{{.interval_minutes}}`, and recent LDAP sync runs averaged {{.avg_run_seconds}} seconds, {{.duty_pct}}% of the interval. Long runs on a short interval keep database load elevated and can add replica lag."
   },
   {
     "id": "health.rule.ldap_sync_duty_cycle.message.no_runs",
@@ -14387,7 +14343,7 @@
   },
   {
     "id": "health.rule.ldap_sync_duty_cycle.remediation",
-    "translation": "Narrow LdapSettings.UserFilter and BaseDN to scope the directory walk, or lengthen SyncIntervalMinutes. Aim for sync runs that take less than 25% of the interval."
+    "translation": "Narrow `LdapSettings.UserFilter` and `BaseDN` to scope the directory walk, or lengthen `SyncIntervalMinutes`. Aim for sync runs that take less than 25% of the interval."
   },
   {
     "id": "health.rule.ldap_sync_duty_cycle.title",
@@ -14395,11 +14351,11 @@
   },
   {
     "id": "health.rule.ldap_sync_no_basedn.message",
-    "translation": "LDAP sync searches the directory from BaseDN, so with it empty the sync cannot find the users it should update."
+    "translation": "LDAP sync searches the directory from `BaseDN`, so with it empty the sync cannot find the users it should update."
   },
   {
     "id": "health.rule.ldap_sync_no_basedn.remediation",
-    "translation": "Set LdapSettings.BaseDN to the directory root you want to sync."
+    "translation": "Set `LdapSettings.BaseDN` to the directory root you want to sync."
   },
   {
     "id": "health.rule.ldap_sync_no_basedn.title",
@@ -14439,11 +14395,11 @@
   },
   {
     "id": "health.rule.log_debug_prod.message",
-    "translation": "LogSettings.FileLevel is {{.level}}. Debug-level file logging grows log files quickly, and the extra detail can include request payloads. This is fine while troubleshooting, but not ideal as a steady-state production setting."
+    "translation": "`LogSettings.FileLevel` is `{{.level}}`. Debug-level file logging grows log files quickly, and the extra detail can include request payloads. This is fine while troubleshooting, but not ideal as a steady-state production setting."
   },
   {
     "id": "health.rule.log_debug_prod.remediation",
-    "translation": "If you are not actively troubleshooting, set LogSettings.FileLevel to INFO to reduce log volume."
+    "translation": "If you are not actively troubleshooting, set `LogSettings.FileLevel` to `INFO` to reduce log volume."
   },
   {
     "id": "health.rule.log_debug_prod.title",
@@ -14455,7 +14411,7 @@
   },
   {
     "id": "health.rule.log_file_off.remediation",
-    "translation": "Set LogSettings.EnableFile to true. This works alongside console logging, so an existing log collector keeps working."
+    "translation": "Set `LogSettings.EnableFile` to `true`. This works alongside console logging, so an existing log collector keeps working."
   },
   {
     "id": "health.rule.log_file_off.title",
@@ -14463,11 +14419,11 @@
   },
   {
     "id": "health.rule.log_webhook_payloads.message",
-    "translation": "LogSettings.EnableWebhookDebugging is true, so failed incoming webhook requests are logged with their payload, which can contain message text."
+    "translation": "`LogSettings.EnableWebhookDebugging` is `true`, so failed incoming webhook requests are logged with their payload, which can contain message text."
   },
   {
     "id": "health.rule.log_webhook_payloads.remediation",
-    "translation": "Set LogSettings.EnableWebhookDebugging to false unless you are troubleshooting a webhook."
+    "translation": "Set `LogSettings.EnableWebhookDebugging` to `false` unless you are troubleshooting a webhook."
   },
   {
     "id": "health.rule.log_webhook_payloads.title",
@@ -14475,11 +14431,11 @@
   },
   {
     "id": "health.rule.max_notifications_per_channel.message",
-    "translation": "TeamSettings.MaxNotificationsPerChannel is {{.limit}}, so @channel, @all and @here still work in channels with thousands of members. A single channel-wide mention there fans out thousands of notifications at once, which causes latency spikes."
+    "translation": "`TeamSettings.MaxNotificationsPerChannel` is {{.limit}}, so `@channel`, `@all` and `@here` still work in channels with thousands of members. A single channel-wide mention there fans out thousands of notifications at once, which causes latency spikes."
   },
   {
     "id": "health.rule.max_notifications_per_channel.remediation",
-    "translation": "Lower TeamSettings.MaxNotificationsPerChannel to 5000 or less (the default is 1000). @channel, @all and @here are disabled once a channel reaches this many members, so check with the teams that use them in large channels first."
+    "translation": "Lower `TeamSettings.MaxNotificationsPerChannel` to 5000 or less (the default is 1000). `@channel`, `@all` and `@here` are disabled once a channel reaches this many members, so check with the teams that use them in large channels first."
   },
   {
     "id": "health.rule.max_notifications_per_channel.title",
@@ -14491,7 +14447,7 @@
   },
   {
     "id": "health.rule.metrics_off.remediation",
-    "translation": "Turn on Performance Monitoring in the System Console, and check that the Metrics plugin is enabled under Plugins > Plugin Management. The plugin keeps 15 days of metrics on the server, with no Prometheus needed. If you run Prometheus, point it at the metrics listener (port 8067 by default)."
+    "translation": "Turn on Performance Monitoring in the System Console, and check that the Metrics plugin is enabled under Plugins > Plugin Management. The plugin keeps 15 days of metrics on the server, with no Prometheus needed. If you run Prometheus, point it at the metrics listener (port `8067` by default)."
   },
   {
     "id": "health.rule.metrics_off.title",
@@ -14551,7 +14507,7 @@
   },
   {
     "id": "health.rule.node_go_memory_limit_above_container.remediation",
-    "translation": "Set GOMEMLIMIT to about 80–90% of the container memory limit, leaving headroom for memory outside the Go heap and for plugin processes."
+    "translation": "Set `GOMEMLIMIT` to about 80–90% of the container memory limit, leaving headroom for memory outside the Go heap and for plugin processes."
   },
   {
     "id": "health.rule.node_go_memory_limit_above_container.title",
@@ -14559,11 +14515,11 @@
   },
   {
     "id": "health.rule.node_gomaxprocs_above_cpu_limit.message",
-    "translation": "GOMAXPROCS is {{.go_max_procs}}, above the container CPU limit of {{.cpu_limit}} CPUs. The extra runnable threads can increase CPU throttling."
+    "translation": "`GOMAXPROCS` is {{.go_max_procs}}, above the container CPU limit of {{.cpu_limit}} CPUs. The extra runnable threads can increase CPU throttling."
   },
   {
     "id": "health.rule.node_gomaxprocs_above_cpu_limit.remediation",
-    "translation": "Unset GOMAXPROCS so the Go runtime sizes it to the container CPU limit, then restart the server."
+    "translation": "Unset `GOMAXPROCS` so the Go runtime sizes it to the container CPU limit, then restart the server."
   },
   {
     "id": "health.rule.node_gomaxprocs_above_cpu_limit.title",
@@ -14631,7 +14587,7 @@
   },
   {
     "id": "health.rule.open_signup_unverified.remediation",
-    "translation": "Set EmailSettings.RequireEmailVerification to true. Confirm that SMTP works first: existing users who never verified their email address must verify it at their next login. If you don't want open signup, set TeamSettings.EnableOpenServer to false; users can still join through team invite links, so email verification is still recommended. To limit signup to your organisation, set TeamSettings.RestrictCreationToDomains together with email verification; without verification it can be bypassed."
+    "translation": "Set `EmailSettings.RequireEmailVerification` to `true`. Confirm that SMTP works first: existing users who never verified their email address must verify it at their next login. If you don't want open signup, set `TeamSettings.EnableOpenServer` to `false`; users can still join through team invite links, so email verification is still recommended. To limit signup to your organisation, set `TeamSettings.RestrictCreationToDomains` together with email verification; without verification it can be bypassed."
   },
   {
     "id": "health.rule.open_signup_unverified.title",
@@ -14639,11 +14595,11 @@
   },
   {
     "id": "health.rule.plugin_health_off.message",
-    "translation": "PluginSettings.EnableHealthCheck is false, so a plugin that crashes is not restarted automatically."
+    "translation": "`PluginSettings.EnableHealthCheck` is `false`, so a plugin that crashes is not restarted automatically."
   },
   {
     "id": "health.rule.plugin_health_off.remediation",
-    "translation": "Set PluginSettings.EnableHealthCheck to true."
+    "translation": "Set `PluginSettings.EnableHealthCheck` to `true`."
   },
   {
     "id": "health.rule.plugin_health_off.title",
@@ -14663,11 +14619,11 @@
   },
   {
     "id": "health.rule.plugins_off.message",
-    "translation": "PluginSettings.Enable is false, so no plugins run. This suits some locked-down deployments, but is often unintentional."
+    "translation": "`PluginSettings.Enable` is `false`, so no plugins run. This suits some locked-down deployments, but is often unintentional."
   },
   {
     "id": "health.rule.plugins_off.remediation",
-    "translation": "If this is unexpected, set PluginSettings.Enable to true."
+    "translation": "If this is unexpected, set `PluginSettings.Enable` to `true`."
   },
   {
     "id": "health.rule.plugins_off.title",
@@ -14675,11 +14631,11 @@
   },
   {
     "id": "health.rule.push_id_only.message",
-    "translation": "PushNotificationContents is set to full, so the message text and sender are included in the push payload, which travels through the push proxy and the Apple and Google push services."
+    "translation": "`PushNotificationContents` is set to `full`, so the message text and sender are included in the push payload, which travels through the push proxy and the Apple and Google push services."
   },
   {
     "id": "health.rule.push_id_only.remediation",
-    "translation": "For maximum push privacy, set EmailSettings.PushNotificationContents to id_loaded. Only a message ID is sent, and the mobile app fetches the message content from the server. Mobile devices must then be able to reach the server when a notification arrives, so on servers only reachable through a VPN or internal network, notifications can't show message content. If full is a deliberate choice, mute this finding."
+    "translation": "For maximum push privacy, set `EmailSettings.PushNotificationContents` to `id_loaded`. Only a message ID is sent, and the mobile app fetches the message content from the server. Mobile devices must then be able to reach the server when a notification arrives, so on servers only reachable through a VPN or internal network, notifications can't show message content. If `full` is a deliberate choice, mute this finding."
   },
   {
     "id": "health.rule.push_id_only.title",
@@ -14687,11 +14643,11 @@
   },
   {
     "id": "health.rule.push_proxy_unreachable.message",
-    "translation": "The connection test to the push notification server failed: {{.error}}. Mobile users may not receive push notifications."
+    "translation": "The connection test to the push notification server failed: `{{.error}}`. Mobile users may not receive push notifications."
   },
   {
     "id": "health.rule.push_proxy_unreachable.message.partial",
-    "translation": "The connection test to the push notification server failed on {{.nodes}}, while the other nodes reach it. Push notifications sent by those nodes may fail. Check the network, firewall, proxy and DNS settings on those nodes. Error: {{.error}}"
+    "translation": "The connection test to the push notification server failed on {{.nodes}}, while the other nodes reach it. Push notifications sent by those nodes may fail. Check the network, firewall, proxy and DNS settings on those nodes. Error: `{{.error}}`"
   },
   {
     "id": "health.rule.push_proxy_unreachable.remediation",
@@ -14703,7 +14659,7 @@
   },
   {
     "id": "health.rule.push_test_proxy.message.hosted",
-    "translation": "push-test.mattermost.com is the Mattermost test push proxy. It has no SLA, limited throughput, and is not intended for production use. Your licence includes the Mattermost Hosted Push Notification Service: set PushNotificationServer to https://global.push.mattermost.com."
+    "translation": "`push-test.mattermost.com` is the Mattermost test push proxy. It has no SLA, limited throughput, and is not intended for production use. Your licence includes the Mattermost Hosted Push Notification Service: set `PushNotificationServer` to `https://global.push.mattermost.com`."
   },
   {
     "id": "health.rule.ratelimit_off_large.message",
@@ -14719,11 +14675,11 @@
   },
   {
     "id": "health.rule.ratelimit_store_small.message",
-    "translation": "RateLimitSettings.MemoryStoreSize is {{.size}}, but there are {{.users}} registered users. The rate limiter tracks at most this many clients; when it is full it drops the least recently seen one, whose request quota then starts over, so a small store weakens rate limiting."
+    "translation": "`RateLimitSettings.MemoryStoreSize` is {{.size}}, but there are {{.users}} registered users. The rate limiter tracks at most this many clients; when it is full it drops the least recently seen one, whose request quota then starts over, so a small store weakens rate limiting."
   },
   {
     "id": "health.rule.ratelimit_store_small.remediation",
-    "translation": "Raise RateLimitSettings.MemoryStoreSize to at least the number of registered users."
+    "translation": "Raise `RateLimitSettings.MemoryStoreSize` to at least the number of registered users."
   },
   {
     "id": "health.rule.ratelimit_store_small.title",
@@ -14731,11 +14687,11 @@
   },
   {
     "id": "health.rule.retention_tight_batches.message",
-    "translation": "TimeBetweenBatchesMilliseconds is {{.value}}. The data retention job pauses this long between delete batches to give the database time to serve live traffic. Under 100 ms, large deletions can slow the database for everyone."
+    "translation": "`TimeBetweenBatchesMilliseconds` is {{.value}}. The data retention job pauses this long between delete batches to give the database time to serve live traffic. Under 100 ms, large deletions can slow the database for everyone."
   },
   {
     "id": "health.rule.retention_tight_batches.remediation",
-    "translation": "Raise DataRetentionSettings.TimeBetweenBatchesMilliseconds to at least 100 (the default) in the configuration."
+    "translation": "Raise `DataRetentionSettings.TimeBetweenBatchesMilliseconds` to at least `100` (the default) in the configuration."
   },
   {
     "id": "health.rule.retention_tight_batches.title",
@@ -14747,7 +14703,7 @@
   },
   {
     "id": "health.rule.saml_encrypt_off.remediation",
-    "translation": "If your IdP supports assertion encryption, enable SamlSettings.Encrypt and configure the service provider private key and public certificate."
+    "translation": "If your IdP supports assertion encryption, enable `SamlSettings.Encrypt` and configure the service provider private key and public certificate."
   },
   {
     "id": "health.rule.saml_encrypt_off.title",
@@ -14771,7 +14727,7 @@
   },
   {
     "id": "health.rule.saml_id_mutable.remediation",
-    "translation": "Prefer an identifier that is never reassigned, such as objectGUID (AD) or an immutable ID (Microsoft Entra ID), and review the IdP policy on identifier reuse."
+    "translation": "Prefer an identifier that is never reassigned, such as `objectGUID` (AD) or an immutable ID (Microsoft Entra ID), and review the IdP policy on identifier reuse."
   },
   {
     "id": "health.rule.saml_id_mutable.title",
@@ -14787,7 +14743,7 @@
   },
   {
     "id": "health.rule.saml_probe_failed.remediation",
-    "translation": "Check the error details, then fix the IdP certificate (IdpCertificateFile) or the IdP URL (IdpURL) in the SAML settings. If the certificate expired, upload the IdP's current signing certificate."
+    "translation": "Check the error details, then fix the IdP certificate (`IdpCertificateFile`) or the IdP URL (`IdpURL`) in the SAML settings. If the certificate expired, upload the IdP's current signing certificate."
   },
   {
     "id": "health.rule.saml_probe_failed.title",
@@ -14799,7 +14755,7 @@
   },
   {
     "id": "health.rule.saml_signature_sha1.remediation",
-    "translation": "When convenient, and in coordination with your IdP, set SamlSettings.SignatureAlgorithm to RSAwithSHA256."
+    "translation": "When convenient, and in coordination with your IdP, set `SamlSettings.SignatureAlgorithm` to `RSAwithSHA256`."
   },
   {
     "id": "health.rule.saml_signature_sha1.title",
@@ -14811,7 +14767,7 @@
   },
   {
     "id": "health.rule.saml_verify_off.remediation",
-    "translation": "Set SamlSettings.Verify to true and make sure AssertionConsumerServiceURL is set. Enable it in coordination with your IdP and test sign-in, since verification requires the IdP certificate to be configured correctly."
+    "translation": "Set `SamlSettings.Verify` to `true` and make sure `AssertionConsumerServiceURL` is set. Enable it in coordination with your IdP and test sign-in, since verification requires the IdP certificate to be configured correctly."
   },
   {
     "id": "health.rule.saml_verify_off.title",
@@ -14819,7 +14775,7 @@
   },
   {
     "id": "health.rule.scale_es_recommended.message",
-    "translation": "The workspace has {{.posts}} posts and search runs against the database. Elasticsearch is recommended above 2,500,000 posts and required above 5,000,000."
+    "translation": "The workspace has about {{.posts}} posts and search runs against the database. Elasticsearch is recommended above 2,500,000 posts and required above 5,000,000."
   },
   {
     "id": "health.rule.scale_es_recommended.remediation",
@@ -14831,11 +14787,11 @@
   },
   {
     "id": "health.rule.scale_es_required.message",
-    "translation": "The workspace has {{.posts}} posts and search runs against the database. At this scale, expect slow searches, timeouts, and database CPU spikes."
+    "translation": "The workspace has about {{.posts}} posts and search runs against the database. At this scale, expect slow searches, timeouts, and database CPU spikes."
   },
   {
     "id": "health.rule.scale_es_required.remediation",
-    "translation": "Deploy Elasticsearch or OpenSearch, run a full initial index, then enable EnableIndexing, EnableSearching, and EnableAutocomplete."
+    "translation": "Deploy Elasticsearch or OpenSearch, run a full initial index, then enable `EnableIndexing`, `EnableSearching`, and `EnableAutocomplete`."
   },
   {
     "id": "health.rule.scale_es_required.title",
@@ -14851,7 +14807,7 @@
   },
   {
     "id": "health.rule.search_unavailable.remediation",
-    "translation": "Set SqlSettings.DisableDatabaseSearch to false in config.json (or MM_SQLSETTINGS_DISABLEDATABASESEARCH=false)."
+    "translation": "Set `SqlSettings.DisableDatabaseSearch` to `false` in `config.json` (or `MM_SQLSETTINGS_DISABLEDATABASESEARCH=false`)."
   },
   {
     "id": "health.rule.search_unavailable.title",
@@ -14899,7 +14855,7 @@
   },
   {
     "id": "health.rule.session_extend_off.remediation",
-    "translation": "Enable ServiceSettings.ExtendSessionLengthWithActivity unless your security policy forbids it."
+    "translation": "Enable `ServiceSettings.ExtendSessionLengthWithActivity` unless your security policy forbids it."
   },
   {
     "id": "health.rule.session_extend_off.title",
@@ -14911,7 +14867,7 @@
   },
   {
     "id": "health.rule.smtp_not_configured.message.partial",
-    "translation": "No mail server answers at the default SMTP address localhost:10025 on {{.nodes}}, so emails those nodes send, such as password resets and notifications, won't be delivered. The other nodes reach a mail server there. Error: {{.error}}"
+    "translation": "No mail server answers at the default SMTP address `localhost:10025` on {{.nodes}}, so emails those nodes send, such as password resets and notifications, won't be delivered. The other nodes reach a mail server there. Error: `{{.error}}`"
   },
   {
     "id": "health.rule.smtp_not_configured.remediation",
@@ -14923,11 +14879,11 @@
   },
   {
     "id": "health.rule.smtp_unreachable.message",
-    "translation": "The connection test to the SMTP server failed: {{.error}}"
+    "translation": "The connection test to the SMTP server failed: `{{.error}}`"
   },
   {
     "id": "health.rule.smtp_unreachable.message.partial",
-    "translation": "The connection test to the SMTP server failed on {{.nodes}}, while the other nodes reach it. Check the network, firewall, proxy and DNS settings on those nodes. Error: {{.error}}"
+    "translation": "The connection test to the SMTP server failed on {{.nodes}}, while the other nodes reach it. Check the network, firewall, proxy and DNS settings on those nodes. Error: `{{.error}}`"
   },
   {
     "id": "health.rule.smtp_unreachable.remediation",
@@ -14939,11 +14895,11 @@
   },
   {
     "id": "health.rule.testing_mode_on.message",
-    "translation": "ServiceSettings.EnableTesting is true, so testing mode exposes test commands and endpoints that are intended for development only."
+    "translation": "`ServiceSettings.EnableTesting` is `true`, so testing mode exposes test commands and endpoints that are intended for development only."
   },
   {
     "id": "health.rule.testing_mode_on.remediation",
-    "translation": "Set ServiceSettings.EnableTesting to false, then restart the server. Some test endpoints are only removed on restart."
+    "translation": "Set `ServiceSettings.EnableTesting` to `false`, then restart the server. Some test endpoints are only removed on restart."
   },
   {
     "id": "health.rule.testing_mode_on.title",
@@ -14951,7 +14907,7 @@
   },
   {
     "id": "health.rule.tls_verify_outgoing_off.message",
-    "translation": "ServiceSettings.EnableInsecureOutgoingConnections is true, so the server does not verify TLS certificates on outgoing HTTPS connections such as outgoing webhooks, slash commands, OAuth token exchanges, link previews and plugin downloads. Anyone on the network path can read or change that traffic, including OAuth tokens."
+    "translation": "`ServiceSettings.EnableInsecureOutgoingConnections` is `true`, so the server does not verify TLS certificates on outgoing HTTPS connections such as outgoing webhooks, slash commands, OAuth token exchanges, link previews and plugin downloads. Anyone on the network path can read or change that traffic, including OAuth tokens."
   },
   {
     "id": "health.rule.tls_verify_outgoing_off.remediation",
@@ -14971,7 +14927,7 @@
   },
   {
     "id": "health.rule.version.unknown.line",
-    "translation": "This version is not in this build's release table. To evaluate a Support Packet from a newer server, use a newer mmctl."
+    "translation": "This version is not in this build's release table. To evaluate a Support Packet from a newer server, use a newer `mmctl`."
   },
   {
     "id": "health.rule.version.unknown.version",
@@ -14979,7 +14935,7 @@
   },
   {
     "id": "health.rule.version_behind.message",
-    "translation": "Running {{.version}}. Latest is {{.latest}}, two or more releases newer."
+    "translation": "Running `{{.version}}`. Latest is `{{.latest}}`, two or more releases newer."
   },
   {
     "id": "health.rule.version_behind.remediation",
@@ -14991,7 +14947,7 @@
   },
   {
     "id": "health.rule.version_behind_one.message",
-    "translation": "Running {{.version}}. Latest is {{.latest}}."
+    "translation": "Running `{{.version}}`. Latest is `{{.latest}}`."
   },
   {
     "id": "health.rule.version_behind_one.remediation",
@@ -15031,7 +14987,7 @@
   },
   {
     "id": "health.rule.version_esr_near_eol.message",
-    "translation": "Running {{.version}} on Extended Support Release {{.esr}}. Plan an upgrade before {{.eol_date}} to keep receiving security patches."
+    "translation": "Running `{{.version}}` on Extended Support Release `{{.esr}}`. Plan an upgrade before {{.eol_date}} to keep receiving security patches."
   },
   {
     "id": "health.rule.version_esr_near_eol.remediation",
@@ -15104,5 +15060,91 @@
   {
     "id": "plugin.api.update_post_with_options.invalid_file_creator.app_error",
     "translation": "Invalid file creator."
+  },
+  {
+    "id": "app.admin.test_email.send_failure",
+    "translation": "Couldn't send the test email: {{.Error}}"
+  },
+  {
+    "id": "app.notify_expiring_access_tokens.bot_dm_days",
+    "translation": {
+      "one": "The personal access token \"{{.Description}}\" for bot account @{{.BotUsername}} will expire in {{.Days}} day or less. Open **Integrations > Bot Accounts** to regenerate it before it stops working.",
+      "other": "The personal access token \"{{.Description}}\" for bot account @{{.BotUsername}} will expire in {{.Days}} days or less. Open **Integrations > Bot Accounts** to regenerate it before it stops working."
+    }
+  },
+  {
+    "id": "app.notify_expiring_access_tokens.dm_days",
+    "translation": {
+      "one": "Your personal access token \"{{.Description}}\" will expire in {{.Days}} day or less. Open **Profile > Security** to regenerate it before it stops working.",
+      "other": "Your personal access token \"{{.Description}}\" will expire in {{.Days}} days or less. Open **Profile > Security** to regenerate it before it stops working."
+    }
+  },
+  {
+    "id": "health.reason.diagnostics_failed",
+    "translation": "The server tried to collect the diagnostics this check needs, and failed. The error in the details says why, such as a missing permission or an unreadable path. Check the server logs from that time. If the error doesn't point to a cause on this server, report it with the logs."
+  },
+  {
+    "id": "health.rule.cluster_config_drift.message",
+    "translation": "These nodes run with a different configuration from the majority of the cluster: {{.nodes}}. Settings that differ ({{.count}}): {{.settings}}."
+  },
+  {
+    "id": "health.rule.cluster_config_drift.message.mixed_builds",
+    "translation": "Nodes are running different builds; config drift is checked once all nodes match."
+  },
+  {
+    "id": "health.rule.cluster_config_drift.message.no_majority",
+    "translation": "The nodes are split between configurations, with none more common than the others, so it is not clear which nodes differ. Nodes with the same configuration are grouped together: {{.groups}}. Settings that differ ({{.count}}): {{.settings}}."
+  },
+  {
+    "id": "health.rule.cluster_config_drift.message.node",
+    "translation": "`{{.node}}` runs with a different configuration from the {{.majority}} nodes that share the most common configuration. Settings that differ ({{.count}}): {{.settings}}."
+  },
+  {
+    "id": "health.rule.cluster_config_drift.remediation",
+    "translation": "Compare the listed settings in `config.json` and the `MM_*` environment variable overrides on the named nodes, make them match, then reload the configuration on every node. Secret values such as passwords are not compared, and settings that nodes set differently on purpose, such as `JobSettings.RunJobs` and `ClusterSettings.AdvertiseAddress`, are ignored."
+  },
+  {
+    "id": "health.rule.cluster_config_drift.title",
+    "translation": "Cluster nodes are running with different configurations"
+  },
+  {
+    "id": "health.rule.cluster_no_name.message",
+    "translation": "`ClusterSettings.Enable` is true but `ClusterSettings.ClusterName` is empty, so the server does not start high availability and each node runs on its own."
+  },
+  {
+    "id": "health.rule.cluster_no_name.remediation",
+    "translation": "Set `ClusterSettings.ClusterName` to the same value on every app node, then restart the nodes."
+  },
+  {
+    "id": "health.rule.cluster_no_name.title",
+    "translation": "High availability is enabled but ClusterSettings.ClusterName is empty"
+  },
+  {
+    "id": "health.rule.cluster_not_licensed.message",
+    "translation": "`ClusterSettings.Enable` is true, but the current licence does not include high availability, so the server does not start it and each node runs on its own."
+  },
+  {
+    "id": "health.rule.cluster_not_licensed.title",
+    "translation": "High availability is enabled but the licence does not include it"
+  },
+  {
+    "id": "health.rule.es_cjk_plugins_missing.message",
+    "translation": "`EnableCJKAnalyzers` is on, but the server found none of the CJK analysis plugins (`analysis-nori`, `analysis-kuromoji`, `analysis-smartcn`) on the search cluster, so it built the post index template without CJK analyzers. Korean, Japanese and Chinese search works no better than with the setting off. A plugin list the server could not read looks the same."
+  },
+  {
+    "id": "health.rule.es_cjk_plugins_missing.message.unavailable",
+    "translation": "The plugin list was not collected because the server could not read the search cluster version."
+  },
+  {
+    "id": "health.rule.es_cjk_plugins_missing.title",
+    "translation": "CJK analyzers are enabled without a CJK analysis plugin"
+  },
+  {
+    "id": "health.rule.process_runs_as_root.title",
+    "translation": "Server runs as root"
+  },
+  {
+    "id": "model.channel_bookmark.is_valid.display_name.too_long.app_error",
+    "translation": "Display name must be {{.MaxLength}} characters or fewer."
   }
 ]
