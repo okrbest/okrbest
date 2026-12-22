@@ -7292,3 +7292,24 @@ upstream 그대로 받았다. 코드 차이는 없다.
 `TestURLLengthLeavesSessionAlone/HEAD_/_documentation`). 두 경우를 뺀 뒤 `go vet`(api4·app·web) 통과, api4 `TestCORS*`·`TestURLLength*`·
 `TestLocalModeURLLengthUnrestricted`·`TestHostHeaderLength`·`TestSubpathURLLength`, app `TestHTTPRedirectURLLength`·
 `TestURLTooLongErrorPageDoesNotRedirectLoop` 통과. web 패키지 `TestStaticFilesRequest`는 HEAD에서도 실패한다.
+
+## 채널 group_constrained 변경 검사 — 제외한 계보의 충돌 문맥을 뺐다
+
+**upstream**: [`6b04ca5b`](https://github.com/mattermost/mattermost/commit/6b04ca5bcc737a14499f8d960b3f43ef8de5298c)
+(MM-71577: adjust channel update handling, #39631) — 20파일 +662/-37, 2026-12-22 sync 반영(사용자 결정 adapt)
+
+`updateChannel`·`patchChannel`에서 `group_constrained` 값을 실제로 바꿀 때 `PermissionManageChannelRoles`를 요구하는 검사,
+켜려는데 연결 그룹이 없으면 400을 내는 `requireLinkedGroupsToConstrain`(master DB에서 셈), `App.GetGroupsByChannel`·
+`GroupStore.CountGroupsByChannel`의 `rctx` 인자(retry·timer 레이어·mock 포함), 새 en 키
+`api.channel.patch_update_channel.group_constrained_no_groups.app_error`, OpenAPI, api4 테스트, Playwright LDAP 그룹 헬퍼
+(`createLdapGroup`·`linkLdapGroupToChannel`)와 스펙 수정은 upstream 그대로 받았다. 서버 동작 차이는 없다.
+
+**버린 것.**
+
+| 버린 것 | upstream 동작 | 버린 이유 | 다시 받을 조건 |
+|---|---|---|---|
+| `api4/channel.go` `patchChannel` 충돌 hunk의 `updatingManagedCategory := patch.ManagedCategoryName != nil`과 `if updatingManagedCategory { … }` 블록 | Managed Channel Categories 라이선스·플래그가 켜졌을 때 관리 카테고리 변경에 `PermissionManageChannelRoles`를 요구한다 | 이 커밋의 변경이 아니라 충돌 문맥으로 따라왔다. Managed Sidebar Categories는 제외한 01219efb(#35935)·69fbaece(#36289) 계보라 포크 `ChannelPatch`에 `ManagedCategoryName` 필드가 없어 빌드가 깨진다. `updatingProperties`의 `DefaultCategoryName` 조건도 같은 이유로 포크 쪽(없음)을 유지했다 | Managed Sidebar Categories 계보를 받을 때 |
+| `e2e-tests/playwright/lib/src/test_fixture.ts` 충돌 hunk의 `requireSubpathServer`·`listMattermostDataFiles` 등 import·필드·대입 | upstream fixture 목록(알파벳순) 전체 | 이 커밋이 더한 것은 `createLdapGroup`·`linkLdapGroupToChannel` 둘뿐이다. 나머지는 제외한 subpath E2E(d430bb29) 등 다른 계보 헬퍼라 포크 lib에 없다. 포크 목록 순서를 유지하고 두 헬퍼만 세 곳에 넣었다 | 해당 계보를 받을 때 |
+
+**검증(2026-12-22).** `go build ./...`, `go vet`(api4·app·store) 통과. api4 `TestChannelGroupConstrainedMember`(신규)·`TestPatchChannel`·
+`TestUpdateChannel`·`TestGetGroupsByChannel`, app Group 테스트, sqlstore `TestGroupStore` 통과. Playwright 스펙은 실행하지 않았다(브라우저 스펙 기준선 red).
