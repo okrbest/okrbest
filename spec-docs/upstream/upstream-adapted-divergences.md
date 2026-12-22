@@ -7511,3 +7511,21 @@ jest `utils.test.tsx` 34/34, 두 파일 eslint 오류 0, `tsc -b`에서 두 파�
 **검증(2026-12-22).** `go.work`를 올리기 전 빌드가 위 메시지로 거부되는 것을 확인했다. 올린 뒤 Go 1.27.4 툴체인으로 `go build ./...`,
 `go vet`(app/platform·public/model), `tools/mmgotool`·`tools/mattermost-govet` 빌드, public `model`·`app/platform` 테스트 통과.
 Docker 빌드 이미지는 만들어 보지 않았다.
+
+## 플러그인 업로드 크기 제한 분리 — `.cursor/` 2파일만 뺐다
+
+**upstream**: [`f6da6481`](https://github.com/mattermost/mattermost/commit/f6da64819250e7f0a4f1490f2aa50b943051836d)
+([MM-66559] Stop MaxFileSize from capping plugin uploads, #40637) — 13파일 +136/-43, 2026-12-22 sync 반영(사용자 결정 adapt)
+
+`web.Handler.FileAPI`를 `BodyLimit` 열거형으로 바꾸고 플러그인 업로드 두 경로에 `max(MaxFileSize, 1 GiB)`를 주는 변경,
+413 오류 문구(`api.plugin.upload.file_too_large.app_error` 계열 en 1개), docs 4개, 테스트(`TestUploadPluginSizeLimit`·`TestBodyLimitMaxBytes`)는 upstream 그대로 받았다.
+
+**버린 것.**
+
+| 버린 것 | upstream 동작 | 버린 이유 | 다시 받을 조건 |
+|---|---|---|---|
+| `.cursor/cursor.md`·`.cursor/scripts/super-env.sh` | 개발 환경에서 플러그인 배포용으로 올려 두던 `MaxFileSize` 덮어쓰기를 지운다 | 포크에 없는 파일이다(modify/delete). `5d6aad4e`·`a6f4fcf2`에서도 `.cursor/` 파일을 뺐다 | 포크가 `.cursor/` 구성을 들일 때 |
+
+**검증(2026-12-22).** `go build ./...`, `go vet`(api4·web) 통과. api4 `TestUploadPlugin*`·`TestURLLength*`·`TestCreateUpload`·`TestSetProfileImage`,
+web `TestBodyLimitMaxBytes`·`TestHandler*` 통과, `check_rebrand` OK. 사전 시험의 넓은 묶음 실행에서 `TestPluginWebSocketSession`이 한 번 실패했으나
+단독 실행과 같은 묶음 재실행 2회에서 통과했고 HEAD에서도 단독 통과한다(이 커밋이 건드리지 않는 테스트). web `TestStaticFilesRequest`는 HEAD에서도 실패한다.
