@@ -7388,3 +7388,37 @@ server 수정 141건은 대부분 `76bbbec2`가 en 설정 이름에 씌운 백�
 **검증(2026-12-22).** 반영 로그(ADD/MOD/REM) 밖의 키 변경 0건, ADD·MOD 값은 upstream 새 값과 일치(41파일 전수 비교).
 `check_glossary` 146 terms·21 locales 통과, `node --test i18n/scripts/*.test.mjs` 69/69, webapp `i18n-check-empty` exit 0, server `make i18n-check` 통과,
 `check_changes --upstream origin/master` 0 error·84 warning(upstream 번역에 남은 영어 단어 경고 — vacuum·autovacuum·goroutine 등), `public/shared/i18n`·app `TestHealth*` 통과.
+
+## 번역 실행 밖 카탈로그 변경 차단 — 장치는 받고 포크 기본값은 "모든 브랜치 허용"이다
+
+**upstream**: [`5d6aad4e`](https://github.com/mattermost/mattermost/commit/5d6aad4efc3dbc3f8ebc8c4345b127131a143ed8)
+(MM-72533: Block non-English catalog changes outside translation runs, #40678) — 21파일 +415/-107, 2026-12-22 sync 반영(사용자 결정 adapt)
+
+upstream은 비영어 카탈로그와 `i18n/baseline.json`을 `translations/*` 브랜치(번역 실행)만 고치게 한다. 다른 브랜치가 고치면
+`check_changes.mjs`가 파일마다 오류를 내고, 번역 실행이 아니면 en.json만 검사한다. 포크는 원칙 V에 따라 ko를 기능 브랜치·`i18n:` 후속 커밋·
+sync의 번역 커밋 adapt에서 고치므로 이 정책을 그대로 받을 수 없다. 그대로 받으면 이 sync PR부터 41 error로 실패한다(`b675b9c2` adapt가 로캘 41개를 바꿨다).
+
+판정 함수 `i18n/scripts/lib/translation_run.mjs`, `check_changes.mjs`의 차단·검사 분기, `lib/repo.mjs`(`currentBranch`, 이름 변경을 두 경로로 세기),
+`mmgotool i18n verify --source-only`, webapp `check_icu.mjs --source-only`와 각 테스트는 받았다. 후속 `2d1518cf`·`50e99ac7`이 이 구조 위에서 `check_changes.mjs`를 고친다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 되돌릴 조건 |
+|---|---|---|---|
+| `i18n/scripts/lib/translation_run.mjs` `isTranslationRun` | `I18N_TRANSLATION_RUN`이 없으면 브랜치 이름이 `translations/`로 시작할 때만 번역 실행 | 없으면 항상 번역 실행(차단 없음, 모든 브랜치의 번역 변경을 규칙으로 검사 — 이 커밋 전과 같은 동작). 값 `branch`를 더해 upstream 판정을 고를 수 있게 했다. `true`·`false`는 upstream과 같다 | 포크가 ko 변경을 `translations/*` 브랜치로만 하기로 정하고 원칙 V를 고칠 때 |
+| `i18n/scripts/lib/fixture.mjs` `runWith` | 테스트가 `I18N_TRANSLATION_RUN: ''`(브랜치 이름 판정)로 스크립트를 돌린다 | `'branch'`로 돌린다. upstream `check_changes.test.mjs`는 고치지 않고 그대로 통과한다 | 같음 |
+| `i18n/scripts/lib/translation_run.test.mjs` | "unset이면 브랜치 이름으로 판정" 테스트 | 그 테스트를 `branch` 값 기준으로 바꾸고, "unset이면 모든 브랜치가 번역 실행" 테스트를 더했다 | 같음 |
+| `server/Makefile` `I18N_TRANSLATION_RUN` 기본값 | `git symbolic-ref`로 브랜치 이름을 보고 true/false | `true`(모든 카탈로그 검사). `false`를 주면 `--source-only`가 붙는다 | 같음 |
+
+**버린 것.**
+
+| 버린 것 | upstream 동작 | 버린 이유 | 다시 받을 조건 |
+|---|---|---|---|
+| `.github/workflows/i18n-ci-template.yml` 변경(보호 경로) | 같은 저장소의 `translations/*` PR만 `I18N_TRANSLATION_RUN=true`로 표시하고 `make i18n-verify-all`에 넘긴다. "비영어 파일 변경 알림" 잡(`check-files`)을 지운다 | 포크 CI는 env를 주지 않아 포크 기본값(허용)으로 돈다. 알림 잡은 지금도 맞는 안내라 남겼다 | 포크가 차단 정책을 받을 때 |
+| `AGENTS.md`·`i18n/AGENTS.md`·`i18n/README.md`·`server/AGENTS.md`·`server/i18n/AGENTS.md`·`webapp/AGENTS.md`·`webapp/channels/src/i18n/AGENTS.md`·`.claude/skills/translate-i18n/SKILL.md`의 지침 변경 | "비영어 카탈로그는 `translations/*` 브랜치만 고친다. en에서 빠진 키 제거도 다음 실행에 맡긴다" | 원칙 V(en·ko 동시 갱신)와 반대 지침이라 에이전트가 ko를 고치지 않게 된다. 8파일 모두 포크 판을 유지했다 | 같음 |
+| `.cursor/cursor.md` | 같은 지침 4줄 | 포크에 없는 파일이다(modify/delete) | 해당 없음 |
+
+**검증(2026-12-22).** 새 테스트 2건이 구현 전에 실패하는 것을 확인한 뒤 기본값을 바꿨다. `node --test 'i18n/scripts/**/*.test.mjs'` 122/122,
+`i18n` eslint 통과, jest `scripts/check_icu.test.js` 66/66, `tools/mmgotool` `go vet`·`go test ./commands/` 통과.
+이 브랜치에서 `check_changes --upstream origin/master`는 0 error·84 warning이고, `I18N_TRANSLATION_RUN=branch`(upstream 판정)로는 41 error다.
+`make -n i18n-verify`는 기본값에서 `--source-only` 없이, `I18N_TRANSLATION_RUN=false`에서 `--source-only`와 함께 돈다.
