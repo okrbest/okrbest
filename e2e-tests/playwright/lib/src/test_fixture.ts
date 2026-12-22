@@ -21,7 +21,6 @@ import {
     configureAIBridgeMock,
     createKeycloakUser,
     createLdapGroup,
-    createLdapGroup,
     createLdapUser,
     createMockAIAgent,
     createNewUserProfile,
