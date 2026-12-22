@@ -7422,3 +7422,24 @@ sync의 번역 커밋 adapt에서 고치므로 이 정책을 그대로 받을 �
 `i18n` eslint 통과, jest `scripts/check_icu.test.js` 66/66, `tools/mmgotool` `go vet`·`go test ./commands/` 통과.
 이 브랜치에서 `check_changes --upstream origin/master`는 0 error·84 warning이고, `I18N_TRANSLATION_RUN=branch`(upstream 판정)로는 41 error다.
 `make -n i18n-verify`는 기본값에서 `--source-only` 없이, `I18N_TRANSLATION_RUN=false`에서 `--source-only`와 함께 돈다.
+
+## Intune MAM 헬스 규칙 — 문서 링크를 문서 첫 화면으로 바꿨다
+
+**upstream**: [`db01fd09`](https://github.com/mattermost/mattermost/commit/db01fd09d59cd8bb5d47096f75c034643e568ed1)
+([MM-72651] Add health rules for Intune MAM with SAML ID attributes that don't match the Entra ID object ID, #40627) — 7파일 +594/-20, 2026-12-22 sync 반영(사용자 결정 adapt)
+
+Site Health 인증 영역의 새 규칙 3개(`INTUNE_SAML_NO_ID_ATTRIBUTE`·`INTUNE_SAML_ID_NOT_OBJECT_ID`·`INTUNE_LDAP_ID_NOT_AAD_OBJECT_ID`),
+`SupportPacketLicense.MinimumEnterpriseAdvanced`, en 키 9개, `health.rule.saml_id_mutable.remediation` 문구 보강과 테스트는 upstream 그대로 받았다.
+새 en 문구에 Mattermost 표기는 없다.
+
+**upstream과 다른 것.**
+
+| 위치 | upstream | 포크 | 되돌릴 조건 |
+|---|---|---|---|
+| `server/platform/shared/healthcheck/rules/auth/intune.go` `intuneDocsURL`(규칙 3개의 `DocsURL`) | `https://docs.mattermost.com/deployment-guide/mobile/configure-microsoft-intune-mam.html` | `https://docs.okrbest.com/` — docs.okrbest.com에 Intune MAM 페이지가 없다(404). spec 036 `link-map.json`이 같은 주소를 `docs-root` 규칙으로 문서 첫 화면에 보낸 것을 따랐다. upstream 주소를 두면 포크 가드 테스트 `TestBuiltinRuleDocsURLsOpenOtalkDocs`가 실패한다 | okrbest-docs에 Intune MAM 페이지가 생기면 그 주소로 바꾼다(`spec-docs/rebrand-followups.md` 9항) |
+
+버린 것은 없다.
+
+**검증(2026-12-22).** 링크를 바꾸기 전 `TestBuiltinRuleDocsURLsOpenOtalkDocs`가 새 규칙 3개에서 실패하는 것을 확인했다. 바꾼 뒤
+`go build ./...`, `go vet ./platform/shared/healthcheck/...`, `healthcheck` 전 패키지 테스트, public model `SupportPacket` 테스트,
+app `TestHealth*` 통과, `node i18n/scripts/check_rebrand.mjs` OK.
