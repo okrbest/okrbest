@@ -7638,3 +7638,40 @@ Go 1.27의 승격 필드 구조체 리터럴(`model.ScheduledPost{UserId: …}`�
 
 **검증(2026-12-22).** `go vet ./channels/api4/` 통과, gofmt 차이 없음. 바뀐 5파일의 테스트(ABAC 파일 메타데이터·IP 필터링·burn-on-read ABAC·
 사용자 보고서·팀) 통과.
+
+## 오역 삭제(다음 번역 실행 재번역용) — ko는 하나도 지우지 않았다
+
+**upstream**: [`492f1759`](https://github.com/mattermost/mattermost/commit/492f1759684d0297a79d65f37a18e7258ea4f3e2)
+(MM-72853, MM-72752, MM-72755, MM-72361: Remove wrong translations so the next run translates them again, #40830) — 69파일 +119/-358, 2026-12-28 sync 반영(사용자 결정 adapt)
+
+upstream이 번역 검토에서 찾은 오역(반대 동작을 보여 주는 번역, "Revoke"를 Cancel과 같은 말로 옮긴 번역 등)을 카탈로그에서 지워
+다음 자동 번역 실행이 다시 번역하게 한다. 용어집에 `revoke`를 더한다. "2026-12-07 주간 번역 실행"(`b675b9c2`) 절과 같은 키 단위 방식으로 받았다.
+
+**받은 것.**
+
+| 범위 | 처리 |
+|---|---|
+| server 로캘 10개(bg·es·fa·hu·it·ja·nl·ro·sv·vi) | 우리 값 = upstream 옛 값인 키 삭제, 로캘당 1~5개(합 32) |
+| webapp 로캘 18개(bg·es·fa·fr·hu·it·ja·nl·pl·pt-BR·ro·ru·sv·tr·uk·vi·zh-CN·zh-TW) | 같은 조건으로 삭제, 로캘당 1~11개(합 102) |
+| 용어집 `en.json`과 포크에 있는 로캘 21개 | `revoke` 용어를 `git apply --3way`로 그대로 받았다(ko 대상어 "해지", "취소" 금지 주석) |
+
+ko 이외 로캘에서 upstream이 지운 키는 모두 우리 값이 upstream 옛 값과 같았다. server `ro`의 1개는 포크에 이미 없었다.
+
+**ko 처리 — 삭제 0건.** upstream은 ko에서 24개(server 2, webapp 22)를 지운다.
+
+| 구분 | 키 | 처리 |
+|---|---|---|
+| 포크가 이미 바르게 고친 번역(webapp 15) | `channel_header.unmute`·`sidebar_left.sidebar_channel_menu.unmuteChannel`("채널 알림 켜기"), `mobile.set_status.online.icon`, `modal.manual_status.auto_responder.message_offline`·`message_online`, `modal.manual_status.button_offline`·`button_online`·`message_offline`, `revoke_user_sessions_modal.desc`·`revoke`("해지"), `admin.permissions.group.convert_private_channel_to_public.name`·`convert_public_channel_to_private.name`, `admin.permissions.permission.convert_private_channel_to_public.name`·`convert_public_channel_to_private.name`, `admin.license.enterprise.upgrade` | 유지(원칙 V) |
+| 포크에 없는 키(webapp 1) | `admin.accesscontrol.enforceDeviceIdConsistency.desc` | 해당 없음 |
+| 포크 값 = upstream 옛(오역) 값(9) | server `app.user_access_token.revoke_non_compliant.no_policy.app_error`·`partial.app_error`("취소할 정책 위반 토큰"). webapp `about.teamEditiont0`·`about.teamEditiont1`, `admin.mobileSecurity.ephemeralMode.enableDescription`, `admin.system_users.revokeAllSessions`·`revoke_all_sessions_button`·`revoke_all_sessions_modal_message`("모든 세션 취소"), `revoke_user_sessions_modal.title` | **유지**. 지우면 한국어 화면에 영어 원문이 보인다. i18n 후속에서 용어집 "해지"에 맞춰 다시 번역한다 |
+
+**버린 것.**
+
+| 위치 | upstream | okrbest | 되살릴 조건 |
+|---|---|---|---|
+| ko 카탈로그의 삭제 9건(위 표 마지막 행) | 오역을 지워 재번역 대상으로 만든다 | 지우지 않았다 | 포크 i18n 작업에서 다시 번역할 때 |
+| `server/i18n`·`webapp/channels/src/i18n`·`i18n/glossary`의 `{cs,da,fi,hr,lt,nb-NO,pt}.json` | 오역 삭제·용어 추가 | 버렸다. 포크가 지운 로캘이다(modify/delete) | 해당 없음 |
+
+**검증(2026-12-28).** 반영 로그(REM 134건)는 삭제뿐이고, 스크립트가 upstream 변경이 삭제만임을 단언했다. `check_glossary` 147 terms·21 locales 통과,
+`check_changes --upstream origin/master` 0 error·0 warning, server `make i18n-check` 통과, `public/shared/i18n` 테스트 통과, `check_rebrand` OK.
+webapp `i18n-check-empty`는 실패하는데 원인은 `a767c311`에서 생긴 ko 고아 키 `bots.disabled` 하나이고 이 커밋과 무관하다.
