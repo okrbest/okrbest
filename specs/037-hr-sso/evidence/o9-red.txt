@@ -1,0 +1,16 @@
+$ go vet ./channels/store/storetest ./channels/store/sqlstore ./channels/app  (구현 전)
+# github.com/mattermost/mattermost/server/v8/channels/store/storetest
+channels/store/storetest/hr_link_store.go:27:15: ss.HRLink undefined (type store.Store has no field or method HRLink)
+channels/store/storetest/hr_link_store.go:38:24: ss.HRLink undefined (type store.Store has no field or method HRLink)
+channels/store/storetest/hr_link_store.go:38:47: undefined: model.HRLink
+channels/store/storetest/hr_link_store.go:40:24: ss.HRLink undefined (type store.Store has no field or method HRLink)
+channels/store/storetest/hr_link_store.go:40:47: undefined: model.HRLink
+channels/store/storetest/hr_link_store.go:41:18: ss.HRLink undefined (type store.Store has no field or method HRLink)
+channels/store/storetest/hr_link_store.go:43:25: undefined: model.HRLink
+channels/store/storetest/hr_link_store.go:46:24: ss.HRLink undefined (type store.Store has no field or method HRLink)
+channels/store/storetest/hr_link_store.go:46:47: undefined: model.HRLink
+channels/store/storetest/hr_link_store.go:47:17: ss.HRLink undefined (type store.Store has no field or method HRLink)
+channels/store/storetest/hr_link_store.go:47:17: too many errors
+# github.com/mattermost/mattermost/server/v8/channels/store/storetest
+# [github.com/mattermost/mattermost/server/v8/channels/store/storetest]
+vet: channels/store/storetest/hr_link_store.go:27:15: ss.HRLink undefined (type store.Store has no field or method HRLink)

@@ -106,6 +106,15 @@ type Store interface {
 	TemporaryPost() TemporaryPostStore
 	ChannelJoinRequest() ChannelJoinRequestStore
 	HealthFinding() HealthFindingStore
+	HRLink() HRLinkStore
+}
+
+// HRLinkStore 는 사용자별 인사 연결 열쇠를 둔다.
+type HRLinkStore interface {
+	Get(userID string) (*model.HRLink, error)
+	Upsert(link *model.HRLink) error
+	Delete(userID string) error
+	DeleteIfMatches(userID, linkKey string) (bool, error)
 }
 
 type HealthFindingStore interface {

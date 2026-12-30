@@ -1,0 +1,23 @@
+# 상호 검증 반영 전(외래 키 없음). 새 시험을 먼저 돌린 출력
+        	Error:      	Not equal: 
+        	Error:      	An error is expected but got nil.
+--- FAIL: TestHRLinkStore (0.03s)
+    --- FAIL: TestHRLinkStore/PostgreSQL (0.03s)
+        --- PASS: TestHRLinkStore/PostgreSQL/Get (0.00s)
+        --- FAIL: TestHRLinkStore/PostgreSQL/Upsert (0.01s)
+        --- PASS: TestHRLinkStore/PostgreSQL/Delete (0.01s)
+        --- PASS: TestHRLinkStore/PostgreSQL/DeleteIfMatches (0.01s)
+        --- FAIL: TestHRLinkStore/PostgreSQL/UserRow (0.00s)
+--- PASS: TestMigration000250 (0.62s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/store/sqlstore	2.047s
+FAIL
+        	Error:      	An error is expected but got nil.
+--- FAIL: TestPermanentDeleteBotRemovesHRLink (0.98s)
+        	Error:      	An error is expected but got nil.
+--- FAIL: TestSaveHRLinkKeyUserDeletedBeforeInsert (0.98s)
+FAIL
+FAIL	github.com/mattermost/mattermost/server/v8/channels/app	3.550s
+FAIL
+--- PASS: TestHRLinkJSONOmitsKey (0.00s)
+ok  	github.com/mattermost/mattermost/server/public/model	0.324s

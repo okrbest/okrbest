@@ -1,0 +1,113 @@
+# 기준 develop d88b0bb6f5 와 변경본의 실패 목록(시간 제거 · 정렬)
+## 기준: sqlstore
+            --- FAIL: TestChannelStoreCategories/PostgreSQL/UpdateSidebarCategories/should_silently_fail_to_update_read_only_fields
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_exclude_messages_that_contain_a_search_term/Should_exclude_quoted_terms
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_URLs_in_Postgres/Search_HTTP_URL_with_protocol_and_path_does_not_match
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_URLs_in_Postgres/Search_URL_with_protocol_but_without_path_does_not_match
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_URLs_in_Postgres/Search_full_URL_with_protocol_and_path_does_not_match
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_email_addresses_with_or_without_quotes/Should_search_email_addresses_enclosed_by_quotes
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_quoted_patterns_with_AND_OR_combinations/AND_operator,_With_Full_Quotes,_Matches_1
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_quoted_patterns_with_AND_OR_combinations/AND_operator,_With_Part_Quotes,_Matches_1
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_terms_with_dots/Search_for_terms_with_quoted_dots
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_without_stemming/simple_search,_no_stemming
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_without_stemming/simple_search,_single_word,_no_stemming
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_search_or_exclude_post_using_hashtags/Should_search_hashtag_terms_without_hashtag_option
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_support_search_with_wildcards/Simple_wildcard-only_search
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_support_search_with_wildcards/Wildcard_search_with_another_term_placed_after
+            --- FAIL: TestUserStore/PostgreSQL/GetUserReport/should_return_accurate_post_stats_for_various_date_ranges
+        --- FAIL: TestChannelStoreCategories/PostgreSQL/UpdateSidebarCategories
+        --- FAIL: TestPostStore/PostgreSQL/PostCountsByDuration
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_exclude_messages_that_contain_a_search_term
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_URLs_in_Postgres
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_email_addresses_with_or_without_quotes
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_quoted_patterns_with_AND_OR_combinations
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_matching_by_mentions
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_terms_with_dots
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_without_stemming
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_discard_a_wildcard_if_it's_not_placed_immediately_by_text
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_not_return_links_that_are_embedded_in_markdown
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_search_or_exclude_post_using_hashtags
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_support_search_with_wildcards
+        --- FAIL: TestUserStore/PostgreSQL/GetUserReport
+    --- FAIL: TestChannelStoreCategories/PostgreSQL
+    --- FAIL: TestPostStore/PostgreSQL
+    --- FAIL: TestSearchPostStore/PostgreSQL
+    --- FAIL: TestUserStore/PostgreSQL
+--- FAIL: TestChannelStoreCategories
+--- FAIL: TestPostStore
+--- FAIL: TestSearchPostStore
+--- FAIL: TestUserStore
+FAIL	github.com/mattermost/mattermost/server/v8/channels/store/sqlstore
+## 변경본: sqlstore
+            --- FAIL: TestChannelStoreCategories/PostgreSQL/UpdateSidebarCategories/should_silently_fail_to_update_read_only_fields
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_exclude_messages_that_contain_a_search_term/Should_exclude_quoted_terms
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_URLs_in_Postgres/Search_HTTP_URL_with_protocol_and_path_does_not_match
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_URLs_in_Postgres/Search_URL_with_protocol_but_without_path_does_not_match
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_URLs_in_Postgres/Search_full_URL_with_protocol_and_path_does_not_match
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_email_addresses_with_or_without_quotes/Should_search_email_addresses_enclosed_by_quotes
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_quoted_patterns_with_AND_OR_combinations/AND_operator,_With_Full_Quotes,_Matches_1
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_quoted_patterns_with_AND_OR_combinations/AND_operator,_With_Part_Quotes,_Matches_1
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_terms_with_dots/Search_for_terms_with_quoted_dots
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_without_stemming/simple_search,_no_stemming
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_without_stemming/simple_search,_single_word,_no_stemming
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_search_or_exclude_post_using_hashtags/Should_search_hashtag_terms_without_hashtag_option
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_support_search_with_wildcards/Simple_wildcard-only_search
+            --- FAIL: TestSearchPostStore/PostgreSQL/Should_support_search_with_wildcards/Wildcard_search_with_another_term_placed_after
+            --- FAIL: TestUserStore/PostgreSQL/GetUserReport/should_return_accurate_post_stats_for_various_date_ranges
+        --- FAIL: TestChannelStoreCategories/PostgreSQL/UpdateSidebarCategories
+        --- FAIL: TestPostStore/PostgreSQL/PostCountsByDuration
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_exclude_messages_that_contain_a_search_term
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_URLs_in_Postgres
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_email_addresses_with_or_without_quotes
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_for_quoted_patterns_with_AND_OR_combinations
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_matching_by_mentions
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_terms_with_dots
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_be_able_to_search_without_stemming
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_discard_a_wildcard_if_it's_not_placed_immediately_by_text
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_not_return_links_that_are_embedded_in_markdown
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_search_or_exclude_post_using_hashtags
+        --- FAIL: TestSearchPostStore/PostgreSQL/Should_support_search_with_wildcards
+        --- FAIL: TestUserStore/PostgreSQL/GetUserReport
+    --- FAIL: TestChannelStoreCategories/PostgreSQL
+    --- FAIL: TestPostStore/PostgreSQL
+    --- FAIL: TestSearchPostStore/PostgreSQL
+    --- FAIL: TestUserStore/PostgreSQL
+--- FAIL: TestChannelStoreCategories
+--- FAIL: TestPostStore
+--- FAIL: TestSearchPostStore
+--- FAIL: TestUserStore
+FAIL	github.com/mattermost/mattermost/server/v8/channels/store/sqlstore
+## diff sqlstore
+diff exit=0
+## 기준: localcachelayer retrylayer
+            --- FAIL: TestUserStore/LocalCache+PostgreSQL/GetUserReport/should_return_accurate_post_stats_for_various_date_ranges
+        --- FAIL: TestPostStore/LocalCache+PostgreSQL/PostCountsByDuration
+        --- FAIL: TestRoleStore/LocalCache+PostgreSQL/BackfillSchemeId
+        --- FAIL: TestUserStore/LocalCache+PostgreSQL/GetUserReport
+    --- FAIL: TestPostStore/LocalCache+PostgreSQL
+    --- FAIL: TestRetry/on_regular_error_should_not_retry
+    --- FAIL: TestRoleStore/LocalCache+PostgreSQL
+    --- FAIL: TestUserStore/LocalCache+PostgreSQL
+--- FAIL: TestPostStore
+--- FAIL: TestRetry
+--- FAIL: TestRoleStore
+--- FAIL: TestUserStore
+FAIL	github.com/mattermost/mattermost/server/v8/channels/store/localcachelayer
+FAIL	github.com/mattermost/mattermost/server/v8/channels/store/retrylayer
+## 변경본
+            --- FAIL: TestUserStore/LocalCache+PostgreSQL/GetUserReport/should_return_accurate_post_stats_for_various_date_ranges
+        --- FAIL: TestPostStore/LocalCache+PostgreSQL/PostCountsByDuration
+        --- FAIL: TestRoleStore/LocalCache+PostgreSQL/BackfillSchemeId
+        --- FAIL: TestUserStore/LocalCache+PostgreSQL/GetUserReport
+    --- FAIL: TestPostStore/LocalCache+PostgreSQL
+    --- FAIL: TestRetry/on_regular_error_should_not_retry
+    --- FAIL: TestRoleStore/LocalCache+PostgreSQL
+    --- FAIL: TestUserStore/LocalCache+PostgreSQL
+--- FAIL: TestPostStore
+--- FAIL: TestRetry
+--- FAIL: TestRoleStore
+--- FAIL: TestUserStore
+FAIL	github.com/mattermost/mattermost/server/v8/channels/store/localcachelayer
+FAIL	github.com/mattermost/mattermost/server/v8/channels/store/retrylayer
+## diff
+diff exit=0

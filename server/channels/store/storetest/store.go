@@ -80,6 +80,7 @@ type Store struct {
 	NotificationHistoryStore        mocks.NotificationHistoryStore
 	ChannelJoinRequestStore         mocks.ChannelJoinRequestStore
 	HealthFindingStore              mocks.HealthFindingStore
+	HRLinkStore                     mocks.HRLinkStore
 }
 
 func (s *Store) Logger() mlog.LoggerIFace                      { return s.logger }
@@ -196,6 +197,10 @@ func (s *Store) NotificationHistory() store.NotificationHistoryStore {
 func (s *Store) ChannelJoinRequest() store.ChannelJoinRequestStore {
 	return &s.ChannelJoinRequestStore
 }
+func (s *Store) HRLink() store.HRLinkStore {
+	return &s.HRLinkStore
+}
+
 func (s *Store) HealthFinding() store.HealthFindingStore {
 	return &s.HealthFindingStore
 }
@@ -263,5 +268,6 @@ func (s *Store) AssertExpectations(t mock.TestingT) bool {
 		&s.NotificationHistoryStore,
 		&s.ChannelJoinRequestStore,
 		&s.HealthFindingStore,
+		&s.HRLinkStore,
 	)
 }

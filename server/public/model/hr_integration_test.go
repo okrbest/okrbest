@@ -4,6 +4,7 @@
 package model
 
 import (
+	"encoding/json"
 	"strings"
 	"testing"
 
@@ -100,4 +101,11 @@ func TestHRIntegrationSettingsIsReady(t *testing.T) {
 
 	var unset HRIntegrationSettings
 	assert.False(t, unset.IsReady(), "기본값을 채우기 전")
+}
+
+func TestHRLinkJSONOmitsKey(t *testing.T) {
+	b, err := json.Marshal(HRLink{UserId: "user", LinkKey: "secret-link-key"})
+	require.NoError(t, err)
+	assert.Contains(t, string(b), "user")
+	assert.NotContains(t, string(b), "secret-link-key")
 }

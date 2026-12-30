@@ -2246,7 +2246,7 @@ func (a *App) permanentDeleteUserData(rctx request.CTX, userID string) error {
 	if err := ss.DesktopTokens().DeleteByUserId(userID); err != nil {
 		return err
 	}
-	if _, err := ss.System().PermanentDeleteByName(model.HRLinkSystemKey(userID)); err != nil {
+	if err := ss.HRLink().Delete(userID); err != nil {
 		return err
 	}
 	if err := ss.CommandWebhook().PermanentDeleteByUser(userID); err != nil {
