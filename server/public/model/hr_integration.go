@@ -24,7 +24,11 @@ func (s *HRIntegrationSettings) IsReady() bool {
 		HRSharedSecret() != ""
 }
 
-// HRLinkSystemKey 는 사용자별 연결 열쇠를 두는 Systems 표의 이름이다.
-func HRLinkSystemKey(userID string) string {
-	return "HRLink_" + userID
+// HRLink 는 메신저 사용자와 인사 계정의 연결이다. 어느 인사 계정인지는 인사만 안다.
+// LinkKey 는 인사 로그인에 쓰는 비밀이라 JSON 으로 내보내지 않는다.
+type HRLink struct {
+	UserId   string `json:"user_id"`
+	LinkKey  string `json:"-"`
+	CreateAt int64  `json:"create_at"`
+	UpdateAt int64  `json:"update_at"`
 }

@@ -13,10 +13,11 @@
 
 ```bash
 cd server
-go test ./public/model/ -run 'HRIntegration|TestHRSharedSecret' -count=1
+go test ./public/model/ -run 'HRIntegration|TestHRSharedSecret|TestHRLink' -count=1
+go test ./channels/store/sqlstore/ -run 'TestHRLinkStore|TestMigration000250' -count=1
 go test ./config/ -run 'TestGetClientConfigHRIntegration' -count=1
 go test ./channels/api4/ -run 'TestHR' -count=1
-go test ./channels/app/ -run 'TestHR|TestPermanentDeleteUser' -count=1
+go test ./channels/app/ -run 'TestHR|TestSaveHRLinkKey|TestPermanentDelete(User|Bot)' -count=1
 ```
 
 기대: 모두 `ok`. 6절 항목과 시험 이름의 대응은 tasks.md 의 「6절 대응표」에 있다.
@@ -75,3 +76,15 @@ cd ../platform/client && npx jest src/client4.test.ts -t 'HR integration'
    처음에는 인사 로그인으로, 연결 뒤에는 바로 인사로 들어간다.
 
 주의: SQL 추적(`SqlSettings.Trace`)을 켜면 state · 연결 열쇠가 다른 인증 토큰과 같이 로그에 남는다. 기본값은 꺼짐이다.
+
+## Q5. 처음 판에서 올릴 때 (개발 서버만)
+
+처음 판은 열쇠를 `Systems` 표에 두었다. 새 판은 그 행을 읽지 않으므로 배포한 뒤 지우고, 연결했던 사용자는 다시 연결한다.
+옛 서버가 모두 멈춘 뒤에 지운다. 지운 뒤 `count(*)` 이 0 인지 확인한다.
+
+병합 전 판의 `000250` 을 이미 적용한 DB 에는 외래 키가 없고 다시 생기지도 않는다. `mattermost db downgrade 250` 뒤 다시 올린다.
+
+```sql
+SELECT count(*) FROM systems WHERE name LIKE 'HRLink\_%';
+DELETE FROM systems WHERE name LIKE 'HRLink\_%';
+```

@@ -17,7 +17,7 @@
 
 **Primary Dependencies**: 기존 것만 쓴다 — `net/http`, `httpservice.HTTPService`, `httptest`(시험), 웹앱 `Client4`
 
-**Storage**: 기존 `Tokens` 표(새 종류 `hr_state`), 기존 `Systems` 표(`HRLink_<userId>`). 이주 없음
+**Storage**: 기존 `Tokens` 표(새 종류 `hr_state`), 새 `HRLinks` 표(이주 `000250_create_hrlinks`, 2026-12-31 변경 — research.md R4)
 
 **Testing**: `go test`(api4 · config · model 패키지), Jest + RTL(웹앱 메뉴 · 관리 화면)
 
@@ -46,7 +46,7 @@
 | VII. spec 주도 | 통과 | specify → plan → tasks → implement |
 | VIII. 문체 | 통과 | 한국어 산출물 |
 
-마이그레이션 디렉터리와 CI 설정을 건드리지 않는다.
+마이그레이션은 `000250_create_hrlinks` 하나를 더한다(CODEOWNERS 보호 경로 — PR 에 적는다). CI 설정은 건드리지 않는다.
 
 ## Project Structure
 
@@ -74,6 +74,8 @@ server/config/client.go                  # O3 HRIntegrationEnabled
 server/channels/api4/hr_integration.go   # O5 open · callback(새 파일)
 server/channels/api4/api.go              # O5 라우트 등록
 server/channels/app/user.go              # O4 영구 삭제 때 열쇠 지우기
+server/channels/db/migrations/postgres/000250_create_hrlinks.{up,down}.sql  # O9
+server/channels/store/sqlstore/hr_link_store.go                            # O9 HRLinkStore
 server/i18n/{en,ko}.json
 webapp/platform/types/src/config.ts      # O1 타입
 webapp/platform/client/src/client4.ts    # O7 openHR

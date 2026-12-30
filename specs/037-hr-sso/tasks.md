@@ -94,6 +94,21 @@ description: "메신저 → 인사 자동 로그인 (okrbest 쪽) 과제 목록"
 
 - [X] T030 개발 서버를 띄워 「함께 확인」 준비 방법을 quickstart.md Q4 와 보고 파일 `## 완료` 에 적는다
 
+## Phase 9: O9 연결 열쇠를 HRLinks 표로 옮긴다 (US2 · US4, 2026-12-31 추가)
+
+**까닭**: `Systems` 는 서버 전역 값의 자리다(research.md R4). 브랜치 `feature/hr-links-table`(develop 에서 갈라짐).
+
+- [X] T031 실패 시험: `storetest/hr_link_store.go` `TestHRLinkStore`, `sqlstore/hr_link_store_test.go` `TestMigration000250`, `app/hr_integration_test.go` 가 `HRLinks` 를 보게 고침. 실패: `evidence/o9-red.txt`(컴파일 실패)
+- [X] T032 구현: 이주 `000250_create_hrlinks`, `model.HRLink`, `HRLinkStore`(Get · Upsert · Delete · DeleteIfMatches), app 층 교체, `model.HRLinkSystemKey` 삭제, `migrations.list` · store layers · mocks 재생성
+- [X] T033 게이트: 새 시험과 `TestHR*` · `TestPermanentDeleteUser*` 통과(`o9-green-*.txt`), 저장소 패키지 실패 목록이 기준과 같음(`o9-gate-stores.txt`), `make check-style` 0 issues(`o9-gate-checkstyle.txt`). app · api4 는 관련 시험만 돌렸다
+- [X] T034 이주 실주행: 올리기 · 옛 바이너리로 되돌리기 · 내리기(`evidence/o9-migration.txt`)
+- [X] T036 상호 검증 반영(Codex GPT-6.3 Astra · Claude Fable 5.2, 3회. 마지막 판정은 둘 다 병합 가능): `users(id)` 외래 키 `ON DELETE CASCADE`, 지워진 사용자에게 늦게 온 저장은 400, `UpdateAt` 역행 막기, 시험 보강(봇 삭제 · 저장 경합 · 같은 열쇠의 사용자 격리 · JSON 비노출 · 임시 DB 정리). 실패: `evidence/o9-fix-red.txt`
+- [ ] T035 개발 서버 배포 뒤 `Systems` 의 옛 행을 지우고 다시 연결해 본다(quickstart.md Q5)
+
+**적어 둘 것**: superpowers 스킬이 이 세션에 없어 호출하지 못했다. 실패 시험 먼저 · 기준선 비교는 직접 지켰다.
+시험으로 고정하지 않은 것: `Get` 이 주 DB 를 읽는 것(시험 환경에 복제 지연이 없다), 조건부 삭제가 한 문장인 것(순차 시험만 있다).
+별도 작업: `renumber-migration.sh` 가 macOS 기본 `find` 에서 번호 충돌을 놓친다. `TestRetry` 는 `NotificationHistory` 모의 객체가 없어 기준에서도 실패한다.
+
 ## 6절 대응표
 
 | 6절 항목 | 시험 | 결과 |

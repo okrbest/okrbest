@@ -1,0 +1,9 @@
+$ make check-style
+		-appErrorReturn.baseline=/Users/esheltree/Base/Workspaces/okr-works/okrbest/server/channels/app/apperror_baseline.txt \
+		-appErrorReturn.baselineDigest=$( (sha256sum /Users/esheltree/Base/Workspaces/okr-works/okrbest/server/channels/app/apperror_baseline.txt 2>/dev/null || shasum -a 256 /Users/esheltree/Base/Workspaces/okr-works/okrbest/server/channels/app/apperror_baseline.txt) | cut -d' ' -f1) \
+		./...
+go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
+/Users/esheltree/Base/Workspaces/okr-works/okrbest/server/bin/golangci-lint run ./... ./public/...
+0 issues.
+go fix -diff -embedlit=false -errorsastype=false -stringscut=false ./...
+exit=0

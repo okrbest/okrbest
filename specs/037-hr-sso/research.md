@@ -30,11 +30,26 @@
 
 ## R4. 연결 열쇠 저장
 
-- **Decision**: `Systems` 표, 이름 `HRLink_<userId>`(33자). 쓰기 `System().SaveOrUpdate`, 읽기
-  `System().GetByName`, 지우기 `System().PermanentDeleteByName`. 영구 삭제는 `app.permanentDeleteUserData` 에 더한다.
-- **Rationale**: 표 전체를 읽는 곳은 `app/security_update_check.go:47` 과 `sqlstore/store.go:635` 둘뿐이고,
-  둘 다 정해진 이름만 꺼내 쓴다. 밖으로 내보내지 않는다.
-- **Alternatives**: 새 표 — 이주가 필요해 계획이 막았다. 사용자 `Props` — 사용자 API 응답으로 나간다.
+- **Decision**(2026-12-31 변경): 새 표 `HRLinks`. 전용 store(`HRLinkStore`)로 읽고 쓴다. 영구 삭제는
+  `app.permanentDeleteUserData` 에서 한다.
+- **Rationale**: `Systems` 는 서버 전역 값의 자리다. 사용자별 비밀을 두면 표 전체를 읽는 두 곳
+  (`app/security_update_check.go`, `sqlstore/store.go`)이 연결한 사용자 수만큼 더 읽고 열쇠도 함께 메모리에 올린다.
+  연결 시각을 담을 자리도 없다. 표를 나누면 비교와 삭제를 한 문장으로 묶어 동시 삭제 틈도 없앤다.
+- **외래 키**: `userid` 가 `users(id)` 를 `ON DELETE CASCADE` 로 참조한다. `db/migrations/README.md` 는 외래 키를 피하라고 하고
+  `users` 를 참조하는 표는 이것이 처음이다. 그래도 쓰는 까닭은 앱의 삭제 호출만으로 FR-008 을 지키지 못하는 경로가 셋 있기
+  때문이다 — ① 활성 확인과 저장 사이의 영구 삭제, ② 봇으로 바꾼 뒤 `PermanentDeleteBot`, ③ 이 표를 모르는 옛 서버로 되돌린 동안의
+  삭제. 새 빈 표라 기존 행 검사는 없다.
+- **이주 잠금**: 표를 만들 때 `users` 에 `ShareRowExclusiveLock`, 지울 때 `AccessExclusiveLock` 이 걸린다. 그 순간 `users` 를 쓰는
+  긴 트랜잭션이 있으면 이주가 기다리고, 그동안 뒤따르는 `users` 쓰기도 기다린다. **내릴 때는 읽기까지 막힌다.** `lock_timeout` 은
+  넣지 않는다 — 기존 이주에 쓴 곳이 없고, 시간을 넘기면 서버가 시작하지 못한다. 사용자가 적은 시간에 배포하고 되돌린다. 운영에
+  올리기 전에 대기 제한과 재시도 절차를 정한다.
+- **이주 번호**: `000250`. upstream 이 `000249` 까지 쓴다(2026-12-29 기준). `db_migrations` 의 기본 키가 번호라서,
+  쓰는 번호를 고르면 나중에 그 upstream 이주를 들일 때 부딪힌다.
+  upstream 의 다음 번호도 `000250` 이다. 들어오면 **upstream 쪽을 포크의 최고 번호 뒤로 민다**(`renumber-migration.sh`). 배포한 우리
+  번호는 바꾸지 않는다. `000248` · `000249` 처럼 250 아래 번호를 나중에 그대로 들이면 250 판 바이너리가 저장된 복구 계획을 거절하므로
+  이때도 뒤로 민다. 도구의 `plan` · `apply` 는 250 아래 번호를 건드리지 않으므로 직접 번호를 바꾼다. 이 도구는 macOS 기본 `find` 에서 충돌을 놓친다(별도 작업).
+- **Alternatives**: `Systems` 표 — 처음 판. 이주가 없는 대신 위 문제가 있다. `Users` 열 · 사용자 `Props` — 사용자
+  조회 · 캐시 · API 응답마다 열쇠를 빼야 한다.
 
 ## R5. 인사 호출 클라이언트
 

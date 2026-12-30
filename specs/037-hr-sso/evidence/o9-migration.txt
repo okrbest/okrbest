@@ -1,0 +1,31 @@
+# O9 이주 실주행. mm-old=develop d88b0bb6f5, mm-new=이 변경. 빈 DB 하나에 차례로 돌렸다(JSON · debug 로그 줄은 뺐다)
+$ mm-old db migrate
+Database successfully migrated
+exit=0
+sql> select max(version) from db_migrations
+235
+$ mm-new db migrate
+Database successfully migrated
+exit=0
+sql> select version,name from db_migrations order by 1 desc limit 1
+250|create_hrlinks
+sql> select pg_get_constraintdef(oid) from pg_constraint where conrelid='hrlinks'::regclass order by 1
+FOREIGN KEY (userid) REFERENCES users(id) ON DELETE CASCADE
+PRIMARY KEY (userid)
+$ mm-old db migrate
+No migrations to apply.
+exit=0
+sql> insert into users(id,username,email) values('u1','u1','u1@example.com'); insert into hrlinks values('u1','k',1,1)
+INSERT 0 1
+INSERT 0 1
+# 옛 서버의 영구 삭제를 흉내 낸다: hrlinks 는 두고 사용자 행만 지운다
+sql> delete from users where id='u1'
+DELETE 1
+sql> select count(*) from hrlinks
+0
+$ mm-new db downgrade 250
+Database will be downgraded with the following versions:  [250]
+Database successfully downgraded
+exit=0
+sql> select max(version), to_regclass('hrlinks') from db_migrations
+235|

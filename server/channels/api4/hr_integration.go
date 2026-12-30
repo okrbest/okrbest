@@ -29,7 +29,7 @@ const (
 	hrPathEnter     = "/org/login/messenger/enter"
 	hrPathHome      = "/org"
 	hrMaxBodyBytes  = 64 << 10
-	hrMaxLinkKeyLen = 1024 // Systems.Value 열 크기
+	hrMaxLinkKeyLen = 1024 // HRLinks.LinkKey 열 크기
 )
 
 // hrRequestTimeout 은 인사 호출 한 번의 제한 시간이다. 시험에서만 줄인다.

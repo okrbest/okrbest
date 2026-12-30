@@ -52,9 +52,15 @@ func TestHRLinkKeyStorage(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "link-key-2", key)
 
-	sys, sErr := th.App.Srv().Store().System().GetByName("HRLink_" + userID)
+	link, sErr := th.App.Srv().Store().HRLink().Get(userID)
 	require.NoError(t, sErr)
-	assert.Equal(t, "link-key-2", sys.Value, "Systems 표의 HRLink_<userId> 에 둔다")
+	assert.Equal(t, "link-key-2", link.LinkKey, "HRLinks 표에 둔다")
+	assert.NotZero(t, link.CreateAt)
+	assert.GreaterOrEqual(t, link.UpdateAt, link.CreateAt)
+
+	systems, sErr := th.App.Srv().Store().System().Get()
+	require.NoError(t, sErr)
+	assert.NotContains(t, systems, "HRLink_"+userID, "Systems 표에는 두지 않는다")
 
 	require.NoError(t, th.App.DeleteHRLinkKey(userID))
 	key, err = th.App.GetHRLinkKey(userID)
@@ -69,7 +75,7 @@ func TestHRLinkKeyRequiresActiveUser(t *testing.T) {
 
 	t.Run("빈 사용자 id 는 저장하지 않는다", func(t *testing.T) {
 		requireHRInactiveUser(t, th.App.SaveHRLinkKey(th.Context, "", "link-key"))
-		_, err := th.App.Srv().Store().System().GetByName(model.HRLinkSystemKey(""))
+		_, err := th.App.Srv().Store().HRLink().Get("")
 		require.Error(t, err)
 	})
 
@@ -77,7 +83,7 @@ func TestHRLinkKeyRequiresActiveUser(t *testing.T) {
 		user := th.CreateUser(t)
 		require.Nil(t, th.App.PermanentDeleteUser(th.Context, user))
 		requireHRInactiveUser(t, th.App.SaveHRLinkKey(th.Context, user.Id, "late-link-key"))
-		_, err := th.App.Srv().Store().System().GetByName(model.HRLinkSystemKey(user.Id))
+		_, err := th.App.Srv().Store().HRLink().Get(user.Id)
 		require.Error(t, err)
 	})
 
@@ -179,7 +185,50 @@ func TestPermanentDeleteUserRemovesHRLink(t *testing.T) {
 
 	require.Nil(t, th.App.PermanentDeleteUser(th.Context, user))
 
-	_, err := th.App.Srv().Store().System().GetByName("HRLink_" + user.Id)
+	_, err := th.App.Srv().Store().HRLink().Get(user.Id)
 	var nfErr *store.ErrNotFound
 	require.ErrorAs(t, err, &nfErr, "영구 삭제 뒤 열쇠가 없다")
+}
+
+func TestPermanentDeleteBotRemovesHRLink(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+
+	user := th.CreateUser(t)
+	require.NoError(t, th.App.SaveHRLinkKey(th.Context, user.Id, "link-key"))
+	_, appErr := th.App.ConvertUserToBot(th.Context, user)
+	require.Nil(t, appErr)
+	require.Nil(t, th.App.PermanentDeleteBot(th.Context, user.Id))
+
+	_, err := th.App.Srv().Store().HRLink().Get(user.Id)
+	var nfErr *store.ErrNotFound
+	require.ErrorAs(t, err, &nfErr)
+}
+
+// 활성 확인과 저장 사이에 사용자가 영구 삭제되는 경우다. 저장 직전에 사용자 행을 지우는 트리거로 순서를 고정한다.
+func TestSaveHRLinkKeyUserDeletedBeforeInsert(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	user := th.CreateUser(t)
+
+	db := th.SQLStore.GetMaster()
+	name := "hr_link_race_" + user.Id
+	_, err := db.Exec(`CREATE FUNCTION ` + name + `() RETURNS trigger AS $$
+		BEGIN DELETE FROM users WHERE id = NEW.userid; RETURN NEW; END $$ LANGUAGE plpgsql`)
+	require.NoError(t, err)
+	t.Cleanup(func() {
+		_, dropErr := db.Exec(`DROP FUNCTION IF EXISTS ` + name + `() CASCADE`)
+		require.NoError(t, dropErr)
+	})
+	_, err = db.Exec(`CREATE TRIGGER ` + name + ` BEFORE INSERT ON hrlinks
+		FOR EACH ROW WHEN (NEW.userid = '` + user.Id + `') EXECUTE FUNCTION ` + name + `()`)
+	require.NoError(t, err)
+
+	err = th.App.SaveHRLinkKey(th.Context, user.Id, "late-secret-key")
+	requireHRInactiveUser(t, err)
+	assert.NotContains(t, err.Error(), "late-secret-key")
+
+	_, err = th.App.Srv().Store().HRLink().Get(user.Id)
+	var nfErr *store.ErrNotFound
+	require.ErrorAs(t, err, &nfErr)
 }

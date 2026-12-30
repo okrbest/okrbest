@@ -62,14 +62,14 @@ func (a *App) ConsumeHRState(userID, state string) error {
 
 // GetHRLinkKey 는 이 사용자의 연결 열쇠를 읽는다. 없으면 빈 문자열이다.
 func (a *App) GetHRLinkKey(userID string) (string, error) {
-	sys, err := a.Srv().Store().System().GetByName(model.HRLinkSystemKey(userID))
+	link, err := a.Srv().Store().HRLink().Get(userID)
 	if err != nil {
 		if _, ok := errors.AsType[*store.ErrNotFound](err); ok {
 			return "", nil
 		}
 		return "", model.NewAppError("GetHRLinkKey", "app.hr_integration.get_link.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
-	return sys.Value, nil
+	return link.LinkKey, nil
 }
 
 // SaveHRLinkKey 는 연결 열쇠를 저장한다. 있던 열쇠는 덮어쓴다.
@@ -87,7 +87,12 @@ func (a *App) SaveHRLinkKey(rctx request.CTX, userID, key string) error {
 		return hrInactiveUserError("SaveHRLinkKey")
 	}
 
-	if err := a.Srv().Store().System().SaveOrUpdate(&model.System{Name: model.HRLinkSystemKey(userID), Value: key}); err != nil {
+	now := model.GetMillis()
+	if err := a.Srv().Store().HRLink().Upsert(&model.HRLink{UserId: userID, LinkKey: key, CreateAt: now, UpdateAt: now}); err != nil {
+		// 위에서 확인한 뒤 영구 삭제되었다.
+		if _, ok := errors.AsType[*store.ErrNotFound](err); ok {
+			return hrInactiveUserError("SaveHRLinkKey")
+		}
 		return model.NewAppError("SaveHRLinkKey", "app.hr_integration.save_link.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
 	return nil
@@ -95,24 +100,18 @@ func (a *App) SaveHRLinkKey(rctx request.CTX, userID, key string) error {
 
 // DeleteHRLinkKey 는 연결 열쇠를 지운다. 없어도 오류가 아니다.
 func (a *App) DeleteHRLinkKey(userID string) error {
-	if _, err := a.Srv().Store().System().PermanentDeleteByName(model.HRLinkSystemKey(userID)); err != nil {
+	if err := a.Srv().Store().HRLink().Delete(userID); err != nil {
 		return model.NewAppError("DeleteHRLinkKey", "app.hr_integration.delete_link.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
 	return nil
 }
 
 // DeleteHRLinkKeyIfMatches 는 저장된 열쇠가 key 와 같을 때만 지운다. 인사가 무효라고 한 열쇠를 지우는 사이
-// 다른 탭이 새 열쇠를 저장했으면 그 열쇠는 남긴다. 읽기와 삭제 사이의 짧은 틈은 남는다(질문 4).
+// 다른 탭이 새 열쇠를 저장했으면 그 열쇠는 남긴다.
 func (a *App) DeleteHRLinkKeyIfMatches(userID, key string) (bool, error) {
-	current, err := a.GetHRLinkKey(userID)
+	deleted, err := a.Srv().Store().HRLink().DeleteIfMatches(userID, key)
 	if err != nil {
-		return false, err
+		return false, model.NewAppError("DeleteHRLinkKeyIfMatches", "app.hr_integration.delete_link.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
-	if current == "" || current != key {
-		return false, nil
-	}
-	if err := a.DeleteHRLinkKey(userID); err != nil {
-		return false, err
-	}
-	return true, nil
+	return deleted, nil
 }
