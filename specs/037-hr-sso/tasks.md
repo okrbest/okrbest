@@ -103,7 +103,7 @@ description: "메신저 → 인사 자동 로그인 (okrbest 쪽) 과제 목록"
 - [X] T033 게이트: 새 시험과 `TestHR*` · `TestPermanentDeleteUser*` 통과(`o9-green-*.txt`), 저장소 패키지 실패 목록이 기준과 같음(`o9-gate-stores.txt`), `make check-style` 0 issues(`o9-gate-checkstyle.txt`). app · api4 는 관련 시험만 돌렸다
 - [X] T034 이주 실주행: 올리기 · 옛 바이너리로 되돌리기 · 내리기(`evidence/o9-migration.txt`)
 - [X] T036 상호 검증 반영(Codex GPT-6.3 Astra · Claude Fable 5.2, 3회. 마지막 판정은 둘 다 병합 가능): `users(id)` 외래 키 `ON DELETE CASCADE`, 지워진 사용자에게 늦게 온 저장은 400, `UpdateAt` 역행 막기, 시험 보강(봇 삭제 · 저장 경합 · 같은 열쇠의 사용자 격리 · JSON 비노출 · 임시 DB 정리). 실패: `evidence/o9-fix-red.txt`
-- [ ] T035 개발 서버 배포 뒤 `Systems` 의 옛 행을 지우고 다시 연결해 본다(quickstart.md Q5)
+- [X] T035 개발 서버 배포 뒤 `Systems` 의 옛 행을 지우고 다시 연결해 본다(quickstart.md Q5). 2026-12-31 개발 서버(`418bacc688`)에 배포한 뒤 사용자가 직접 확인: 옛 행 0건, 「인사」 재연결 정상
 
 **적어 둘 것**: superpowers 스킬이 이 세션에 없어 호출하지 못했다. 실패 시험 먼저 · 기준선 비교는 직접 지켰다.
 시험으로 고정하지 않은 것: `Get` 이 주 DB 를 읽는 것(시험 환경에 복제 지연이 없다), 조건부 삭제가 한 문장인 것(순차 시험만 있다).
