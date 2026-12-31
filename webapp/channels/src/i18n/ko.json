@@ -4309,7 +4309,6 @@
   "bots.add.displayName": "표시명",
   "bots.add.icon": "봇 아이콘",
   "bots.add.username": "사용자 ID",
-  "bots.disabled": "비활성화",
   "bots.emptySearch": "<b>{searchTerm}</b>와(과) 일치하는 봇 계정이 없습니다",
   "bots.help2": "<a>시스템 콘솔</a>에서 봇 계정 생성을 활성화하세요.",
   "bots.image.upload": "이미지 업로드",
