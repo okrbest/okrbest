@@ -7675,3 +7675,35 @@ ko 이외 로캘에서 upstream이 지운 키는 모두 우리 값이 upstream �
 **검증(2026-12-28).** 반영 로그(REM 134건)는 삭제뿐이고, 스크립트가 upstream 변경이 삭제만임을 단언했다. `check_glossary` 147 terms·21 locales 통과,
 `check_changes --upstream origin/master` 0 error·0 warning, server `make i18n-check` 통과, `public/shared/i18n` 테스트 통과, `check_rebrand` OK.
 webapp `i18n-check-empty`는 실패하는데 원인은 `a767c311`에서 생긴 ko 고아 키 `bots.disabled` 하나이고 이 커밋과 무관하다.
+
+## react-intl injectIntl을 로컬 HOC로 — 충돌 17파일은 포크 코드를 두고 import 출처만 바꿨다
+
+**upstream**: [`fbc2e25a`](https://github.com/mattermost/mattermost/commit/fbc2e25ab9f592a0ffebde24069277434168ac3a)
+(Replace react-intl injectIntl with a local HOC ahead of react-intl 12, #40615) — 84파일 +382/-163, 2026-12-31 sync 반영(사용자 결정 adapt)
+
+react-intl 10이 `injectIntl`·`WrappedComponentProps`·`WithIntlProps`를 없앤 데 대비한 리팩터다. 같은 동작의 HOC `utils/inject_intl.tsx`(와 테스트)를 더하고,
+클래스 컴포넌트는 import 출처만 그쪽으로 옮기고, `injectIntl`로 감쌌던 함수 컴포넌트는 `useIntl`로 바꾼다. 포크의 react-intl은 7.1.14라 동작 변화는 없다.
+충돌하지 않은 67파일과 새 파일 2개는 upstream 그대로 받았다.
+
+**upstream과 다른 것.** 충돌 17파일은 포크 쪽 코드를 그대로 두고 아래 규칙만 적용했다.
+
+- `react-intl`에서 가져오던 `injectIntl`·`WrappedComponentProps`를 빼고 `utils/inject_intl`에서 가져온다.
+- upstream이 `useIntl`로 바꾼 함수 컴포넌트에서는 포크 쪽에 남은 `props.intl`을 `intl`로 바꾼다
+  (`searchable_sync_job_channel_list.tsx`·`searchable_sync_job_team_list.tsx`·`channel_invite_modal.tsx`, `channel_invite_modal.tsx`의 `export default`에서 `injectIntl` 래퍼 제거).
+
+| 추가로 한 것 | 이유 |
+|---|---|
+| `components/admin_console/data_retention_settings/custom_policy_form/custom_policy_form.tsx`도 같은 방식으로 옮겼다 | upstream은 이 파일을 건드리지 않지만(다른 커밋에서 이미 바뀜) 포크에는 `react-intl`의 `injectIntl`을 쓰는 코드가 남아 있었다. 반영 뒤 `react-intl`에서 직접 가져오는 파일은 0개다 |
+
+**버린 것.** 모두 이 커밋의 변경이 아니라 충돌 구간의 문맥이다.
+
+| 위치 | upstream 문맥 | 포크 | 다시 받을 조건 |
+|---|---|---|---|
+| `channel_invite_modal.tsx`, `combined_system_message.tsx`·`last_users.tsx`, `channel_header.tsx`·`edit_channel_header_modal.tsx`·`edit_channel_purpose_modal.tsx`·`rename_channel_modal.tsx`·`searchable_channel_list.tsx` | board용 문구 묶음(`messages.alreadyMember[channelKind]`, `KindMessages`, `ChannelKind`, `defineMessage` import 등) | 포크의 채널 문구 그대로 | board 계보를 받을 때 |
+| `channel_header.tsx` | `@mattermost/compass-ui` `Icon`·`IconButton`, `ChannelAttributeLabels`, `useChannelLabels` import | 없음(compass-ui·채널 속성 계보 제외) | 해당 계보를 받을 때 |
+| `searchable_sync_job_channel_list.tsx`·`searchable_sync_job_team_list.tsx` | 빈 상태 클래스 `sync-job-empty-state`, 검색 aria-label 키 `filtered_channels_list.search` | 포크 클래스·키 그대로 | 해당 스타일 커밋을 받을 때 |
+| `system_user_detail.tsx`, `user_settings_general.tsx`, `file_upload.tsx`, `user_guide_dropdown.tsx`, `team_sidebar.tsx`, `channel_filter.tsx`, `channel_selector_modal.tsx` | 포크가 받지 않은 커밋의 import 차이(`ZIndex`, `TouchEvent` 제거, `FormattedMessage` 유무 등) | 포크 import 그대로 | 해당 커밋을 받을 때 |
+
+**검증(2026-12-31).** 변경 파일 전체 eslint 오류 0(import 순서 포함), `tsc -b` 오류 7건(기준선과 같은 파일). 변경한 컴포넌트 옆의 테스트와 `inject_intl.test.tsx`
+67스위트 중 66 통과(1,475/1,476) — 남은 `toast_wrapper.test.tsx`의 "since" 날짜 표시 1건은 HEAD에서도 실패한다.
+처음 돌린 `--findRelatedTests` 전체 실행은 도중에 컴퓨터가 잠들어 시간 초과가 쏟아졌으므로 버리고 다시 돌렸다.
