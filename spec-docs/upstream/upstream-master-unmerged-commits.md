@@ -3,37 +3,14 @@
 `HEAD`에 반영되지 않은 `upstream-master`(mattermost/mattermost) 커밋 목록 (오래된 순).
 `/speckit-sync` 스킬이 이 목록을 갱신·소비한다. 반영 완료된 커밋은 목록에서 제거된다.
 
-- 갱신일: 2026-12-22 13:51
+- 갱신일: 2026-12-31 10:09
 - 기준: `git log HEAD..upstream-master` − 처리 완료(cherry-pick/adapt 커밋 본문의 upstream 참조, 하단 부록의 제외·spec 전환)
-- 남은 커밋: 261개
+- 남은 커밋: 268개
 
-**마지막 반영 커밋:** `5b5330e7` | [MM-72369 Fix plugin remotes never firing online event after an outage (#40792)](https://github.com/mattermost/mattermost/commit/5b5330e7e2b67aa90b4a1533308a5570756dae45) | 2026-12-08
+**마지막 반영 커밋:** `fbc2e25a` | [Replace react-intl injectIntl with a local HOC ahead of react-intl 12 (#40615)](https://github.com/mattermost/mattermost/commit/fbc2e25ab9f592a0ffebde24069277434168ac3a) | 2026-12-09
 
 | 커밋 해시 | 커밋 제목 | 커밋 일자 |
 |---|---|---|
-| 249a11f6 | [Migrate batch 1 Cypress channel specs to Playwright (#40686)](https://github.com/mattermost/mattermost/commit/249a11f66cfbede088f96537844e4cc971b222e8) | 2026-12-09 |
-| ea0cb96a | [Fix FileDropZone test type error after FileUpload prop removal (#40779)](https://github.com/mattermost/mattermost/commit/ea0cb96a8afeee8c2490d88b89ff93c4578deced) | 2026-12-09 |
-| 5bff7c42 | [Update latest minor version to 12.3.0 (#40805)](https://github.com/mattermost/mattermost/commit/5bff7c4213d8971b4e7911a91d445bfe058ed6c3) | 2026-12-09 |
-| db606a34 | [\[MM-72093\] Show required banner attributes on channels that previously turned the banner off (#40187)](https://github.com/mattermost/mattermost/commit/db606a34cb3c09c4e1afb9d65892f023a276cdfb) | 2026-12-09 |
-| e7f39b86 | [Remove non-existent 6000 custom emoji limit from docs (#40703)](https://github.com/mattermost/mattermost/commit/e7f39b864697029f8ca1d0a06d6ebaba15730beb) | 2026-12-09 |
-| e9632b8b | [Require observed user impact for GitHub bug reports (#40697)](https://github.com/mattermost/mattermost/commit/e9632b8bca785dcabc600534f320d5dfa96c2272) | 2026-12-09 |
-| adc5eeda | [Document how to contribute to translations (#40701)](https://github.com/mattermost/mattermost/commit/adc5eedabe158ccdf211c95c518cda654fc1a69e) | 2026-12-09 |
-| c9e47106 | [Allow Bot accounts permission policies to carry channel actions (#40750)](https://github.com/mattermost/mattermost/commit/c9e4710616d20c424db90f0f502f2f0ffbb45b59) | 2026-12-09 |
-| dd382d0d | [Pin GitHub Actions to full-length commit SHAs (#40810)](https://github.com/mattermost/mattermost/commit/dd382d0dc8913178c76178311e4c23b23b5cb128) | 2026-12-09 |
-| a767c311 | [\[MM-70904\] Show bot account counts on the Bot Accounts list (#40807)](https://github.com/mattermost/mattermost/commit/a767c3114f9de5cb73ed6ea488df665e94c7b913) | 2026-12-09 |
-| f289fa9b | [drip: go 1.27: promoted struct literal fields in api4 tests (MM-70633) (#40761)](https://github.com/mattermost/mattermost/commit/f289fa9bb8025a91a86d96de0c77f44842d111aa) | 2026-12-09 |
-| cc1ca280 | [\[MM-71847\] Add monitoring to the search bulk indexing job (#40645)](https://github.com/mattermost/mattermost/commit/cc1ca28020ea2eac8be3f1184188b50b09dee57e) | 2026-12-09 |
-| fe49ef0e | [\[GH-6299\] Fix transparency and frame trails when resizing GIF emojis (#40370)](https://github.com/mattermost/mattermost/commit/fe49ef0e61150c9a9489aab9ce71ed7ac86df2cc) | 2026-12-09 |
-| 839ade7a | [drip: AppError -> error: plugin key value store (#40793)](https://github.com/mattermost/mattermost/commit/839ade7a9203b2bd93ec802a537d8cd96d8f01e1) | 2026-12-09 |
-| c5c97d3b | [Invalidate DM and GM channel-by-name cache entries using empty team ID (#40274)](https://github.com/mattermost/mattermost/commit/c5c97d3bdbce84a7fde6741a586c54fc34da8764) | 2026-12-10 |
-| 9af77516 | [Add 12.3 release lifecycle entry (#40829)](https://github.com/mattermost/mattermost/commit/9af775168df3303898ccf473747e71e868ec2dc5) | 2026-12-09 |
-| 492f1759 | [MM-72853, MM-72752, MM-72755, MM-72361: Remove wrong translations so the next run translates them again (#40830)](https://github.com/mattermost/mattermost/commit/492f1759684d0297a79d65f37a18e7258ea4f3e2) | 2026-12-09 |
-| 7d88e357 | [MM-71005: Make import preflight errors translatable (#40600)](https://github.com/mattermost/mattermost/commit/7d88e357001305cc1466ab1b9d709bd00ebc78e5) | 2026-12-09 |
-| d4cd80ba | [Apply server timeouts to the port 80 forwarders (#40676)](https://github.com/mattermost/mattermost/commit/d4cd80ba5f4fbf6ced4364cf581eaa87912ddd25) | 2026-12-09 |
-| db2d1c3e | [Validate interactive dialog open requests before full decode (#40662)](https://github.com/mattermost/mattermost/commit/db2d1c3e81a9afae149c6682eec37a26c578c9b2) | 2026-12-09 |
-| 659f3457 | [drip: go idioms: errors.AsType in app/team (membership and role updates) (#40795)](https://github.com/mattermost/mattermost/commit/659f345784945454e0f3a05d2361ebcefe3c900e) | 2026-12-09 |
-| ca99ced2 | [\[MM-69930\] Fix scheduled posts delivered ~5 minutes late after the server clock steps back (#40598)](https://github.com/mattermost/mattermost/commit/ca99ced2323965f720df64ded3825e6e49799800) | 2026-12-09 |
-| fbc2e25a | [Replace react-intl injectIntl with a local HOC ahead of react-intl 12 (#40615)](https://github.com/mattermost/mattermost/commit/fbc2e25ab9f592a0ffebde24069277434168ac3a) | 2026-12-09 |
 | deb290ad | [fix(e2e): repair channel_bookmarks_overflow.spec.ts on master (#40817)](https://github.com/mattermost/mattermost/commit/deb290ad68d12678d53e65b50864156b3daa75c5) | 2026-12-10 |
 | cd1ad1ef | [Add 12.3 release lifecycle entry (#40823)](https://github.com/mattermost/mattermost/commit/cd1ad1ef0dfd34f509da66c35741763786d290a1) | 2026-12-10 |
 | 039ba36d | [\[MM-64602\] Skip loading undecodable images and stop the duplicate getFile in the preview modal (#40808)](https://github.com/mattermost/mattermost/commit/039ba36d8745280717736278bc046b06aca7e5e0) | 2026-12-10 |
@@ -272,6 +249,36 @@
 | 2ab02c2f | [MM-73232 Remove dead duplicate channels/app/busy.go (#41267)](https://github.com/mattermost/mattermost/commit/2ab02c2f734a6883846fece64f52c68c0fd64b3f) | 2026-12-21 |
 | 0d536f25 | [\[MM-73233\] Remove duplicate SqlPreferenceStore.save in favor of saveTx (#41253)](https://github.com/mattermost/mattermost/commit/0d536f2502d7ca47508fd6b931839b4d697e46c8) | 2026-12-21 |
 | 909513e9 | [MM-73234 Deduplicate email-domain restriction helpers (#41255)](https://github.com/mattermost/mattermost/commit/909513e958230e26a2f5652025b686dbfca6e036) | 2026-12-21 |
+| 7055a0f5 | [\[MM-73231\] Read sender profile image once per post for email notifications (#41254)](https://github.com/mattermost/mattermost/commit/7055a0f58fb601e161e4eed1b593b2e1c87d97fb) | 2026-12-22 |
+| d2a9819b | [MM-73226: Return after setting c.Err in api4 handlers (#41257)](https://github.com/mattermost/mattermost/commit/d2a9819b25525e0000f909d6bd914a938aea197b) | 2026-12-22 |
+| cadf7969 | [\[MM-73227\] Compile constant regexes once instead of on every call (#41258)](https://github.com/mattermost/mattermost/commit/cadf79697ef0d7194950a3fc2543b069ca5aca31) | 2026-12-22 |
+| c084a195 | [MM-73269: Stop fetching a page of users when the center channel mounts (#41328)](https://github.com/mattermost/mattermost/commit/c084a195135711318b6590d97e01c81b66d597f1) | 2026-12-22 |
+| eb535e80 | [\[MM-73222\] Stop allocating a label map on every hot-path metric (#41250)](https://github.com/mattermost/mattermost/commit/eb535e800c7eb8336145aff5d3d0ef96de01dc9c) | 2026-12-22 |
+| dcb21633 | [\[MM-73265\] Stop every visible post re-rendering when a post arrives in the open channel (#41331)](https://github.com/mattermost/mattermost/commit/dcb21633b5caef710693baa9dcd15e79f3f0869b) | 2026-12-22 |
+| 7ff6f0c7 | [MM-73225: Reset negative page on every API route and cap page to prevent offset overflow (#41256)](https://github.com/mattermost/mattermost/commit/7ff6f0c748335b390e5bce70c19e7bb1c6f8db0b) | 2026-12-22 |
+| 680fc9cf | [\[MM-73267\] Reuse a cached Intl.Collator when sorting sidebar channels (#41326)](https://github.com/mattermost/mattermost/commit/680fc9cf7f9d949992672ca15c9f1d5b1f347a1a) | 2026-12-22 |
+| d62c60be | [\[MM-73276\] Add mattermost-govet analyzer for constant regexes compiled in function bodies (#41341)](https://github.com/mattermost/mattermost/commit/d62c60be85674b03bdc15aae2a8a6d2c07bc29d5) | 2026-12-22 |
+| 0d64fc2f | [MM-72079: Bound product notice view updates (#41351)](https://github.com/mattermost/mattermost/commit/0d64fc2f7d9941dca70dc8a15556f2e786e4f32b) | 2026-12-22 |
+| b101e5f9 | [\[MM-73268\] Stop calling getSiteURL() in mapStateToProps (#41325)](https://github.com/mattermost/mattermost/commit/b101e5f9d779a1dd57635ad7d85f434407fae1db) | 2026-12-23 |
+| 9150b435 | [Open composer plus tour tip and + menu together (#40962)](https://github.com/mattermost/mattermost/commit/9150b4355961c3a827aca6c24f908f3ae430ac07) | 2026-12-23 |
+| cfff5355 | [Sequence composer tips: plus → rich-text → burn-on-read (#40963)](https://github.com/mattermost/mattermost/commit/cfff53559be7961acf1ecb3a7dee0c1cbd4a1d7a) | 2026-12-23 |
+| 8ad719d9 | [Docs: explain post-quantum key exchange in the NGINX TLS profiles (#41348)](https://github.com/mattermost/mattermost/commit/8ad719d9b5fa83e69ae7a8cdc4c2b5b97c759cc2) | 2026-12-23 |
+| 2b8ad742 | [Fix broken OAuth provider anchors in authentication settings docs (#41352)](https://github.com/mattermost/mattermost/commit/2b8ad742a8e50962754c241d35ee27d53e33f682) | 2026-12-23 |
+| 8fc34704 | [\[MM-72191\] New Start call menu to the channel header and profile popover (#40269)](https://github.com/mattermost/mattermost/commit/8fc34704d8592a4661d3391939fe5efe66eabe41) | 2026-12-24 |
+| c04cbd5d | [fix(e2e): wait for pending resize observations in SizeWatcher.getObservations (#41378)](https://github.com/mattermost/mattermost/commit/c04cbd5d33c04daac7c733f997586e9df5b7b07f) | 2026-12-24 |
+| 9af3ac39 | [Use mmctl in bot account conversion instructions (#38746)](https://github.com/mattermost/mattermost/commit/9af3ac39243bc34db1b46cc40e199031cba0856a) | 2026-12-26 |
+| 6f58cf09 | [fix(e2e): repair post_header.spec.ts on master (#40818)](https://github.com/mattermost/mattermost/commit/6f58cf094aa3a275e0419e98002e7843a74b3344) | 2026-12-28 |
+| 965fc2e4 | [fix(e2e): send with the Send button where Enter lands in the composer's channel-switch guard (#40978)](https://github.com/mattermost/mattermost/commit/965fc2e4dfabd356c4e26c1ff01acf8dea6045c1) | 2026-12-28 |
+| b67efb10 | [fix(e2e): restore RestrictDirectMessage in the per-test config reset (#41045)](https://github.com/mattermost/mattermost/commit/b67efb10683d12be9b58426539b2f0e3c08bf8b1) | 2026-12-28 |
+| e76cee76 | [fix(e2e): wait for the post list to handle the scroll before toast specs post (#41059)](https://github.com/mattermost/mattermost/commit/e76cee76b8d12085e8338f94ef7fe4ae46e52227) | 2026-12-28 |
+| bf1157d2 | [fix(e2e): repair message_reply_part2.spec.ts on master (#41332)](https://github.com/mattermost/mattermost/commit/bf1157d2e4364c7238a81069324ce47567958721) | 2026-12-28 |
+| 3ce05e4d | [Split channel bookmarks into bar and overflow before paint on order change (#41366)](https://github.com/mattermost/mattermost/commit/3ce05e4d051433fc605cba38dbbf61ae590f42e1) | 2026-12-28 |
+| 23234a96 | [fix(e2e): repair message_spec.spec.ts on master (#40820)](https://github.com/mattermost/mattermost/commit/23234a969a0af6a1ad8f4a642e5e663ffd43a0c3) | 2026-12-28 |
+| f8749f7f | [fix(e2e): preserve subpath in image proxy test and split site_health specs (#40981)](https://github.com/mattermost/mattermost/commit/f8749f7f31784fbac8ff0d4a1f788f6c49e0f319) | 2026-12-28 |
+| 0d8fda18 | [fix(e2e): repair quick_send.spec.ts on master (#41400)](https://github.com/mattermost/mattermost/commit/0d8fda18b4047a51cd321a7bc840523ad0142f76) | 2026-12-28 |
+| 9822009f | [Bumping prepackaged gitlab version to v2.1.0 (#41314)](https://github.com/mattermost/mattermost/commit/9822009f4e66348d0fb9dfeee116f7a8a854ce2e) | 2026-12-28 |
+| 54a3104d | [MM-73261 Document persistent data_source for rtcd deployments (#41318)](https://github.com/mattermost/mattermost/commit/54a3104d2d1101f85d6826610edd6d615e0b067f) | 2026-12-29 |
+| c6fd8496 | [Fixed post reminders arriving for deleted posts. (#41406)](https://github.com/mattermost/mattermost/commit/c6fd849664975f6c425bf3a8ee5f829b6db3a1fe) | 2026-12-31 |
 
 ## 제외된 커밋
 
@@ -1062,6 +1069,18 @@
 
 | 22b4b373 | [Publish FileDropZone backed by FileUpload drag/drop and policy checks (#40531)](https://github.com/mattermost/mattermost/commit/22b4b373263f4e215f7cd7dda31ab6ff4c34f24d) | [MBE·Boards 플러그인 확장점 계보와 함께 재검토] 새 컴포넌트 FileDropZone을 WebappUtils.components로 플러그인에 공개하는 커밋(11파일 +426/-24)인데, 공개 컴포넌트 레지스트리 plugins/published_components.ts·published_components.test.tsx와 platform/shared/src/types/global/components.ts가 제외한 e93c0987(#39457 Plugin API additions for Boards) 산물이라 포크에 없다(modify/delete 3건, 379959ba adapt에서도 WebappUtils.components 항목을 뺐다). fa9b50e9(#40443 PostReactions 공개)와 같은 사유. 포크 플러그인은 WebappUtils.components를 쓰지 않아 공개 없이는 FileDropZone 소비자가 없다. 내부 변경(file_upload.tsx의 dropTarget prop·정책 차단 시 드래그 이벤트 미등록·인라인 편집 위 드롭 건너뛰기, utils/dragster.ts의 요소 대상·drop 카운터 초기화, use_upload_files.tsx의 컨텍스트 읽기)은 FileDropZone을 받치는 것이라 함께 받지 않았다 — 정책으로 막힌 업로드는 포크에서도 드롭 처리 단계(disabledByPolicy)에서 걸러진다. 주의: 이후 file_upload.tsx·dragster.ts를 고치는 upstream 커밋이 이 변경을 문맥으로 가지면 충돌한다. 재검토 조건 — 공개 컴포넌트 레지스트리 계보를 들일 때 함께 받는다. |
 
+| ea0cb96a | [Fix FileDropZone test type error after FileUpload prop removal (#40779)](https://github.com/mattermost/mattermost/commit/ea0cb96a8afeee8c2490d88b89ff93c4578deced) | [MBE·Boards 플러그인 확장점 계보와 함께 재검토] 제외한 22b4b373(#40531 Publish FileDropZone — 공개 컴포넌트 레지스트리 published_components.ts가 e93c0987 산물이라 포크에 없음)의 후속 테스트 수정이라 대상이 없다. components/file_drop_zone/file_drop_zone.test.tsx에서 FileUpload에 넘기던 pluginFileUploadMethods={[]} prop 한 줄을 지우는 1파일 -1인데, 그 테스트 파일이 포크에 없다(MISSING PATHS 1/1, merge-tree modify/delete). 재검토 조건 — FileDropZone을 들일 때 함께 받는다. |
+
+| db606a34 | [\[MM-72093\] Show required banner attributes on channels that previously turned the banner off (#40187)](https://github.com/mattermost/mattermost/commit/db606a34cb3c09c4e1afb9d65892f023a276cdfb) | [property v2/v3 계보와 함께 재검토] 제외한 채널 속성(75a26632 #38267 채널 속성 표시·배너)·분류 배너(23b4d827 #36490) 계보의 버그 수정이라 대상이 없다 — 뿌리는 제외한 property 시스템 v2(48f2fd08). 배너 속성이 필수가 되기 전에 배너를 꺼 둔 채널에서도 필수 배너를 표시하고, 채널 설정 탭의 잠금 판정을 같은 조건(isChannelAttributesRequiredEnabled·isPropertyFieldRequired)으로 맞추는 4파일 +105/-8. components/common/hooks/useChannelClassificationBanner.ts와 그 테스트가 포크에 없고(modify/delete 2건), 포크 channel_settings_configuration_tab.tsx에는 배너·분류·필수 속성 코드가 없으며(검색 0건, 내용 충돌 2건) isChannelAttributesRequiredEnabled 셀렉터도 없다. |
+
+| e9632b8b | [Require observed user impact for GitHub bug reports (#40697)](https://github.com/mattermost/mattermost/commit/e9632b8bca785dcabc600534f320d5dfa96c2272) | upstream 프로젝트(github.com/mattermost/mattermost)의 이슈 접수 방침이라 받지 않는다(2026-12-22 사용자 결정). 코드만 읽고 찾은 의심 버그 리포트를 받지 않기로 하면서 옛 .github/ISSUE_TEMPLATE.md를 지우고, bug_report.yml에 이슈 타입 Bug·'실행 중인 인스턴스에서 관찰' 필수 체크박스·'어떻게 만났나' 입력란을 더하고, CONTRIBUTING.md에 '받는 이슈·PR' 절, AGENTS.md에 Mattermost 저장소 이슈 등록 규칙을 더한다(4파일 +40/-34). 겹치는 3파일이 포크 고유 내용이다 — ISSUE_TEMPLATE.md·bug_report.yml은 포크가 한국어로 다시 쓰고 okrbest 저장소·포럼·문서로 링크를 바꾼 양식(96ad56ab8e·1c71b0973e·f03d76e958 Change brand, modify/delete·내용 충돌), AGENTS.md는 포크 작업 규칙 문서(spec-kit·superpowers)다. 주의: CONTRIBUTING.md는 upstream과 같았으므로 이제 14줄 어긋난다 — 이후 이 파일을 고치는 upstream 커밋에서 문맥 충돌이 날 수 있다. 재검토 조건 — okrbest 저장소에도 같은 접수 방침을 두기로 할 때(양식 항목은 한국어로 옮긴다). |
+
+| adc5eeda | [Document how to contribute to translations (#40701)](https://github.com/mattermost/mattermost/commit/adc5eedabe158ccdf211c95c518cda654fc1a69e) | 포크 번역 방침(constitution 원칙 V — ko는 1급 로캘이고 문자열을 바꿀 때 ko.json을 같은 변경에서 직접 고친다)과 반대인 문서 지침이라 받지 않는다. '번역은 자동 파이프라인이 만들므로 카탈로그를 직접 고치는 PR은 닫는다, 원어민은 용어집을 검토하거나 이슈로 알려라'를 i18n/README.md(+22 '번역 기여' 절)·CONTRIBUTING.md(+4)·AGENTS.md(+3)에 적는 3파일 +29, 코드 변경 없음. 5d6aad4e(#40678) adapt에서 같은 방침의 문서 지침 8파일을 버린 것과 같은 판단이다(divergences '번역 실행 밖 카탈로그 변경 차단' 절). AGENTS.md는 포크 작업 규칙 문서라 내용 충돌, CONTRIBUTING.md는 제외한 e9632b8b의 절 뒤에 붙어 문맥 충돌. 재검토 조건 — 포크가 ko 변경을 translations/* 브랜치로만 하기로 정하고 원칙 V를 고칠 때. |
+
+| c9e47106 | [Allow Bot accounts permission policies to carry channel actions (#40750)](https://github.com/mattermost/mattermost/commit/c9e4710616d20c424db90f0f502f2f0ffbb45b59) | 제외한 a0850b9b(#39570 Feature access channel policy — 판정 엔진이 비공개 github.com/mattermost/enterprise/access_control) 계보의 검증 규칙 수정이라 대상이 없다. 채널 접근 액션(channel_read/write/management_access)을 담은 시스템 권한 정책의 허용 역할에 system_bot을 더하고 검증 오류 문구에 'Bot accounts'를 더하는 3파일 +30/-18인데, 포크 model/access_policy.go에는 채널 접근 액션 검증 자체가 없고(IsChannelPermissionAction 등 검색 0건) en 키 model.access_policy.is_valid.actions.channel_access_policy_role.app_error도 없어 3파일 모두 내용 충돌이다. 0694f66c adapt에서도 같은 액션 분기를 뺐다. 재검토 조건 — a0850b9b를 되살릴 때 함께 받는다. |
+
+| dd382d0d | [Pin GitHub Actions to full-length commit SHAs (#40810)](https://github.com/mattermost/mattermost/commit/dd382d0dc8913178c76178311e4c23b23b5cb128) | 바꿀 줄이 포크에 없다. E2E 워크플로 10개에서 mattermost/mattermost-test-automation-toolkit 액션(e2e-test-status·e2e-test-watch·e2e-test-triage·e2e-test-rerun) 참조 14곳을 @main에서 고정 커밋 SHA로 바꾸는 CI 공급망 보안 변경(10파일 +14/-14, 전부 CODEOWNERS 보호 경로)인데, 포크 .github/ 전체에 이 toolkit 참조가 0건이다. 4개 워크플로(e2e-tests-autofix-on-merge·lane-result·playwright-rolling-upgrades-template·rerun)는 파일이 없고, 나머지 6개는 상태 보고에 이미 SHA로 고정된 mattermost/actions/delivery/update-commit-status를 쓴다. toolkit 액션을 들인 E2E triage·lane-result 워크플로는 f54f3f76 adapt에서 버렸고 후속 bb499f9f·d81e78ca도 제외했다. 재검토 조건 — toolkit 액션을 쓰는 E2E 워크플로를 들일 때 SHA 고정 상태로 받는다. |
+
 ## spec 전환 커밋
 
 | 커밋 해시 | 커밋 제목 | spec |
@@ -1116,6 +1135,8 @@
 | 69931fdb | [Monthly maintenance (2026-12): Upgrade sass to 1.108.2 (#40525)](https://github.com/mattermost/mattermost/commit/69931fdb8954ae9ab1a77e5ce86807ad16b08a56) | webapp-deps-2026-12 (가칭) — 1a6017d3과 한 작업으로 묶는다. 1a6017d3의 sass 1.80.5→1.91.0 범프에 의존한다. sass 1.108.2 범프와 SCSS 32파일의 선언 순서 변경(mixed-decls, Sass 1.92+)을 함께 받는다. 충돌 SCSS 5개(user_sync_modal·system_role_permissions·alert_banner·_structure·_backstage)는 포크 값을 지키고 순서만 옮긴다. 포크 자체 SCSS(sass/okrbest/ 등)의 mixed-decls 패턴도 점검한다 |
 
 | f8fa9df9 | [Redesign the message composer: move controls into a + menu (#40133)](https://github.com/mattermost/mattermost/commit/f8fa9df9543dded3789e50e2f9f0047a4eadf8dc) | composer-plus-menu (가칭) — 작성창 왼쪽 + 메뉴(첨부·이모지·속성·서식 토글)·tour tip·Agents 대화용 agent mode를 포크 Lexical 작성창(0fa2713b TipTap 제외, 2026-09-17 결정) 위에 설계해 들인다. 63파일 +3526/-1947, 충돌 25개(advanced_text_editor·use_editor_emoji_picker·use_rewrite·use_burn_on_read·ai_actions_menu·rewrite_menu·file_upload·menu·post_priority_picker·en.json, toggle_formatting_bar.tsx modify/delete). 게시물 속성(post_attributes_button·field_picker)·TipTap(wysiwyg_editor.scss) 부분은 제외 계보라 받지 않는다. spec 014(Slack식 디자인) 작성창 방향, 인용 버튼(14d1483e) 등 포크 자체 기능과의 공존, 포크 Agents 플러그인의 agent mode 필요 여부를 함께 정한다. UI 작업이라 디자인 스킬 3종 흐름을 따른다 |
+
+| 7d88e357 | [MM-71005: Make import preflight errors translatable (#40600)](https://github.com/mattermost/mattermost/commit/7d88e357001305cc1466ab1b9d709bd00ebc78e5) | 단일 팀·채널 인스턴스 간 이전 (가칭) — 41c482b4의 후속. bulk import 사전 점검(checkSSOProviderConfig)의 오류 문구를 번역 가능하게 고친다: 제공자별 판정을 ssoProviderPreflight로 뽑고, en 키 app.import.preflight.auth_provider_not_configured.error를 지우고 auth_provider_not_enabled.error·ldap_id_attribute_empty.error를 더한다(3파일 +79/-71). 사전 점검 코드 자체가 41c482b4 계보 소산이라 포크 import.go·en.json에 'preflight'가 0건이다(충돌 구간의 upstream 쪽 약 490줄이 통째로 그 기능). spec 구현 시 번역 가능한 형태로 함께 반영하고 커밋 본문에 이 Upstream 링크를 넣는다. 후속 6b177a9b(#41085 drip: import preflight checks)도 같은 계보 |
 
 ## Mattermost 비공개 사설 모듈 커밋
 
